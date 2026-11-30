@@ -554,6 +554,83 @@ def parse_communication_jobs() -> tuple[list[dict[str, Any]], dict[str, Any]]:
     return jobs, meta
 
 
+def parse_presentation_patterns() -> list[dict[str, Any]]:
+    path = ANALYSIS_REPO / "research/presentation-pattern-playbook.json"
+    if not path.is_file():
+        raise SystemExit(f"Missing {path}")
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    patterns: list[dict[str, Any]] = []
+    for c in raw.get("cards", []):
+        pid = c["pattern_id"]
+        patterns.append(
+            {
+                "pattern_id": pid,
+                "label": pid.replace("_", " ").title(),
+                "category": c.get("category", "core_theme"),
+                "candidate_form": c.get("candidate_form", ""),
+                "move_sequence": c.get("move_sequence", []),
+                "use_when": c.get("use_when", ""),
+                "draft_prompt": c.get("draft_prompt", ""),
+                "practice_check": c.get("practice_check", ""),
+                "safety_boundary": c.get("safety_boundary", ""),
+                "canonical_video_count": c.get("canonical_video_count", 0),
+                "example_label": c.get("example_label", ""),
+                "status": c.get("status", "provisional_not_validated"),
+            }
+        )
+    return patterns
+
+
+def parse_compound_triads() -> list[dict[str, Any]]:
+    path = ANALYSIS_REPO / "research/compound-pattern-triads.json"
+    if not path.is_file():
+        raise SystemExit(f"Missing {path}")
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    triads: list[dict[str, Any]] = []
+    for t in raw.get("triads", []):
+        triads.append(
+            {
+                "triad_id": t["triad_id"],
+                "pattern_names": t.get("pattern_names", []),
+                "candidate_form": t.get("candidate_form", ""),
+                "cooccurrence_review_count": t.get("cooccurrence_review_count", 0),
+                "practice_prompt": t.get("practice_prompt", ""),
+                "self_check": t.get("self_check", ""),
+                "non_fit_warning": t.get("non_fit_warning", ""),
+                "status": t.get("status", "provisional_not_validated"),
+            }
+        )
+    return triads
+
+
+def parse_style_concepts() -> list[dict[str, Any]]:
+    concepts: list[dict[str, Any]] = []
+    files = sorted(p for p in (ROOT / "concepts").glob("*.md") if p.name != "README.md")
+    for path in files:
+        md = path.read_text(encoding="utf-8")
+        title, intro, sections = split_h2_sections(md)
+
+        def get_sec(keywords: tuple[str, ...]) -> str:
+            for s in sections:
+                if any(k in s["heading"].lower() for k in keywords):
+                    return first_paragraph(s["body"])
+            return ""
+
+        concepts.append(
+            {
+                "slug": path.stem,
+                "title": title or path.stem.replace("-", " ").title(),
+                "detail_url": f"detail.html?type=concept&slug={path.stem}",
+                "moment_it_matters": get_sec(("moment", "matters")) or first_paragraph(intro),
+                "definition": get_sec(("definition",)),
+                "why_it_matters": get_sec(("why it matters",)),
+                "word_count": len(md.split()),
+                "section_headings": [s["heading"] for s in sections[:6]],
+            }
+        )
+    return concepts
+
+
 def main() -> int:
     approaches = parse_approaches()
     curricula = parse_curricula()
@@ -562,11 +639,17 @@ def main() -> int:
     missions = parse_live_missions()
     sprint_weeks = parse_30_day_sprint()
     jobs, jobs_meta = parse_communication_jobs()
+    presentation_patterns = parse_presentation_patterns()
+    compound_triads = parse_compound_triads()
+    style_concepts = parse_style_concepts()
 
     # Validate completeness and epistemic guardrails
     assert len(approaches) == 27, f"Expected 27 approaches, found {len(approaches)}"
     assert len(curricula) == 11, f"Expected 11 curricula, found {len(curricula)}"
     assert len(jobs) == 18, f"Expected 18 communication jobs, found {len(jobs)}"
+    assert len(presentation_patterns) == 55, f"Expected 55 presentation patterns, found {len(presentation_patterns)}"
+    assert len(compound_triads) == 24, f"Expected 24 compound triads, found {len(compound_triads)}"
+    assert len(style_concepts) == 23, f"Expected 23 style concepts, found {len(style_concepts)}"
     assert len(prompt_families) >= 7, f"Expected >=7 prompt families, found {len(prompt_families)}"
     assert len(checklists) >= 5, f"Expected >=5 checklists, found {len(checklists)}"
     assert len(missions) >= 10, f"Expected >=10 missions, found {len(missions)}"
@@ -575,18 +658,22 @@ def main() -> int:
         assert j["status"] == "provisional_not_validated", f"Unexpected job status: {j['card_id']}"
 
     bundle = {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "product": "Speaking Practice Studio",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "epistemic_boundary": (
-            "All 18 communication-job cards and 27 approaches are currently provisional practice "
-            "hypotheses anchored to exact transcript evidence. Local practice records track your "
-            "rehearsal and reflection; they are not clinical or effectiveness proof."
+            "All 18 communication-job cards, 55 presentation themes/subthemes, 24 compound triads, "
+            "and 27 approaches are currently provisional practice hypotheses anchored to exact "
+            "transcript evidence. Local practice records track your rehearsal and reflection; "
+            "they are not clinical or effectiveness proof."
         ),
         "counts": {
             "approaches": len(approaches),
             "curricula": len(curricula),
             "communication_jobs": len(jobs),
+            "presentation_patterns": len(presentation_patterns),
+            "compound_triads": len(compound_triads),
+            "style_concepts": len(style_concepts),
             "prompt_families": len(prompt_families),
             "prompts": sum(len(f["prompts"]) for f in prompt_families),
             "preflight_checklists": len(checklists),
@@ -601,6 +688,9 @@ def main() -> int:
         "approaches": approaches,
         "curricula": curricula,
         "communication_jobs": jobs,
+        "presentation_patterns": presentation_patterns,
+        "compound_triads": compound_triads,
+        "style_concepts": style_concepts,
         "prompt_families": prompt_families,
         "preflight_checklists": checklists,
         "sixty_second_reset": reset_steps,
@@ -620,6 +710,9 @@ def main() -> int:
     print(
         f"Built Speaking Studio bundle: {bundle['counts']['approaches']} approaches, "
         f"{bundle['counts']['curricula']} curricula, {bundle['counts']['communication_jobs']} jobs, "
+        f"{bundle['counts']['presentation_patterns']} themes/subthemes, "
+        f"{bundle['counts']['compound_triads']} triads, "
+        f"{bundle['counts']['style_concepts']} style concepts, "
         f"{bundle['counts']['prompts']} prompts, {bundle['counts']['live_missions']} missions."
     )
     return 0

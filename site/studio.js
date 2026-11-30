@@ -15,6 +15,7 @@
     completedMissions: {},
     completedSprintActions: {},
     checkedPreflight: {},
+    talkOutline: { title: "", audience: "", beats: [] },
   });
 
   function loadStore() {
@@ -59,13 +60,19 @@
   const approachByNum = new Map(DATA.approaches.map((a) => [a.number, a]));
   const jobByKey = new Map(DATA.communication_jobs.map((j) => [j.canonical_job, j]));
   const curriculumBySlug = new Map(DATA.curricula.map((c) => [c.slug, c]));
+  const patternById = new Map((DATA.presentation_patterns || []).map((p) => [p.pattern_id, p]));
+  const triadById = new Map((DATA.compound_triads || []).map((t) => [t.triad_id, t]));
+  const conceptBySlug = new Map((DATA.style_concepts || []).map((c) => [c.slug, c]));
   const familyById = new Map(DATA.prompt_families.map((f) => [f.id, f]));
   const checklistById = new Map(DATA.preflight_checklists.map((c) => [c.id, c]));
 
   // Epistemic header summary
   const epistemicSummary = document.getElementById("epistemic-summary");
   if (epistemicSummary) {
-    epistemicSummary.textContent = `${DATA.counts.approaches} concrete moves · ${DATA.counts.curricula} curricula · ${DATA.counts.communication_jobs} transcript-backed communication jobs · ${DATA.counts.prompts} live prompts.`;
+    epistemicSummary.textContent =
+      `${DATA.counts.approaches} moves · ${DATA.counts.presentation_patterns} themes/subthemes · ` +
+      `${DATA.counts.compound_triads} sequences · ${DATA.counts.style_concepts} style concepts · ` +
+      `${DATA.counts.communication_jobs} jobs · ${DATA.counts.curricula} curricula.`;
   }
 
   // =========================================================================
@@ -257,18 +264,120 @@
   }
 
   // =========================================================================
-  // VIEW 2: MOVES, JOBS & CURRICULA LIBRARY
+  // VIEW 2: MOVES, THEMES, SEQUENCES, STYLE CONCEPTS, JOBS & TALK ARCHITECT
   // =========================================================================
   const libState = {
     subtab: "approaches",
+    patternCategory: "all",
     query: "",
   };
+
+  function addTalkBeat(label, kind, promptHint) {
+    if (!store.talkOutline) store.talkOutline = { title: "", audience: "", beats: [] };
+    store.talkOutline.beats.push({
+      id: `beat-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      label,
+      kind,
+      promptHint: promptHint || "",
+      note: "",
+    });
+    saveStore();
+    renderTalkArchitect();
+    toast(`Added "${label}" to Talk Outline.`);
+  }
+
+  function renderTalkArchitect() {
+    if (!store.talkOutline) store.talkOutline = { title: "", audience: "", beats: [] };
+    const outline = store.talkOutline;
+    const titleEl = document.getElementById("talk-title-input");
+    const audEl = document.getElementById("talk-audience-input");
+    if (titleEl && titleEl.value !== outline.title) titleEl.value = outline.title || "";
+    if (audEl && audEl.value !== outline.audience) audEl.value = outline.audience || "";
+
+    document.getElementById("talk-beat-count").textContent = String(outline.beats.length);
+    const list = document.getElementById("talk-beats-list");
+    if (!outline.beats.length) {
+      list.innerHTML = `<p style="margin:0; font-size:0.88rem; color:var(--ink-muted)">Click <strong>+ Add to Talk</strong> on any Move, Theme/Subtheme, or Compound Sequence below to assemble your speech outline.</p>`;
+      return;
+    }
+
+    list.innerHTML = outline.beats
+      .map(
+        (b, idx) => `
+        <div class="plan-item" style="padding:10px 0">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px">
+            <span><strong>Beat ${idx + 1}: ${esc(b.label)}</strong> <span class="badge badge-neutral">${esc(b.kind)}</span></span>
+            <button class="btn btn-sm" data-remove-beat="${esc(b.id)}" type="button">Remove</button>
+          </div>
+          ${b.promptHint ? `<p style="margin:0 0 6px; font-size:0.82rem; color:var(--ink-muted)">${esc(b.promptHint)}</p>` : ""}
+          <input class="search-input" style="width:100%" type="text" data-beat-note="${esc(b.id)}" value="${esc(b.note)}" placeholder="Draft your own line, example, or transition for this beat..." />
+        </div>`
+      )
+      .join("");
+
+    list.querySelectorAll("[data-remove-beat]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        store.talkOutline.beats = store.talkOutline.beats.filter((b) => b.id !== btn.dataset.removeBeat);
+        saveStore();
+        renderTalkArchitect();
+      })
+    );
+    list.querySelectorAll("[data-beat-note]").forEach((inp) =>
+      inp.addEventListener("input", () => {
+        const beat = store.talkOutline.beats.find((b) => b.id === inp.dataset.beatNote);
+        if (beat) {
+          beat.note = inp.value;
+          saveStore();
+        }
+      })
+    );
+  }
+
+  document.getElementById("talk-title-input")?.addEventListener("input", (e) => {
+    store.talkOutline.title = e.target.value;
+    saveStore();
+  });
+  document.getElementById("talk-audience-input")?.addEventListener("input", (e) => {
+    store.talkOutline.audience = e.target.value;
+    saveStore();
+  });
+  document.getElementById("btn-clear-talk")?.addEventListener("click", () => {
+    store.talkOutline = { title: "", audience: "", beats: [] };
+    saveStore();
+    renderTalkArchitect();
+    toast("Cleared talk outline.");
+  });
+  document.getElementById("btn-copy-talk-md")?.addEventListener("click", async () => {
+    const o = store.talkOutline || { title: "", audience: "", beats: [] };
+    const lines = [
+      `# ${o.title || "Untitled Speech Outline"}`,
+      o.audience ? `**Audience & Goal:** ${o.audience}` : "",
+      "",
+      ...o.beats.map(
+        (b, i) => `## Beat ${i + 1}: ${b.label} (${b.kind})\n- **Pattern guidance:** ${b.promptHint || "—"}\n- **My line / note:** ${b.note || "(draft here)"}\n`
+      ),
+    ].filter((l) => l !== null);
+    try {
+      await navigator.clipboard.writeText(lines.join("\n"));
+      toast("Copied Markdown talk outline.");
+    } catch {
+      toast("Clipboard unavailable.");
+    }
+  });
 
   function renderLibraryControls() {
     document.querySelectorAll(".subtab-btn").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.subtab === libState.subtab);
     });
+    const pcatBar = document.getElementById("pattern-category-bar");
+    if (pcatBar) {
+      pcatBar.hidden = libState.subtab !== "patterns";
+      pcatBar.querySelectorAll("[data-pcat]").forEach((btn) => {
+        btn.classList.toggle("btn-dark", btn.dataset.pcat === libState.patternCategory);
+      });
+    }
     renderLibraryGrid();
+    renderTalkArchitect();
   }
 
   document.querySelectorAll(".subtab-btn").forEach((btn) => {
@@ -279,10 +388,93 @@
     });
   });
 
+  document.querySelectorAll("[data-pcat]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      libState.patternCategory = btn.dataset.pcat;
+      renderLibraryControls();
+    });
+  });
+
   document.getElementById("library-search").addEventListener("input", (e) => {
     libState.query = e.target.value.trim().toLowerCase();
     renderLibraryGrid();
   });
+
+  function openPatternDrawer(pid) {
+    const p = patternById.get(pid);
+    if (!p) return;
+    const drawer = document.getElementById("study-drawer");
+    drawer.hidden = false;
+    drawer.innerHTML = `
+      <div class="drawer-header">
+        <div>
+          <div style="display:flex; gap:8px; align-items:center; margin-bottom:6px; flex-wrap:wrap">
+            <span class="eyebrow" style="margin:0">${esc(p.category.replace(/_/g, " "))}</span>
+            <span class="badge badge-provisional">${esc(p.status.replace(/_/g, " "))}</span>
+            <span class="badge badge-neutral">${p.canonical_video_count} fixed-corpus videos</span>
+          </div>
+          <h2 style="margin-bottom:6px">${esc(p.label)}</h2>
+          <p style="margin:0; color:var(--ink-soft)">${esc(p.candidate_form)}</p>
+        </div>
+        <button class="btn btn-sm" id="close-drawer" type="button">Close</button>
+      </div>
+      <div class="detail-section">
+        <h4>When To Use</h4>
+        <p style="margin:0; color:var(--ink-soft)">${esc(p.use_when)}</p>
+      </div>
+      <div class="detail-section">
+        <h4>Move Sequence</h4>
+        <ol style="margin:0; padding-left:20px; color:var(--ink-soft)">
+          ${p.move_sequence.map((m) => `<li>${esc(m)}</li>`).join("")}
+        </ol>
+      </div>
+      <div class="detail-section">
+        <h4>Drafting Prompt &amp; Listener Check</h4>
+        <p style="margin:0 0 6px; color:var(--ink-soft)"><strong>Draft:</strong> ${esc(p.draft_prompt)}</p>
+        <p style="margin:0; color:var(--ink-soft)"><strong>Check:</strong> ${esc(p.practice_check)}</p>
+      </div>
+      <div class="detail-section">
+        <h4>Safety &amp; Non-Fit Boundary</h4>
+        <div class="nonfit-box">${esc(p.safety_boundary)}</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="drawer-add-pattern" type="button">+ Add to Talk Outline</button>
+      </div>
+    `;
+    document.getElementById("close-drawer").addEventListener("click", () => (drawer.hidden = true));
+    document.getElementById("drawer-add-pattern").addEventListener("click", () => {
+      addTalkBeat(p.label, p.category.replace(/_/g, " "), p.candidate_form);
+    });
+    drawer.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function openConceptDrawer(slug) {
+    const c = conceptBySlug.get(slug);
+    if (!c) return;
+    const drawer = document.getElementById("study-drawer");
+    drawer.hidden = false;
+    drawer.innerHTML = `
+      <div class="drawer-header">
+        <div>
+          <p class="eyebrow">First-Principles Speaking Style Concept</p>
+          <h2 style="margin-bottom:6px">${esc(c.title)}</h2>
+          <p style="margin:0; color:var(--ink-soft)">${esc(c.moment_it_matters)}</p>
+        </div>
+        <button class="btn btn-sm" id="close-drawer" type="button">Close</button>
+      </div>
+      ${c.definition ? `<div class="detail-section"><h4>Definition</h4><p style="margin:0; color:var(--ink-soft)">${esc(c.definition)}</p></div>` : ""}
+      ${c.why_it_matters ? `<div class="detail-section"><h4>Why It Matters</h4><p style="margin:0; color:var(--ink-soft)">${esc(c.why_it_matters)}</p></div>` : ""}
+      <div class="btn-row">
+        <button class="btn btn-primary" id="drawer-add-concept" type="button">+ Add Style Reminder to Talk</button>
+        <a class="btn" href="./${esc(c.detail_url)}">Read Full Concept Essay (${c.word_count.toLocaleString()} words)</a>
+      </div>
+    `;
+    document.getElementById("close-drawer").addEventListener("click", () => (drawer.hidden = true));
+    document.getElementById("drawer-add-concept").addEventListener("click", () => {
+      addTalkBeat(c.title, "style principle", c.definition || c.moment_it_matters);
+    });
+    drawer.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   function renderLibraryGrid() {
     const grid = document.getElementById("library-grid");
@@ -312,6 +504,7 @@
             <div class="btn-row" style="margin-top:auto">
               <button class="btn btn-sm btn-primary" data-study-move="${a.number}" type="button">Study &amp; Evidence</button>
               <button class="btn btn-sm" data-practice-move="${a.number}" type="button">Practice</button>
+              <button class="btn btn-sm" data-add-move="${a.number}" type="button">+ Talk</button>
             </div>
           </article>`
         )
@@ -325,6 +518,111 @@
           loadLabPreset(Number(btn.dataset.practiceMove));
           switchView("practice");
         })
+      );
+      grid.querySelectorAll("[data-add-move]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const a = approachByNum.get(Number(btn.dataset.addMove));
+          if (a) addTalkBeat(`#${a.number} ${a.title}`, "concrete move", a.summary);
+        })
+      );
+    } else if (libState.subtab === "patterns") {
+      const items = (DATA.presentation_patterns || []).filter(
+        (p) =>
+          (libState.patternCategory === "all" || p.category === libState.patternCategory) &&
+          (!q ||
+            p.label.toLowerCase().includes(q) ||
+            p.candidate_form.toLowerCase().includes(q) ||
+            p.use_when.toLowerCase().includes(q))
+      );
+      grid.innerHTML = items
+        .map(
+          (p) => `
+          <article class="item-card">
+            <div class="item-meta">
+              <span>${esc(p.category.replace(/_/g, " "))}</span>
+              <span class="badge badge-provisional">${p.canonical_video_count} videos</span>
+            </div>
+            <h3 style="margin:0">${esc(p.label)}</h3>
+            <p>${esc(p.candidate_form)}</p>
+            <div class="btn-row" style="margin-top:auto">
+              <button class="btn btn-sm btn-primary" data-study-pattern="${esc(p.pattern_id)}" type="button">Inspect Pattern</button>
+              <button class="btn btn-sm" data-add-pattern="${esc(p.pattern_id)}" type="button">+ Add to Talk</button>
+            </div>
+          </article>`
+        )
+        .join("");
+      grid.querySelectorAll("[data-study-pattern]").forEach((btn) =>
+        btn.addEventListener("click", () => openPatternDrawer(btn.dataset.studyPattern))
+      );
+      grid.querySelectorAll("[data-add-pattern]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const p = patternById.get(btn.dataset.addPattern);
+          if (p) addTalkBeat(p.label, p.category.replace(/_/g, " "), p.candidate_form);
+        })
+      );
+    } else if (libState.subtab === "triads") {
+      const items = (DATA.compound_triads || []).filter(
+        (t) =>
+          !q ||
+          t.pattern_names.join(" ").toLowerCase().includes(q) ||
+          t.candidate_form.toLowerCase().includes(q)
+      );
+      grid.innerHTML = items
+        .map(
+          (t) => `
+          <article class="item-card">
+            <div class="item-meta">
+              <span>3-Move Sequence</span>
+              <span class="badge badge-neutral">${t.cooccurrence_review_count} co-occurrences</span>
+            </div>
+            <h3 style="margin:0">${esc(t.pattern_names.map((n) => n.replace(/_/g, " ")).join(" → "))}</h3>
+            <p>${esc(t.candidate_form)}</p>
+            <p style="font-size:0.82rem; color:var(--warn)"><strong>Non-fit:</strong> ${esc(t.non_fit_warning)}</p>
+            <div class="btn-row" style="margin-top:auto">
+              <button class="btn btn-sm btn-primary" data-add-triad="${esc(t.triad_id)}" type="button">+ Add Sequence to Talk</button>
+            </div>
+          </article>`
+        )
+        .join("");
+      grid.querySelectorAll("[data-add-triad]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const t = triadById.get(btn.dataset.addTriad);
+          if (t) {
+            addTalkBeat(
+              t.pattern_names.map((n) => n.replace(/_/g, " ")).join(" → "),
+              "3-move sequence",
+              t.candidate_form
+            );
+          }
+        })
+      );
+    } else if (libState.subtab === "concepts") {
+      const items = (DATA.style_concepts || []).filter(
+        (c) =>
+          !q ||
+          c.title.toLowerCase().includes(q) ||
+          c.moment_it_matters.toLowerCase().includes(q) ||
+          c.definition.toLowerCase().includes(q)
+      );
+      grid.innerHTML = items
+        .map(
+          (c) => `
+          <article class="item-card">
+            <div class="item-meta">
+              <span>Speaking Style Concept</span>
+              <span>${c.word_count.toLocaleString()} words</span>
+            </div>
+            <h3 style="margin:0">${esc(c.title)}</h3>
+            <p>${esc(c.moment_it_matters || c.definition)}</p>
+            <div class="btn-row" style="margin-top:auto">
+              <button class="btn btn-sm btn-primary" data-study-concept="${esc(c.slug)}" type="button">Read Principles</button>
+              <a class="btn btn-sm" href="./${esc(c.detail_url)}">Full Essay</a>
+            </div>
+          </article>`
+        )
+        .join("");
+      grid.querySelectorAll("[data-study-concept]").forEach((btn) =>
+        btn.addEventListener("click", () => openConceptDrawer(btn.dataset.studyConcept))
       );
     } else if (libState.subtab === "jobs") {
       const items = DATA.communication_jobs.filter(
@@ -884,6 +1182,31 @@
 
     function renderPreview() {
       const a = approachByNum.get(Number(sel.value)) || DATA.approaches[0];
+      const jobKey = a.linked_jobs?.[0] || "answer_or_response";
+      const room = DATA.diagnostic.rooms.find((r) => r.id === diagState.roomId)?.label || "Real-Room Check";
+      const qs = new URLSearchParams({
+        move: String(a.number),
+        job: jobKey,
+        room,
+      }).toString();
+      const relUrl = `./listener-check.html?${qs}`;
+      const fullUrl = new URL(relUrl, window.location.href).href;
+
+      const openLink = document.getElementById("link-open-listener-form");
+      if (openLink) openLink.href = relUrl;
+
+      const copyLinkBtn = document.getElementById("btn-copy-listener-link");
+      if (copyLinkBtn) {
+        copyLinkBtn.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(fullUrl);
+            toast("Copied shareable 2-minute listener link.");
+          } catch {
+            toast("Copy unavailable — open the form link directly.");
+          }
+        };
+      }
+
       const promptText = `Quick 2-minute clarity check (testing "${a.title}"):\n1. In one sentence, what did you hear as my main point?\n2. Where did it feel clearest — and where did it feel murky or rushed?\n3. What is the next step as you understood it?`;
       document.getElementById("listener-prompt-preview").innerHTML = `
         <p class="quote-text" style="white-space: pre-line; font-family: var(--font-sans); font-size: 0.92rem">${esc(promptText)}</p>
@@ -1074,6 +1397,26 @@
   document.getElementById("btn-export-backup").addEventListener("click", () => {
     downloadFile("speaking-studio-backup.json", JSON.stringify(store, null, 2), "application/json");
     toast("Exported full local backup JSON.");
+  });
+
+  document.getElementById("input-import-listener")?.addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      if (parsed.record_type !== "local_listener_check" || !parsed.listener_restatement) {
+        toast("Not a valid listener check JSON file.");
+        return;
+      }
+      store.listenerChecks.unshift(parsed);
+      saveStore();
+      renderLedger();
+      toast(`Imported listener check for Move #${parsed.approach_number || "?"}.`);
+    } catch {
+      toast("Invalid JSON file.");
+    } finally {
+      e.target.value = "";
+    }
   });
 
   document.getElementById("input-import-backup").addEventListener("change", async (e) => {

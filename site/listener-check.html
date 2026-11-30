@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2-Minute Listener Check — Speaking Practice Studio</title>
+    <meta
+      name="description"
+      content="Shareable 2-minute listener restatement and clarity check. Local-first, zero tracking, exportable as JSON for the speaker's practice ledger."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./studio.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#listener-main">Skip to form</a>
+
+    <header class="studio-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <a class="brand-title" href="./studio.html">Speaking Practice Studio</a>
+          <span class="brand-back">2-Minute Listener Check</span>
+        </div>
+        <a class="btn btn-sm" href="./studio.html">Open Practice Studio</a>
+      </div>
+    </header>
+
+    <main class="studio-main" id="listener-main" style="max-width: 780px">
+      <div class="section-head">
+        <p class="eyebrow">Consented Listener Feedback · Local-First</p>
+        <h1>2-Minute Clarity &amp; Restatement Check</h1>
+        <p class="lead">
+          Help a speaker test what actually landed — not whether they "sounded confident."
+          Your answers stay in your browser until you copy or download the response to share back.
+        </p>
+      </div>
+
+      <div class="epistemic-strip" id="context-banner">
+        <span id="context-text">Loading session context…</span>
+        <span class="badge badge-sage">Zero Server Tracking</span>
+      </div>
+
+      <form class="panel-card form-grid" id="standalone-listener-form" style="margin-top: 0">
+        <div class="field">
+          <label for="lc-main-point">
+            1. In one sentence, what did you hear as the speaker's main point?
+          </label>
+          <textarea
+            class="text-area"
+            id="lc-main-point"
+            placeholder="Write what you actually took away, in your own words."
+            required
+          ></textarea>
+        </div>
+
+        <div class="field">
+          <label for="lc-clarity-friction">
+            2. Where did it feel clearest — and where did it feel murky, rushed, or hard to follow?
+          </label>
+          <textarea
+            class="text-area"
+            id="lc-clarity-friction"
+            placeholder="Point to one specific moment that landed and one moment that drifted."
+            required
+          ></textarea>
+        </div>
+
+        <div class="field">
+          <label for="lc-next-step">
+            3. What is the next step or takeaway as you understood it?
+          </label>
+          <input
+            class="search-input"
+            id="lc-next-step"
+            style="width: 100%"
+            type="text"
+            placeholder="e.g., Approve the revised timeline by Friday / No action requested."
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="lc-rating">4. Overall first-listen clarity</label>
+          <select class="select-input" id="lc-rating" style="width: 100%">
+            <option value="matched">Clear on first listen</option>
+            <option value="partial">Mostly clear, needed minor clarification</option>
+            <option value="missed">Murky or drifted from the point</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="lc-nonfit">5. Optional non-fit check: did anything feel forced for this room?</label>
+          <input
+            class="search-input"
+            id="lc-nonfit"
+            style="width: 100%"
+            type="text"
+            placeholder="Leave blank if nothing felt out of place."
+          />
+        </div>
+
+        <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem; color: var(--ink-soft)">
+          <input type="checkbox" id="lc-consent" required style="margin-top: 4px" />
+          <span>
+            I consent to sharing this feedback directly with the speaker for their private practice
+            ledger. I understand nothing is uploaded automatically.
+          </span>
+        </label>
+
+        <div class="btn-row" style="margin-top: 4px">
+          <button class="btn btn-primary" type="submit">Generate Shareable Response</button>
+        </div>
+      </form>
+
+      <section class="panel-card" id="lc-output-panel" hidden style="margin-top: 20px">
+        <p class="eyebrow">Ready To Share Back</p>
+        <h3>Send this back to the speaker</h3>
+        <p style="margin: 0 0 12px; font-size: 0.9rem; color: var(--ink-soft)">
+          Copy the plain-text summary for chat/email, or download the JSON file so the speaker can
+          import it directly into their Speaking Practice Studio ledger.
+        </p>
+        <div class="quote-box">
+          <pre
+            id="lc-summary-text"
+            style="margin: 0; white-space: pre-wrap; font-family: var(--font-sans); font-size: 0.9rem"
+          ></pre>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-lc-copy" type="button">Copy Summary</button>
+          <button class="btn btn-dark" id="btn-lc-download" type="button">Download Listener JSON</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="status-toast" id="status-toast" role="status" aria-live="polite"></div>
+
+    <script src="./studio-data.js"></script>
+    <script>
+      (() => {
+        "use strict";
+        const params = new URLSearchParams(window.location.search);
+        const moveNum = Number(params.get("move")) || 3;
+        const jobParam = params.get("job") || "";
+        const roomParam = params.get("room") || "Real-Room Check";
+        const speakerParam = params.get("speaker") || "";
+
+        const data = window.SPEAKING_STUDIO_DATA;
+        const approach = data?.approaches?.find((a) => a.number === moveNum);
+        const moveTitle = approach ? approach.title : `Move #${moveNum}`;
+        const canonicalJob = jobParam || approach?.linked_jobs?.[0] || "answer_or_response";
+
+        const ctxParts = [
+          speakerParam ? `Speaker: ${speakerParam}` : null,
+          `Room: ${roomParam}`,
+          `Testing Move #${moveNum}: ${moveTitle}`,
+        ].filter(Boolean);
+        document.getElementById("context-text").textContent = ctxParts.join(" · ");
+
+        function toast(msg) {
+          const el = document.getElementById("status-toast");
+          el.textContent = msg;
+          el.classList.add("is-visible");
+          clearTimeout(toast._t);
+          toast._t = setTimeout(() => el.classList.remove("is-visible"), 2600);
+        }
+
+        let latestRecord = null;
+        let latestSummary = "";
+
+        document.getElementById("standalone-listener-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const mainPoint = document.getElementById("lc-main-point").value.trim();
+          const clarityFriction = document.getElementById("lc-clarity-friction").value.trim();
+          const nextStep = document.getElementById("lc-next-step").value.trim();
+          const alignment = document.getElementById("lc-rating").value;
+          const nonfit = document.getElementById("lc-nonfit").value.trim();
+
+          latestRecord = {
+            schema_version: "1.0",
+            record_type: "local_listener_check",
+            record_id: `list-${Date.now()}`,
+            recorded_at: new Date().toISOString(),
+            consent_confirmed: true,
+            room: roomParam,
+            approach_number: moveNum,
+            approach_title: moveTitle,
+            canonical_job: canonicalJob,
+            listener_restatement: mainPoint,
+            clarity_and_friction: clarityFriction,
+            next_step_understood: nextStep,
+            alignment,
+            non_fit_note: nonfit,
+            claim_boundary:
+              "Consented local listener check; informs speaker revision and is not a blinded outcome study.",
+          };
+
+          latestSummary = [
+            `2-Minute Listener Check (${roomParam} · Move #${moveNum}: ${moveTitle})`,
+            `• Main point heard: ${mainPoint}`,
+            `• Clearest / murkiest: ${clarityFriction}`,
+            `• Next step understood: ${nextStep}`,
+            `• Clarity alignment: ${alignment}`,
+            nonfit ? `• Non-fit note: ${nonfit}` : null,
+          ]
+            .filter(Boolean)
+            .join("\n");
+
+          document.getElementById("lc-summary-text").textContent = latestSummary;
+          const outPanel = document.getElementById("lc-output-panel");
+          outPanel.hidden = false;
+          outPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+          toast("Listener check generated — copy or download to share back.");
+        });
+
+        document.getElementById("btn-lc-copy").addEventListener("click", async () => {
+          if (!latestSummary) return;
+          try {
+            await navigator.clipboard.writeText(latestSummary);
+            toast("Copied summary to clipboard.");
+          } catch {
+            toast("Select and copy the summary box.");
+          }
+        });
+
+        document.getElementById("btn-lc-download").addEventListener("click", () => {
+          if (!latestRecord) return;
+          const blob = new Blob([JSON.stringify(latestRecord, null, 2) + "\n"], {
+            type: "application/json",
+          });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `listener-check-move-${moveNum}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+          toast("Downloaded listener check JSON.");
+        });
+      })();
+    </script>
+  </body>
+</html>

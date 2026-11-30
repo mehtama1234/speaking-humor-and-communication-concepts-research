@@ -42,6 +42,9 @@
           <button class="tab-btn" data-view="ledger" id="tab-ledger" type="button">
             5. Progress &amp; Ledger
           </button>
+          <button class="tab-btn" data-view="validation" id="tab-validation" type="button">
+            6. Validation
+          </button>
         </nav>
       </div>
     </header>
@@ -114,10 +117,19 @@
         <div class="filter-bar">
           <div class="subtabs" role="tablist" aria-label="Library sections">
             <button class="subtab-btn is-active" data-subtab="approaches" type="button">
-              27 Concrete Moves
+              27 Moves
+            </button>
+            <button class="subtab-btn" data-subtab="patterns" type="button">
+              55 Themes &amp; Subthemes
+            </button>
+            <button class="subtab-btn" data-subtab="triads" type="button">
+              24 Sequences
+            </button>
+            <button class="subtab-btn" data-subtab="concepts" type="button">
+              23 Style Concepts
             </button>
             <button class="subtab-btn" data-subtab="jobs" type="button">
-              18 Communication Jobs
+              18 Jobs
             </button>
             <button class="subtab-btn" data-subtab="curricula" type="button">
               11 Curricula
@@ -127,10 +139,41 @@
             class="search-input"
             id="library-search"
             type="search"
-            placeholder="Search moves, jobs, quotes, or rooms..."
+            placeholder="Search moves, themes, subthemes, triads, style concepts, or jobs..."
             aria-label="Search library"
           />
         </div>
+
+        <div class="btn-row" id="pattern-category-bar" hidden style="margin-top: -8px; margin-bottom: 18px">
+          <button class="btn btn-sm btn-dark" data-pcat="all" type="button">All (55)</button>
+          <button class="btn btn-sm" data-pcat="core_theme" type="button">Core Themes (22)</button>
+          <button class="btn btn-sm" data-pcat="structural_subtheme" type="button">Structural Subthemes (18)</button>
+          <button class="btn btn-sm" data-pcat="additional_subtheme" type="button">Additional Subthemes (15)</button>
+        </div>
+
+        <section class="panel-card" id="talk-architect-panel" style="margin-bottom: 22px">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+            <div>
+              <p class="eyebrow" style="margin-bottom: 4px">Speech &amp; Presentation Architect</p>
+              <h3 style="margin: 0">Your Talk Outline (<span id="talk-beat-count">0</span> beats)</h3>
+            </div>
+            <div class="btn-row" style="margin-top: 0">
+              <button class="btn btn-sm btn-primary" id="btn-copy-talk-md" type="button">Copy Markdown Outline</button>
+              <button class="btn btn-sm" id="btn-clear-talk" type="button">Clear Outline</button>
+            </div>
+          </div>
+          <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 12px">
+            <div class="field">
+              <label for="talk-title-input">Talk / Speech Title</label>
+              <input class="search-input" id="talk-title-input" style="width: 100%" type="text" placeholder="e.g., Q3 Platform Roadmap Review" />
+            </div>
+            <div class="field">
+              <label for="talk-audience-input">Audience &amp; Desired Outcome</label>
+              <input class="search-input" id="talk-audience-input" style="width: 100%" type="text" placeholder="e.g., Engineering leads — align on migration sequence" />
+            </div>
+          </div>
+          <div id="talk-beats-list" style="margin-top: 12px"></div>
+        </section>
 
         <article class="study-drawer" id="study-drawer" hidden></article>
         <div class="card-grid" id="library-grid"></div>
@@ -319,8 +362,14 @@
               </div>
               <div class="quote-box" id="listener-prompt-preview"></div>
               <div class="btn-row" style="margin-top: 8px; margin-bottom: 18px">
+                <button class="btn btn-sm btn-primary" id="btn-copy-listener-link" type="button">
+                  Copy Shareable Form Link
+                </button>
+                <a class="btn btn-sm" id="link-open-listener-form" href="./listener-check.html" target="_blank" rel="noopener noreferrer">
+                  Open Listener Form
+                </a>
                 <button class="btn btn-sm" id="btn-copy-listener-prompt" type="button">
-                  Copy 3-question check
+                  Copy 3-Question Text
                 </button>
               </div>
 
@@ -369,6 +418,10 @@
               <button class="btn btn-sm btn-primary" id="btn-export-jsonl" type="button">
                 Export Practice JSONL
               </button>
+              <label class="btn btn-sm" style="cursor: pointer">
+                Import Listener JSON
+                <input id="input-import-listener" type="file" accept=".json" hidden />
+              </label>
               <button class="btn btn-sm" id="btn-export-backup" type="button">
                 Export Full Backup JSON
               </button>
@@ -379,6 +432,117 @@
             </div>
           </div>
           <div id="ledger-list"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: VALIDATION WORKBENCH -->
+      <section class="view-panel" id="view-validation" aria-labelledby="validation-heading">
+        <div class="section-head">
+          <p class="eyebrow">Step 6 · Evidence Gates &amp; Independent Review</p>
+          <h2 id="validation-heading">Close the human validation gates honestly.</h2>
+          <p class="lead">
+            Every lesson card starts as a <strong>provisional practice hypothesis</strong>. Use the
+            blinded review browsers and validators below to move patterns through independent review,
+            learner transfer, and listener outcomes without overclaiming.
+          </p>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat-tile">
+            <div class="stat-value">0 / 18</div>
+            <div class="stat-label">Promoted communication jobs</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-value">19</div>
+            <div class="stat-label">Wave-2 focused review items</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-value">107</div>
+            <div class="stat-label">Total contextual review queue</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-value">9</div>
+            <div class="stat-label">Open acceptance gates</div>
+          </div>
+        </div>
+
+        <div class="card-grid" style="margin-bottom: 24px">
+          <article class="item-card">
+            <div class="item-meta">
+              <span>First Operational Action</span>
+              <span class="badge badge-provisional">19 items</span>
+            </div>
+            <h3 style="margin: 0">Wave-2 Focused Pattern Review</h3>
+            <p>
+              Review the 19 Ali Siddiq, Dry Bar Comedy, and TED contextual pattern leads with full
+              transcript context and export a validated review file.
+            </p>
+            <div class="btn-row" style="margin-top: auto">
+              <a class="btn btn-sm btn-primary" href="./pattern-review-wave-2.html">Open Wave-2 Review Browser</a>
+            </div>
+          </article>
+
+          <article class="item-card">
+            <div class="item-meta">
+              <span>Full Queue</span>
+              <span class="badge badge-neutral">107 items</span>
+            </div>
+            <h3 style="margin: 0">Full Contextual Pattern Review</h3>
+            <p>
+              Inspect all 88 wave-1 + 19 wave-2 source-to-pattern candidates, preserving explicit
+              unreviewed status on untouched items.
+            </p>
+            <div class="btn-row" style="margin-top: auto">
+              <a class="btn btn-sm btn-primary" href="./pattern-review.html">Open Full Review Browser</a>
+            </div>
+          </article>
+
+          <article class="item-card">
+            <div class="item-meta">
+              <span>Cross-Repo Bridge</span>
+              <span class="badge badge-sage">Reconciled</span>
+            </div>
+            <h3 style="margin: 0">Unified Integration &amp; Crosswalk</h3>
+            <p>
+              Inspect how the 10 starter corpora, 4 vertical slices, and 5 evidence layers join into
+              <code>best-speech-analysis</code>.
+            </p>
+            <div class="btn-row" style="margin-top: auto">
+              <a class="btn btn-sm" href="./integration.html">Open Integration Bridge</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="panel-card">
+          <h3>Promotion Gate Sequence (Provisional → Outcome-Tested)</h3>
+          <div class="plan-item">
+            <strong>Gate 1 — Independent Contextual &amp; Function Review</strong>
+            <p style="margin: 4px 0 0; font-size: 0.9rem; color: var(--ink-soft)">
+              Complete blinded exports in the review browser and validate with
+              <code>python3 scripts/validate_source_pattern_review_export.py &lt;export.json&gt;</code>.
+            </p>
+          </div>
+          <div class="plan-item">
+            <strong>Gate 2 — Delivery &amp; Counterexample Boundaries</strong>
+            <p style="margin: 4px 0 0; font-size: 0.9rem; color: var(--ink-soft)">
+              Inspect routed media/proxy samples and counterexample slots in
+              <code>best-speech-analysis</code>; keep missing media and <code>no_candidate_found</code> explicit.
+            </p>
+          </div>
+          <div class="plan-item">
+            <strong>Gate 3 — Consented Learner Pilot</strong>
+            <p style="margin: 4px 0 0; font-size: 0.9rem; color: var(--ink-soft)">
+              Run 10–15 consented learners through 1–2 curricula and verify recognition, transfer,
+              non-fit detection, and revision.
+            </p>
+          </div>
+          <div class="plan-item">
+            <strong>Gate 4 — Blinded Listener Outcomes &amp; Receipt Refresh</strong>
+            <p style="margin: 4px 0 0; font-size: 0.9rem; color: var(--ink-soft)">
+              Lock matched stimuli, collect blinded listener recall/clarity checks, and regenerate
+              the joined receipt via <code>python3 scripts/build_unified_release_receipt.py</code>.
+            </p>
+          </div>
         </div>
       </section>
     </main>

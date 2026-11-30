@@ -32,6 +32,9 @@ jobs:
           assert d["counts"]["approaches"] == 27
           assert d["counts"]["curricula"] == 11
           assert d["counts"]["communication_jobs"] == 18
+          assert d["counts"]["presentation_patterns"] == 55
+          assert d["counts"]["compound_triads"] == 24
+          assert d["counts"]["style_concepts"] == 23
           assert all(j["status"] == "provisional_not_validated" for j in d["communication_jobs"])
           print("Studio bundle valid:", d["counts"])
           '
