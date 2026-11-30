@@ -73,6 +73,28 @@ def main() -> int:
                     page.locator("#tab-ledger").click()
                     assert page.locator("#ledger-list .ledger-row").count() == 2
 
+                    # 7. Check Validation Workbench tab renders review links
+                    page.locator("#tab-validation").click()
+                    assert page.locator("#view-validation.is-active").is_visible()
+                    assert page.locator('a[href="./pattern-review-wave-2.html"]').is_visible()
+
+                # 8. Verify standalone shareable 2-minute listener check page
+                page.goto(
+                    f"http://127.0.0.1:{port}/site/listener-check.html?move=3&job=answer_or_response&room=Meetings&speaker=Alex",
+                    wait_until="networkidle",
+                )
+                overflow_lc = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                assert not overflow_lc, f"Horizontal overflow on listener-check.html at width={width}"
+                assert "Move #3" in page.locator("#context-text").inner_text()
+                if width == 1280:
+                    page.fill("#lc-main-point", "Prioritize the Q3 migration before adding features.")
+                    page.fill("#lc-clarity-friction", "Opening recommendation was crisp; timeline detail was brief.")
+                    page.fill("#lc-next-step", "Confirm owner by Thursday.")
+                    page.check("#lc-consent")
+                    page.locator('#standalone-listener-form button[type="submit"]').click()
+                    assert page.locator("#lc-output-panel").is_visible()
+                    assert "Prioritize the Q3 migration" in page.locator("#lc-summary-text").inner_text()
+
                 page.close()
             browser.close()
     finally:
@@ -80,7 +102,7 @@ def main() -> int:
 
     assert not console_errors, f"Console errors: {console_errors}"
     assert not page_errors, f"Page errors: {page_errors}"
-    print("PASS: Speaking Practice Studio smoke test (390px & 1280px, Diagnose -> Evidence -> Practice Lab -> Missions -> Ledger, 0 errors)")
+    print("PASS: Speaking Practice Studio + Listener Check smoke test (390px & 1280px, 6 tabs + standalone listener form, 0 errors)")
     return 0
 
 

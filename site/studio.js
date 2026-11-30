@@ -884,6 +884,31 @@
 
     function renderPreview() {
       const a = approachByNum.get(Number(sel.value)) || DATA.approaches[0];
+      const jobKey = a.linked_jobs?.[0] || "answer_or_response";
+      const room = DATA.diagnostic.rooms.find((r) => r.id === diagState.roomId)?.label || "Real-Room Check";
+      const qs = new URLSearchParams({
+        move: String(a.number),
+        job: jobKey,
+        room,
+      }).toString();
+      const relUrl = `./listener-check.html?${qs}`;
+      const fullUrl = new URL(relUrl, window.location.href).href;
+
+      const openLink = document.getElementById("link-open-listener-form");
+      if (openLink) openLink.href = relUrl;
+
+      const copyLinkBtn = document.getElementById("btn-copy-listener-link");
+      if (copyLinkBtn) {
+        copyLinkBtn.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(fullUrl);
+            toast("Copied shareable 2-minute listener link.");
+          } catch {
+            toast("Copy unavailable — open the form link directly.");
+          }
+        };
+      }
+
       const promptText = `Quick 2-minute clarity check (testing "${a.title}"):\n1. In one sentence, what did you hear as my main point?\n2. Where did it feel clearest — and where did it feel murky or rushed?\n3. What is the next step as you understood it?`;
       document.getElementById("listener-prompt-preview").innerHTML = `
         <p class="quote-text" style="white-space: pre-line; font-family: var(--font-sans); font-size: 0.92rem">${esc(promptText)}</p>
@@ -1074,6 +1099,26 @@
   document.getElementById("btn-export-backup").addEventListener("click", () => {
     downloadFile("speaking-studio-backup.json", JSON.stringify(store, null, 2), "application/json");
     toast("Exported full local backup JSON.");
+  });
+
+  document.getElementById("input-import-listener")?.addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      if (parsed.record_type !== "local_listener_check" || !parsed.listener_restatement) {
+        toast("Not a valid listener check JSON file.");
+        return;
+      }
+      store.listenerChecks.unshift(parsed);
+      saveStore();
+      renderLedger();
+      toast(`Imported listener check for Move #${parsed.approach_number || "?"}.`);
+    } catch {
+      toast("Invalid JSON file.");
+    } finally {
+      e.target.value = "";
+    }
   });
 
   document.getElementById("input-import-backup").addEventListener("change", async (e) => {
