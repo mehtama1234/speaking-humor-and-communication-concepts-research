@@ -43,7 +43,7 @@ jobs:
           m = json.load(open("site/manifest.webmanifest"))
           assert m["name"] == "Speaking Practice Studio"
           import pathlib
-          for req in ("site/sw.js", "site/acoustic-mirror.js", "site/listener-check.html", "analysis/novel-pattern-candidates.json"):
+          for req in ("site/sw.js", "site/acoustic-mirror.js", "site/listener-check.html", "site/pilot-kit.html", "analysis/novel-pattern-candidates.json"):
               assert pathlib.Path(req).is_file(), f"missing {req}"
           print("Studio bundle, promotion manifest & PWA assets valid:", d["counts"])
           '
