@@ -14,6 +14,9 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#b45309" />
+    <link rel="icon" type="image/svg+xml" href="./icons/studio-icon.svg" />
     <link rel="stylesheet" href="./studio.css" />
   </head>
   <body>
@@ -54,7 +57,10 @@
         <span id="epistemic-summary">
           Joining 27 concrete speaking moves, 11 curricula, and 18 transcript-backed communication jobs.
         </span>
-        <span class="badge badge-provisional">Provisional Practice System · Local-First</span>
+        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+          <span class="badge badge-sage" id="pwa-status" hidden>Offline Ready</span>
+          <span class="badge badge-provisional">Provisional Practice System · Local-First</span>
+        </div>
       </div>
 
       <!-- VIEW 1: DIAGNOSE -->
@@ -182,13 +188,24 @@
       <!-- VIEW 3: PRACTICE LAB -->
       <section class="view-panel" id="view-practice" aria-labelledby="practice-heading">
         <div class="section-head">
-          <p class="eyebrow">Step 3 · Interactive Rehearsal</p>
-          <h2 id="practice-heading">Practice out loud. Hear your own pace. Log what broke down.</h2>
+          <p class="eyebrow">Step 3 · Interactive Rehearsal &amp; Acoustic Mirror</p>
+          <h2 id="practice-heading">Practice out loud. See your pauses. Log what broke down.</h2>
           <p class="lead">
-            Audio stays 100% local in your browser and is never uploaded. Practice records follow the
-            shared <code>practice_record</code> schema and stay strictly separate from effectiveness claims.
+            Audio analysis runs 100% locally via Web Audio API and is never uploaded. Acoustic
+            observations measure pauses and dynamic range — never fake charisma or confidence scores.
           </p>
         </div>
+
+        <section class="adaptive-queue" id="adaptive-queue-panel" aria-live="polite">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+            <div>
+              <p class="eyebrow" style="margin-bottom: 4px">Adaptive Spaced Practice</p>
+              <h3 style="margin: 0">Today's Recommended 10-Minute Queue</h3>
+            </div>
+            <span class="badge badge-neutral" id="adaptive-queue-summary">3 prioritized reps</span>
+          </div>
+          <div class="adaptive-grid" id="adaptive-queue-list"></div>
+        </section>
 
         <div class="two-col">
           <div>
@@ -242,15 +259,39 @@
               </div>
 
               <div style="margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border)">
-                <span class="step-label">Local Audio Self-Review (Never Uploaded)</span>
+                <span class="step-label">On-Device Acoustic Delivery Mirror (Never Uploaded)</span>
                 <div class="audio-controls">
                   <button class="btn btn-dark" id="btn-rec-start" type="button">Record Audio</button>
                   <button class="btn" id="btn-rec-stop" type="button" disabled>Stop</button>
-                  <span id="rec-status" style="font-size: 0.86rem; color: var(--ink-muted)">
-                    Optional: record a 30–60s take to hear your pacing and pauses.
-                  </span>
+                  <label class="btn btn-sm" style="cursor: pointer">
+                    Analyze Audio File
+                    <input id="input-analyze-audio" type="file" accept="audio/*" hidden />
+                  </label>
+                  <button class="btn btn-sm" id="btn-sample-before" type="button">Load Sample: Rushed</button>
+                  <button class="btn btn-sm" id="btn-sample-after" type="button">Load Sample: Paused</button>
                 </div>
+                <p id="rec-status" style="font-size: 0.85rem; color: var(--ink-muted); margin: 8px 0 0">
+                  Record a live take, analyze a local audio file, or load a sample clip to inspect waveform, opening pause, and dynamic range.
+                </p>
                 <audio class="audio-player" id="audio-playback" controls hidden></audio>
+
+                <div class="acoustic-panel" id="acoustic-panel" hidden>
+                  <canvas class="acoustic-canvas" id="acoustic-canvas" aria-label="Waveform and pause timeline"></canvas>
+                  <div class="acoustic-legend">
+                    <span><span class="legend-dot" style="background: rgba(180, 83, 9, 0.35)"></span>Opening pause</span>
+                    <span><span class="legend-dot" style="background: rgba(31, 110, 84, 0.35)"></span>Deliberate pauses (&ge;0.6s)</span>
+                    <span><span class="legend-dot" style="background: #18181b"></span>Speech amplitude</span>
+                  </div>
+                  <div class="acoustic-metrics" id="acoustic-metrics"></div>
+                  <p style="margin: 10px 0 0; font-size: 0.78rem; color: var(--ink-muted)">
+                    <strong>Acoustic boundary:</strong> Measures silence gaps and vocal amplitude spread only — not confidence, charisma, or effectiveness.
+                  </p>
+                  <div class="btn-row" style="margin-top: 12px">
+                    <button class="btn btn-sm" id="btn-save-take-1" type="button">Save as Take 1 (Before)</button>
+                    <button class="btn btn-sm btn-primary" id="btn-save-take-2" type="button">Save as Take 2 (After)</button>
+                  </div>
+                  <div class="take-compare-box" id="take-compare-panel" hidden></div>
+                </div>
               </div>
             </div>
 
@@ -561,6 +602,7 @@
     <div class="status-toast" id="status-toast" role="status" aria-live="polite"></div>
 
     <script src="./studio-data.js"></script>
+    <script src="./acoustic-mirror.js"></script>
     <script src="./studio.js"></script>
   </body>
 </html>

@@ -1,0 +1,18 @@
+{
+  "name": "Speaking Practice Studio",
+  "short_name": "Speaking Studio",
+  "description": "Evidence-bounded speaking coach with 27 concrete moves, 55 themes/subthemes, local acoustic delivery mirror, and offline pre-flight drills.",
+  "start_url": "./studio.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf9f5",
+  "theme_color": "#b45309",
+  "icons": [
+    {
+      "src": "./icons/studio-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1093,19 +1093,155 @@
     });
   }
 
-  // Local Audio Recorder
+  // Local Audio Recorder & On-Device Acoustic Delivery Mirror
   let mediaRecorder = null;
   let audioChunks = [];
+  let latestAcoustic = null;
+  let savedTake1 = null;
+  let savedTake2 = null;
+
+  function renderAcousticAnalysis(analysis, label) {
+    latestAcoustic = analysis;
+    const panel = document.getElementById("acoustic-panel");
+    const canvas = document.getElementById("acoustic-canvas");
+    const metricsEl = document.getElementById("acoustic-metrics");
+    if (!panel || !canvas || !metricsEl) return;
+
+    panel.hidden = false;
+    window.AcousticMirror?.renderWaveform(canvas, analysis);
+    metricsEl.innerHTML = `
+      <div class="acoustic-metric">
+        <div class="acoustic-metric-val">${analysis.openingPauseSec.toFixed(2)}s</div>
+        <div class="acoustic-metric-lbl">Opening pause</div>
+      </div>
+      <div class="acoustic-metric">
+        <div class="acoustic-metric-val">${analysis.deliberatePauseCount}</div>
+        <div class="acoustic-metric-lbl">Deliberate pauses (&ge;0.6s)</div>
+      </div>
+      <div class="acoustic-metric">
+        <div class="acoustic-metric-val">${analysis.longestPauseSec.toFixed(2)}s</div>
+        <div class="acoustic-metric-lbl">Longest pause</div>
+      </div>
+      <div class="acoustic-metric">
+        <div class="acoustic-metric-val">${analysis.speechRatioPct}%</div>
+        <div class="acoustic-metric-lbl">Speech ratio</div>
+      </div>
+      <div class="acoustic-metric">
+        <div class="acoustic-metric-val">${analysis.dynamicRangeDb.toFixed(1)} dB</div>
+        <div class="acoustic-metric-lbl">Dynamic range</div>
+      </div>
+    `;
+    const statusEl = document.getElementById("rec-status");
+    if (statusEl) {
+      statusEl.textContent = `${label} analyzed locally (${analysis.durationSec.toFixed(1)}s, ${analysis.deliberatePauseCount} deliberate pauses).`;
+    }
+  }
+
+  function renderTakeComparison() {
+    const box = document.getElementById("take-compare-panel");
+    if (!box) return;
+    if (!savedTake1 && !savedTake2) {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    if (savedTake1 && !savedTake2) {
+      box.innerHTML = `<p style="margin:0; font-size:0.86rem; color:var(--ink-soft)"><strong>Take 1 (Before) saved</strong> — Opening pause ${savedTake1.openingPauseSec.toFixed(2)}s · ${savedTake1.deliberatePauseCount} deliberate pauses · ${savedTake1.dynamicRangeDb.toFixed(1)} dB. Now record or load Take 2 (After) to compare.</p>`;
+      return;
+    }
+    if (!savedTake1 && savedTake2) {
+      box.innerHTML = `<p style="margin:0; font-size:0.86rem; color:var(--ink-soft)"><strong>Take 2 (After) saved</strong> — Save a Take 1 (Before) to see the side-by-side delta.</p>`;
+      return;
+    }
+    const delta = window.AcousticMirror.compareTakes(savedTake1, savedTake2);
+    box.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px">
+        <strong>Before / After Take Comparison (Take 1 → Take 2)</strong>
+        <span class="badge badge-sage">Local Acoustic Delta</span>
+      </div>
+      <div class="acoustic-metrics" style="margin-top:0">
+        <div class="acoustic-metric">
+          <div class="acoustic-metric-val">${savedTake1.openingPauseSec.toFixed(2)}s &rarr; ${savedTake2.openingPauseSec.toFixed(2)}s</div>
+          <div class="acoustic-metric-lbl">Opening pause (${esc(delta.openingPauseDelta)})</div>
+        </div>
+        <div class="acoustic-metric">
+          <div class="acoustic-metric-val">${savedTake1.deliberatePauseCount} &rarr; ${savedTake2.deliberatePauseCount}</div>
+          <div class="acoustic-metric-lbl">Deliberate pauses (${esc(delta.pauseCountDelta)})</div>
+        </div>
+        <div class="acoustic-metric">
+          <div class="acoustic-metric-val">${savedTake1.speechRatioPct}% &rarr; ${savedTake2.speechRatioPct}%</div>
+          <div class="acoustic-metric-lbl">Speech ratio (${esc(delta.speechRatioDelta)})</div>
+        </div>
+        <div class="acoustic-metric">
+          <div class="acoustic-metric-val">${savedTake1.dynamicRangeDb.toFixed(1)} &rarr; ${savedTake2.dynamicRangeDb.toFixed(1)} dB</div>
+          <div class="acoustic-metric-lbl">Dynamic range (${esc(delta.dynamicRangeDelta)})</div>
+        </div>
+      </div>
+    `;
+  }
+
+  async function processLocalAudioBlob(blob, label) {
+    const audioEl = document.getElementById("audio-playback");
+    if (audioEl) {
+      audioEl.src = URL.createObjectURL(blob);
+      audioEl.hidden = false;
+    }
+    try {
+      const analysis = await window.AcousticMirror.analyzeBlob(blob);
+      renderAcousticAnalysis(analysis, label);
+    } catch (err) {
+      const statusEl = document.getElementById("rec-status");
+      if (statusEl) statusEl.textContent = `Playback ready; acoustic decode failed (${err.message}).`;
+    }
+  }
 
   function initAudioRecorder() {
     const startBtn = document.getElementById("btn-rec-start");
     const stopBtn = document.getElementById("btn-rec-stop");
     const statusEl = document.getElementById("rec-status");
     const audioEl = document.getElementById("audio-playback");
+    const canvas = document.getElementById("acoustic-canvas");
+
+    audioEl?.addEventListener("timeupdate", () => {
+      if (latestAcoustic && audioEl.duration > 0) {
+        window.AcousticMirror?.renderWaveform(canvas, latestAcoustic, audioEl.currentTime / audioEl.duration);
+      }
+    });
+
+    document.getElementById("input-analyze-audio")?.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      await processLocalAudioBlob(file, file.name);
+      e.target.value = "";
+    });
+
+    document.getElementById("btn-sample-before")?.addEventListener("click", async () => {
+      const blob = window.AcousticMirror.createSampleWavBlob("before");
+      await processLocalAudioBlob(blob, "Sample clip (Rushed)");
+    });
+
+    document.getElementById("btn-sample-after")?.addEventListener("click", async () => {
+      const blob = window.AcousticMirror.createSampleWavBlob("after");
+      await processLocalAudioBlob(blob, "Sample clip (Paused & Varied)");
+    });
+
+    document.getElementById("btn-save-take-1")?.addEventListener("click", () => {
+      if (!latestAcoustic) return;
+      savedTake1 = { ...latestAcoustic };
+      renderTakeComparison();
+      toast("Saved current clip as Take 1 (Before).");
+    });
+
+    document.getElementById("btn-save-take-2")?.addEventListener("click", () => {
+      if (!latestAcoustic) return;
+      savedTake2 = { ...latestAcoustic };
+      renderTakeComparison();
+      toast("Saved current clip as Take 2 (After).");
+    });
 
     if (!navigator.mediaDevices || !window.MediaRecorder) {
       startBtn.disabled = true;
-      statusEl.textContent = "Audio recording unavailable in this browser context; spoken solo & text rehearsal still work.";
+      statusEl.textContent = "Live mic unavailable here; you can still analyze local audio files or load the sample clips.";
       return;
     }
 
@@ -1117,19 +1253,17 @@
         mediaRecorder.ondataavailable = (e) => {
           if (e.data.size > 0) audioChunks.push(e.data);
         };
-        mediaRecorder.onstop = () => {
+        mediaRecorder.onstop = async () => {
           const blob = new Blob(audioChunks, { type: "audio/webm" });
-          audioEl.src = URL.createObjectURL(blob);
-          audioEl.hidden = false;
           stream.getTracks().forEach((t) => t.stop());
-          statusEl.textContent = "Local recording ready for playback (stays in your browser).";
+          await processLocalAudioBlob(blob, "Live recording");
         };
         mediaRecorder.start();
         startBtn.disabled = true;
         stopBtn.disabled = false;
         statusEl.textContent = "Recording locally…";
       } catch {
-        statusEl.textContent = "Microphone permission declined or unavailable.";
+        statusEl.textContent = "Microphone permission declined or unavailable. You can still analyze a local file or sample clip.";
       }
     });
 
@@ -1163,9 +1297,22 @@
         what_worked: document.getElementById("log-worked").value.trim(),
         what_broke_down: document.getElementById("log-friction").value.trim(),
         next_revision: document.getElementById("log-revision").value.trim(),
+        ...(latestAcoustic
+          ? {
+              acoustic_observation: {
+                duration_sec: latestAcoustic.durationSec,
+                opening_pause_sec: latestAcoustic.openingPauseSec,
+                deliberate_pause_count: latestAcoustic.deliberatePauseCount,
+                longest_pause_sec: latestAcoustic.longestPauseSec,
+                speech_ratio_pct: latestAcoustic.speechRatioPct,
+                dynamic_range_db: latestAcoustic.dynamicRangeDb,
+              },
+            }
+          : {}),
       };
       store.practiceRecords.unshift(record);
       saveStore();
+      renderAdaptiveQueue();
       form.reset();
       toast(`Saved practice record for Move #${move.number}`);
     });
@@ -1411,6 +1558,7 @@
       store.listenerChecks.unshift(parsed);
       saveStore();
       renderLedger();
+      renderAdaptiveQueue();
       toast(`Imported listener check for Move #${parsed.approach_number || "?"}.`);
     } catch {
       toast("Invalid JSON file.");
@@ -1427,10 +1575,137 @@
       store = { ...defaultStore(), ...parsed };
       saveStore();
       renderLedger();
+      renderAdaptiveQueue();
       toast("Imported backup successfully.");
     } catch {
       toast("Invalid JSON backup file.");
     }
+  });
+
+  // =========================================================================
+  // ADAPTIVE SPACED PRACTICE QUEUE & PWA SERVICE WORKER
+  // =========================================================================
+  function computeAdaptiveQueue() {
+    const queue = [];
+    const seen = new Set();
+    const now = Date.now();
+
+    // 1. Highest priority: moves with missed/partial real listener alignment
+    for (const lc of store.listenerChecks || []) {
+      const num = Number(lc.approach_number);
+      if (!num || seen.has(num)) continue;
+      if (lc.alignment === "missed" || lc.alignment === "partial") {
+        const a = approachByNum.get(num);
+        if (a) {
+          seen.add(num);
+          queue.push({
+            approachNumber: num,
+            title: a.title,
+            tag: lc.alignment === "missed" ? "Listener Drift" : "Partial Match",
+            badgeClass: "badge-provisional",
+            reason: `Listener check was "${lc.alignment}" — revise and re-test your phrasing.`,
+          });
+        }
+      }
+      if (queue.length >= 3) break;
+    }
+
+    // 2. Spaced refreshers: practiced moves with revision notes or >5 days old
+    const latestByMove = new Map();
+    for (const r of store.practiceRecords || []) {
+      const num = Number(r.approach_number);
+      if (num && !latestByMove.has(num)) latestByMove.set(num, r);
+    }
+    for (const [num, rec] of latestByMove.entries()) {
+      if (queue.length >= 3) break;
+      if (seen.has(num)) continue;
+      const ageDays = Math.floor((now - new Date(rec.recorded_at || now).getTime()) / 86400000);
+      const a = approachByNum.get(num);
+      if (a && (ageDays >= 5 || rec.next_revision)) {
+        seen.add(num);
+        queue.push({
+          approachNumber: num,
+          title: a.title,
+          tag: ageDays >= 5 ? `Spaced Review (${ageDays}d)` : "Follow-Up Rep",
+          badgeClass: "badge-sage",
+          reason: rec.next_revision
+            ? `Next adjustment noted: "${rec.next_revision}"`
+            : `Last practiced ${ageDays} days ago — run one 60s retention rep.`,
+        });
+      }
+    }
+
+    // 3. Fill remaining slots with unpracticed moves from the active Diagnostic Room
+    const room = DATA.diagnostic.rooms.find((r) => r.id === diagState.roomId) || DATA.diagnostic.rooms[0];
+    for (const num of room.primary_approaches || []) {
+      if (queue.length >= 3) break;
+      if (seen.has(num)) continue;
+      const a = approachByNum.get(num);
+      if (a) {
+        seen.add(num);
+        queue.push({
+          approachNumber: num,
+          title: a.title,
+          tag: room.label,
+          badgeClass: "badge-neutral",
+          reason: `Core move for ${room.label} — start with one 60s spoken rep.`,
+        });
+      }
+    }
+
+    return queue;
+  }
+
+  function renderAdaptiveQueue() {
+    const listEl = document.getElementById("adaptive-queue-list");
+    const sumEl = document.getElementById("adaptive-queue-summary");
+    if (!listEl) return;
+    const queue = computeAdaptiveQueue();
+    if (sumEl) sumEl.textContent = `${queue.length} prioritized rep${queue.length === 1 ? "" : "s"}`;
+
+    listEl.innerHTML = queue
+      .map(
+        (item) => `
+        <article class="adaptive-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px">
+            <span class="badge ${esc(item.badgeClass)}">${esc(item.tag)}</span>
+            <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--ink-muted)">Move #${item.approachNumber}</span>
+          </div>
+          <strong style="font-size:0.95rem">${esc(item.title)}</strong>
+          <p style="margin:0; font-size:0.84rem; color:var(--ink-soft)">${esc(item.reason)}</p>
+          <div style="margin-top:auto; padding-top:4px">
+            <button class="btn btn-sm btn-primary" data-load-adaptive="${item.approachNumber}" type="button">Load Rep</button>
+          </div>
+        </article>`
+      )
+      .join("");
+
+    listEl.querySelectorAll("[data-load-adaptive]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const num = Number(btn.dataset.loadAdaptive);
+        const room = DATA.diagnostic.rooms.find((r) => r.id === diagState.roomId) || DATA.diagnostic.rooms[0];
+        loadLabPreset(num, room.prompt_family_ids?.[0], room.checklist_id);
+        toast(`Loaded Move #${num} into Practice Lab.`);
+      })
+    );
+  }
+
+  function registerServiceWorker() {
+    if (!("serviceWorker" in navigator)) return;
+    if (window.location.protocol !== "http:" && window.location.protocol !== "https:") return;
+    navigator.serviceWorker
+      .register("./sw.js")
+      .then(() => navigator.serviceWorker.ready)
+      .then(() => {
+        const badge = document.getElementById("pwa-status");
+        if (badge) badge.hidden = false;
+      })
+      .catch(() => {});
+  }
+
+  // Expose helper for refreshing adaptive queue after listener form submit
+  document.getElementById("listener-check-form")?.addEventListener("submit", () => {
+    setTimeout(renderAdaptiveQueue, 0);
   });
 
   // Boot
@@ -1440,5 +1715,7 @@
   initPracticeLab();
   initListenerCheck();
   renderMissionsAndSprint();
+  renderAdaptiveQueue();
   renderLedger();
+  registerServiceWorker();
 })();
