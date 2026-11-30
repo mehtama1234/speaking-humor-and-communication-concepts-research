@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Speaking Practice Studio — Evidence-Bounded Speaking Coach</title>
+    <meta
+      name="description"
+      content="Diagnose your speaking room, study concrete transcript-backed moves, rehearse with timed drills and local audio playback, and track real-room missions."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./studio.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="studio-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <a class="brand-title" href="./studio.html">Speaking Practice Studio</a>
+          <a class="brand-back" href="./index.html">Atlas</a>
+          <a class="brand-back" href="./speaking-practice.html">Full Book</a>
+        </div>
+        <nav class="studio-tabs" aria-label="Studio workspace views">
+          <button class="tab-btn is-active" data-view="diagnose" id="tab-diagnose" type="button">
+            1. Diagnose
+          </button>
+          <button class="tab-btn" data-view="library" id="tab-library" type="button">
+            2. Moves &amp; Evidence
+          </button>
+          <button class="tab-btn" data-view="practice" id="tab-practice" type="button">
+            3. Practice Lab
+          </button>
+          <button class="tab-btn" data-view="missions" id="tab-missions" type="button">
+            4. Missions &amp; Sprint
+          </button>
+          <button class="tab-btn" data-view="ledger" id="tab-ledger" type="button">
+            5. Progress &amp; Ledger
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="studio-main" id="main-content">
+      <div class="epistemic-strip" id="epistemic-strip">
+        <span id="epistemic-summary">
+          Joining 27 concrete speaking moves, 11 curricula, and 18 transcript-backed communication jobs.
+        </span>
+        <span class="badge badge-provisional">Provisional Practice System · Local-First</span>
+      </div>
+
+      <!-- VIEW 1: DIAGNOSE -->
+      <section class="view-panel is-active" id="view-diagnose" aria-labelledby="diagnose-heading">
+        <div class="section-head">
+          <p class="eyebrow">Step 1 · Start From Your Room</p>
+          <h1 id="diagnose-heading">Pick the room you're walking into.</h1>
+          <p class="lead">
+            Instead of browsing tips, start with the real conversation, presentation, or interview
+            ahead of you. We will route you to the exact move, transcript evidence, and timed drill.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <div class="panel-card">
+            <div class="step-block">
+              <span class="step-label">1. What room or context are you preparing for?</span>
+              <div class="option-grid" id="room-options"></div>
+            </div>
+
+            <div class="step-block">
+              <span class="step-label">2. What usually breaks down for you there?</span>
+              <div class="option-grid" id="friction-options"></div>
+            </div>
+
+            <div class="step-block" style="margin-bottom: 0">
+              <span class="step-label">3. How much time do you have right now?</span>
+              <div class="budget-row" id="budget-options">
+                <button class="choice-btn is-selected" data-budget="5m" type="button">
+                  <span class="choice-title">5 min — Preflight</span>
+                  <span class="choice-sub">1 move + room checklist</span>
+                </button>
+                <button class="choice-btn" data-budget="15m" type="button">
+                  <span class="choice-title">15 min — Active Drill</span>
+                  <span class="choice-sub">Study + timed audio rehearsal</span>
+                </button>
+                <button class="choice-btn" data-budget="30d" type="button">
+                  <span class="choice-title">30-Day Sprint</span>
+                  <span class="choice-sub">Full curriculum + field missions</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="plan-box" id="diagnostic-plan" aria-live="polite"></aside>
+        </div>
+      </section>
+
+      <!-- VIEW 2: MOVES & EVIDENCE LIBRARY -->
+      <section class="view-panel" id="view-library" aria-labelledby="library-heading">
+        <div class="section-head">
+          <p class="eyebrow">Step 2 · Moves, Curricula &amp; Fixed-Corpus Evidence</p>
+          <h2 id="library-heading">Study the structure, the real quotes, and where it backfires.</h2>
+          <p class="lead">
+            Every speaking move links to its paired communication-job evidence card from
+            <code>best-speech-analysis</code>, preserving exact transcript excerpts and non-fit boundaries.
+          </p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="subtabs" role="tablist" aria-label="Library sections">
+            <button class="subtab-btn is-active" data-subtab="approaches" type="button">
+              27 Concrete Moves
+            </button>
+            <button class="subtab-btn" data-subtab="jobs" type="button">
+              18 Communication Jobs
+            </button>
+            <button class="subtab-btn" data-subtab="curricula" type="button">
+              11 Curricula
+            </button>
+          </div>
+          <input
+            class="search-input"
+            id="library-search"
+            type="search"
+            placeholder="Search moves, jobs, quotes, or rooms..."
+            aria-label="Search library"
+          />
+        </div>
+
+        <article class="study-drawer" id="study-drawer" hidden></article>
+        <div class="card-grid" id="library-grid"></div>
+      </section>
+
+      <!-- VIEW 3: PRACTICE LAB -->
+      <section class="view-panel" id="view-practice" aria-labelledby="practice-heading">
+        <div class="section-head">
+          <p class="eyebrow">Step 3 · Interactive Rehearsal</p>
+          <h2 id="practice-heading">Practice out loud. Hear your own pace. Log what broke down.</h2>
+          <p class="lead">
+            Audio stays 100% local in your browser and is never uploaded. Practice records follow the
+            shared <code>practice_record</code> schema and stay strictly separate from effectiveness claims.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <div class="panel-card">
+              <div class="form-grid" style="margin-top: 0">
+                <div class="field">
+                  <label for="lab-approach-select">Active Speaking Move</label>
+                  <select class="select-input" id="lab-approach-select" style="width: 100%"></select>
+                </div>
+                <div class="field">
+                  <label for="lab-family-select">Prompt Family</label>
+                  <select class="select-input" id="lab-family-select" style="width: 100%"></select>
+                </div>
+              </div>
+
+              <div class="prompt-callout">
+                <span class="step-label" style="margin-bottom: 6px">Live Speaking Prompt</span>
+                <p class="prompt-text" id="lab-prompt-text"></p>
+                <div id="lab-observe-list" class="tag-row"></div>
+                <div class="btn-row">
+                  <button class="btn btn-sm" id="btn-next-prompt" type="button">
+                    Draw another prompt
+                  </button>
+                  <button class="btn btn-sm" id="btn-view-move" type="button">
+                    Inspect move &amp; non-fit limits
+                  </button>
+                </div>
+              </div>
+
+              <div style="margin-top: 18px">
+                <span class="step-label">Cadence &amp; Deliberate Silence Timer</span>
+                <div class="timer-phase" id="timer-phase">Ready</div>
+                <div class="timer-display" id="timer-display">01:00</div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="timer-progress"></div>
+                </div>
+                <div class="btn-row" style="margin-top: 8px">
+                  <button class="btn btn-sm" data-duration="30" type="button">30s</button>
+                  <button class="btn btn-sm" data-duration="60" type="button">60s</button>
+                  <button class="btn btn-sm" data-duration="90" type="button">90s</button>
+                  <button class="btn btn-sm" data-duration="120" type="button">2m</button>
+                  <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.86rem; margin-left: 6px">
+                    <input type="checkbox" id="silence-lead-in" checked />
+                    3s deliberate silence lead-in
+                  </label>
+                </div>
+                <div class="btn-row">
+                  <button class="btn btn-primary" id="btn-timer-start" type="button">Start Timer</button>
+                  <button class="btn" id="btn-timer-reset" type="button">Reset</button>
+                </div>
+              </div>
+
+              <div style="margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border)">
+                <span class="step-label">Local Audio Self-Review (Never Uploaded)</span>
+                <div class="audio-controls">
+                  <button class="btn btn-dark" id="btn-rec-start" type="button">Record Audio</button>
+                  <button class="btn" id="btn-rec-stop" type="button" disabled>Stop</button>
+                  <span id="rec-status" style="font-size: 0.86rem; color: var(--ink-muted)">
+                    Optional: record a 30–60s take to hear your pacing and pauses.
+                  </span>
+                </div>
+                <audio class="audio-player" id="audio-playback" controls hidden></audio>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <h3>Log This Practice Attempt</h3>
+              <p style="margin: 0 0 12px; font-size: 0.9rem; color: var(--ink-soft)">
+                Saved locally to your browser ledger (<code>practice_record</code> v1). Exportable as JSONL.
+              </p>
+              <form class="form-grid" id="practice-log-form">
+                <div class="field">
+                  <label for="log-modality">Practice Modality</label>
+                  <select class="select-input" id="log-modality" style="width: 100%">
+                    <option value="spoken_solo">Spoken aloud (solo)</option>
+                    <option value="spoken_recorded">Spoken aloud + local audio review</option>
+                    <option value="spoken_partner">Spoken with partner / roleplay</option>
+                    <option value="written_outline">Written outline / talking points</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="log-worked">What worked or landed cleanly?</label>
+                  <textarea
+                    class="text-area"
+                    id="log-worked"
+                    placeholder="e.g., Held a 2-second pause before answering and stated my recommendation first."
+                    required
+                  ></textarea>
+                </div>
+                <div class="field">
+                  <label for="log-friction">What broke down or felt forced? (Non-fit check)</label>
+                  <textarea
+                    class="text-area"
+                    id="log-friction"
+                    placeholder="e.g., Rushed the example and trailed off without a clear next step."
+                    required
+                  ></textarea>
+                </div>
+                <div class="field">
+                  <label for="log-revision">One concrete adjustment for the next rep</label>
+                  <input
+                    class="search-input"
+                    id="log-revision"
+                    style="width: 100%"
+                    type="text"
+                    placeholder="e.g., Cut the setup in half and end with one direct question."
+                    required
+                  />
+                </div>
+                <div class="btn-row" style="margin-top: 4px">
+                  <button class="btn btn-primary" type="submit">Save Practice Record</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <aside>
+            <div class="panel-card">
+              <div class="field" style="margin-bottom: 14px">
+                <label for="lab-checklist-select">Room Pre-Flight Checklist</label>
+                <select class="select-input" id="lab-checklist-select" style="width: 100%"></select>
+              </div>
+              <ul class="checklist-list" id="lab-checklist-items"></ul>
+            </div>
+
+            <div class="panel-card">
+              <h3>Universal 60-Second Reset</h3>
+              <p style="margin: 0 0 10px; font-size: 0.88rem; color: var(--ink-muted)">
+                Use right before stepping into a live room.
+              </p>
+              <ol class="checklist-list" id="lab-reset-steps" style="list-style: decimal; padding-left: 18px"></ol>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW 4: MISSIONS & 30-DAY SPRINT -->
+      <section class="view-panel" id="view-missions" aria-labelledby="missions-heading">
+        <div class="section-head">
+          <p class="eyebrow">Step 4 · Real-Room Deployment &amp; Listener Check</p>
+          <h2 id="missions-heading">Move from solo rehearsal to real rooms.</h2>
+          <p class="lead">
+            Follow the 4-week sprint, check off live field missions, and run a 2-minute listener
+            restatement check to test what actually landed.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <div class="panel-card">
+              <h3>30-Day Speaking Sprint</h3>
+              <div id="sprint-weeks-list"></div>
+            </div>
+
+            <div class="panel-card">
+              <h3>10 Live Field Missions</h3>
+              <div id="missions-list"></div>
+            </div>
+          </div>
+
+          <aside>
+            <div class="panel-card">
+              <h3>2-Minute Listener Check</h3>
+              <p style="margin: 0 0 12px; font-size: 0.9rem; color: var(--ink-soft)">
+                Ask a real colleague or friend right after a meeting or rehearsal. Separate their
+                restatement from how you <em>felt</em> it went.
+              </p>
+              <div class="field" style="margin-bottom: 12px">
+                <label for="listener-move-select">Move tested in the room</label>
+                <select class="select-input" id="listener-move-select" style="width: 100%"></select>
+              </div>
+              <div class="quote-box" id="listener-prompt-preview"></div>
+              <div class="btn-row" style="margin-top: 8px; margin-bottom: 18px">
+                <button class="btn btn-sm" id="btn-copy-listener-prompt" type="button">
+                  Copy 3-question check
+                </button>
+              </div>
+
+              <form class="form-grid" id="listener-check-form">
+                <div class="field">
+                  <label for="listener-restatement">What did the listener restate as your main point?</label>
+                  <textarea
+                    class="text-area"
+                    id="listener-restatement"
+                    placeholder="Write their wording, not what you meant to say."
+                    required
+                  ></textarea>
+                </div>
+                <div class="field">
+                  <label for="listener-clarity">Did your intended point match their restatement?</label>
+                  <select class="select-input" id="listener-clarity" style="width: 100%">
+                    <option value="matched">Matched cleanly</option>
+                    <option value="partial">Partially matched (needed follow-up)</option>
+                    <option value="missed">Missed / drifted</option>
+                  </select>
+                </div>
+                <button class="btn btn-primary" type="submit">Log Listener Check (Local)</button>
+              </form>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW 5: PROGRESS & LEDGER -->
+      <section class="view-panel" id="view-ledger" aria-labelledby="ledger-heading">
+        <div class="section-head">
+          <p class="eyebrow">Step 5 · Local Practice Ledger</p>
+          <h2 id="ledger-heading">Your rehearsal history &amp; portable exports.</h2>
+          <p class="lead">
+            All data lives locally in your browser. Export JSONL records compatible with
+            <code>best-speech-analysis/scripts/ingest_local_practice_records.py</code> or back up your full progress.
+          </p>
+        </div>
+
+        <div class="stat-strip" id="ledger-stats"></div>
+
+        <div class="panel-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px">
+            <h3 style="margin: 0">Saved Practice &amp; Listener Records</h3>
+            <div class="btn-row" style="margin-top: 0">
+              <button class="btn btn-sm btn-primary" id="btn-export-jsonl" type="button">
+                Export Practice JSONL
+              </button>
+              <button class="btn btn-sm" id="btn-export-backup" type="button">
+                Export Full Backup JSON
+              </button>
+              <label class="btn btn-sm" style="cursor: pointer">
+                Import Backup
+                <input id="input-import-backup" type="file" accept=".json" hidden />
+              </label>
+            </div>
+          </div>
+          <div id="ledger-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="studio-footer">
+      <span>
+        Speaking Practice Studio · Unified front-end over
+        <code>speaking-humor-and-communication-concepts-research</code> +
+        <code>best-speech-analysis</code>.
+      </span>
+      <span>
+        Practice records track rehearsal and reflection only — never effectiveness proof.
+      </span>
+    </footer>
+
+    <div class="status-toast" id="status-toast" role="status" aria-live="polite"></div>
+
+    <script src="./studio-data.js"></script>
+    <script src="./studio.js"></script>
+  </body>
+</html>

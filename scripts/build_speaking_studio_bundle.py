@@ -1,0 +1,629 @@
+#!/usr/bin/env python3
+"""Build the unified Speaking Studio data bundle joining both repositories.
+
+Combines:
+- speaking-humor-and-communication-concepts-research:
+  * 27 authored speaking approaches (writeups/speaking-practice/01..27)
+  * 11 structured curricula (writeups/speaking-curricula/01..11)
+  * 7 prompt families (analysis/speaking-sample-prompt-bank.md)
+  * 5 pre-flight checklists + 60-second reset (analysis/speaking-preflight-checklists.md)
+  * 10 live field missions (analysis/live-field-missions.md)
+  * 4-week 30-day sprint structure (analysis/30-day-speaking-challenge.md)
+- best-speech-analysis:
+  * 18 canonical communication-job cards (research/shared-lesson-cards.json)
+    with exact transcript excerpts, timestamps, non-fit limits, and claim boundaries.
+
+Outputs:
+- site/studio-data.json
+- site/studio-data.js (window.SPEAKING_STUDIO_DATA = ...)
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+ANALYSIS_REPO = Path(
+    os.environ.get(
+        "SPEAKING_ANALYSIS_REPO",
+        str(ROOT.parent / "best-speech-analysis"),
+    )
+)
+
+# Explicit mapping from the 27 concrete speaking approaches to canonical communication jobs
+APPROACH_TO_JOBS: dict[int, list[str]] = {
+    1: ["transition_or_structure", "opening"],
+    2: ["repair_or_self_correction", "answer_or_response"],
+    3: ["answer_or_response", "transition_or_structure"],
+    4: ["opening", "transition_or_structure"],
+    5: ["opening", "qualification_or_boundary"],
+    6: ["definition_or_explanation", "transition_or_structure"],
+    7: ["persuasion_or_advocacy", "call_to_action_or_audience_role"],
+    8: ["question", "credit_or_acknowledgment"],
+    9: ["repair_or_self_correction", "humor_or_rapport"],
+    10: ["callback_or_repetition", "reflection_or_value_frame"],
+    11: ["humor_or_rapport", "credit_or_acknowledgment"],
+    12: ["answer_or_response", "qualification_or_boundary"],
+    13: ["contrast_or_disagreement", "qualification_or_boundary"],
+    14: ["definition_or_explanation", "example_or_case"],
+    15: ["repair_or_self_correction", "correction_or_reframe"],
+    16: ["opening", "credit_or_acknowledgment"],
+    17: ["humor_or_rapport", "callback_or_repetition"],
+    18: ["story_or_personal_experience", "example_or_case"],
+    19: ["contrast_or_disagreement", "question"],
+    20: ["credit_or_acknowledgment", "humor_or_rapport"],
+    21: ["reflection_or_value_frame", "closing"],
+    22: ["call_to_action_or_audience_role", "closing"],
+    23: ["definition_or_explanation", "repair_or_self_correction"],
+    24: ["reflection_or_value_frame", "correction_or_reframe"],
+    25: ["credit_or_acknowledgment", "answer_or_response"],
+    26: ["opening", "persuasion_or_advocacy"],
+    27: ["transition_or_structure", "answer_or_response"],
+}
+
+# Room diagnostic profiles for the 60-second intake router
+DIAGNOSTIC_ROOMS: list[dict[str, Any]] = [
+    {
+        "id": "starter",
+        "label": "Everyday Clarity & First Win",
+        "tagline": "Start simple: make one explanation clear, calm, and structured.",
+        "curriculum_slug": "01-starter",
+        "primary_approaches": [1, 2, 4, 6],
+        "primary_jobs": ["opening", "definition_or_explanation", "transition_or_structure"],
+        "prompt_family_ids": ["prompt-family-2"],
+        "checklist_id": "checklist-1",
+    },
+    {
+        "id": "business",
+        "label": "Meetings & Work Updates",
+        "tagline": "Give crisp status updates, lead with the recommendation, and avoid rambling.",
+        "curriculum_slug": "02-business",
+        "primary_approaches": [4, 6, 7, 22],
+        "primary_jobs": ["opening", "persuasion_or_advocacy", "call_to_action_or_audience_role"],
+        "prompt_family_ids": ["prompt-family-3"],
+        "checklist_id": "checklist-1",
+    },
+    {
+        "id": "interviews",
+        "label": "Interviews & Hard Questions",
+        "tagline": "Pause before answering, frame your point cleanly, and handle pushback under pressure.",
+        "curriculum_slug": "06-interviews",
+        "primary_approaches": [2, 3, 12, 15, 27],
+        "primary_jobs": ["answer_or_response", "repair_or_self_correction", "qualification_or_boundary"],
+        "prompt_family_ids": ["prompt-family-1"],
+        "checklist_id": "checklist-2",
+    },
+    {
+        "id": "presentations",
+        "label": "Presentations & Talks",
+        "tagline": "Open with orientation, navigate by talking points, and land a clear close.",
+        "curriculum_slug": "08-presentations",
+        "primary_approaches": [1, 4, 14, 18, 22],
+        "primary_jobs": ["opening", "transition_or_structure", "story_or_personal_experience", "closing"],
+        "prompt_family_ids": ["prompt-family-2", "prompt-family-4"],
+        "checklist_id": "checklist-3",
+    },
+    {
+        "id": "skeptical-rooms",
+        "label": "Skeptical & Executive Rooms",
+        "tagline": "Anticipate objections, disagree without dominating, and hold your boundary calmly.",
+        "curriculum_slug": "09-skeptical-rooms",
+        "primary_approaches": [5, 13, 19, 25],
+        "primary_jobs": ["contrast_or_disagreement", "qualification_or_boundary", "correction_or_reframe"],
+        "prompt_family_ids": ["prompt-family-7"],
+        "checklist_id": "checklist-2",
+    },
+    {
+        "id": "clarity",
+        "label": "Explaining Complex Ideas",
+        "tagline": "Compress before expanding and layer technical details for mixed audiences.",
+        "curriculum_slug": "03-clarity",
+        "primary_approaches": [6, 14, 23, 26],
+        "primary_jobs": ["definition_or_explanation", "example_or_case", "transition_or_structure"],
+        "prompt_family_ids": ["prompt-family-2"],
+        "checklist_id": "checklist-1",
+    },
+    {
+        "id": "confidence",
+        "label": "Steadiness Under Pressure",
+        "tagline": "Replace perfectionism with visible steadiness, deliberate silence, and fast recovery.",
+        "curriculum_slug": "04-confidence",
+        "primary_approaches": [2, 9, 12, 15, 21],
+        "primary_jobs": ["repair_or_self_correction", "reflection_or_value_frame", "answer_or_response"],
+        "prompt_family_ids": ["prompt-family-1"],
+        "checklist_id": "checklist-2",
+    },
+    {
+        "id": "delivery",
+        "label": "Voice, Pace & Musicality",
+        "tagline": "Use unhurried pacing, vocal contrast, and pauses so key ideas actually land.",
+        "curriculum_slug": "05-delivery",
+        "primary_approaches": [2, 10, 20, 21],
+        "primary_jobs": ["callback_or_repetition", "reflection_or_value_frame", "closing"],
+        "prompt_family_ids": ["prompt-family-4", "prompt-family-2"],
+        "checklist_id": "checklist-3",
+    },
+    {
+        "id": "multilingual",
+        "label": "Multilingual Clarity & Pace",
+        "tagline": "Optimize intelligibility, deliberate pace, and simple recovery without accent shame.",
+        "curriculum_slug": "07-multilingual",
+        "primary_approaches": [2, 6, 21, 23],
+        "primary_jobs": ["definition_or_explanation", "repair_or_self_correction", "qualification_or_boundary"],
+        "prompt_family_ids": ["prompt-family-2", "prompt-family-3"],
+        "checklist_id": "checklist-1",
+    },
+    {
+        "id": "social-humor",
+        "label": "Social Connection & Humor",
+        "tagline": "Build warmth, ask better follow-ups, repair awkwardness, and use shared reality.",
+        "curriculum_slug": "10-social-humor",
+        "primary_approaches": [8, 9, 11, 16, 17, 20],
+        "primary_jobs": ["humor_or_rapport", "question", "credit_or_acknowledgment"],
+        "prompt_family_ids": ["prompt-family-5", "prompt-family-6"],
+        "checklist_id": "checklist-4",
+    },
+    {
+        "id": "storytelling",
+        "label": "Storytelling & Memorability",
+        "tagline": "Anchor ideas in one concrete lived moment instead of abstract summaries.",
+        "curriculum_slug": "11-storytelling",
+        "primary_approaches": [10, 16, 18, 24],
+        "primary_jobs": ["story_or_personal_experience", "example_or_case", "reflection_or_value_frame"],
+        "prompt_family_ids": ["prompt-family-4"],
+        "checklist_id": "checklist-3",
+    },
+]
+
+DIAGNOSTIC_FRICTIONS: list[dict[str, Any]] = [
+    {
+        "id": "freezing",
+        "label": "Freezing or panicking on the first sentence",
+        "approaches": [2, 3, 12, 15, 27],
+        "jobs": ["answer_or_response", "repair_or_self_correction"],
+    },
+    {
+        "id": "rambling",
+        "label": "Rambling or losing the thread mid-explanation",
+        "approaches": [1, 4, 6, 7, 22],
+        "jobs": ["transition_or_structure", "definition_or_explanation", "closing"],
+    },
+    {
+        "id": "pushback",
+        "label": "Skeptical questions, pushback, or disagreement",
+        "approaches": [3, 13, 19, 25],
+        "jobs": ["contrast_or_disagreement", "qualification_or_boundary", "correction_or_reframe"],
+    },
+    {
+        "id": "flat-delivery",
+        "label": "Flat delivery, rushing, or ideas not landing",
+        "approaches": [2, 10, 18, 21],
+        "jobs": ["callback_or_repetition", "story_or_personal_experience", "reflection_or_value_frame"],
+    },
+    {
+        "id": "awkwardness",
+        "label": "Awkward moments, stiff rooms, or forced humor",
+        "approaches": [8, 9, 11, 16, 17, 20],
+        "jobs": ["repair_or_self_correction", "humor_or_rapport", "credit_or_acknowledgment"],
+    },
+    {
+        "id": "unclear-close",
+        "label": "Weak openings or endings with no clear next step",
+        "approaches": [4, 5, 7, 22, 26],
+        "jobs": ["opening", "call_to_action_or_audience_role", "persuasion_or_advocacy"],
+    },
+]
+
+
+def clean_inline(text: str) -> str:
+    """Strip markdown emphasis/links lightly for clean plain summaries."""
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+    text = re.sub(r"`([^`]+)`", r"\1", text)
+    text = re.sub(r"\*\*([^*]+)\*\*", r"\1", text)
+    text = re.sub(r"\*([^*]+)\*", r"\1", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def split_h2_sections(md: str) -> tuple[str, str, list[dict[str, str]]]:
+    """Return (title, intro, sections[{heading, body}]) from markdown."""
+    lines = md.splitlines()
+    title = ""
+    intro_lines: list[str] = []
+    sections: list[dict[str, str]] = []
+    current_heading: str | None = None
+    current_lines: list[str] = []
+
+    for line in lines:
+        if line.startswith("# ") and not title:
+            title = line[2:].strip()
+            continue
+        if line.startswith("## "):
+            if current_heading is not None:
+                sections.append({"heading": current_heading, "body": "\n".join(current_lines).strip()})
+            current_heading = line[3:].strip()
+            current_lines = []
+        else:
+            if current_heading is None:
+                intro_lines.append(line)
+            else:
+                current_lines.append(line)
+
+    if current_heading is not None:
+        sections.append({"heading": current_heading, "body": "\n".join(current_lines).strip()})
+
+    return title, "\n".join(intro_lines).strip(), sections
+
+
+def first_paragraph(text: str) -> str:
+    for block in text.split("\n\n"):
+        b = block.strip()
+        if b and not b.startswith(("#", "-", "*", "1.", ">")):
+            return clean_inline(b)
+    return clean_inline(text[:260])
+
+
+def parse_approaches() -> list[dict[str, Any]]:
+    approaches: list[dict[str, Any]] = []
+    files = sorted((ROOT / "writeups/speaking-practice").glob("[0-9][0-9]-*.md"))
+    for path in files:
+        num = int(path.name[:2])
+        md = path.read_text(encoding="utf-8")
+        title, intro, sections = split_h2_sections(md)
+        clean_title = re.sub(r"^\d+\s*[—-]\s*", "", title).strip()
+
+        def find_section(keywords: tuple[str, ...]) -> dict[str, str] | None:
+            for s in sections:
+                h = s["heading"].lower()
+                if any(k in h for k in keywords):
+                    return s
+            return None
+
+        principle_sec = find_section(("principle",)) or (sections[0] if sections else None)
+        worked_sec = find_section(("worked", "application", "example"))
+        wrong_sec = find_section(("goes wrong", "limit", "fail", "backfire", "non-fit"))
+        practice_sec = find_section(("practice", "drill", "rehearse"))
+        source_sec = find_section(("source trail", "connections"))
+
+        approaches.append(
+            {
+                "number": num,
+                "slug": path.stem,
+                "file": str(path.relative_to(ROOT)),
+                "reader_anchor": f"speaking-practice.html#{path.stem}",
+                "title": clean_title,
+                "full_title": title,
+                "summary": first_paragraph(intro),
+                "word_count": len(md.split()),
+                "linked_jobs": APPROACH_TO_JOBS.get(num, []),
+                "principle": {
+                    "heading": principle_sec["heading"] if principle_sec else "Core principle",
+                    "excerpt": first_paragraph(principle_sec["body"]) if principle_sec else "",
+                    "body": principle_sec["body"] if principle_sec else "",
+                },
+                "worked_application": {
+                    "heading": worked_sec["heading"] if worked_sec else "",
+                    "excerpt": first_paragraph(worked_sec["body"]) if worked_sec else "",
+                    "body": worked_sec["body"] if worked_sec else "",
+                },
+                "when_it_goes_wrong": {
+                    "heading": wrong_sec["heading"] if wrong_sec else "When this goes wrong",
+                    "excerpt": first_paragraph(wrong_sec["body"]) if wrong_sec else "",
+                    "body": wrong_sec["body"] if wrong_sec else "",
+                },
+                "practice_drill": {
+                    "heading": practice_sec["heading"] if practice_sec else "Practice drill",
+                    "excerpt": first_paragraph(practice_sec["body"]) if practice_sec else "",
+                    "body": practice_sec["body"] if practice_sec else "",
+                },
+                "source_trail": source_sec["body"] if source_sec else "",
+                "sections": sections,
+            }
+        )
+    return approaches
+
+
+def parse_curricula() -> list[dict[str, Any]]:
+    curricula: list[dict[str, Any]] = []
+    files = sorted((ROOT / "writeups/speaking-curricula").glob("[0-9][0-9]-*.md"))
+    for path in files:
+        num = int(path.name[:2])
+        md = path.read_text(encoding="utf-8")
+        title, intro, sections = split_h2_sections(md)
+        sessions = []
+        linked_nums: list[int] = []
+        for s in sections:
+            if s["heading"].lower().startswith("session "):
+                refs = [int(m) for m in re.findall(r"speaking-practice/(\d{2})-", s["body"])]
+                for r in refs:
+                    if r not in linked_nums:
+                        linked_nums.append(r)
+                sessions.append(
+                    {
+                        "heading": s["heading"],
+                        "summary": first_paragraph(s["body"]),
+                        "body": s["body"],
+                        "approach_numbers": refs,
+                    }
+                )
+        # Also catch any approach links in the full curriculum
+        for m in re.findall(r"speaking-practice/(\d{2})-", md):
+            r = int(m)
+            if r not in linked_nums:
+                linked_nums.append(r)
+
+        curricula.append(
+            {
+                "number": num,
+                "slug": path.stem,
+                "file": str(path.relative_to(ROOT)),
+                "reader_anchor": f"speaking-practice.html#path-{path.stem}",
+                "title": title,
+                "summary": first_paragraph(intro),
+                "session_count": len(sessions),
+                "sessions": sessions,
+                "approach_numbers": linked_nums,
+            }
+        )
+    return curricula
+
+
+def parse_prompt_bank() -> list[dict[str, Any]]:
+    md = (ROOT / "analysis/speaking-sample-prompt-bank.md").read_text(encoding="utf-8")
+    _, _, sections = split_h2_sections(md)
+    families: list[dict[str, Any]] = []
+    for idx, s in enumerate(sections, 1):
+        if not s["heading"].startswith("Prompt Family "):
+            continue
+        body = s["body"]
+        prompts = [
+            clean_inline(m.group(1))
+            for m in re.finditer(r"^\d+\.\s+(.+)$", body, flags=re.MULTILINE)
+        ]
+        approaches = sorted({int(m) for m in re.findall(r"Approach\s+(\d+)", body)})
+        # Extract "Best for:" and "What to observe:" bullet lists
+        best_for: list[str] = []
+        observe: list[str] = []
+        mode = None
+        for line in body.splitlines():
+            low = line.strip().lower()
+            if low.startswith("best for:"):
+                mode = "best_for"
+            elif low.startswith("what to observe:"):
+                mode = "observe"
+            elif low.startswith(("use these", "best exact", "prompts:")):
+                mode = None
+            elif line.strip().startswith("- ") and mode == "best_for":
+                best_for.append(clean_inline(line.strip()[2:]))
+            elif line.strip().startswith("- ") and mode == "observe":
+                observe.append(clean_inline(line.strip()[2:]))
+
+        fid = f"prompt-family-{len(families) + 1}"
+        families.append(
+            {
+                "id": fid,
+                "title": s["heading"],
+                "best_for": best_for,
+                "approach_numbers": approaches,
+                "prompts": prompts,
+                "observe": observe,
+            }
+        )
+    return families
+
+
+def parse_preflight_checklists() -> tuple[list[dict[str, Any]], list[str]]:
+    md = (ROOT / "analysis/speaking-preflight-checklists.md").read_text(encoding="utf-8")
+    _, _, sections = split_h2_sections(md)
+    checklists: list[dict[str, Any]] = []
+    reset_steps: list[str] = []
+    for s in sections:
+        if s["heading"].startswith("Checklist "):
+            items = [
+                clean_inline(m.group(1))
+                for m in re.finditer(r"^(?:-|\d+\.)\s+(.+)$", s["body"], flags=re.MULTILINE)
+            ]
+            # Keep concise checklist items (skip long "Best linked" lines)
+            cid = f"checklist-{len(checklists) + 1}"
+            checklists.append(
+                {
+                    "id": cid,
+                    "title": s["heading"],
+                    "items": items[:10],
+                }
+            )
+        elif "60-second reset" in s["heading"].lower():
+            reset_steps = [
+                clean_inline(m.group(1))
+                for m in re.finditer(r"^(?:-|\d+\.)\s+(.+)$", s["body"], flags=re.MULTILINE)
+            ]
+    return checklists, reset_steps
+
+
+def parse_live_missions() -> list[dict[str, Any]]:
+    md = (ROOT / "analysis/live-field-missions.md").read_text(encoding="utf-8")
+    _, _, sections = split_h2_sections(md)
+    missions: list[dict[str, Any]] = []
+    for s in sections:
+        if not s["heading"].startswith("Mission "):
+            continue
+        bullets = [
+            clean_inline(m.group(1))
+            for m in re.finditer(r"^(?:-|\d+\.)\s+(.+)$", s["body"], flags=re.MULTILINE)
+        ]
+        approaches = sorted({int(m) for m in re.findall(r"Approach\s+(\d+)", s["body"])})
+        missions.append(
+            {
+                "id": f"mission-{len(missions) + 1}",
+                "title": s["heading"],
+                "summary": first_paragraph(s["body"]),
+                "steps": bullets[:8],
+                "approach_numbers": approaches,
+            }
+        )
+    return missions
+
+
+def parse_30_day_sprint() -> list[dict[str, Any]]:
+    md = (ROOT / "analysis/30-day-speaking-challenge.md").read_text(encoding="utf-8")
+    _, _, sections = split_h2_sections(md)
+    weeks: list[dict[str, Any]] = []
+    for s in sections:
+        if not s["heading"].startswith("Week "):
+            continue
+        goal_match = re.search(r"### Goal\s+(.*?)(?=\n### |\Z)", s["body"], flags=re.S)
+        do_match = re.search(r"### Do\s+(.*?)(?=\n### |\Z)", s["body"], flags=re.S)
+        win_match = re.search(r"### Success by Sunday\s+(.*?)(?=\n### |\Z)", s["body"], flags=re.S)
+        do_items = [
+            clean_inline(m.group(1))
+            for m in re.finditer(r"^(?:-|\d+\.)\s+(.+)$", do_match.group(1) if do_match else "", flags=re.M)
+        ]
+        weeks.append(
+            {
+                "week": len(weeks) + 1,
+                "title": s["heading"],
+                "goal": first_paragraph(goal_match.group(1)) if goal_match else "",
+                "actions": do_items,
+                "success_by_sunday": first_paragraph(win_match.group(1)) if win_match else "",
+            }
+        )
+    return weeks
+
+
+def parse_communication_jobs() -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    cards_path = ANALYSIS_REPO / "research/shared-lesson-cards.json"
+    if not cards_path.is_file():
+        raise SystemExit(
+            f"Missing {cards_path}. Set SPEAKING_ANALYSIS_REPO or clone best-speech-analysis as a sibling directory."
+        )
+    raw = json.loads(cards_path.read_text(encoding="utf-8"))
+    jobs: list[dict[str, Any]] = []
+    for card in raw["cards"]:
+        canonical = card["canonical_job"]
+        linked_approaches = [num for num, jlist in APPROACH_TO_JOBS.items() if canonical in jlist]
+        examples = []
+        for ex in card.get("examples", [])[:4]:
+            segs = ex.get("exact_segments", [])
+            quote = " ".join(seg.get("text", "").strip() for seg in segs if seg.get("text"))
+            start_s = segs[0].get("start_seconds") if segs else None
+            examples.append(
+                {
+                    "video_id": ex.get("video_id"),
+                    "title": ex.get("title"),
+                    "function_label": ex.get("raw_function_label"),
+                    "source_url": ex.get("source_url"),
+                    "start_seconds": start_s,
+                    "quote": quote.strip(),
+                    "evidence_ids": [seg.get("evidence_id") for seg in segs if seg.get("evidence_id")],
+                }
+            )
+        jobs.append(
+            {
+                "card_id": card["card_id"],
+                "canonical_job": canonical,
+                "label": canonical.replace("_", " ").title(),
+                "status": card["status"],
+                "evidence_level": card["evidence_level"],
+                "claim_boundary": card["claim_boundary"],
+                "communication_problem": card["communication_problem"],
+                "mechanism_hypothesis": card["mechanism_hypothesis"],
+                "repeatable_form": card["repeatable_form"],
+                "self_check": card.get("practice", {}).get("self_check", ""),
+                "non_fit": card.get("practice", {}).get("non_fit", ""),
+                "do_not_claim": card.get("limits", {}).get("do_not_claim", []),
+                "counterexample_slot_count": card.get("limits", {}).get("counterexample_slot_count", 0),
+                "delivery_boundary": card.get("delivery_evidence", {}).get("boundary", ""),
+                "validation": card.get("validation", {}),
+                "linked_approaches": linked_approaches,
+                "examples": examples,
+            }
+        )
+    meta = {
+        "source_repo": "best-speech-analysis",
+        "source_file": "research/shared-lesson-cards.json",
+        "status": raw.get("status", "provisional_not_validated"),
+        "claim_boundary": raw.get(
+            "claim_boundary",
+            "Provisional practice hypotheses backed by exact transcript evidence; independent review, learner transfer, and listener outcomes remain open.",
+        ),
+    }
+    return jobs, meta
+
+
+def main() -> int:
+    approaches = parse_approaches()
+    curricula = parse_curricula()
+    prompt_families = parse_prompt_bank()
+    checklists, reset_steps = parse_preflight_checklists()
+    missions = parse_live_missions()
+    sprint_weeks = parse_30_day_sprint()
+    jobs, jobs_meta = parse_communication_jobs()
+
+    # Validate completeness and epistemic guardrails
+    assert len(approaches) == 27, f"Expected 27 approaches, found {len(approaches)}"
+    assert len(curricula) == 11, f"Expected 11 curricula, found {len(curricula)}"
+    assert len(jobs) == 18, f"Expected 18 communication jobs, found {len(jobs)}"
+    assert len(prompt_families) >= 7, f"Expected >=7 prompt families, found {len(prompt_families)}"
+    assert len(checklists) >= 5, f"Expected >=5 checklists, found {len(checklists)}"
+    assert len(missions) >= 10, f"Expected >=10 missions, found {len(missions)}"
+    assert len(sprint_weeks) == 4, f"Expected 4 sprint weeks, found {len(sprint_weeks)}"
+    for j in jobs:
+        assert j["status"] == "provisional_not_validated", f"Unexpected job status: {j['card_id']}"
+
+    bundle = {
+        "schema_version": "1.0",
+        "product": "Speaking Practice Studio",
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+        "epistemic_boundary": (
+            "All 18 communication-job cards and 27 approaches are currently provisional practice "
+            "hypotheses anchored to exact transcript evidence. Local practice records track your "
+            "rehearsal and reflection; they are not clinical or effectiveness proof."
+        ),
+        "counts": {
+            "approaches": len(approaches),
+            "curricula": len(curricula),
+            "communication_jobs": len(jobs),
+            "prompt_families": len(prompt_families),
+            "prompts": sum(len(f["prompts"]) for f in prompt_families),
+            "preflight_checklists": len(checklists),
+            "live_missions": len(missions),
+            "sprint_weeks": len(sprint_weeks),
+        },
+        "jobs_meta": jobs_meta,
+        "diagnostic": {
+            "rooms": DIAGNOSTIC_ROOMS,
+            "frictions": DIAGNOSTIC_FRICTIONS,
+        },
+        "approaches": approaches,
+        "curricula": curricula,
+        "communication_jobs": jobs,
+        "prompt_families": prompt_families,
+        "preflight_checklists": checklists,
+        "sixty_second_reset": reset_steps,
+        "live_missions": missions,
+        "sprint_weeks": sprint_weeks,
+    }
+
+    json_out = ROOT / "site/studio-data.json"
+    js_out = ROOT / "site/studio-data.js"
+    payload = json.dumps(bundle, indent=2, ensure_ascii=False)
+    json_out.write_text(payload + "\n", encoding="utf-8")
+    js_out.write_text(
+        "// Auto-generated by scripts/build_speaking_studio_bundle.py — do not edit by hand.\n"
+        f"window.SPEAKING_STUDIO_DATA = {payload};\n",
+        encoding="utf-8",
+    )
+    print(
+        f"Built Speaking Studio bundle: {bundle['counts']['approaches']} approaches, "
+        f"{bundle['counts']['curricula']} curricula, {bundle['counts']['communication_jobs']} jobs, "
+        f"{bundle['counts']['prompts']} prompts, {bundle['counts']['live_missions']} missions."
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

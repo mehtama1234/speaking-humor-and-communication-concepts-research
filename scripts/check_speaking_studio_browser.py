@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Headless Playwright smoke test for Speaking Practice Studio (site/studio.html)."""
+
+from __future__ import annotations
+
+import functools
+import http.server
+import threading
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main() -> int:
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT))
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+
+    console_errors: list[str] = []
+    page_errors: list[str] = []
+
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            for width in (390, 1280):
+                page = browser.new_page(viewport={"width": width, "height": 900})
+                page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
+                page.on("pageerror", lambda exc: page_errors.append(str(exc)))
+                page.goto(f"http://127.0.0.1:{port}/site/studio.html", wait_until="networkidle")
+
+                # Check no horizontal overflow
+                overflow = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                assert not overflow, f"Horizontal overflow detected at width={width}"
+
+                # Diagnose view renders 11 rooms and a matched plan
+                assert page.locator("#room-options .choice-btn").count() == 11
+                assert page.locator("#plan-launch-lab").is_visible()
+
+                if width == 1280:
+                    # 1. Click through to Study Move & Evidence drawer
+                    page.locator("#plan-study-move").click()
+                    assert page.locator("#view-library.is-active").is_visible()
+                    assert page.locator("#study-drawer").is_visible()
+                    assert page.locator("#study-drawer .quote-box").count() >= 1
+
+                    # 2. Switch to 18 Communication Jobs tab
+                    page.locator('[data-subtab="jobs"]').click()
+                    assert page.locator("#library-grid .item-card").count() == 18
+
+                    # 3. Switch to 11 Curricula tab
+                    page.locator('[data-subtab="curricula"]').click()
+                    assert page.locator("#library-grid .item-card").count() == 11
+
+                    # 4. Launch Practice Lab & log a local practice record
+                    page.locator("#tab-practice").click()
+                    assert page.locator("#view-practice.is-active").is_visible()
+                    page.fill("#log-worked", "Paused 2 seconds before stating my recommendation.")
+                    page.fill("#log-friction", "Spoke slightly fast during the example.")
+                    page.fill("#log-revision", "Slow down on the final sentence.")
+                    page.locator('#practice-log-form button[type="submit"]').click()
+
+                    # 5. Check Missions & Sprint + Listener Check
+                    page.locator("#tab-missions").click()
+                    assert page.locator("#missions-list input[data-mission]").count() == 10
+                    page.fill("#listener-restatement", "They heard my recommendation clearly.")
+                    page.locator('#listener-check-form button[type="submit"]').click()
+
+                    # 6. Check Progress & Ledger displays both records
+                    page.locator("#tab-ledger").click()
+                    assert page.locator("#ledger-list .ledger-row").count() == 2
+
+                page.close()
+            browser.close()
+    finally:
+        server.shutdown()
+
+    assert not console_errors, f"Console errors: {console_errors}"
+    assert not page_errors, f"Page errors: {page_errors}"
+    print("PASS: Speaking Practice Studio smoke test (390px & 1280px, Diagnose -> Evidence -> Practice Lab -> Missions -> Ledger, 0 errors)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
