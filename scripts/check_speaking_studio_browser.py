@@ -47,7 +47,19 @@ def main() -> int:
                     assert page.locator("#study-drawer").is_visible()
                     assert page.locator("#study-drawer .quote-box").count() >= 1
 
-                    # 2. Switch to 18 Communication Jobs tab
+                    # 2. Switch to 55 Themes & Subthemes and add one to Talk Outline
+                    page.locator('[data-subtab="patterns"]').click()
+                    assert page.locator("#library-grid .item-card").count() == 55
+                    page.locator("#library-grid [data-add-pattern]").first.click()
+                    assert page.locator("#talk-beat-count").inner_text() == "1"
+
+                    # 2b. Switch to 24 Compound Sequences and 23 Style Concepts
+                    page.locator('[data-subtab="triads"]').click()
+                    assert page.locator("#library-grid .item-card").count() == 24
+                    page.locator('[data-subtab="concepts"]').click()
+                    assert page.locator("#library-grid .item-card").count() == 23
+
+                    # 2c. Switch to 18 Communication Jobs tab
                     page.locator('[data-subtab="jobs"]').click()
                     assert page.locator("#library-grid .item-card").count() == 18
 

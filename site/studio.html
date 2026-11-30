@@ -117,10 +117,19 @@
         <div class="filter-bar">
           <div class="subtabs" role="tablist" aria-label="Library sections">
             <button class="subtab-btn is-active" data-subtab="approaches" type="button">
-              27 Concrete Moves
+              27 Moves
+            </button>
+            <button class="subtab-btn" data-subtab="patterns" type="button">
+              55 Themes &amp; Subthemes
+            </button>
+            <button class="subtab-btn" data-subtab="triads" type="button">
+              24 Sequences
+            </button>
+            <button class="subtab-btn" data-subtab="concepts" type="button">
+              23 Style Concepts
             </button>
             <button class="subtab-btn" data-subtab="jobs" type="button">
-              18 Communication Jobs
+              18 Jobs
             </button>
             <button class="subtab-btn" data-subtab="curricula" type="button">
               11 Curricula
@@ -130,10 +139,41 @@
             class="search-input"
             id="library-search"
             type="search"
-            placeholder="Search moves, jobs, quotes, or rooms..."
+            placeholder="Search moves, themes, subthemes, triads, style concepts, or jobs..."
             aria-label="Search library"
           />
         </div>
+
+        <div class="btn-row" id="pattern-category-bar" hidden style="margin-top: -8px; margin-bottom: 18px">
+          <button class="btn btn-sm btn-dark" data-pcat="all" type="button">All (55)</button>
+          <button class="btn btn-sm" data-pcat="core_theme" type="button">Core Themes (22)</button>
+          <button class="btn btn-sm" data-pcat="structural_subtheme" type="button">Structural Subthemes (18)</button>
+          <button class="btn btn-sm" data-pcat="additional_subtheme" type="button">Additional Subthemes (15)</button>
+        </div>
+
+        <section class="panel-card" id="talk-architect-panel" style="margin-bottom: 22px">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+            <div>
+              <p class="eyebrow" style="margin-bottom: 4px">Speech &amp; Presentation Architect</p>
+              <h3 style="margin: 0">Your Talk Outline (<span id="talk-beat-count">0</span> beats)</h3>
+            </div>
+            <div class="btn-row" style="margin-top: 0">
+              <button class="btn btn-sm btn-primary" id="btn-copy-talk-md" type="button">Copy Markdown Outline</button>
+              <button class="btn btn-sm" id="btn-clear-talk" type="button">Clear Outline</button>
+            </div>
+          </div>
+          <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 12px">
+            <div class="field">
+              <label for="talk-title-input">Talk / Speech Title</label>
+              <input class="search-input" id="talk-title-input" style="width: 100%" type="text" placeholder="e.g., Q3 Platform Roadmap Review" />
+            </div>
+            <div class="field">
+              <label for="talk-audience-input">Audience &amp; Desired Outcome</label>
+              <input class="search-input" id="talk-audience-input" style="width: 100%" type="text" placeholder="e.g., Engineering leads — align on migration sequence" />
+            </div>
+          </div>
+          <div id="talk-beats-list" style="margin-top: 12px"></div>
+        </section>
 
         <article class="study-drawer" id="study-drawer" hidden></article>
         <div class="card-grid" id="library-grid"></div>
