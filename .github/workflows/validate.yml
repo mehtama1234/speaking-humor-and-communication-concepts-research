@@ -35,6 +35,7 @@ jobs:
           assert d["counts"]["presentation_patterns"] == 55
           assert d["counts"]["compound_triads"] == 24
           assert d["counts"]["style_concepts"] == 23
+          assert d["counts"]["rhetoric_cards"] == 16
           assert d["counts"]["novel_candidates"] == 15
           assert all(j["status"] == "provisional_not_validated" for j in d["communication_jobs"])
           promo = json.load(open("analysis/promotion-status.json"))

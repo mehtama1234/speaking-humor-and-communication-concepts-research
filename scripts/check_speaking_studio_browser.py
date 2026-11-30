@@ -71,11 +71,16 @@ def main() -> int:
                     page.locator("#btn-rehearse-done-close").click()
                     assert not page.locator("#rehearse-overlay").is_visible()
 
-                    # 2b. Switch to 24 Compound Sequences and 23 Style Concepts
+                    # 2b. Switch to 24 Compound Sequences, 23 Style Concepts, and 16 Rhetoric & Framing
                     page.locator('[data-subtab="triads"]').click()
                     assert page.locator("#library-grid .item-card").count() == 24
                     page.locator('[data-subtab="concepts"]').click()
                     assert page.locator("#library-grid .item-card").count() == 23
+                    page.locator('[data-subtab="rhetoric"]').click()
+                    assert page.locator("#library-grid .item-card").count() == 16
+                    page.locator("#library-grid [data-study-rhetoric]").first.click()
+                    assert page.locator("#study-drawer").is_visible()
+                    assert "Counter-move:" in page.locator("#study-drawer").inner_text()
 
                     # 2c. Switch to 18 Communication Jobs tab
                     page.locator('[data-subtab="jobs"]').click()
