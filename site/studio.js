@@ -1776,12 +1776,405 @@
     }
   }
 
+  // =========================================================================
+  // FULL-TALK CUE-CARD REHEARSAL & SURPRISE INTERRUPTION MODE
+  // =========================================================================
+  function initFullTalkRehearsal() {
+    const STARTER_TEMPLATES = {
+      update: {
+        title: "3-Minute Project & Recommendation Update",
+        audience: "Leadership / peers — align on one decision and next step",
+        beats: [
+          {
+            id: "st-u1",
+            label: "Establish Direction & Bottom Line",
+            kind: "opening",
+            promptHint: "State the topic, why it matters now, and your recommendation in one sentence.",
+            note: "Headline first: here is where we are and the one decision I recommend today.",
+          },
+          {
+            id: "st-u2",
+            label: "Compress Before Expand (Core Evidence)",
+            kind: "concrete move",
+            promptHint: "Give the 2-3 sharpest facts or tradeoffs before offering deeper detail.",
+            note: "Two key signals back this up, and here is the main tradeoff we are accepting.",
+          },
+          {
+            id: "st-u3",
+            label: "Anticipate the Obvious Objection",
+            kind: "skeptical room",
+            promptHint: "Name the room's likely concern directly and answer it with a boundary.",
+            note: "You might wonder about timeline risk — here is how we contain it.",
+          },
+          {
+            id: "st-u4",
+            label: "Clear Next Step & Audience Turn",
+            kind: "closing",
+            promptHint: "End with one specific owner, date, or question rather than trailing off.",
+            note: "If this looks right, I will kick off step one Thursday. What did I miss?",
+          },
+        ],
+      },
+      keynote: {
+        title: "5-Minute Structured Presentation",
+        audience: "Mixed room — build connection, land one memorable idea, and prompt action",
+        beats: [
+          {
+            id: "st-k1",
+            label: "Connection Before Content (Opening Hook)",
+            kind: "opening",
+            promptHint: "Open with a concrete moment or shared reality — no apology clutter.",
+            note: "Start inside one 20-second scene the audience immediately recognizes.",
+          },
+          {
+            id: "st-k2",
+            label: "Intuition Before Formalism (Core Idea)",
+            kind: "core theme",
+            promptHint: "Explain the simple underlying principle before introducing details.",
+            note: "In plain English, the shift comes down to one simple choice.",
+          },
+          {
+            id: "st-k3",
+            label: "One Concrete Story Moment",
+            kind: "storytelling",
+            promptHint: "Show a real turning point instead of summarizing an abstract lesson.",
+            note: "Specific time, place, what went wrong, and the exact moment things changed.",
+          },
+          {
+            id: "st-k4",
+            label: "Contrast & Non-Fit Boundary",
+            kind: "qualification",
+            promptHint: "State what does NOT work and where this approach has limits.",
+            note: "This works when X is true; do not force it when Y is happening.",
+          },
+          {
+            id: "st-k5",
+            label: "Callback Close & Next Action",
+            kind: "closing",
+            promptHint: "Echo the opening image and leave the audience with one clear action.",
+            note: "Bring back the opening scene and name the one thing to try this week.",
+          },
+        ],
+      },
+    };
+
+    const overlay = document.getElementById("rehearse-overlay");
+    if (!overlay) return;
+
+    const rState = {
+      active: false,
+      beats: [],
+      title: "",
+      idx: 0,
+      beatTargetSec: 45,
+      beatElapsed: [],
+      totalElapsed: 0,
+      interruptionsHandled: 0,
+      inInterruption: false,
+      tickTimer: null,
+      interruptTimer: null,
+      recorder: null,
+      chunks: [],
+      acoustic: null,
+    };
+
+    const surprisePool = [
+      ...(DATA.prompt_families?.find((f) => f.id === "prompt-family-7")?.prompts || []),
+      ...(DATA.prompt_families?.find((f) => f.id === "prompt-family-1")?.prompts || []),
+    ];
+
+    function stopTimers() {
+      clearInterval(rState.tickTimer);
+      clearInterval(rState.interruptTimer);
+      rState.tickTimer = null;
+      rState.interruptTimer = null;
+    }
+
+    function stopRecordingIfActive() {
+      if (rState.recorder && rState.recorder.state !== "inactive") {
+        rState.recorder.stop();
+      }
+      const recBtn = document.getElementById("btn-rehearse-rec");
+      if (recBtn) recBtn.textContent = "Record Full Run";
+    }
+
+    function renderRehearseBeat() {
+      const beat = rState.beats[rState.idx];
+      if (!beat) return;
+      const elapsed = rState.beatElapsed[rState.idx] || 0;
+      const pct = Math.min(100, (elapsed / rState.beatTargetSec) * 100);
+
+      document.getElementById("rehearse-total-clock").textContent = `Total ${formatSec(rState.totalElapsed)}`;
+      document.getElementById("rehearse-beat-counter").textContent = `Beat ${rState.idx + 1} of ${rState.beats.length}`;
+      document.getElementById("rehearse-beat-clock").textContent = `Beat ${formatSec(elapsed)} / ${formatSec(rState.beatTargetSec)}`;
+      document.getElementById("rehearse-beat-title").textContent = beat.label;
+      document.getElementById("rehearse-beat-guidance").textContent = beat.promptHint || "Deliver this beat in your own words — stay unhurried.";
+      document.getElementById("rehearse-beat-note").textContent =
+        beat.note || "(No drafted cue yet — speak the core point directly to your audience.)";
+      document.getElementById("rehearse-beat-progress").style.width = `${pct}%`;
+
+      document.getElementById("btn-rehearse-prev").disabled = rState.idx === 0;
+      document.getElementById("btn-rehearse-next").textContent =
+        rState.idx === rState.beats.length - 1 ? "Finish Talk" : "Next Beat →";
+
+      document.getElementById("rehearse-beat-pills").innerHTML = rState.beats
+        .map((b, i) => {
+          const cls = i === rState.idx ? "is-current" : i < rState.idx ? "is-done" : "";
+          return `<span class="beat-pill ${cls}">${i + 1}. ${esc(b.label.slice(0, 26))}</span>`;
+        })
+        .join("");
+    }
+
+    function openRehearsal() {
+      const outline = store.talkOutline || { title: "", audience: "", beats: [] };
+      if (!outline.beats || !outline.beats.length) {
+        toast("Add at least 1 beat (or click a Starter template) before rehearsing.");
+        return;
+      }
+      rState.active = true;
+      rState.beats = outline.beats.map((b) => ({ ...b }));
+      rState.title = outline.title || "Untitled Talk";
+      rState.idx = 0;
+      rState.beatElapsed = rState.beats.map(() => 0);
+      rState.totalElapsed = 0;
+      rState.interruptionsHandled = 0;
+      rState.inInterruption = false;
+      rState.acoustic = null;
+
+      document.getElementById("rehearse-talk-title").textContent = rState.title;
+      document.getElementById("rehearse-interruption").hidden = true;
+      document.getElementById("rehearse-active-stage").hidden = false;
+      document.getElementById("rehearse-summary").hidden = true;
+      document.getElementById("rehearse-acoustic-wrap").hidden = true;
+      overlay.hidden = false;
+
+      renderRehearseBeat();
+      stopTimers();
+      rState.tickTimer = setInterval(() => {
+        if (!rState.active) return;
+        rState.totalElapsed += 1;
+        if (!rState.inInterruption) {
+          rState.beatElapsed[rState.idx] = (rState.beatElapsed[rState.idx] || 0) + 1;
+        }
+        renderRehearseBeat();
+      }, 1000);
+    }
+
+    function finishRehearsal() {
+      rState.active = false;
+      rState.inInterruption = false;
+      stopTimers();
+      stopRecordingIfActive();
+
+      document.getElementById("rehearse-interruption").hidden = true;
+      document.getElementById("rehearse-active-stage").hidden = true;
+      document.getElementById("rehearse-summary").hidden = false;
+
+      document.getElementById("rehearse-summary-stats").innerHTML = `
+        <div class="stat-tile">
+          <div class="stat-value">${formatSec(rState.totalElapsed)}</div>
+          <div class="stat-label">Total talk time</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-value">${rState.beats.length}</div>
+          <div class="stat-label">Beats completed</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-value">${rState.interruptionsHandled}</div>
+          <div class="stat-label">Surprise Q&amp;As handled</div>
+        </div>
+      `;
+
+      document.getElementById("rehearse-beat-breakdown").innerHTML = rState.beats
+        .map((b, i) => {
+          const actual = rState.beatElapsed[i] || 0;
+          const diff = actual - rState.beatTargetSec;
+          const status = diff > 15 ? "Over target" : actual < 5 ? "Quick pass" : "On pace";
+          return `
+            <div class="plan-item" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap">
+              <span><strong>Beat ${i + 1}:</strong> ${esc(b.label)}</span>
+              <span style="font-family:var(--font-mono); font-size:0.82rem; color:var(--ink-soft)">
+                ${formatSec(actual)} / ${formatSec(rState.beatTargetSec)} · <span class="badge badge-neutral">${status}</span>
+              </span>
+            </div>`;
+        })
+        .join("");
+    }
+
+    function closeRehearsal() {
+      rState.active = false;
+      stopTimers();
+      stopRecordingIfActive();
+      overlay.hidden = true;
+    }
+
+    function fireSurpriseQuestion() {
+      const q =
+        surprisePool[rState.interruptionsHandled % Math.max(1, surprisePool.length)] ||
+        "Hold on — why should we prioritize this right now over our existing commitments?";
+      rState.inInterruption = true;
+      rState.interruptionsHandled += 1;
+      document.getElementById("rehearse-interrupt-question").textContent = q;
+      document.getElementById("rehearse-interruption").hidden = false;
+
+      let silence = 3;
+      const clockEl = document.getElementById("rehearse-interrupt-clock");
+      clockEl.textContent = `Hold deliberate silence… ${silence}s`;
+      clearInterval(rState.interruptTimer);
+      rState.interruptTimer = setInterval(() => {
+        silence -= 1;
+        if (silence > 0) {
+          clockEl.textContent = `Hold deliberate silence… ${silence}s`;
+        } else {
+          clearInterval(rState.interruptTimer);
+          clockEl.textContent = "Answer concisely (1–2 sentences), then return to route";
+        }
+      }, 1000);
+    }
+
+    document.getElementById("btn-starter-update")?.addEventListener("click", () => {
+      store.talkOutline = JSON.parse(JSON.stringify(STARTER_TEMPLATES.update));
+      saveStore();
+      renderTalkArchitect();
+      toast("Loaded 3-Min Work Update starter outline (4 beats).");
+    });
+
+    document.getElementById("btn-starter-keynote")?.addEventListener("click", () => {
+      store.talkOutline = JSON.parse(JSON.stringify(STARTER_TEMPLATES.keynote));
+      saveStore();
+      renderTalkArchitect();
+      toast("Loaded 5-Min Structured Talk starter outline (5 beats).");
+    });
+
+    document.getElementById("btn-rehearse-talk")?.addEventListener("click", openRehearsal);
+    document.getElementById("btn-rehearse-close")?.addEventListener("click", closeRehearsal);
+    document.getElementById("btn-rehearse-done-close")?.addEventListener("click", closeRehearsal);
+    document.getElementById("btn-rehearse-again")?.addEventListener("click", openRehearsal);
+
+    document.getElementById("btn-rehearse-prev")?.addEventListener("click", () => {
+      if (rState.idx > 0) {
+        rState.idx -= 1;
+        renderRehearseBeat();
+      }
+    });
+
+    document.getElementById("btn-rehearse-next")?.addEventListener("click", () => {
+      if (rState.idx < rState.beats.length - 1) {
+        rState.idx += 1;
+        renderRehearseBeat();
+      } else {
+        finishRehearsal();
+      }
+    });
+
+    document.getElementById("btn-rehearse-finish")?.addEventListener("click", finishRehearsal);
+    document.getElementById("btn-fire-interruption")?.addEventListener("click", fireSurpriseQuestion);
+    document.getElementById("btn-return-to-route")?.addEventListener("click", () => {
+      rState.inInterruption = false;
+      clearInterval(rState.interruptTimer);
+      document.getElementById("rehearse-interruption").hidden = true;
+      toast("Returned cleanly to your route.");
+    });
+
+    document.getElementById("btn-rehearse-rec")?.addEventListener("click", async () => {
+      const btn = document.getElementById("btn-rehearse-rec");
+      if (rState.recorder && rState.recorder.state === "recording") {
+        rState.recorder.stop();
+        btn.textContent = "Record Full Run";
+        return;
+      }
+      if (!navigator.mediaDevices || !window.MediaRecorder) {
+        toast("Live mic unavailable in this browser context.");
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        rState.chunks = [];
+        rState.recorder = new MediaRecorder(stream);
+        rState.recorder.ondataavailable = (e) => {
+          if (e.data.size > 0) rState.chunks.push(e.data);
+        };
+        rState.recorder.onstop = async () => {
+          stream.getTracks().forEach((t) => t.stop());
+          const blob = new Blob(rState.chunks, { type: "audio/webm" });
+          const player = document.getElementById("rehearse-audio-player");
+          player.src = URL.createObjectURL(blob);
+          document.getElementById("rehearse-acoustic-wrap").hidden = false;
+          try {
+            const analysis = await window.AcousticMirror.analyzeBlob(blob);
+            rState.acoustic = analysis;
+            window.AcousticMirror.renderWaveform(document.getElementById("rehearse-acoustic-canvas"), analysis);
+            document.getElementById("rehearse-acoustic-metrics").innerHTML = `
+              <div class="acoustic-metric"><div class="acoustic-metric-val">${analysis.openingPauseSec.toFixed(2)}s</div><div class="acoustic-metric-lbl">Opening pause</div></div>
+              <div class="acoustic-metric"><div class="acoustic-metric-val">${analysis.deliberatePauseCount}</div><div class="acoustic-metric-lbl">Deliberate pauses</div></div>
+              <div class="acoustic-metric"><div class="acoustic-metric-val">${analysis.speechRatioPct}%</div><div class="acoustic-metric-lbl">Speech ratio</div></div>
+              <div class="acoustic-metric"><div class="acoustic-metric-val">${analysis.dynamicRangeDb.toFixed(1)} dB</div><div class="acoustic-metric-lbl">Dynamic range</div></div>
+            `;
+          } catch {}
+        };
+        rState.recorder.start();
+        btn.textContent = "Stop Recording";
+        toast("Recording full talk locally…");
+      } catch {
+        toast("Microphone permission declined.");
+      }
+    });
+
+    document.getElementById("btn-save-talk-rehearsal")?.addEventListener("click", () => {
+      const record = {
+        schema_version: "1.0",
+        record_type: "practice_record",
+        record_id: `talk-${Date.now()}`,
+        recorded_at: new Date().toISOString(),
+        consent_scope: "local_only_not_research_evidence",
+        claim_boundary: "Local full-talk rehearsal log; tracks timing and recovery, not validated effectiveness.",
+        approach_number: 1,
+        approach_title: `Full Talk: ${rState.title}`,
+        canonical_job: "transition_or_structure",
+        prompt_text: `${rState.beats.length} beats (${formatSec(rState.totalElapsed)} total, ${rState.interruptionsHandled} surprise Q&As)`,
+        modality: "full_talk_rehearsal",
+        what_worked: `Completed ${rState.beats.length} beats in ${formatSec(rState.totalElapsed)} and handled ${rState.interruptionsHandled} interruption(s).`,
+        what_broke_down: "Review per-beat timing deltas above for rushed or stretched transitions.",
+        next_revision: "Tighten the longest beat by 15 seconds on the next pass.",
+        beat_timings: rState.beats.map((b, i) => ({
+          beat: b.label,
+          actual_sec: rState.beatElapsed[i] || 0,
+          target_sec: rState.beatTargetSec,
+        })),
+        ...(rState.acoustic
+          ? {
+              acoustic_observation: {
+                duration_sec: rState.acoustic.durationSec,
+                opening_pause_sec: rState.acoustic.openingPauseSec,
+                deliberate_pause_count: rState.acoustic.deliberatePauseCount,
+                speech_ratio_pct: rState.acoustic.speechRatioPct,
+                dynamic_range_db: rState.acoustic.dynamicRangeDb,
+              },
+            }
+          : {}),
+      };
+      store.practiceRecords.unshift(record);
+      saveStore();
+      renderAdaptiveQueue();
+      renderLedger();
+      toast("Saved full talk rehearsal to your local ledger.");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (overlay.hidden || !rState.active) return;
+      if (e.key === "Escape") closeRehearsal();
+      else if (e.key === "ArrowRight") document.getElementById("btn-rehearse-next")?.click();
+      else if (e.key === "ArrowLeft") document.getElementById("btn-rehearse-prev")?.click();
+    });
+  }
+
   // Boot
   renderDiagnosticControls();
   renderDiagnosticPlan();
   renderLibraryControls();
   initPracticeLab();
   initListenerCheck();
+  initFullTalkRehearsal();
   renderMissionsAndSprint();
   renderAdaptiveQueue();
   renderValidationWorkbench();

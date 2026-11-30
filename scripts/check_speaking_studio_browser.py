@@ -53,6 +53,24 @@ def main() -> int:
                     page.locator("#library-grid [data-add-pattern]").first.click()
                     assert page.locator("#talk-beat-count").inner_text() == "1"
 
+                    # 2a. Load Starter 3-Min Update, launch Full-Talk Cue-Card Rehearsal + Surprise Interruption
+                    page.locator("#btn-starter-update").click()
+                    assert page.locator("#talk-beat-count").inner_text() == "4"
+                    page.locator("#btn-rehearse-talk").click()
+                    assert page.locator("#rehearse-overlay").is_visible()
+                    assert page.locator("#rehearse-beat-pills .beat-pill").count() == 4
+                    page.locator("#btn-fire-interruption").click()
+                    assert page.locator("#rehearse-interruption").is_visible()
+                    page.locator("#btn-return-to-route").click()
+                    assert not page.locator("#rehearse-interruption").is_visible()
+                    page.locator("#btn-rehearse-next").click()
+                    page.locator("#btn-rehearse-finish").click()
+                    assert page.locator("#rehearse-summary").is_visible()
+                    assert page.locator("#rehearse-beat-breakdown .plan-item").count() == 4
+                    page.locator("#btn-save-talk-rehearsal").click()
+                    page.locator("#btn-rehearse-done-close").click()
+                    assert not page.locator("#rehearse-overlay").is_visible()
+
                     # 2b. Switch to 24 Compound Sequences and 23 Style Concepts
                     page.locator('[data-subtab="triads"]').click()
                     assert page.locator("#library-grid .item-card").count() == 24
@@ -111,9 +129,9 @@ def main() -> int:
                     page.locator('#adaptive-queue-list [data-load-adaptive="6"]').click()
                     assert page.locator("#lab-approach-select").input_value() == "6"
 
-                    # 6. Check Progress & Ledger displays both records
+                    # 6. Check Progress & Ledger displays all 3 records (full talk + lab rep + listener check)
                     page.locator("#tab-ledger").click()
-                    assert page.locator("#ledger-list .ledger-row").count() == 2
+                    assert page.locator("#ledger-list .ledger-row").count() == 3
 
                     # 7. Check Validation Workbench tab renders review links, 18-job matrix, and 15 novel candidates
                     page.locator("#tab-validation").click()
