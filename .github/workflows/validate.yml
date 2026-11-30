@@ -36,5 +36,10 @@ jobs:
           assert d["counts"]["compound_triads"] == 24
           assert d["counts"]["style_concepts"] == 23
           assert all(j["status"] == "provisional_not_validated" for j in d["communication_jobs"])
-          print("Studio bundle valid:", d["counts"])
+          m = json.load(open("site/manifest.webmanifest"))
+          assert m["name"] == "Speaking Practice Studio"
+          import pathlib
+          for req in ("site/sw.js", "site/acoustic-mirror.js", "site/listener-check.html"):
+              assert pathlib.Path(req).is_file(), f"missing {req}"
+          print("Studio bundle & PWA assets valid:", d["counts"])
           '

@@ -67,19 +67,49 @@ def main() -> int:
                     page.locator('[data-subtab="curricula"]').click()
                     assert page.locator("#library-grid .item-card").count() == 11
 
-                    # 4. Launch Practice Lab & log a local practice record
+                    # 4. Launch Practice Lab, exercise On-Device Acoustic Delivery Mirror (Take 1 vs Take 2)
                     page.locator("#tab-practice").click()
                     assert page.locator("#view-practice.is-active").is_visible()
-                    page.fill("#log-worked", "Paused 2 seconds before stating my recommendation.")
+                    assert page.locator("#adaptive-queue-list .adaptive-item").count() == 3
+
+                    page.locator("#btn-sample-before").click()
+                    page.locator("#acoustic-panel").wait_for(state="visible", timeout=5000)
+                    assert page.locator("#acoustic-metrics .acoustic-metric").count() == 5
+                    page.locator("#btn-save-take-1").click()
+
+                    page.locator("#btn-sample-after").click()
+                    page.wait_for_function(
+                        "document.getElementById('rec-status').textContent.includes('Paused & Varied')",
+                        timeout=5000,
+                    )
+                    page.locator("#btn-save-take-2").click()
+                    assert page.locator("#take-compare-panel").is_visible()
+                    assert "Before / After Take Comparison" in page.locator("#take-compare-panel").inner_text()
+
+                    # Log practice record and verify acoustic_observation is attached
+                    page.fill("#log-worked", "Paused 1.5 seconds before stating my recommendation.")
                     page.fill("#log-friction", "Spoke slightly fast during the example.")
                     page.fill("#log-revision", "Slow down on the final sentence.")
                     page.locator('#practice-log-form button[type="submit"]').click()
+                    has_acoustic = page.evaluate(
+                        "Boolean(JSON.parse(localStorage.getItem('speaking_practice_studio_state_v1')).practiceRecords[0]?.acoustic_observation)"
+                    )
+                    assert has_acoustic, "Expected acoustic_observation attached to practice record"
 
-                    # 5. Check Missions & Sprint + Listener Check
+                    # 5. Check Missions & Sprint + Listener Check (partial alignment -> Adaptive Queue priority)
                     page.locator("#tab-missions").click()
                     assert page.locator("#missions-list input[data-mission]").count() == 10
-                    page.fill("#listener-restatement", "They heard my recommendation clearly.")
+                    page.select_option("#listener-move-select", "6")
+                    page.fill("#listener-restatement", "They heard part of my recommendation.")
+                    page.select_option("#listener-clarity", "partial")
                     page.locator('#listener-check-form button[type="submit"]').click()
+
+                    # Verify Adaptive Queue promotes Move #6 as Partial Match
+                    page.locator("#tab-practice").click()
+                    queue_text = page.locator("#adaptive-queue-list").inner_text()
+                    assert "Partial Match" in queue_text and "Move #6" in queue_text
+                    page.locator('#adaptive-queue-list [data-load-adaptive="6"]').click()
+                    assert page.locator("#lab-approach-select").input_value() == "6"
 
                     # 6. Check Progress & Ledger displays both records
                     page.locator("#tab-ledger").click()
@@ -90,7 +120,17 @@ def main() -> int:
                     assert page.locator("#view-validation.is-active").is_visible()
                     assert page.locator('a[href="./pattern-review-wave-2.html"]').is_visible()
 
-                # 8. Verify standalone shareable 2-minute listener check page
+                    # 8. Check PWA manifest and service worker availability
+                    manifest_ok = page.evaluate(
+                        "fetch('./manifest.webmanifest').then(r => r.json()).then(m => m.name === 'Speaking Practice Studio')"
+                    )
+                    assert manifest_ok, "PWA manifest failed validation"
+                    sw_ok = page.evaluate(
+                        "'serviceWorker' in navigator ? navigator.serviceWorker.ready.then(reg => Boolean(reg.active)) : false"
+                    )
+                    assert sw_ok, "PWA service worker failed to activate"
+
+                # 9. Verify standalone shareable 2-minute listener check page
                 page.goto(
                     f"http://127.0.0.1:{port}/site/listener-check.html?move=3&job=answer_or_response&room=Meetings&speaker=Alex",
                     wait_until="networkidle",
@@ -114,7 +154,7 @@ def main() -> int:
 
     assert not console_errors, f"Console errors: {console_errors}"
     assert not page_errors, f"Page errors: {page_errors}"
-    print("PASS: Speaking Practice Studio + Listener Check smoke test (390px & 1280px, 6 tabs + standalone listener form, 0 errors)")
+    print("PASS: Speaking Practice Studio Phase 3 smoke test (390px & 1280px, Acoustic Mirror + Take Delta + Adaptive Queue + PWA + Listener Check, 0 errors)")
     return 0
 
 
