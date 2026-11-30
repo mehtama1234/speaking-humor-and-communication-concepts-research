@@ -555,6 +555,28 @@
         </div>
 
         <div class="panel-card">
+          <h3>Live 18-Job Evidence Promotion Matrix</h3>
+          <p style="margin: 0 0 12px; font-size: 0.9rem; color: var(--ink-soft)">
+            Driven by <code>analysis/promotion-status.json</code> via
+            <code>python3 scripts/ingest_pilot_evidence.py</code>. Solo practice logs never promote
+            a job; badges upgrade automatically only when real human review, learner pilot, and
+            blinded listener gates close.
+          </p>
+          <div id="promotion-matrix-list"></div>
+        </div>
+
+        <div class="panel-card">
+          <h3>15 Novel Multi-Genre Pattern Candidates (Discovery Leads)</h3>
+          <p style="margin: 0 0 12px; font-size: 0.9rem; color: var(--ink-soft)">
+            Scanned across <span id="novel-corpus-scope">local transcripts</span> by
+            <code>scripts/discover_novel_patterns.py</code> for patterns outside the original 55
+            presentation themes. Unreviewed retrieval leads — click <strong>+ Add to Talk</strong>
+            to test any candidate in your own outline.
+          </p>
+          <div class="card-grid" id="novel-candidates-grid"></div>
+        </div>
+
+        <div class="panel-card">
           <h3>Promotion Gate Sequence (Provisional → Outcome-Tested)</h3>
           <div class="plan-item">
             <strong>Gate 1 — Independent Contextual &amp; Function Review</strong>
@@ -573,15 +595,15 @@
           <div class="plan-item">
             <strong>Gate 3 — Consented Learner Pilot</strong>
             <p style="margin: 4px 0 0; font-size: 0.9rem; color: var(--ink-soft)">
-              Run 10–15 consented learners through 1–2 curricula and verify recognition, transfer,
-              non-fit detection, and revision.
+              Run 10–15 consented learners through 1–2 curricula and ingest with
+              <code>python3 scripts/ingest_pilot_evidence.py --practice-dir &lt;dir&gt;</code>.
             </p>
           </div>
           <div class="plan-item">
-            <strong>Gate 4 — Blinded Listener Outcomes &amp; Receipt Refresh</strong>
+            <strong>Gate 4 — Blinded Listener Outcomes &amp; Studio Rebuild</strong>
             <p style="margin: 4px 0 0; font-size: 0.9rem; color: var(--ink-soft)">
-              Lock matched stimuli, collect blinded listener recall/clarity checks, and regenerate
-              the joined receipt via <code>python3 scripts/build_unified_release_receipt.py</code>.
+              Ingest blinded listener outcome records and rebuild via
+              <code>python3 scripts/build_speaking_studio_bundle.py</code> to upgrade UI badges.
             </p>
           </div>
         </div>

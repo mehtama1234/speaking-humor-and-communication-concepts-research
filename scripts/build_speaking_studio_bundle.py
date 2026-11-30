@@ -631,6 +631,20 @@ def parse_style_concepts() -> list[dict[str, Any]]:
     return concepts
 
 
+def load_promotion_status() -> dict[str, Any]:
+    path = ROOT / "analysis/promotion-status.json"
+    if path.is_file():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return {"status": "no_human_records_received", "summary": {"total_jobs": 18, "promoted_jobs": 0}, "jobs": []}
+
+
+def load_novel_candidates() -> dict[str, Any]:
+    path = ROOT / "analysis/novel-pattern-candidates.json"
+    if path.is_file():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return {"status": "candidate_novel_themes_unreviewed", "totals": {"novel_themes_tracked": 0}, "candidates": []}
+
+
 def main() -> int:
     approaches = parse_approaches()
     curricula = parse_curricula()
@@ -642,6 +656,14 @@ def main() -> int:
     presentation_patterns = parse_presentation_patterns()
     compound_triads = parse_compound_triads()
     style_concepts = parse_style_concepts()
+    promotion_status = load_promotion_status()
+    novel_candidates = load_novel_candidates()
+
+    promo_by_job = {row["canonical_job"]: row for row in promotion_status.get("jobs", [])}
+    for j in jobs:
+        promo = promo_by_job.get(j["canonical_job"], {})
+        j["promotion_tier"] = promo.get("promotion_tier", "provisional")
+        j["next_gate"] = promo.get("next_gate", "Complete 2 independent reviewer confirmations")
 
     # Validate completeness and epistemic guardrails
     assert len(approaches) == 27, f"Expected 27 approaches, found {len(approaches)}"
@@ -650,6 +672,7 @@ def main() -> int:
     assert len(presentation_patterns) == 55, f"Expected 55 presentation patterns, found {len(presentation_patterns)}"
     assert len(compound_triads) == 24, f"Expected 24 compound triads, found {len(compound_triads)}"
     assert len(style_concepts) == 23, f"Expected 23 style concepts, found {len(style_concepts)}"
+    assert len(novel_candidates.get("candidates", [])) == 15, "Expected 15 novel pattern candidates"
     assert len(prompt_families) >= 7, f"Expected >=7 prompt families, found {len(prompt_families)}"
     assert len(checklists) >= 5, f"Expected >=5 checklists, found {len(checklists)}"
     assert len(missions) >= 10, f"Expected >=10 missions, found {len(missions)}"
@@ -658,14 +681,13 @@ def main() -> int:
         assert j["status"] == "provisional_not_validated", f"Unexpected job status: {j['card_id']}"
 
     bundle = {
-        "schema_version": "1.1",
+        "schema_version": "1.2",
         "product": "Speaking Practice Studio",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "epistemic_boundary": (
             "All 18 communication-job cards, 55 presentation themes/subthemes, 24 compound triads, "
-            "and 27 approaches are currently provisional practice hypotheses anchored to exact "
-            "transcript evidence. Local practice records track your rehearsal and reflection; "
-            "they are not clinical or effectiveness proof."
+            "15 novel multi-genre candidate themes, and 27 approaches remain provisional until "
+            "independent review, learner pilot, and blinded listener outcome gates close."
         ),
         "counts": {
             "approaches": len(approaches),
@@ -674,6 +696,8 @@ def main() -> int:
             "presentation_patterns": len(presentation_patterns),
             "compound_triads": len(compound_triads),
             "style_concepts": len(style_concepts),
+            "novel_candidates": len(novel_candidates.get("candidates", [])),
+            "promoted_jobs": promotion_status.get("summary", {}).get("promoted_jobs", 0),
             "prompt_families": len(prompt_families),
             "prompts": sum(len(f["prompts"]) for f in prompt_families),
             "preflight_checklists": len(checklists),
@@ -681,6 +705,8 @@ def main() -> int:
             "sprint_weeks": len(sprint_weeks),
         },
         "jobs_meta": jobs_meta,
+        "promotion_status": promotion_status,
+        "novel_pattern_candidates": novel_candidates,
         "diagnostic": {
             "rooms": DIAGNOSTIC_ROOMS,
             "frictions": DIAGNOSTIC_FRICTIONS,
@@ -709,11 +735,12 @@ def main() -> int:
     )
     print(
         f"Built Speaking Studio bundle: {bundle['counts']['approaches']} approaches, "
-        f"{bundle['counts']['curricula']} curricula, {bundle['counts']['communication_jobs']} jobs, "
+        f"{bundle['counts']['curricula']} curricula, {bundle['counts']['communication_jobs']} jobs "
+        f"({bundle['counts']['promoted_jobs']}/18 promoted), "
         f"{bundle['counts']['presentation_patterns']} themes/subthemes, "
         f"{bundle['counts']['compound_triads']} triads, "
         f"{bundle['counts']['style_concepts']} style concepts, "
-        f"{bundle['counts']['prompts']} prompts, {bundle['counts']['live_missions']} missions."
+        f"{bundle['counts']['novel_candidates']} novel candidates."
     )
     return 0
 

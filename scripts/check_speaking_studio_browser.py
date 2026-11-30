@@ -115,10 +115,12 @@ def main() -> int:
                     page.locator("#tab-ledger").click()
                     assert page.locator("#ledger-list .ledger-row").count() == 2
 
-                    # 7. Check Validation Workbench tab renders review links
+                    # 7. Check Validation Workbench tab renders review links, 18-job matrix, and 15 novel candidates
                     page.locator("#tab-validation").click()
                     assert page.locator("#view-validation.is-active").is_visible()
                     assert page.locator('a[href="./pattern-review-wave-2.html"]').is_visible()
+                    assert page.locator("#promotion-matrix-list .plan-item").count() == 18
+                    assert page.locator("#novel-candidates-grid .item-card").count() == 15
 
                     # 8. Check PWA manifest and service worker availability
                     manifest_ok = page.evaluate(

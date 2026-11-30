@@ -1,0 +1,667 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-30",
+  "status": "candidate_novel_themes_unreviewed",
+  "claim_boundary": "Conservative phrase-retrieval leads across local transcripts for candidate themes beyond the existing 55 presentation patterns. Requires contextual review before admission.",
+  "totals": {
+    "total_corpora_scanned": 14,
+    "total_transcripts_scanned": 480,
+    "novel_themes_tracked": 15,
+    "novel_themes_with_leads": 15
+  },
+  "candidates": [
+    {
+      "theme_id": "explicit_structural_signposting",
+      "label": "Explicit Structural Signposting",
+      "target_genre": "multilingual_and_global_clarity",
+      "hypothesis": "Use crisp verbal signposts ('first', 'second', 'here is the takeaway') to boost intelligibility across accents and fast rooms.",
+      "status": "candidate_novel_theme_unreviewed",
+      "matched_corpora_count": 13,
+      "matched_transcript_count": 126,
+      "matched_corpora": [
+        "alexander-lyon-wave-1",
+        "ali-siddiq-wave-2",
+        "andrew-tarvin-wave-1",
+        "chad-littlefield-wave-1",
+        "charisma-on-command-wave-1",
+        "dry-bar-comedy-wave-2-starter",
+        "jefferson-fisher-wave-1",
+        "matthew-dicks-wave-1",
+        "ted-wave-2-starter",
+        "think-fast-talk-smart-wave-1",
+        "toastmasters-wave-1",
+        "ultraspeaking-wave-1",
+        "vinh-giang-wave-1"
+      ],
+      "sample_leads": [
+        {
+          "corpus": "alexander-lyon-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/alexander-lyon-wave-1/clean/046-Iy0i6mxF6vA.txt",
+          "line": 289,
+          "excerpt": "Give them talk in bullet points, right? First, second, third, keep your story organized,"
+        },
+        {
+          "corpus": "alexander-lyon-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/alexander-lyon-wave-1/clean/054-M4Jwa3gQVss.txt",
+          "line": 37,
+          "excerpt": "and the ones you wanna improve. The number one big picture way to communicate like a CEO"
+        },
+        {
+          "corpus": "alexander-lyon-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/alexander-lyon-wave-1/clean/054-M4Jwa3gQVss.txt",
+          "line": 82,
+          "excerpt": "Top leaders must be the number one advocate to communicate the deeper meaning of work."
+        },
+        {
+          "corpus": "alexander-lyon-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/alexander-lyon-wave-1/clean/078-YJXUOJKtn8o.txt",
+          "line": 129,
+          "excerpt": "Tip number two is really the solution to number one; use the plain English version"
+        },
+        {
+          "corpus": "alexander-lyon-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/alexander-lyon-wave-1/clean/078-YJXUOJKtn8o.txt",
+          "line": 649,
+          "excerpt": "as you say them. When you say first, second, and third, these are called signposts."
+        }
+      ]
+    },
+    {
+      "theme_id": "misconception_first_hook",
+      "label": "Misconception-First Hook",
+      "target_genre": "technical_and_complex_explainers",
+      "hypothesis": "Open by naming a common belief the audience holds, then reveal why it breaks down.",
+      "status": "candidate_novel_theme_unreviewed",
+      "matched_corpora_count": 10,
+      "matched_transcript_count": 31,
+      "matched_corpora": [
+        "andrew-tarvin-wave-1",
+        "chad-littlefield-wave-1",
+        "charisma-on-command-wave-1",
+        "dry-bar-comedy-wave-2-starter",
+        "matthew-dicks-wave-1",
+        "ted-wave-2-starter",
+        "think-fast-talk-smart-wave-1",
+        "toastmasters-wave-1",
+        "ultraspeaking-wave-1",
+        "vinh-giang-wave-1"
+      ],
+      "sample_leads": [
+        {
+          "corpus": "andrew-tarvin-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/andrew-tarvin-wave-1/clean/010-s48guxtM4x4.txt",
+          "line": 469,
+          "excerpt": "that goal yet and oftentimes it's a juxtaposition like most people think X but the reality is why for example even"
+        },
+        {
+          "corpus": "chad-littlefield-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/chad-littlefield-wave-1/clean/023-FCQpkGGzjUc.txt",
+          "line": 6,
+          "excerpt": "her backstage speaking at a large event for&nbsp; that company. Turns out her CEO was retiring. Anyway, to make a long story short,&nbsp;"
+        },
+        {
+          "corpus": "chad-littlefield-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/chad-littlefield-wave-1/clean/185-QPw4a1nJPRc.txt",
+          "line": 12,
+          "excerpt": "it was going to be a bunch of FBI agents all&nbsp; gathered in the same place. It turns out,&nbsp;&nbsp; that was a different conference, and&nbsp;"
+        },
+        {
+          "corpus": "chad-littlefield-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/chad-littlefield-wave-1/clean/185-QPw4a1nJPRc.txt",
+          "line": 19,
+          "excerpt": "the conversation, I'm like, don't I did not expect&nbsp;&nbsp; this from you. Turns out, it was an education&nbsp; conference. Very different lens, very different&nbsp;&nbsp;"
+        },
+        {
+          "corpus": "chad-littlefield-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/chad-littlefield-wave-1/clean/341-wxHxzurPoQ4.txt",
+          "line": 184,
+          "excerpt": "talk to real talk. If you enjoyed this video,&nbsp; it turns out that my job is helping people&nbsp;&nbsp; create conversations that matter. Will and I wrote&nbsp;"
+        }
+      ]
+    },
+    {
+      "theme_id": "visual_anchor_callback",
+      "label": "Visual Anchor Callback",
+      "target_genre": "technical_and_complex_explainers",
+      "hypothesis": "Return to an earlier visual metaphor or mental image to tie a new section together.",
+      "status": "candidate_novel_theme_unreviewed",
+      "matched_corpora_count": 10,
+      "matched_transcript_count": 23,
+      "matched_corpora": [
+        "alexander-lyon-wave-1",
+        "ali-siddiq-wave-2",
+        "andrew-tarvin-wave-1",
+        "charisma-on-command-wave-1",
+        "dry-bar-comedy-wave-2-starter",
+        "jefferson-fisher-wave-1",
+        "ted-wave-2-starter",
+        "think-fast-talk-smart-wave-1",
+        "toastmasters-wave-1",
+        "ultraspeaking-wave-1"
+      ],
+      "sample_leads": [
+        {
+          "corpus": "alexander-lyon-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/alexander-lyon-wave-1/clean/090-4i7YmZ9EDIs.txt",
+          "line": 1480,
+          "excerpt": "makes you a little bit anxious, remember that you are the decider. You can decide what to"
+        },
+        {
+          "corpus": "alexander-lyon-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/alexander-lyon-wave-1/clean/090-4i7YmZ9EDIs.txt",
+          "line": 2141,
+          "excerpt": "and more deeply. Remember that it's a part of your job. Here's a quick summary."
+        },
+        {
+          "corpus": "alexander-lyon-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/alexander-lyon-wave-1/clean/091--To0iomoXYw.txt",
+          "line": 235,
+          "excerpt": "and more deeply. Remember that it's a part of your job. Here's a quick summary."
+        },
+        {
+          "corpus": "ali-siddiq-wave-2",
+          "transcript_ref": "raw-material/youtube/transcripts/ali-siddiq-wave-2/clean/093-IMCcrkO1KeM.txt",
+          "line": 63,
+          "excerpt": "interview clean it's a lot but it is um I remember that I remember the um one of my other favorite"
+        },
+        {
+          "corpus": "andrew-tarvin-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/andrew-tarvin-wave-1/clean/010-s48guxtM4x4.txt",
+          "line": 1122,
+          "excerpt": "is like oh that makes me laugh makes me smile makes me picture this thing it's relatable detail that brings me in a"
+        }
+      ]
+    },
+    {
+      "theme_id": "objection_preemption_with_evidence",
+      "label": "Objection Pre-Emption With Evidence",
+      "target_genre": "executive_and_investor_rooms",
+      "hypothesis": "Surface the room's likely skepticism yourself and answer it with concrete evidence.",
+      "status": "candidate_novel_theme_unreviewed",
+      "matched_corpora_count": 9,
+      "matched_transcript_count": 16,
+      "matched_corpora": [
+        "alexander-lyon-wave-1",
+        "chad-littlefield-wave-1",
+        "dry-bar-comedy-wave-2-starter",
+        "jefferson-fisher-wave-1",
+        "ted-wave-2-starter",
+        "think-fast-talk-smart-wave-1",
+        "toastmasters-wave-1",
+        "ultraspeaking-wave-1",
+        "vinh-giang-wave-1"
+      ],
+      "sample_leads": [
+        {
+          "corpus": "alexander-lyon-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/alexander-lyon-wave-1/clean/299-jel-URFc6Z0.txt",
+          "line": 84,
+          "excerpt": "in the middle you're probably going to get pushback from some of the middle management folk who don't understand why"
+        },
+        {
+          "corpus": "alexander-lyon-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/alexander-lyon-wave-1/clean/353-VjkCp0MkpS4.txt",
+          "line": 3,
+          "excerpt": "I want to give a little warning, a little heads up. A lot of people give pushback on this particular strategy that you're"
+        },
+        {
+          "corpus": "chad-littlefield-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/chad-littlefield-wave-1/clean/262-FXOsgqHtrqE.txt",
+          "line": 30,
+          "excerpt": "any opportunity for response or argument&nbsp; or pushback or growth, write a blog. Now, there's a really good reason why I don't&nbsp;"
+        },
+        {
+          "corpus": "dry-bar-comedy-wave-2-starter",
+          "transcript_ref": "raw-material/youtube/transcripts/dry-bar-comedy-wave-2-starter/clean/026-8BCzz8xlVJY.txt",
+          "line": 184,
+          "excerpt": "everything from the early 2000s. And you might be thinking, yeah, well, that's what a man can do to a woman."
+        },
+        {
+          "corpus": "dry-bar-comedy-wave-2-starter",
+          "transcript_ref": "raw-material/youtube/transcripts/dry-bar-comedy-wave-2-starter/clean/028-xEdVgUoNOmg.txt",
+          "line": 466,
+          "excerpt": ">> It's usually older people like much older people who are skeptical of the idea of having a computer drive their"
+        }
+      ]
+    },
+    {
+      "theme_id": "in_medias_res_scene_entry",
+      "label": "In Medias Res Scene Entry",
+      "target_genre": "storytelling_and_live_timing",
+      "hypothesis": "Drop the listener straight into a specific time, place, and action without throat-clearing preamble.",
+      "status": "candidate_novel_theme_unreviewed",
+      "matched_corpora_count": 8,
+      "matched_transcript_count": 24,
+      "matched_corpora": [
+        "ali-siddiq-wave-2",
+        "andrew-tarvin-wave-1",
+        "charisma-on-command-wave-1",
+        "dry-bar-comedy-wave-2-starter",
+        "matthew-dicks-wave-1",
+        "ted-wave-2-starter",
+        "think-fast-talk-smart-wave-1",
+        "toastmasters-wave-1"
+      ],
+      "sample_leads": [
+        {
+          "corpus": "ali-siddiq-wave-2",
+          "transcript_ref": "raw-material/youtube/transcripts/ali-siddiq-wave-2/clean/043-9t0w_n7enew.txt",
+          "line": 48,
+          "excerpt": "Hey, I was sitting there. I was thinking you should run for president."
+        },
+        {
+          "corpus": "ali-siddiq-wave-2",
+          "transcript_ref": "raw-material/youtube/transcripts/ali-siddiq-wave-2/clean/055-MVxHDGzyO_Q.txt",
+          "line": 109,
+          "excerpt": "something that's not happening. Now I'm I'm standing by my truck and my partner Dre is in need and I'm"
+        },
+        {
+          "corpus": "ali-siddiq-wave-2",
+          "transcript_ref": "raw-material/youtube/transcripts/ali-siddiq-wave-2/clean/176-DdH-XcuAdGo.txt",
+          "line": 51,
+          "excerpt": "all right i'm gonna stood over there so you know i'm standing in the corner eating bunions you know watching the"
+        },
+        {
+          "corpus": "ali-siddiq-wave-2",
+          "transcript_ref": "raw-material/youtube/transcripts/ali-siddiq-wave-2/clean/200-BwsilMAf7h0.txt",
+          "line": 55,
+          "excerpt": "my life was normal for 3 minutes only because I was sitting down sitting there got"
+        },
+        {
+          "corpus": "andrew-tarvin-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/andrew-tarvin-wave-1/clean/006-h3uxZglat9g.txt",
+          "line": 1066,
+          "excerpt": "making sure that my feet are shoulder length apart that I'm standing proud and not you know getting"
+        }
+      ]
+    },
+    {
+      "theme_id": "intuition_before_formalism",
+      "label": "Intuition Before Formalism",
+      "target_genre": "technical_and_complex_explainers",
+      "hypothesis": "Build an intuitive picture or concrete feel before introducing terminology or formulas.",
+      "status": "candidate_novel_theme_unreviewed",
+      "matched_corpora_count": 8,
+      "matched_transcript_count": 15,
+      "matched_corpora": [
+        "alexander-lyon-wave-1",
+        "charisma-on-command-wave-1",
+        "jefferson-fisher-wave-1",
+        "ted-wave-2-starter",
+        "think-fast-talk-smart-wave-1",
+        "toastmasters-wave-1",
+        "ultraspeaking-wave-1",
+        "vinh-giang-wave-1"
+      ],
+      "sample_leads": [
+        {
+          "corpus": "alexander-lyon-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/alexander-lyon-wave-1/clean/353-VjkCp0MkpS4.txt",
+          "line": 170,
+          "excerpt": "why they would use such a demanding word. So, don't use flowery language when simple language will do. Say it in plain English. Contemplate. How would you say this word,"
+        },
+        {
+          "corpus": "charisma-on-command-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/charisma-on-command-wave-1/clean/018-oGkqSPfc2NE.txt",
+          "line": 62,
+          "excerpt": "this mentality, even if they're not someone that you can imagine you're going to get anything from. For"
+        },
+        {
+          "corpus": "charisma-on-command-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/charisma-on-command-wave-1/clean/031-KxiPnflbwJI.txt",
+          "line": 3463,
+          "excerpt": "they unconditionally love you. And now imagine you're stuck on that island for a decade."
+        },
+        {
+          "corpus": "jefferson-fisher-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/jefferson-fisher-wave-1/clean/007-YmezpHIFmeE.txt",
+          "line": 2281,
+          "excerpt": "media, they're growing their online businesses. So, before we get into more communication, which I can't wait, this"
+        },
+        {
+          "corpus": "ted-wave-2-starter",
+          "transcript_ref": "raw-material/youtube/transcripts/ted-wave-2-starter/clean/006-owRN5fVLoEk.txt",
+          "line": 198,
+          "excerpt": "that can make it feel scary to talk to us. I imagine you're probably not going to walk into your CEO's office"
+        }
+      ]
+    },
+    {
+      "theme_id": "one_sentence_value_compression",
+      "label": "One-Sentence Value Compression",
+      "target_genre": "executive_and_investor_rooms",
+      "hypothesis": "Compress the entire recommendation or value proposition into one unmistakable sentence first.",
+      "status": "candidate_novel_theme_unreviewed",
+      "matched_corpora_count": 6,
+      "matched_transcript_count": 16,
+      "matched_corpora": [
+        "alexander-lyon-wave-1",
+        "ali-siddiq-wave-2",
+        "jefferson-fisher-wave-1",
+        "ted-wave-2-starter",
+        "think-fast-talk-smart-wave-1",
+        "ultraspeaking-wave-1"
+      ],
+      "sample_leads": [
+        {
+          "corpus": "alexander-lyon-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/alexander-lyon-wave-1/clean/078-YJXUOJKtn8o.txt",
+          "line": 617,
+          "excerpt": "on speaking clearly and confidently. Here's the bottom line for this video. Clear and confident speakers communicate"
+        },
+        {
+          "corpus": "alexander-lyon-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/alexander-lyon-wave-1/clean/078-YJXUOJKtn8o.txt",
+          "line": 965,
+          "excerpt": "For these first two examples, we'll do the short version of about 15 seconds or so"
+        },
+        {
+          "corpus": "alexander-lyon-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/alexander-lyon-wave-1/clean/078-YJXUOJKtn8o.txt",
+          "line": 1069,
+          "excerpt": "You should still express your point of view in one sentence and give your reasons in one"
+        },
+        {
+          "corpus": "alexander-lyon-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/alexander-lyon-wave-1/clean/078-YJXUOJKtn8o.txt",
+          "line": 1215,
+          "excerpt": "speaking with conviction and the bottom line is if you have something to say,"
+        },
+        {
+          "corpus": "alexander-lyon-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/alexander-lyon-wave-1/clean/079-BzPxrBQ4wUU.txt",
+          "line": 26,
+          "excerpt": "speaking with conviction and the bottom line is if you have something to say,"
+        }
+      ]
+    },
+    {
+      "theme_id": "interruption_yield_and_reclaim",
+      "label": "Interruption Yield & Reclaim",
+      "target_genre": "adversarial_qa_and_debate",
+      "hypothesis": "Briefly yield or acknowledge an interruption without escalating, then reclaim the floor cleanly.",
+      "status": "candidate_novel_theme_unreviewed",
+      "matched_corpora_count": 5,
+      "matched_transcript_count": 8,
+      "matched_corpora": [
+        "ali-siddiq-wave-2",
+        "andrew-tarvin-wave-1",
+        "charisma-on-command-wave-1",
+        "jefferson-fisher-wave-1",
+        "toastmasters-wave-1"
+      ],
+      "sample_leads": [
+        {
+          "corpus": "ali-siddiq-wave-2",
+          "transcript_ref": "raw-material/youtube/transcripts/ali-siddiq-wave-2/clean/056-aC4uuA9dleQ.txt",
+          "line": 86,
+          "excerpt": "the speed of the answer. Let me finish my whole damn sentence first. All I said was,"
+        },
+        {
+          "corpus": "ali-siddiq-wave-2",
+          "transcript_ref": "raw-material/youtube/transcripts/ali-siddiq-wave-2/clean/090-RXFlhwl5DPA.txt",
+          "line": 50,
+          "excerpt": "and I'm off I come back to that same Club every Thursday because PA night was on"
+        },
+        {
+          "corpus": "andrew-tarvin-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/andrew-tarvin-wave-1/clean/029-NrN9iNPOi8w.txt",
+          "line": 264,
+          "excerpt": "nod and they go you know like they like i hear you and they they go so there's something about throwing to each"
+        },
+        {
+          "corpus": "charisma-on-command-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/charisma-on-command-wave-1/clean/031-KxiPnflbwJI.txt",
+          "line": 1880,
+          "excerpt": "So, Yeah, or Well, well, well, let me finish. Let me finish. I know. I know. I'm with you. I'm with you. You're going"
+        },
+        {
+          "corpus": "jefferson-fisher-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/jefferson-fisher-wave-1/clean/007-YmezpHIFmeE.txt",
+          "line": 2177,
+          "excerpt": ">> Okay, we're probably going to have to come back to that one. so valuable for I think every listener right now, but some"
+        }
+      ]
+    },
+    {
+      "theme_id": "strategic_concession_before_pivot",
+      "label": "Strategic Concession Before Pivot",
+      "target_genre": "adversarial_qa_and_debate",
+      "hypothesis": "Validate one genuine part of an opposing view before pivoting to the decisive point.",
+      "status": "candidate_novel_theme_unreviewed",
+      "matched_corpora_count": 5,
+      "matched_transcript_count": 7,
+      "matched_corpora": [
+        "ali-siddiq-wave-2",
+        "andrew-tarvin-wave-1",
+        "charisma-on-command-wave-1",
+        "dry-bar-comedy-wave-2-starter",
+        "ted-wave-2-starter"
+      ],
+      "sample_leads": [
+        {
+          "corpus": "ali-siddiq-wave-2",
+          "transcript_ref": "raw-material/youtube/transcripts/ali-siddiq-wave-2/clean/198-EsKDNZQhVX0.txt",
+          "line": 1129,
+          "excerpt": "criminal and you are. So, it's not it's not going to be fair, but people but you don't know that."
+        },
+        {
+          "corpus": "andrew-tarvin-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/andrew-tarvin-wave-1/clean/043-ySwRawWFygQ.txt",
+          "line": 378,
+          "excerpt": "people are appreciating it as well and and and to be fair I I think I'm in the middle or hopefully not the end of but"
+        },
+        {
+          "corpus": "charisma-on-command-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/charisma-on-command-wave-1/clean/022-p9r4XFx5F5g.txt",
+          "line": 41,
+          "excerpt": "join like-minded communities. And it it to be fair it did do those does some of that."
+        },
+        {
+          "corpus": "charisma-on-command-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/charisma-on-command-wave-1/clean/026-BfUEDvrD1Y4.txt",
+          "line": 136,
+          "excerpt": "opportunity to connect over the real stuff. And to be fair, people still won't be so forthcoming with their"
+        },
+        {
+          "corpus": "dry-bar-comedy-wave-2-starter",
+          "transcript_ref": "raw-material/youtube/transcripts/dry-bar-comedy-wave-2-starter/clean/024-H644TyD_i3k.txt",
+          "line": 443,
+          "excerpt": "[laughter] Now, to be fair to this guy, I watched his whole video and what he was trying"
+        }
+      ]
+    },
+    {
+      "theme_id": "tradeoff_explicit_framing",
+      "label": "Tradeoff Explicit Framing",
+      "target_genre": "adversarial_qa_and_debate",
+      "hypothesis": "Name what you are deliberately giving up alongside what you are optimizing for.",
+      "status": "candidate_novel_theme_unreviewed",
+      "matched_corpora_count": 3,
+      "matched_transcript_count": 6,
+      "matched_corpora": [
+        "ted-wave-2-starter",
+        "think-fast-talk-smart-wave-1",
+        "ultraspeaking-wave-1"
+      ],
+      "sample_leads": [
+        {
+          "corpus": "ted-wave-2-starter",
+          "transcript_ref": "raw-material/youtube/transcripts/ted-wave-2-starter/clean/013-nptUQtYVl1M.txt",
+          "line": 30,
+          "excerpt": "governments are not only paying for the cost of the project, but decades of interest on top of that."
+        },
+        {
+          "corpus": "ted-wave-2-starter",
+          "transcript_ref": "raw-material/youtube/transcripts/ted-wave-2-starter/clean/036-9LTGzEzDat0.txt",
+          "line": 269,
+          "excerpt": "and it gave us modernity. But now the cost of those fires has simply grown too high."
+        },
+        {
+          "corpus": "think-fast-talk-smart-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/think-fast-talk-smart-wave-1/clean/004-W80lapdGI7s.txt",
+          "line": 700,
+          "excerpt": "career and I remember what it said is the cost of writing is the cost of reading."
+        },
+        {
+          "corpus": "think-fast-talk-smart-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/think-fast-talk-smart-wave-1/clean/013--tgPyunhoLM.txt",
+          "line": 337,
+          "excerpt": "detailed at the same time? So, this is a trade-off. And there are a number of trade-offs that we have to make whenever"
+        },
+        {
+          "corpus": "think-fast-talk-smart-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/think-fast-talk-smart-wave-1/clean/016-KDtidCsDGng.txt",
+          "line": 520,
+          "excerpt": "in our life in some way that we faced a trade-off or we faced a decision. Uh and it seemed like one was a lot more"
+        }
+      ]
+    },
+    {
+      "theme_id": "guided_question_scaffolding",
+      "label": "Guided Question Scaffolding",
+      "target_genre": "technical_and_complex_explainers",
+      "hypothesis": "Use a sequence of natural listener questions to drive a complex explanation forward.",
+      "status": "candidate_novel_theme_unreviewed",
+      "matched_corpora_count": 3,
+      "matched_transcript_count": 3,
+      "matched_corpora": [
+        "charisma-on-command-wave-1",
+        "dry-bar-comedy-wave-2-starter",
+        "think-fast-talk-smart-wave-1"
+      ],
+      "sample_leads": [
+        {
+          "corpus": "charisma-on-command-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/charisma-on-command-wave-1/clean/004-odYKbFj3ub0.txt",
+          "line": 295,
+          "excerpt": "it even when other people poke fun. >> Well, what happens if you're 3'2? Like how does that"
+        },
+        {
+          "corpus": "dry-bar-comedy-wave-2-starter",
+          "transcript_ref": "raw-material/youtube/transcripts/dry-bar-comedy-wave-2-starter/clean/004-gfkJ7IyyRog.txt",
+          "line": 703,
+          "excerpt": ">> [laughter] >> What happens if you can't find it? Now, what if you left it in your office? What"
+        },
+        {
+          "corpus": "think-fast-talk-smart-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/think-fast-talk-smart-wave-1/clean/006-UvgvohGpq_4.txt",
+          "line": 147,
+          "excerpt": "Spanish? [laughter] And this is what happens if you ask a multilingual speaker. Do they feel like"
+        }
+      ]
+    },
+    {
+      "theme_id": "bounded_uncertainty_with_decision",
+      "label": "Bounded Uncertainty With Decision",
+      "target_genre": "adversarial_qa_and_debate",
+      "hypothesis": "State clearly what is unknown while still committing to a concrete next action.",
+      "status": "candidate_novel_theme_unreviewed",
+      "matched_corpora_count": 2,
+      "matched_transcript_count": 2,
+      "matched_corpora": [
+        "alexander-lyon-wave-1",
+        "dry-bar-comedy-wave-2-starter"
+      ],
+      "sample_leads": [
+        {
+          "corpus": "alexander-lyon-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/alexander-lyon-wave-1/clean/067-qM-qKLa4lmo.txt",
+          "line": 130,
+          "excerpt": "In situations like this, you would say, I don't know, but here's what I do know, or here's what I can tell you."
+        },
+        {
+          "corpus": "alexander-lyon-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/alexander-lyon-wave-1/clean/067-qM-qKLa4lmo.txt",
+          "line": 131,
+          "excerpt": "say, I don't know, but here's what I do know, or here's what I can tell you. And then you give them the best"
+        },
+        {
+          "corpus": "alexander-lyon-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/alexander-lyon-wave-1/clean/067-qM-qKLa4lmo.txt",
+          "line": 155,
+          "excerpt": "That's when you use this option. I don't know, but here's what I do know, or here's what I can tell you."
+        },
+        {
+          "corpus": "alexander-lyon-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/alexander-lyon-wave-1/clean/067-qM-qKLa4lmo.txt",
+          "line": 156,
+          "excerpt": "I don't know, but here's what I do know, or here's what I can tell you. So far, that was all Slice 1,"
+        },
+        {
+          "corpus": "dry-bar-comedy-wave-2-starter",
+          "transcript_ref": "raw-material/youtube/transcripts/dry-bar-comedy-wave-2-starter/clean/023-feMWNUCPfVk.txt",
+          "line": 192,
+          "excerpt": "area.\" I don't know. We get uh I here's Can I share this? We go on a day trip. 6 hours"
+        }
+      ]
+    },
+    {
+      "theme_id": "progressive_mystery_resolution",
+      "label": "Progressive Mystery Resolution",
+      "target_genre": "technical_and_complex_explainers",
+      "hypothesis": "Pose a genuine puzzle early and resolve it step by step rather than dumping answers upfront.",
+      "status": "candidate_novel_theme_unreviewed",
+      "matched_corpora_count": 2,
+      "matched_transcript_count": 2,
+      "matched_corpora": [
+        "dry-bar-comedy-wave-2-starter",
+        "jefferson-fisher-wave-1"
+      ],
+      "sample_leads": [
+        {
+          "corpus": "dry-bar-comedy-wave-2-starter",
+          "transcript_ref": "raw-material/youtube/transcripts/dry-bar-comedy-wave-2-starter/clean/006-yzP_ygRu4VM.txt",
+          "line": 31,
+          "excerpt": ">> [laughter] >> here's the weird part. As soon as it happened, all this male pride just"
+        },
+        {
+          "corpus": "jefferson-fisher-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/jefferson-fisher-wave-1/clean/026-oRTlvUVn1Gg.txt",
+          "line": 1492,
+          "excerpt": "believe you did that. How do you dare do that? Why would you do that? You should know that what you did is going to"
+        }
+      ]
+    },
+    {
+      "theme_id": "calm_non_defensive_pushback",
+      "label": "Calm Non-Defensive Pushback",
+      "target_genre": "executive_and_investor_rooms",
+      "hypothesis": "Hold a boundary or disagree directly using calm, neutral language without apology clutter.",
+      "status": "candidate_novel_theme_unreviewed",
+      "matched_corpora_count": 1,
+      "matched_transcript_count": 1,
+      "matched_corpora": [
+        "jefferson-fisher-wave-1"
+      ],
+      "sample_leads": [
+        {
+          "corpus": "jefferson-fisher-wave-1",
+          "transcript_ref": "raw-material/youtube/transcripts/jefferson-fisher-wave-1/clean/054-kozZ0Vt26A8.txt",
+          "line": 292,
+          "excerpt": "possible. This is where you get to say, that doesn't work for me. Nope."
+        }
+      ]
+    },
+    {
+      "theme_id": "hostile_premise_refusal",
+      "label": "Hostile Premise Refusal",
+      "target_genre": "adversarial_qa_and_debate",
+      "hypothesis": "Reject a loaded assumption cleanly before answering, rather than defending inside the questioner's frame.",
+      "status": "candidate_novel_theme_unreviewed",
+      "matched_corpora_count": 1,
+      "matched_transcript_count": 1,
+      "matched_corpora": [
+        "ted-wave-2-starter"
+      ],
+      "sample_leads": [
+        {
+          "corpus": "ted-wave-2-starter",
+          "transcript_ref": "raw-material/youtube/transcripts/ted-wave-2-starter/clean/027-Ip77mh3Of0I.txt",
+          "line": 63,
+          "excerpt": "And pretty much everyone I talked to said I was asking the wrong question -- that authoritarianism wasn’t surging"
+        }
+      ]
+    }
+  ]
+}

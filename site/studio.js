@@ -1708,6 +1708,74 @@
     setTimeout(renderAdaptiveQueue, 0);
   });
 
+  function renderValidationWorkbench() {
+    const matrixEl = document.getElementById("promotion-matrix-list");
+    const promo = DATA.promotion_status;
+    if (matrixEl && promo && Array.isArray(promo.jobs)) {
+      const badgeFor = (tier) => {
+        if (tier === "outcome_tested") return '<span class="badge badge-sage">Outcome-Tested</span>';
+        if (tier === "learner_tested") return '<span class="badge badge-sage">Learner-Tested</span>';
+        if (tier === "independently_reviewed") return '<span class="badge badge-neutral">Independently Reviewed</span>';
+        return '<span class="badge badge-provisional">Provisional</span>';
+      };
+      matrixEl.innerHTML = promo.jobs
+        .map(
+          (row) => `
+          <div class="plan-item" style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap">
+            <div>
+              <strong>${esc(row.label)}</strong> ${badgeFor(row.promotion_tier)}
+              <p style="margin:4px 0 0; font-size:0.84rem; color:var(--ink-soft)">
+                Reviewers: ${row.independent_reviewer_count}/2 · Learner pilots: ${row.learner_pilot_count}/5 · Blinded listeners: ${row.blinded_listener_count}/10
+              </p>
+            </div>
+            <span style="font-family:var(--font-mono); font-size:0.78rem; color:var(--ink-muted)">Next: ${esc(row.next_gate)}</span>
+          </div>`
+        )
+        .join("");
+    }
+
+    const novel = DATA.novel_pattern_candidates;
+    const scopeEl = document.getElementById("novel-corpus-scope");
+    const gridEl = document.getElementById("novel-candidates-grid");
+    if (scopeEl && novel?.totals) {
+      scopeEl.textContent = `${novel.totals.total_transcripts_scanned} transcripts across ${novel.totals.total_corpora_scanned} corpora`;
+    }
+    if (gridEl && novel && Array.isArray(novel.candidates)) {
+      gridEl.innerHTML = novel.candidates
+        .map((c) => {
+          const lead = c.sample_leads?.[0];
+          return `
+            <article class="item-card">
+              <div class="item-meta">
+                <span>${esc(c.target_genre.replace(/_/g, " "))}</span>
+                <span class="badge badge-provisional">${c.matched_corpora_count} corpora · ${c.matched_transcript_count} files</span>
+              </div>
+              <h4 style="margin:0; font-size:1.02rem">${esc(c.label)}</h4>
+              <p>${esc(c.hypothesis)}</p>
+              ${
+                lead
+                  ? `<div class="quote-box" style="margin:4px 0">
+                      <p class="quote-text" style="font-size:0.86rem">“${esc(lead.excerpt)}”</p>
+                      <div class="quote-meta">${esc(lead.corpus)} · line ${lead.line}</div>
+                    </div>`
+                  : ""
+              }
+              <div class="btn-row" style="margin-top:auto">
+                <button class="btn btn-sm" data-add-novel="${esc(c.theme_id)}" type="button">+ Add to Talk</button>
+              </div>
+            </article>`;
+        })
+        .join("");
+
+      gridEl.querySelectorAll("[data-add-novel]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const item = novel.candidates.find((c) => c.theme_id === btn.dataset.addNovel);
+          if (item) addTalkBeat(item.label, "novel candidate theme", item.hypothesis);
+        })
+      );
+    }
+  }
+
   // Boot
   renderDiagnosticControls();
   renderDiagnosticPlan();
@@ -1716,6 +1784,7 @@
   initListenerCheck();
   renderMissionsAndSprint();
   renderAdaptiveQueue();
+  renderValidationWorkbench();
   renderLedger();
   registerServiceWorker();
 })();
