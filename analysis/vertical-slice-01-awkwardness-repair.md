@@ -1,5 +1,7 @@
 # Vertical Slice 01: Recovering Connection After an Awkward Moment
 
+For learner-facing speaking moves and drills, pair this note with `analysis/transcript-backed-concrete-speaking-approaches.md`.
+
 **Status:** integrated candidate lesson; not independently validated
 
 This is the first end-to-end bridge between the channel atlas and
@@ -34,7 +36,7 @@ form, not a proven universal rule. The canonical source is
   - `raw-material/youtube/transcripts/charisma-on-command-wave-1/clean/040-_2tXNCxg8hs.txt:81-105`
 - Approximate anchors: `00:00:41-00:01:12` generous interpretation of ambiguous
   input; `00:01:13-00:01:45` direct ownership instead of passive aggression.
-- Existing synthesis: [Evidence 8](/home/mehta/git-repo/speaking-humor-and-communication-concepts-research/analysis/evidence-moments.md#evidence-8-positive-intent-and-direct-ownership-shrink-awkwardness)
+- Existing synthesis: [Evidence 8](evidence-moments.md#evidence-8-positive-intent-and-direct-ownership-shrink-awkwardness)
 - Existing named move: `Approach 9: Repair Awkwardness By Naming And Redirecting`.
 
 Current interpretation: when the ambiguity is safe to interpret generously,
@@ -48,7 +50,7 @@ dynamic.
 - Corpus: `chad-littlefield-wave-1`
 - [How To Get Out Of An Awkward Conversation](https://www.youtube.com/watch?v=kGa1xi_p_3I)
 - [How To Not Be Awkward In A Conversation](https://www.youtube.com/watch?v=DcZ6twKdrlA)
-- Existing drill: [Awkwardness naming drill](/home/mehta/git-repo/speaking-humor-and-communication-concepts-research/analysis/chad-littlefield-wave-1-drill-candidates.md#5-awkwardness-naming-drill)
+- Existing drill: [Awkwardness naming drill](chad-littlefield-wave-1-drill-candidates.md#5-awkwardness-naming-drill)
 - Candidate forms already recorded:
   - `That came out clumsier than I meant.`
   - `Let me ask that in a better way.`
@@ -62,7 +64,7 @@ their context and fit.
 
 - Corpus: `jefferson-fisher-wave-1`
 - [How to Stay in Control During Heated Debates](https://www.youtube.com/watch?v=tpM9pGlwghU)
-- [Interruption recovery drill](/home/mehta/git-repo/speaking-humor-and-communication-concepts-research/analysis/jefferson-fisher-wave-1-drill-candidates.md#3-interruption-recovery-drill)
+- [Interruption recovery drill](jefferson-fisher-wave-1-drill-candidates.md#3-interruption-recovery-drill)
 
 Current interpretation: an interruption or heated exchange adds a boundary
 problem to the repair problem. The candidate practice is to reclaim the floor

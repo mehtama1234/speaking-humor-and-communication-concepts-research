@@ -1,5 +1,7 @@
 # Dry Bar Comedy Wave 2 Starter Drill Candidates
 
+For learner-facing speaking moves and drills, pair this note with `analysis/transcript-backed-concrete-speaking-approaches.md`.
+
 Transfer hypotheses from a multi-performer humor-exemplar slice. These are not
 validated effectiveness interventions.
 

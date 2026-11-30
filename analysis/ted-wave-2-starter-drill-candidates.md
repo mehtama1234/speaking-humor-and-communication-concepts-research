@@ -1,5 +1,7 @@
 # TED Wave 2 Starter Drill Candidates
 
+For learner-facing speaking moves and drills, pair this note with `analysis/transcript-backed-concrete-speaking-approaches.md`.
+
 These are practice hypotheses derived from transcript retrieval, not validated drills.
 
 1. Open with one concrete moment, then state the larger question in one sentence.

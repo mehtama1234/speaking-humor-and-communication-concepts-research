@@ -1,5 +1,7 @@
 # Wave 2 Source Comparison
 
+For learner-facing speaking moves and drills, pair this note with `analysis/transcript-backed-concrete-speaking-approaches.md`.
+
 This comparison brings the three expansion sources into one reviewable graph without merging them into the fixed ten-corpus release.
 
 | Source | Scope | Transcript coverage | Primary use | Review boundary |

@@ -1,5 +1,7 @@
 # Ali Siddiq Wave 2 Theme Map
 
+For learner-facing speaking moves and drills, pair this note with `analysis/transcript-backed-concrete-speaking-approaches.md`.
+
 First-pass theme map grounded in the 202 available transcript records.
 
 ## Main themes

@@ -28,14 +28,14 @@ The source analysis is based on the local transcript passages named in the chapt
 
 Completed on 2026-09-21. All commands below completed successfully against the first-edition artifacts:
 
-- `python3 scripts/build_speaking_source_catalog.py`: 30 distinct sources across all 27 chapters.
+- `python3 scripts/build_speaking_source_catalog.py`: 31 distinct sources across all 27 chapters.
 - `python3 scripts/build_speaking_practice_reader.py`: all 27 approaches and 11 learning paths.
-- `python3 scripts/check_speaking_practice_reader.py`: 596 links, unique IDs, four widths, every chapter destination, no-JavaScript reading, cross-navigation, skip focus and 200% text.
+- `python3 scripts/check_speaking_practice_reader.py`: 601 links, unique IDs, four widths, every chapter destination, no-JavaScript reading, cross-navigation, skip focus and 200% text.
 - `python3 scripts/export_speaking_practice.py`: 197 PDF pages, all 2,283 substantive text blocks, 514 portable HTML links, 316 PDF links, no text outside pages, no short-page flags, offline reading and verified ZIP payloads. Print focus regression assertion passes.
-- `python3 scripts/audit_speaking_release.py`: all 38 inventory/curriculum mappings, source identities, manuscript links, edition labels, input fingerprints and exact archive contents.
+- `python3 scripts/audit_speaking_release.py`: all 38 inventory/curriculum mappings, 31 source identities, manuscript links, edition labels, input fingerprints and exact archive contents.
 - `python3 scripts/review_speaking_reading_views.py`: 38 adjacent-link sets and keyboard navigation at two widths. Final cover visually inspected after relabeling; interior layout/content is unchanged from the recorded sample review.
 - `git diff --check`: passes. No TODO/TBD/PLACEHOLDER markers found in the authored manuscript directories.
 
-Browser commands use `LD_LIBRARY_PATH="$(cat /tmp/playwright-libs-path)"` in this workspace. Main manuscript: 58,896 whitespace-delimited words, plus 1,041 words of orientation/evidence notes. ZIP SHA-256: `a8325e4443d6e8d9d2fc5b6d04e20b031ff1a7852cda45ff7f07d2496b309f26`.
+Main manuscript: 59,121 whitespace-delimited words, plus 1,041 words of orientation/evidence notes. ZIP SHA-256: `ef788847e41ced14f2ba0659511108558c6dadd90dbc5f930aa7252e6005e4f3`.
 
 Disposition: all requirements of this editorial goal are achieved. The first-edition reader, PDF and offline ZIP are ready for the owner's use. No required editorial or packaging work remains within this scope. External publication, commercial terms, permissions review, additional corpus analysis and learner studies are separate decisions, not outcomes claimed here.

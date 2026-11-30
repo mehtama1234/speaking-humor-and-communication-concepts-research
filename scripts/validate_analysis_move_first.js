@@ -6,6 +6,7 @@ const path = require("path");
 const repoRoot = path.resolve(__dirname, "..");
 const analysisRoot = path.join(repoRoot, "analysis");
 const requiredReference = "analysis/transcript-backed-concrete-speaking-approaches.md";
+const relativeReference = "transcript-backed-concrete-speaking-approaches.md";
 const exemptFiles = new Set([
   "transcript-backed-concrete-speaking-approaches.md",
 ]);
@@ -35,7 +36,7 @@ for (const abs of files) {
   const name = path.basename(abs);
   if (exemptFiles.has(name)) continue;
   const text = fs.readFileSync(abs, "utf8");
-  if (!text.includes(requiredReference)) {
+  if (!text.includes(requiredReference) && !text.includes(relativeReference)) {
     missing.push(path.relative(repoRoot, abs));
   }
 }

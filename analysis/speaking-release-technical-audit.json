@@ -199,8 +199,8 @@
       "title": "25 — Show what you heard before adding what you think",
       "original": "analysis/transcript-backed-concrete-speaking-approaches.md",
       "original_title": "Reflect, Then Extend",
-      "words": 1464,
-      "sha256": "f6db262091761f462ce850870e84b47bfa303c18b27d97815682fee84a470753"
+      "words": 1689,
+      "sha256": "e6cf9c28f1c4976b6736f79fbf8c458a07bfaf877c0e189d1f45bda9ceb6b82a"
     },
     {
       "file": "writeups/speaking-practice/26-topic-and-intent.md",
@@ -307,9 +307,9 @@
       "sha256": "b22cdf5504a3b8e362279370bad15dae4c7c49e2a7d1bcbfd91fdb3104ac1658"
     }
   ],
-  "source_count": 30,
-  "main_manuscript_words": 58896,
-  "export_receipt_sha256": "0a226cfdf75e918135bf993498383c11f7ef4e03fbb2b2783b7cbac03d6a5b23",
-  "archive_sha256": "a8325e4443d6e8d9d2fc5b6d04e20b031ff1a7852cda45ff7f07d2496b309f26",
+  "source_count": 31,
+  "main_manuscript_words": 59121,
+  "export_receipt_sha256": "374609e012f7f987ed1566cc8552d34a042766be9ea4880a523968e734993717",
+  "archive_sha256": "ef788847e41ced14f2ba0659511108558c6dadd90dbc5f930aa7252e6005e4f3",
   "pdf_pages": 197
 }

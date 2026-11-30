@@ -1,5 +1,7 @@
 # TED Wave 2 Starter Theme Map
 
+For learner-facing speaking moves and drills, pair this note with `analysis/transcript-backed-concrete-speaking-approaches.md`.
+
 First-pass comparison map for 38 available transcripts in the 40-talk starter slice.
 
 ## Main themes

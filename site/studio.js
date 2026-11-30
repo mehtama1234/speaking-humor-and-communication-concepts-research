@@ -1,0 +1,1101 @@
+(() => {
+  "use strict";
+
+  const DATA = window.SPEAKING_STUDIO_DATA;
+  if (!DATA) {
+    console.error("SPEAKING_STUDIO_DATA missing. Run scripts/build_speaking_studio_bundle.py.");
+    return;
+  }
+
+  const STORAGE_KEY = "speaking_practice_studio_state_v1";
+
+  const defaultStore = () => ({
+    practiceRecords: [],
+    listenerChecks: [],
+    completedMissions: {},
+    completedSprintActions: {},
+    checkedPreflight: {},
+  });
+
+  function loadStore() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultStore();
+      return { ...defaultStore(), ...JSON.parse(raw) };
+    } catch {
+      return defaultStore();
+    }
+  }
+
+  let store = loadStore();
+
+  function saveStore() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+    } catch (err) {
+      console.warn("Could not persist studio state:", err);
+    }
+  }
+
+  function esc(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function toast(message) {
+    const el = document.getElementById("status-toast");
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add("is-visible");
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => el.classList.remove("is-visible"), 2600);
+  }
+
+  // Lookup maps
+  const approachByNum = new Map(DATA.approaches.map((a) => [a.number, a]));
+  const jobByKey = new Map(DATA.communication_jobs.map((j) => [j.canonical_job, j]));
+  const curriculumBySlug = new Map(DATA.curricula.map((c) => [c.slug, c]));
+  const familyById = new Map(DATA.prompt_families.map((f) => [f.id, f]));
+  const checklistById = new Map(DATA.preflight_checklists.map((c) => [c.id, c]));
+
+  // Epistemic header summary
+  const epistemicSummary = document.getElementById("epistemic-summary");
+  if (epistemicSummary) {
+    epistemicSummary.textContent = `${DATA.counts.approaches} concrete moves · ${DATA.counts.curricula} curricula · ${DATA.counts.communication_jobs} transcript-backed communication jobs · ${DATA.counts.prompts} live prompts.`;
+  }
+
+  // =========================================================================
+  // NAVIGATION TABS
+  // =========================================================================
+  const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+  const viewPanels = Array.from(document.querySelectorAll(".view-panel"));
+
+  function switchView(viewId) {
+    tabBtns.forEach((btn) => btn.classList.toggle("is-active", btn.dataset.view === viewId));
+    viewPanels.forEach((panel) => panel.classList.toggle("is-active", panel.id === `view-${viewId}`));
+    if (viewId === "ledger") renderLedger();
+    if (viewId === "missions") renderMissionsAndSprint();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => switchView(btn.dataset.view));
+  });
+
+  // =========================================================================
+  // VIEW 1: DIAGNOSTIC ROUTER
+  // =========================================================================
+  const diagState = {
+    roomId: DATA.diagnostic.rooms[1]?.id || DATA.diagnostic.rooms[0].id,
+    frictionId: DATA.diagnostic.frictions[0].id,
+    budget: "5m",
+  };
+
+  function renderDiagnosticControls() {
+    const roomWrap = document.getElementById("room-options");
+    roomWrap.innerHTML = DATA.diagnostic.rooms
+      .map(
+        (r) => `
+        <button class="choice-btn ${r.id === diagState.roomId ? "is-selected" : ""}" data-room="${esc(r.id)}" type="button">
+          <span class="choice-title">${esc(r.label)}</span>
+          <span class="choice-sub">${esc(r.tagline)}</span>
+        </button>`
+      )
+      .join("");
+
+    roomWrap.querySelectorAll("[data-room]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        diagState.roomId = btn.dataset.room;
+        renderDiagnosticControls();
+        renderDiagnosticPlan();
+      });
+    });
+
+    const frictionWrap = document.getElementById("friction-options");
+    frictionWrap.innerHTML = DATA.diagnostic.frictions
+      .map(
+        (f) => `
+        <button class="choice-btn ${f.id === diagState.frictionId ? "is-selected" : ""}" data-friction="${esc(f.id)}" type="button">
+          <span class="choice-title">${esc(f.label)}</span>
+        </button>`
+      )
+      .join("");
+
+    frictionWrap.querySelectorAll("[data-friction]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        diagState.frictionId = btn.dataset.friction;
+        renderDiagnosticControls();
+        renderDiagnosticPlan();
+      });
+    });
+
+    document.querySelectorAll("#budget-options [data-budget]").forEach((btn) => {
+      btn.classList.toggle("is-selected", btn.dataset.budget === diagState.budget);
+      btn.onclick = () => {
+        diagState.budget = btn.dataset.budget;
+        renderDiagnosticControls();
+        renderDiagnosticPlan();
+      };
+    });
+  }
+
+  function renderDiagnosticPlan() {
+    const room = DATA.diagnostic.rooms.find((r) => r.id === diagState.roomId) || DATA.diagnostic.rooms[0];
+    const friction = DATA.diagnostic.frictions.find((f) => f.id === diagState.frictionId) || DATA.diagnostic.frictions[0];
+    const curriculum = curriculumBySlug.get(room.curriculum_slug);
+
+    // Prioritize approaches that match BOTH room and friction, then fall back to room primary approaches
+    const overlap = room.primary_approaches.filter((n) => friction.approaches.includes(n));
+    const orderedNums = [...new Set([...overlap, ...room.primary_approaches, ...friction.approaches])].slice(0, 3);
+    const primaryMove = approachByNum.get(orderedNums[0]);
+    const secondaryMoves = orderedNums.slice(1).map((n) => approachByNum.get(n)).filter(Boolean);
+
+    const jobKey = (primaryMove?.linked_jobs?.[0]) || room.primary_jobs[0];
+    const pairedJob = jobByKey.get(jobKey);
+    const promptFamilyId = room.prompt_family_ids[0] || DATA.prompt_families[0].id;
+    const checklistId = room.checklist_id || DATA.preflight_checklists[0].id;
+
+    const budgetCopy = {
+      "5m": "Run the 60-second reset, scan your room checklist, and focus on one primary move.",
+      "15m": "Read the primary move + non-fit limits (5m), then do two 60-second recorded reps in the Practice Lab (10m).",
+      "30d": `Follow the ${curriculum?.title || "matched"} curriculum (${curriculum?.session_count || 6} sessions) alongside the 4-week sprint.`,
+    }[diagState.budget];
+
+    const planEl = document.getElementById("diagnostic-plan");
+    planEl.innerHTML = `
+      <p class="eyebrow">Your Matched Session Plan</p>
+      <h2 style="margin-bottom: 8px">${esc(room.label)}</h2>
+      <p style="margin: 0 0 14px; font-size: 0.92rem; color: var(--ink-soft)">${esc(budgetCopy)}</p>
+
+      <div class="plan-item">
+        <span class="step-label" style="margin-bottom: 4px">Primary Move To Deploy</span>
+        <h3 style="margin-bottom: 4px">#${primaryMove.number} — ${esc(primaryMove.title)}</h3>
+        <p style="margin: 0; font-size: 0.9rem; color: var(--ink-soft)">${esc(primaryMove.summary)}</p>
+        <div class="btn-row" style="margin-top: 10px">
+          <button class="btn btn-primary btn-sm" id="plan-launch-lab" type="button">
+            Practice in Lab
+          </button>
+          <button class="btn btn-sm" id="plan-study-move" type="button">
+            Study Move &amp; Evidence
+          </button>
+        </div>
+      </div>
+
+      ${
+        pairedJob
+          ? `<div class="plan-item">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px">
+                <span class="step-label" style="margin:0">Paired Fixed-Corpus Job</span>
+                <span class="badge badge-provisional">Provisional</span>
+              </div>
+              <strong>${esc(pairedJob.label)}</strong>
+              <p style="margin: 4px 0 0; font-size: 0.88rem; color: var(--ink-soft)">
+                <strong>Repeatable form:</strong> ${esc(pairedJob.repeatable_form)}
+              </p>
+            </div>`
+          : ""
+      }
+
+      ${
+        curriculum
+          ? `<div class="plan-item">
+              <span class="step-label" style="margin-bottom: 4px">Matched Curriculum (${curriculum.session_count} sessions)</span>
+              <strong>${esc(curriculum.title)}</strong>
+              <p style="margin: 4px 0 0; font-size: 0.88rem; color: var(--ink-soft)">${esc(curriculum.summary)}</p>
+              <div class="btn-row" style="margin-top: 8px">
+                <button class="btn btn-sm" id="plan-open-curriculum" type="button">View Sessions</button>
+                <a class="btn btn-sm" href="./${esc(curriculum.reader_anchor)}">Open in Full Book</a>
+              </div>
+            </div>`
+          : ""
+      }
+
+      ${
+        secondaryMoves.length
+          ? `<div class="plan-item">
+              <span class="step-label" style="margin-bottom: 6px">Supporting Moves</span>
+              <div class="tag-row">
+                ${secondaryMoves
+                  .map(
+                    (m) =>
+                      `<button class="btn btn-sm" data-open-move="${m.number}" type="button">#${m.number} ${esc(m.title)}</button>`
+                  )
+                  .join("")}
+              </div>
+            </div>`
+          : ""
+      }
+    `;
+
+    document.getElementById("plan-launch-lab")?.addEventListener("click", () => {
+      loadLabPreset(primaryMove.number, promptFamilyId, checklistId);
+      switchView("practice");
+    });
+
+    document.getElementById("plan-study-move")?.addEventListener("click", () => {
+      openMoveDrawer(primaryMove.number);
+      switchView("library");
+    });
+
+    document.getElementById("plan-open-curriculum")?.addEventListener("click", () => {
+      libState.subtab = "curricula";
+      renderLibraryControls();
+      openCurriculumDrawer(curriculum.slug);
+      switchView("library");
+    });
+
+    planEl.querySelectorAll("[data-open-move]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openMoveDrawer(Number(btn.dataset.openMove));
+        switchView("library");
+      });
+    });
+  }
+
+  // =========================================================================
+  // VIEW 2: MOVES, JOBS & CURRICULA LIBRARY
+  // =========================================================================
+  const libState = {
+    subtab: "approaches",
+    query: "",
+  };
+
+  function renderLibraryControls() {
+    document.querySelectorAll(".subtab-btn").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.subtab === libState.subtab);
+    });
+    renderLibraryGrid();
+  }
+
+  document.querySelectorAll(".subtab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      libState.subtab = btn.dataset.subtab;
+      document.getElementById("study-drawer").hidden = true;
+      renderLibraryControls();
+    });
+  });
+
+  document.getElementById("library-search").addEventListener("input", (e) => {
+    libState.query = e.target.value.trim().toLowerCase();
+    renderLibraryGrid();
+  });
+
+  function renderLibraryGrid() {
+    const grid = document.getElementById("library-grid");
+    const q = libState.query;
+
+    if (libState.subtab === "approaches") {
+      const items = DATA.approaches.filter(
+        (a) =>
+          !q ||
+          a.title.toLowerCase().includes(q) ||
+          a.summary.toLowerCase().includes(q) ||
+          a.linked_jobs.some((j) => j.includes(q))
+      );
+      grid.innerHTML = items
+        .map(
+          (a) => `
+          <article class="item-card">
+            <div class="item-meta">
+              <span>Move #${String(a.number).padStart(2, "0")}</span>
+              <span>${a.word_count.toLocaleString()} words</span>
+            </div>
+            <h3 style="margin:0">${esc(a.title)}</h3>
+            <p>${esc(a.summary)}</p>
+            <div class="tag-row">
+              ${a.linked_jobs.map((j) => `<span class="tag">${esc(j.replace(/_/g, " "))}</span>`).join("")}
+            </div>
+            <div class="btn-row" style="margin-top:auto">
+              <button class="btn btn-sm btn-primary" data-study-move="${a.number}" type="button">Study &amp; Evidence</button>
+              <button class="btn btn-sm" data-practice-move="${a.number}" type="button">Practice</button>
+            </div>
+          </article>`
+        )
+        .join("");
+
+      grid.querySelectorAll("[data-study-move]").forEach((btn) =>
+        btn.addEventListener("click", () => openMoveDrawer(Number(btn.dataset.studyMove)))
+      );
+      grid.querySelectorAll("[data-practice-move]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          loadLabPreset(Number(btn.dataset.practiceMove));
+          switchView("practice");
+        })
+      );
+    } else if (libState.subtab === "jobs") {
+      const items = DATA.communication_jobs.filter(
+        (j) =>
+          !q ||
+          j.label.toLowerCase().includes(q) ||
+          j.communication_problem.toLowerCase().includes(q) ||
+          j.repeatable_form.toLowerCase().includes(q)
+      );
+      grid.innerHTML = items
+        .map(
+          (j) => `
+          <article class="item-card">
+            <div class="item-meta">
+              <span>${esc(j.canonical_job)}</span>
+              <span class="badge badge-provisional">Provisional</span>
+            </div>
+            <h3 style="margin:0">${esc(j.label)}</h3>
+            <p>${esc(j.communication_problem)}</p>
+            <p style="font-size:0.84rem; color:var(--ink-muted)"><strong>Form:</strong> ${esc(j.repeatable_form)}</p>
+            <div class="btn-row" style="margin-top:auto">
+              <button class="btn btn-sm btn-primary" data-study-job="${esc(j.canonical_job)}" type="button">
+                Inspect Quotes &amp; Limits (${j.examples.length})
+              </button>
+            </div>
+          </article>`
+        )
+        .join("");
+
+      grid.querySelectorAll("[data-study-job]").forEach((btn) =>
+        btn.addEventListener("click", () => openJobDrawer(btn.dataset.studyJob))
+      );
+    } else {
+      const items = DATA.curricula.filter(
+        (c) => !q || c.title.toLowerCase().includes(q) || c.summary.toLowerCase().includes(q)
+      );
+      grid.innerHTML = items
+        .map(
+          (c) => `
+          <article class="item-card">
+            <div class="item-meta">
+              <span>Curriculum ${String(c.number).padStart(2, "0")}</span>
+              <span class="badge badge-sage">${c.session_count} sessions</span>
+            </div>
+            <h3 style="margin:0">${esc(c.title)}</h3>
+            <p>${esc(c.summary)}</p>
+            <div class="btn-row" style="margin-top:auto">
+              <button class="btn btn-sm btn-primary" data-study-curr="${esc(c.slug)}" type="button">View Sessions</button>
+              <a class="btn btn-sm" href="./${esc(c.reader_anchor)}">Full Reader</a>
+            </div>
+          </article>`
+        )
+        .join("");
+
+      grid.querySelectorAll("[data-study-curr]").forEach((btn) =>
+        btn.addEventListener("click", () => openCurriculumDrawer(btn.dataset.studyCurr))
+      );
+    }
+  }
+
+  function openMoveDrawer(moveNum) {
+    const move = approachByNum.get(moveNum);
+    if (!move) return;
+    const jobs = move.linked_jobs.map((k) => jobByKey.get(k)).filter(Boolean);
+    const drawer = document.getElementById("study-drawer");
+    drawer.hidden = false;
+    drawer.innerHTML = `
+      <div class="drawer-header">
+        <div>
+          <p class="eyebrow">Concrete Speaking Move #${move.number}</p>
+          <h2 style="margin-bottom:6px">${esc(move.title)}</h2>
+          <p style="margin:0; color:var(--ink-soft)">${esc(move.summary)}</p>
+        </div>
+        <button class="btn btn-sm" id="close-drawer" type="button">Close</button>
+      </div>
+
+      <div class="detail-section">
+        <h4>${esc(move.principle.heading)}</h4>
+        <p style="margin:0; color:var(--ink-soft)">${esc(move.principle.excerpt)}</p>
+      </div>
+
+      ${
+        move.worked_application.excerpt
+          ? `<div class="detail-section">
+              <h4>${esc(move.worked_application.heading || "Worked Application")}</h4>
+              <p style="margin:0; color:var(--ink-soft)">${esc(move.worked_application.excerpt)}</p>
+            </div>`
+          : ""
+      }
+
+      ${
+        move.when_it_goes_wrong.excerpt
+          ? `<div class="detail-section">
+              <h4>Non-Fit &amp; Misuse Warning</h4>
+              <div class="nonfit-box">${esc(move.when_it_goes_wrong.excerpt)}</div>
+            </div>`
+          : ""
+      }
+
+      ${
+        move.practice_drill.excerpt
+          ? `<div class="detail-section">
+              <h4>${esc(move.practice_drill.heading || "Practice Drill")}</h4>
+              <p style="margin:0; color:var(--ink-soft)">${esc(move.practice_drill.excerpt)}</p>
+            </div>`
+          : ""
+      }
+
+      ${
+        jobs.length
+          ? `<div class="detail-section">
+              <h4>Paired Fixed-Corpus Evidence (best-speech-analysis)</h4>
+              ${jobs
+                .map(
+                  (j) => `
+                  <div style="margin-bottom:14px">
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px">
+                      <strong>${esc(j.label)}</strong>
+                      <span class="badge badge-provisional">${esc(j.evidence_level.replace(/_/g, " "))}</span>
+                    </div>
+                    <p style="margin:0 0 6px; font-size:0.9rem; color:var(--ink-soft)">${esc(j.mechanism_hypothesis)}</p>
+                    ${j.examples
+                      .slice(0, 2)
+                      .map(
+                        (ex) => `
+                        <div class="quote-box">
+                          <p class="quote-text">“${esc(ex.quote)}”</p>
+                          <div class="quote-meta">
+                            ${esc(ex.title)} · ${ex.start_seconds != null ? `${Math.round(ex.start_seconds)}s` : ""} ·
+                            <a href="${esc(ex.source_url)}" target="_blank" rel="noopener noreferrer">Watch timestamped clip</a>
+                          </div>
+                        </div>`
+                      )
+                      .join("")}
+                    <p style="margin:6px 0 0; font-size:0.82rem; color:var(--ink-muted)">
+                      <strong>Claim boundary:</strong> ${esc(j.claim_boundary)}
+                    </p>
+                  </div>`
+                )
+                .join("")}
+            </div>`
+          : ""
+      }
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="drawer-practice-btn" type="button">Practice This Move in Lab</button>
+        <a class="btn" href="./${esc(move.reader_anchor)}">Read Full Chapter (${move.word_count.toLocaleString()} words)</a>
+      </div>
+    `;
+
+    document.getElementById("close-drawer").addEventListener("click", () => {
+      drawer.hidden = true;
+    });
+    document.getElementById("drawer-practice-btn").addEventListener("click", () => {
+      loadLabPreset(move.number);
+      switchView("practice");
+    });
+    drawer.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function openJobDrawer(canonicalJob) {
+    const job = jobByKey.get(canonicalJob);
+    if (!job) return;
+    const drawer = document.getElementById("study-drawer");
+    drawer.hidden = false;
+    drawer.innerHTML = `
+      <div class="drawer-header">
+        <div>
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px">
+            <span class="eyebrow" style="margin:0">Communication Job</span>
+            <span class="badge badge-provisional">${esc(job.status.replace(/_/g, " "))}</span>
+          </div>
+          <h2 style="margin-bottom:6px">${esc(job.label)}</h2>
+          <p style="margin:0; color:var(--ink-soft)">${esc(job.communication_problem)}</p>
+        </div>
+        <button class="btn btn-sm" id="close-drawer" type="button">Close</button>
+      </div>
+
+      <div class="detail-section">
+        <h4>Repeatable Form &amp; Mechanism Hypothesis</h4>
+        <p style="margin:0 0 6px"><strong>Form:</strong> ${esc(job.repeatable_form)}</p>
+        <p style="margin:0; color:var(--ink-soft)">${esc(job.mechanism_hypothesis)}</p>
+      </div>
+
+      <div class="detail-section">
+        <h4>Exact Transcript Examples (Unrepaired Captions)</h4>
+        ${job.examples
+          .map(
+            (ex) => `
+            <div class="quote-box">
+              <p class="quote-text">“${esc(ex.quote)}”</p>
+              <div class="quote-meta">
+                ${esc(ex.title)} · <em>${esc(ex.function_label)}</em> ·
+                <a href="${esc(ex.source_url)}" target="_blank" rel="noopener noreferrer">Source at ${Math.round(ex.start_seconds || 0)}s</a>
+              </div>
+            </div>`
+          )
+          .join("")}
+      </div>
+
+      <div class="detail-section">
+        <h4>Non-Fit &amp; Do-Not-Claim Boundaries</h4>
+        <div class="nonfit-box">
+          <strong>Non-fit:</strong> ${esc(job.non_fit)}<br/>
+          <strong>Do not claim:</strong> ${esc(job.do_not_claim.join(" · "))}
+        </div>
+      </div>
+
+      ${
+        job.linked_approaches.length
+          ? `<div class="detail-section">
+              <h4>Linked Concrete Moves</h4>
+              <div class="btn-row" style="margin-top:6px">
+                ${job.linked_approaches
+                  .map((num) => {
+                    const a = approachByNum.get(num);
+                    return a
+                      ? `<button class="btn btn-sm" data-jump-move="${num}" type="button">#${num} ${esc(a.title)}</button>`
+                      : "";
+                  })
+                  .join("")}
+              </div>
+            </div>`
+          : ""
+      }
+    `;
+
+    document.getElementById("close-drawer").addEventListener("click", () => {
+      drawer.hidden = true;
+    });
+    drawer.querySelectorAll("[data-jump-move]").forEach((btn) =>
+      btn.addEventListener("click", () => openMoveDrawer(Number(btn.dataset.jumpMove)))
+    );
+    drawer.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function openCurriculumDrawer(slug) {
+    const curr = curriculumBySlug.get(slug);
+    if (!curr) return;
+    const drawer = document.getElementById("study-drawer");
+    drawer.hidden = false;
+    drawer.innerHTML = `
+      <div class="drawer-header">
+        <div>
+          <p class="eyebrow">Learning Path ${String(curr.number).padStart(2, "0")}</p>
+          <h2 style="margin-bottom:6px">${esc(curr.title)}</h2>
+          <p style="margin:0; color:var(--ink-soft)">${esc(curr.summary)}</p>
+        </div>
+        <button class="btn btn-sm" id="close-drawer" type="button">Close</button>
+      </div>
+      <div class="detail-section">
+        <h4>Sessions (${curr.session_count})</h4>
+        ${curr.sessions
+          .map(
+            (s) => `
+            <div class="plan-item">
+              <strong>${esc(s.heading)}</strong>
+              <p style="margin:4px 0 6px; font-size:0.9rem; color:var(--ink-soft)">${esc(s.summary)}</p>
+              ${
+                s.approach_numbers.length
+                  ? `<div class="tag-row">
+                      ${s.approach_numbers
+                        .map((n) => `<button class="btn btn-sm" data-jump-move="${n}" type="button">Move #${n}</button>`)
+                        .join("")}
+                    </div>`
+                  : ""
+              }
+            </div>`
+          )
+          .join("")}
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="./${esc(curr.reader_anchor)}">Open Full Curriculum in Book Reader</a>
+      </div>
+    `;
+
+    document.getElementById("close-drawer").addEventListener("click", () => {
+      drawer.hidden = true;
+    });
+    drawer.querySelectorAll("[data-jump-move]").forEach((btn) =>
+      btn.addEventListener("click", () => openMoveDrawer(Number(btn.dataset.jumpMove)))
+    );
+    drawer.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // =========================================================================
+  // VIEW 3: PRACTICE LAB (PROMPTS + TIMER + LOCAL AUDIO + LEDGER FORM)
+  // =========================================================================
+  const labState = {
+    approachNum: 3,
+    familyId: DATA.prompt_families[0].id,
+    promptIndex: 0,
+    checklistId: DATA.preflight_checklists[0].id,
+    durationSec: 60,
+  };
+
+  function initPracticeLab() {
+    const appSel = document.getElementById("lab-approach-select");
+    appSel.innerHTML = DATA.approaches
+      .map((a) => `<option value="${a.number}">#${String(a.number).padStart(2, "0")} — ${esc(a.title)}</option>`)
+      .join("");
+    appSel.value = String(labState.approachNum);
+    appSel.addEventListener("change", () => {
+      labState.approachNum = Number(appSel.value);
+    });
+
+    const famSel = document.getElementById("lab-family-select");
+    famSel.innerHTML = DATA.prompt_families
+      .map((f) => `<option value="${esc(f.id)}">${esc(f.title)}</option>`)
+      .join("");
+    famSel.value = labState.familyId;
+    famSel.addEventListener("change", () => {
+      labState.familyId = famSel.value;
+      labState.promptIndex = 0;
+      renderLabPrompt();
+    });
+
+    const chkSel = document.getElementById("lab-checklist-select");
+    chkSel.innerHTML = DATA.preflight_checklists
+      .map((c) => `<option value="${esc(c.id)}">${esc(c.title)}</option>`)
+      .join("");
+    chkSel.value = labState.checklistId;
+    chkSel.addEventListener("change", () => {
+      labState.checklistId = chkSel.value;
+      renderLabChecklist();
+    });
+
+    document.getElementById("btn-next-prompt").addEventListener("click", () => {
+      const fam = familyById.get(labState.familyId);
+      if (!fam || !fam.prompts.length) return;
+      labState.promptIndex = (labState.promptIndex + 1) % fam.prompts.length;
+      renderLabPrompt();
+    });
+
+    document.getElementById("btn-view-move").addEventListener("click", () => {
+      openMoveDrawer(labState.approachNum);
+      switchView("library");
+    });
+
+    // 60-second reset steps
+    const resetEl = document.getElementById("lab-reset-steps");
+    resetEl.innerHTML = DATA.sixty_second_reset
+      .map((step) => `<li>${esc(step)}</li>`)
+      .join("");
+
+    renderLabPrompt();
+    renderLabChecklist();
+    initTimer();
+    initAudioRecorder();
+    initPracticeForm();
+  }
+
+  function loadLabPreset(approachNum, familyId, checklistId) {
+    if (approachNum && approachByNum.has(approachNum)) {
+      labState.approachNum = approachNum;
+      document.getElementById("lab-approach-select").value = String(approachNum);
+    }
+    if (familyId && familyById.has(familyId)) {
+      labState.familyId = familyId;
+      labState.promptIndex = 0;
+      document.getElementById("lab-family-select").value = familyId;
+    }
+    if (checklistId && checklistById.has(checklistId)) {
+      labState.checklistId = checklistId;
+      document.getElementById("lab-checklist-select").value = checklistId;
+    }
+    renderLabPrompt();
+    renderLabChecklist();
+  }
+
+  function renderLabPrompt() {
+    const fam = familyById.get(labState.familyId) || DATA.prompt_families[0];
+    const prompt = fam.prompts[labState.promptIndex % fam.prompts.length] || "Pick a real topic from your week and explain it in 60 seconds.";
+    document.getElementById("lab-prompt-text").textContent = prompt;
+    document.getElementById("lab-observe-list").innerHTML = fam.observe
+      .map((o) => `<span class="tag">Observe: ${esc(o)}</span>`)
+      .join("");
+  }
+
+  function renderLabChecklist() {
+    const chk = checklistById.get(labState.checklistId) || DATA.preflight_checklists[0];
+    const ul = document.getElementById("lab-checklist-items");
+    ul.innerHTML = chk.items
+      .map((item, idx) => {
+        const key = `${chk.id}:${idx}`;
+        const checked = Boolean(store.checkedPreflight[key]);
+        return `<li>
+          <input type="checkbox" id="chk-${esc(key)}" ${checked ? "checked" : ""} data-chk="${esc(key)}" />
+          <label for="chk-${esc(key)}">${esc(item)}</label>
+        </li>`;
+      })
+      .join("");
+    ul.querySelectorAll("[data-chk]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        store.checkedPreflight[cb.dataset.chk] = cb.checked;
+        saveStore();
+      });
+    });
+  }
+
+  // Timer
+  let timerInterval = null;
+  let timerRemaining = 60;
+  let silenceRemaining = 0;
+
+  function formatSec(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function updateTimerUI(phaseText, pct) {
+    document.getElementById("timer-display").textContent = formatSec(Math.max(0, timerRemaining));
+    document.getElementById("timer-phase").textContent = phaseText;
+    document.getElementById("timer-progress").style.width = `${Math.min(100, Math.max(0, pct))}%`;
+  }
+
+  function initTimer() {
+    document.querySelectorAll("[data-duration]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        labState.durationSec = Number(btn.dataset.duration);
+        timerRemaining = labState.durationSec;
+        updateTimerUI("Ready", 0);
+      });
+    });
+
+    document.getElementById("btn-timer-start").addEventListener("click", () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        document.getElementById("btn-timer-start").textContent = "Resume Timer";
+        updateTimerUI("Paused", ((labState.durationSec - timerRemaining) / labState.durationSec) * 100);
+        return;
+      }
+      if (timerRemaining <= 0) timerRemaining = labState.durationSec;
+      const useSilence = document.getElementById("silence-lead-in").checked && timerRemaining === labState.durationSec;
+      silenceRemaining = useSilence ? 3 : 0;
+      document.getElementById("btn-timer-start").textContent = "Pause Timer";
+
+      timerInterval = setInterval(() => {
+        if (silenceRemaining > 0) {
+          document.getElementById("timer-phase").textContent = `Hold deliberate silence… ${silenceRemaining}s`;
+          silenceRemaining -= 1;
+          return;
+        }
+        timerRemaining -= 1;
+        const pct = ((labState.durationSec - timerRemaining) / labState.durationSec) * 100;
+        if (timerRemaining <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          document.getElementById("btn-timer-start").textContent = "Start Timer";
+          updateTimerUI("Rep complete — log what landed", 100);
+          toast("Timer complete. Log your reflection below.");
+        } else {
+          updateTimerUI("Speaking — stay unhurried", pct);
+        }
+      }, 1000);
+    });
+
+    document.getElementById("btn-timer-reset").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerRemaining = labState.durationSec;
+      document.getElementById("btn-timer-start").textContent = "Start Timer";
+      updateTimerUI("Ready", 0);
+    });
+  }
+
+  // Local Audio Recorder
+  let mediaRecorder = null;
+  let audioChunks = [];
+
+  function initAudioRecorder() {
+    const startBtn = document.getElementById("btn-rec-start");
+    const stopBtn = document.getElementById("btn-rec-stop");
+    const statusEl = document.getElementById("rec-status");
+    const audioEl = document.getElementById("audio-playback");
+
+    if (!navigator.mediaDevices || !window.MediaRecorder) {
+      startBtn.disabled = true;
+      statusEl.textContent = "Audio recording unavailable in this browser context; spoken solo & text rehearsal still work.";
+      return;
+    }
+
+    startBtn.addEventListener("click", async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data.size > 0) audioChunks.push(e.data);
+        };
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(audioChunks, { type: "audio/webm" });
+          audioEl.src = URL.createObjectURL(blob);
+          audioEl.hidden = false;
+          stream.getTracks().forEach((t) => t.stop());
+          statusEl.textContent = "Local recording ready for playback (stays in your browser).";
+        };
+        mediaRecorder.start();
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+        statusEl.textContent = "Recording locally…";
+      } catch {
+        statusEl.textContent = "Microphone permission declined or unavailable.";
+      }
+    });
+
+    stopBtn.addEventListener("click", () => {
+      if (mediaRecorder && mediaRecorder.state !== "inactive") {
+        mediaRecorder.stop();
+      }
+      startBtn.disabled = false;
+      stopBtn.disabled = true;
+    });
+  }
+
+  function initPracticeForm() {
+    const form = document.getElementById("practice-log-form");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const move = approachByNum.get(labState.approachNum);
+      const jobKey = move?.linked_jobs?.[0] || "transition_or_structure";
+      const record = {
+        schema_version: "1.0",
+        record_type: "practice_record",
+        record_id: `prac-${Date.now()}`,
+        recorded_at: new Date().toISOString(),
+        consent_scope: "local_only_not_research_evidence",
+        claim_boundary: "Local self-practice record; does not establish learner validation or effectiveness.",
+        approach_number: move.number,
+        approach_title: move.title,
+        canonical_job: jobKey,
+        prompt_text: document.getElementById("lab-prompt-text").textContent,
+        modality: document.getElementById("log-modality").value,
+        what_worked: document.getElementById("log-worked").value.trim(),
+        what_broke_down: document.getElementById("log-friction").value.trim(),
+        next_revision: document.getElementById("log-revision").value.trim(),
+      };
+      store.practiceRecords.unshift(record);
+      saveStore();
+      form.reset();
+      toast(`Saved practice record for Move #${move.number}`);
+    });
+  }
+
+  // =========================================================================
+  // VIEW 4: MISSIONS, 30-DAY SPRINT & 2-MINUTE LISTENER CHECK
+  // =========================================================================
+  function initListenerCheck() {
+    const sel = document.getElementById("listener-move-select");
+    sel.innerHTML = DATA.approaches
+      .map((a) => `<option value="${a.number}">#${String(a.number).padStart(2, "0")} — ${esc(a.title)}</option>`)
+      .join("");
+
+    function renderPreview() {
+      const a = approachByNum.get(Number(sel.value)) || DATA.approaches[0];
+      const promptText = `Quick 2-minute clarity check (testing "${a.title}"):\n1. In one sentence, what did you hear as my main point?\n2. Where did it feel clearest — and where did it feel murky or rushed?\n3. What is the next step as you understood it?`;
+      document.getElementById("listener-prompt-preview").innerHTML = `
+        <p class="quote-text" style="white-space: pre-line; font-family: var(--font-sans); font-size: 0.92rem">${esc(promptText)}</p>
+      `;
+      document.getElementById("btn-copy-listener-prompt").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(promptText);
+          toast("Copied 3-question listener check.");
+        } catch {
+          toast("Copy unavailable — select and copy from the box.");
+        }
+      };
+    }
+
+    sel.addEventListener("change", renderPreview);
+    renderPreview();
+
+    document.getElementById("listener-check-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const a = approachByNum.get(Number(sel.value)) || DATA.approaches[0];
+      store.listenerChecks.unshift({
+        record_type: "local_listener_check",
+        record_id: `list-${Date.now()}`,
+        recorded_at: new Date().toISOString(),
+        approach_number: a.number,
+        approach_title: a.title,
+        listener_restatement: document.getElementById("listener-restatement").value.trim(),
+        alignment: document.getElementById("listener-clarity").value,
+        claim_boundary: "Informal local listener check; not a blinded outcome study.",
+      });
+      saveStore();
+      e.target.reset();
+      toast("Logged listener check locally.");
+    });
+  }
+
+  function renderMissionsAndSprint() {
+    const sprintWrap = document.getElementById("sprint-weeks-list");
+    sprintWrap.innerHTML = DATA.sprint_weeks
+      .map(
+        (w) => `
+        <div class="plan-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px">
+            <strong>${esc(w.title)}</strong>
+            <span class="badge badge-neutral">Week ${w.week}</span>
+          </div>
+          <p style="margin:4px 0 8px; font-size:0.88rem; color:var(--ink-soft)">${esc(w.goal)}</p>
+          <ul class="checklist-list">
+            ${w.actions
+              .map((act, idx) => {
+                const key = `w${w.week}:${idx}`;
+                const checked = Boolean(store.completedSprintActions[key]);
+                return `<li>
+                  <input type="checkbox" id="sp-${key}" ${checked ? "checked" : ""} data-sprint="${key}" />
+                  <label for="sp-${key}">${esc(act)}</label>
+                </li>`;
+              })
+              .join("")}
+          </ul>
+          <p style="margin:8px 0 0; font-size:0.84rem; color:var(--sage)">
+            <strong>Sunday win:</strong> ${esc(w.success_by_sunday)}
+          </p>
+        </div>`
+      )
+      .join("");
+
+    sprintWrap.querySelectorAll("[data-sprint]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        store.completedSprintActions[cb.dataset.sprint] = cb.checked;
+        saveStore();
+      });
+    });
+
+    const missionsWrap = document.getElementById("missions-list");
+    missionsWrap.innerHTML = DATA.live_missions
+      .map((m) => {
+        const done = Boolean(store.completedMissions[m.id]);
+        return `
+          <div class="plan-item">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px">
+              <div>
+                <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600">
+                  <input type="checkbox" ${done ? "checked" : ""} data-mission="${esc(m.id)}" />
+                  <span>${esc(m.title)}</span>
+                </label>
+                <p style="margin:4px 0 0; font-size:0.88rem; color:var(--ink-soft)">${esc(m.summary)}</p>
+              </div>
+              ${done ? `<span class="badge badge-sage">Completed</span>` : ""}
+            </div>
+          </div>`;
+      })
+      .join("");
+
+    missionsWrap.querySelectorAll("[data-mission]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        store.completedMissions[cb.dataset.mission] = cb.checked;
+        saveStore();
+        renderMissionsAndSprint();
+      });
+    });
+  }
+
+  // =========================================================================
+  // VIEW 5: PROGRESS & LEDGER
+  // =========================================================================
+  function renderLedger() {
+    const uniqueMoves = new Set(store.practiceRecords.map((r) => r.approach_number)).size;
+    const completedMissions = Object.values(store.completedMissions).filter(Boolean).length;
+    const completedSprint = Object.values(store.completedSprintActions).filter(Boolean).length;
+
+    document.getElementById("ledger-stats").innerHTML = `
+      <div class="stat-tile">
+        <div class="stat-value">${store.practiceRecords.length}</div>
+        <div class="stat-label">Practice reps logged</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-value">${uniqueMoves} / ${DATA.counts.approaches}</div>
+        <div class="stat-label">Unique moves practiced</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-value">${store.listenerChecks.length}</div>
+        <div class="stat-label">Listener checks logged</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-value">${completedMissions} / ${DATA.counts.live_missions}</div>
+        <div class="stat-label">Live missions done</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-value">${completedSprint}</div>
+        <div class="stat-label">Sprint actions checked</div>
+      </div>
+    `;
+
+    const listEl = document.getElementById("ledger-list");
+    const combined = [
+      ...store.practiceRecords.map((r) => ({ ...r, _kind: "practice" })),
+      ...store.listenerChecks.map((r) => ({ ...r, _kind: "listener" })),
+    ].sort((a, b) => (b.recorded_at || "").localeCompare(a.recorded_at || ""));
+
+    if (!combined.length) {
+      listEl.innerHTML = `<p style="color:var(--ink-muted); margin:8px 0">No local practice or listener records yet. Complete a rep in the Practice Lab or log a 2-minute listener check.</p>`;
+      return;
+    }
+
+    listEl.innerHTML = combined
+      .map((item) => {
+        const dt = new Date(item.recorded_at).toLocaleString();
+        if (item._kind === "practice") {
+          return `
+            <div class="ledger-row">
+              <div class="item-meta" style="margin-bottom:6px">
+                <span><strong>Practice</strong> · Move #${item.approach_number} (${esc(item.approach_title)}) · ${esc(item.modality)}</span>
+                <span>${esc(dt)}</span>
+              </div>
+              <p style="margin:0 0 4px; font-size:0.9rem"><strong>Worked:</strong> ${esc(item.what_worked)}</p>
+              <p style="margin:0 0 4px; font-size:0.9rem"><strong>Broke down:</strong> ${esc(item.what_broke_down)}</p>
+              <p style="margin:0; font-size:0.9rem; color:var(--accent-hover)"><strong>Next rep:</strong> ${esc(item.next_revision)}</p>
+            </div>`;
+        }
+        return `
+          <div class="ledger-row">
+            <div class="item-meta" style="margin-bottom:6px">
+              <span><strong>Listener Check</strong> · Move #${item.approach_number} (${esc(item.approach_title)}) · <span class="badge badge-sage">${esc(item.alignment)}</span></span>
+              <span>${esc(dt)}</span>
+            </div>
+            <p style="margin:0; font-size:0.9rem"><strong>Listener restatement:</strong> “${esc(item.listener_restatement)}”</p>
+          </div>`;
+      })
+      .join("");
+  }
+
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  document.getElementById("btn-export-jsonl").addEventListener("click", () => {
+    const lines = store.practiceRecords.map((r) => JSON.stringify(r)).join("\n");
+    downloadFile("speaking-practice-records.jsonl", lines + (lines ? "\n" : ""), "application/x-ndjson");
+    toast("Exported practice records JSONL.");
+  });
+
+  document.getElementById("btn-export-backup").addEventListener("click", () => {
+    downloadFile("speaking-studio-backup.json", JSON.stringify(store, null, 2), "application/json");
+    toast("Exported full local backup JSON.");
+  });
+
+  document.getElementById("input-import-backup").addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      store = { ...defaultStore(), ...parsed };
+      saveStore();
+      renderLedger();
+      toast("Imported backup successfully.");
+    } catch {
+      toast("Invalid JSON backup file.");
+    }
+  });
+
+  // Boot
+  renderDiagnosticControls();
+  renderDiagnosticPlan();
+  renderLibraryControls();
+  initPracticeLab();
+  initListenerCheck();
+  renderMissionsAndSprint();
+  renderLedger();
+})();

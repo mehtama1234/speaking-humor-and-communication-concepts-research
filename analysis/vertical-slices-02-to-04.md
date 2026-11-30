@@ -1,5 +1,7 @@
 # Vertical Slices 02–04: Story, Presentation Structure, and Delivery
 
+For learner-facing speaking moves and drills, pair this note with `analysis/transcript-backed-concrete-speaking-approaches.md`.
+
 **Status:** integrated candidate lessons; not independently validated
 
 These slices extend [Vertical Slice 01](vertical-slice-01-awkwardness-repair.md)
@@ -26,10 +28,10 @@ Shared jobs: `story_or_personal_experience`, `opening`,
 
 - [Ultraspeaking #24: Transform your storytelling by understanding these three layers](https://www.youtube.com/watch?v=GFnmSoMfncw)
   - transcript: `raw-material/youtube/transcripts/ultraspeaking-wave-1/clean/024-GFnmSoMfncw.txt:1-30`
-  - existing synthesis: [Evidence 11](/home/mehta/git-repo/speaking-humor-and-communication-concepts-research/analysis/evidence-moments.md#evidence-11-specific-embodied-moments-beat-abstract-storytelling)
+  - existing synthesis: [Evidence 11](evidence-moments.md#evidence-11-specific-embodied-moments-beat-abstract-storytelling)
 - Matthew Dicks story corpus:
-  - [session inventory](/home/mehta/git-repo/speaking-humor-and-communication-concepts-research/analysis/matthew-dicks-wave-1-session-inventory.md)
-  - [story-worthiness, first-30-seconds, and scene-before-lesson drills](/home/mehta/git-repo/speaking-humor-and-communication-concepts-research/analysis/matthew-dicks-wave-1-drill-candidates.md)
+  - [session inventory](matthew-dicks-wave-1-session-inventory.md)
+  - [story-worthiness, first-30-seconds, and scene-before-lesson drills](matthew-dicks-wave-1-drill-candidates.md)
   - exemplar transcripts include `011-TKP8B6fqGsw.txt`, `031-Z1MA_1Hr7OA.txt`, and `050-r8jCcv2QIwM.txt`.
 
 Current candidate move: choose a moment in which something changes, make the
@@ -71,12 +73,12 @@ and `call_to_action_or_audience_role`.
 
 - [Vinh Giang #17: How to Speak When All Eyes Are On You](https://www.youtube.com/watch?v=HYNXzKU92Qs)
   - transcript: `raw-material/youtube/transcripts/vinh-giang-wave-1/clean/017-HYNXzKU92Qs.txt:336-391`
-  - existing synthesis: [Evidence 10](/home/mehta/git-repo/speaking-humor-and-communication-concepts-research/analysis/evidence-moments.md#evidence-10-story-first-openings-build-connection-before-content)
+  - existing synthesis: [Evidence 10](evidence-moments.md#evidence-10-story-first-openings-build-connection-before-content)
 - Toastmasters exemplar route:
-  - [opening-scene and one-moment-story drills](/home/mehta/git-repo/speaking-humor-and-communication-concepts-research/analysis/toastmasters-wave-1-drill-candidates.md)
-  - [speech session inventory](/home/mehta/git-repo/speaking-humor-and-communication-concepts-research/analysis/toastmasters-wave-1-session-inventory.md)
+  - [opening-scene and one-moment-story drills](toastmasters-wave-1-drill-candidates.md)
+  - [speech session inventory](toastmasters-wave-1-session-inventory.md)
 - Matthew Dicks: `004-nXoTR5l4Dks.txt` and `048-FOJmSthz8Tk.txt` from the
-  [story session inventory](/home/mehta/git-repo/speaking-humor-and-communication-concepts-research/analysis/matthew-dicks-wave-1-session-inventory.md).
+  [story session inventory](matthew-dicks-wave-1-session-inventory.md).
 
 Current candidate move: establish connection and direction before loading the
 room with content. The ordering may reduce orientation cost, but that is a
@@ -121,13 +123,13 @@ layer rather than a new personality label.
 
 - [Ultraspeaking #16: How to speak more clearly (without saying a word)](https://www.youtube.com/watch?v=miL69223IOU)
   - transcript: `raw-material/youtube/transcripts/ultraspeaking-wave-1/clean/016-miL69223IOU.txt:237-275`
-  - existing synthesis: [Evidence 16](/home/mehta/git-repo/speaking-humor-and-communication-concepts-research/analysis/evidence-moments.md#evidence-16-unhurried-pauses-create-the-feel-of-executive-presence)
+  - existing synthesis: [Evidence 16](evidence-moments.md#evidence-16-unhurried-pauses-create-the-feel-of-executive-presence)
 - [Vinh Giang #6: How to Be Likeable AND Respected](https://www.youtube.com/watch?v=sbNc5eL7xNA)
   - transcript: `raw-material/youtube/transcripts/vinh-giang-wave-1/clean/006-sbNc5eL7xNA.txt:49-55`, `:114-123`, `:183-206`
-  - existing synthesis: [Evidence 15](/home/mehta/git-repo/speaking-humor-and-communication-concepts-research/analysis/evidence-moments.md#evidence-15-small-vocal-cues-can-shift-authority-without-changing-intelligence)
+  - existing synthesis: [Evidence 15](evidence-moments.md#evidence-15-small-vocal-cues-can-shift-authority-without-changing-intelligence)
 - [Think Fast Talk Smart #21: Headspace Habits](https://www.youtube.com/watch?v=GtNid29h70s)
   - transcript: `raw-material/youtube/transcripts/think-fast-talk-smart-wave-1/clean/021-GtNid29h70s.txt:528-624`
-  - existing synthesis: [Evidence 17](/home/mehta/git-repo/speaking-humor-and-communication-concepts-research/analysis/evidence-moments.md#evidence-17-presence-degrades-when-content-crowds-out-body-and-voice)
+  - existing synthesis: [Evidence 17](evidence-moments.md#evidence-17-presence-degrades-when-content-crowds-out-body-and-voice)
 
 Current candidate move: make time for a thought, reduce filler substitution,
 and let delivery support the function of the sentence. Do not label a pause as
