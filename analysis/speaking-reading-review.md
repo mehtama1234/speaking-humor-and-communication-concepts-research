@@ -1,5 +1,7 @@
 # Speaking Practice — reading-experience review
 
+For learner-facing speaking moves and drills, pair this note with `analysis/transcript-backed-concrete-speaking-approaches.md`.
+
 This record is separate from the comparative manuscript review and the final release audit. It documents bounded checks, not accessibility certification.
 
 ## Navigation changes

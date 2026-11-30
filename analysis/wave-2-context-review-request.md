@@ -1,5 +1,7 @@
 # Wave-2 full-context review request
 
+For learner-facing speaking moves and drills, pair this note with `analysis/transcript-backed-concrete-speaking-approaches.md`.
+
 Status: **review packet ready; no human review records received**.
 
 Please review the 19 transcript-derived candidates in the unified crosswalk: 7

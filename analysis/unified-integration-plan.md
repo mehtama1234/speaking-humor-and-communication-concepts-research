@@ -1,5 +1,7 @@
 # Unified Speaking Analysis Integration Plan
 
+For learner-facing speaking moves and drills, pair this note with `analysis/transcript-backed-concrete-speaking-approaches.md`.
+
 This document is the bridge between this channel-and-curriculum atlas and
 `../best-speech-analysis`. The two projects should become one end-to-end
 speaking improvement system, but their evidence layers must remain explicit.

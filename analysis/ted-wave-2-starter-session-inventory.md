@@ -1,5 +1,7 @@
 # TED — Wave 2 Starter Slice Session Inventory
 
+For learner-facing speaking moves and drills, pair this note with `analysis/transcript-backed-concrete-speaking-approaches.md`.
+
 Transcript-backed session map for first-pass analysis.
 
 - instructor: ``

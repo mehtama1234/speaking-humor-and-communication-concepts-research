@@ -1,5 +1,7 @@
 # Stand-Up Studios Wave 3 Starter Drill Candidates
 
+For learner-facing speaking moves and drills, pair this note with `analysis/transcript-backed-concrete-speaking-approaches.md`.
+
 No transcript-derived drills are promoted. The 1/22 transcript coverage is too sparse to distinguish a teachable speaking choice from a title-level promise or a performer-specific act.
 
 Deferred practice hypotheses:

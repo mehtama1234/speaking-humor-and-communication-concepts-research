@@ -1,5 +1,7 @@
 # Ali Siddiq Wave 2 Drill Candidates
 
+For learner-facing speaking moves and drills, pair this note with `analysis/transcript-backed-concrete-speaking-approaches.md`.
+
 Candidate exercises derived from the transcript-backed source read. These are
 transfer hypotheses, not yet validated learner interventions.
 

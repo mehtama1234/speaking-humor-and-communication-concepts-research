@@ -1,5 +1,7 @@
 # Ali Siddiq Wave 2 Corpus Brief
 
+For learner-facing speaking moves and drills, pair this note with `analysis/transcript-backed-concrete-speaking-approaches.md`.
+
 First transcript-backed read of the Ali Siddiq source capture. This is a
 source-analysis artifact, not a claim that every video has been manually
 reviewed.

@@ -1,5 +1,7 @@
 # Dry Bar Comedy Wave 2 Starter Corpus Brief
 
+For learner-facing speaking moves and drills, pair this note with `analysis/transcript-backed-concrete-speaking-approaches.md`.
+
 First transcript-backed read of a bounded Dry Bar Comedy starter slice. This
 is an exemplar-comparison packet, not a claim about the full 2,829-video
 channel or about comedy effectiveness.
