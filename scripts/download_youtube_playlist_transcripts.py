@@ -277,11 +277,47 @@ def rebuild_index(course_root: Path, manifest: dict[str, Any], slug: str, videos
     )
 
 
+SLIM_METADATA_KEYS = (
+    "id",
+    "title",
+    "channel",
+    "channel_id",
+    "uploader",
+    "uploader_id",
+    "upload_date",
+    "duration",
+    "webpage_url",
+    "language",
+    "view_count",
+    "like_count",
+    "categories",
+    "tags",
+    "chapters",
+    "description",
+)
+
+
+def slim_metadata_file(path: Path) -> bool:
+    """Keep essential provenance fields and strip multi-MB format/thumbnail/caption arrays."""
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if raw.get("_metadata_profile") == "slim_v1":
+        return False
+    slim = {k: raw[k] for k in SLIM_METADATA_KEYS if k in raw}
+    slim["_metadata_profile"] = "slim_v1"
+    path.write_text(json.dumps(slim, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return True
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--course-root", default=".")
     parser.add_argument("--manifest", default="raw-material/youtube/course-manifest.json")
     parser.add_argument("--summary-only", action="store_true")
+    parser.add_argument(
+        "--keep-raw-metadata",
+        action="store_true",
+        help="Retain full yt-dlp .info.json blobs instead of slimming to provenance fields.",
+    )
     args = parser.parse_args()
 
     course_root = Path(args.course_root).resolve()
@@ -293,8 +329,13 @@ def main() -> int:
     videos = normalize_manifest_videos(manifest, playlist_data)
 
     if not args.summary_only:
+        paths = course_paths(course_root, slug)
         for video in videos:
             download_video(course_root, slug, int(video["index"]), video["id"])
+        if not args.keep_raw_metadata and paths["metadata"].is_dir():
+            slimmed = sum(1 for p in paths["metadata"].glob("*.info.json") if slim_metadata_file(p))
+            if slimmed:
+                print(f"slimmed {slimmed} metadata file(s) in {paths['metadata'].relative_to(course_root)}")
 
     rebuild_index(course_root, manifest, slug, videos)
     return 0
