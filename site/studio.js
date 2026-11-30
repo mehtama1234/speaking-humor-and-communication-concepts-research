@@ -269,6 +269,7 @@
   const libState = {
     subtab: "approaches",
     patternCategory: "all",
+    rhetoricFamily: "all",
     query: "",
   };
 
@@ -375,6 +376,10 @@
       pcatBar.querySelectorAll("[data-pcat]").forEach((btn) => {
         btn.classList.toggle("btn-dark", btn.dataset.pcat === libState.patternCategory);
       });
+    }
+    const rfamBar = document.getElementById("rhetoric-family-bar");
+    if (rfamBar) {
+      rfamBar.hidden = libState.subtab !== "rhetoric";
     }
     renderLibraryGrid();
     renderTalkArchitect();
@@ -623,6 +628,103 @@
         .join("");
       grid.querySelectorAll("[data-study-concept]").forEach((btn) =>
         btn.addEventListener("click", () => openConceptDrawer(btn.dataset.studyConcept))
+      );
+    } else if (libState.subtab === "rhetoric") {
+      const rfamBar = document.getElementById("rhetoric-family-bar");
+      if (rfamBar) {
+        rfamBar.hidden = false;
+        rfamBar.querySelectorAll("[data-rfam]").forEach((btn) => {
+          btn.classList.toggle("btn-dark", btn.dataset.rfam === libState.rhetoricFamily);
+          btn.onclick = () => {
+            libState.rhetoricFamily = btn.dataset.rfam;
+            renderLibraryGrid();
+          };
+        });
+      }
+      const cards = DATA.rhetoric_persuasion_pack?.cards || [];
+      const items = cards.filter(
+        (c) =>
+          (libState.rhetoricFamily === "all" || c.family === libState.rhetoricFamily) &&
+          (!q ||
+            c.title.toLowerCase().includes(q) ||
+            c.structural_formula.toLowerCase().includes(q) ||
+            c.ethical_use.toLowerCase().includes(q) ||
+            c.propaganda_mirror.toLowerCase().includes(q) ||
+            c.counter_move.toLowerCase().includes(q))
+      );
+      grid.innerHTML = items
+        .map(
+          (c) => `
+          <article class="item-card">
+            <div class="item-meta">
+              <span>${esc(c.family.replace(/_/g, " "))}</span>
+              <span class="badge badge-provisional">Two-Sided Move</span>
+            </div>
+            <h3 style="margin:0">${esc(c.title)}</h3>
+            <p>${esc(c.structural_formula)}</p>
+            <p style="font-size:0.84rem; color:var(--sage)"><strong>Ethical use:</strong> ${esc(c.ethical_use)}</p>
+            <div class="btn-row" style="margin-top:auto">
+              <button class="btn btn-sm btn-primary" data-study-rhetoric="${esc(c.id)}" type="button">Ethical vs. Propaganda</button>
+              <button class="btn btn-sm" data-add-rhetoric="${esc(c.id)}" type="button">+ Talk</button>
+            </div>
+          </article>`
+        )
+        .join("");
+
+      grid.querySelectorAll("[data-study-rhetoric]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const card = cards.find((c) => c.id === btn.dataset.studyRhetoric);
+          if (!card) return;
+          const drawer = document.getElementById("study-drawer");
+          drawer.hidden = false;
+          drawer.innerHTML = `
+            <div class="drawer-header">
+              <div>
+                <div style="display:flex; gap:8px; align-items:center; margin-bottom:6px; flex-wrap:wrap">
+                  <span class="eyebrow" style="margin:0">${esc(card.family.replace(/_/g, " "))}</span>
+                  <span class="badge badge-provisional">Two-Sided Rhetorical Framework</span>
+                </div>
+                <h2 style="margin-bottom:6px">${esc(card.title)}</h2>
+                <p style="margin:0; color:var(--ink-soft)">${esc(card.structural_formula)}</p>
+              </div>
+              <button class="btn btn-sm" id="close-drawer" type="button">Close</button>
+            </div>
+            <div class="detail-section">
+              <h4>Ethical Use (Speeches, Meetings &amp; Debates)</h4>
+              <p style="margin:0; color:var(--ink-soft)">${esc(card.ethical_use)}</p>
+            </div>
+            <div class="detail-section">
+              <h4>Propaganda / Manipulation Mirror &amp; How To Disarm It</h4>
+              <div class="nonfit-box">
+                <strong>How it gets abused:</strong> ${esc(card.propaganda_mirror)}<br/><br/>
+                <strong>Counter-move:</strong> ${esc(card.counter_move)}
+              </div>
+            </div>
+            <div class="detail-section">
+              <h4>60-Second Spoken Drill</h4>
+              <p style="margin:0; color:var(--ink-soft)">${esc(card.practice_drill)}</p>
+            </div>
+            <div class="detail-section">
+              <h4>Non-Fit Warning</h4>
+              <p style="margin:0; color:var(--ink-muted)">${esc(card.non_fit_warning)}</p>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="drawer-add-rhetoric" type="button">+ Add to Talk Outline</button>
+            </div>
+          `;
+          document.getElementById("close-drawer").addEventListener("click", () => (drawer.hidden = true));
+          document.getElementById("drawer-add-rhetoric").addEventListener("click", () => {
+            addTalkBeat(card.title, card.family.replace(/_/g, " "), card.structural_formula);
+          });
+          drawer.scrollIntoView({ behavior: "smooth", block: "start" });
+        })
+      );
+
+      grid.querySelectorAll("[data-add-rhetoric]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const card = cards.find((c) => c.id === btn.dataset.addRhetoric);
+          if (card) addTalkBeat(card.title, card.family.replace(/_/g, " "), card.structural_formula);
+        })
       );
     } else if (libState.subtab === "jobs") {
       const items = DATA.communication_jobs.filter(

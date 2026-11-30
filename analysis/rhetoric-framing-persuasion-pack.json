@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "rhetoric-framing-persuasion-and-propaganda-defense",
+  "status": "provisional_rhetorical_framework",
+  "claim_boundary": "Two-sided practical framework distilling classical rhetoric, modern framing, ethical persuasion, and propaganda counter-framing. Practice hypotheses for real rooms — not claims of universal persuasion or manipulation endorsement.",
+  "families": [
+    { "id": "rhetorical_devices", "label": "Classical Rhetorical Devices" },
+    { "id": "framing", "label": "Framing & Reframing" },
+    { "id": "ethical_persuasion", "label": "Ethical Persuasion & Influence" },
+    { "id": "propaganda_defense", "label": "Propaganda Literacy & Defense" }
+  ],
+  "cards": [
+    {
+      "id": "tricolon-rule-of-three",
+      "family": "rhetorical_devices",
+      "title": "Tricolon (Rhythmic Rule of Three)",
+      "structural_formula": "Deliver three parallel phrases where the third lands the sharpest shift or takeaway.",
+      "ethical_use": "Use at transitions or closes to make complex points memorable without slides (e.g., 'faster to ship, easier to audit, safer to revert').",
+      "propaganda_mirror": "Used in empty political slogans to create an illusion of completeness when key tradeoffs are omitted.",
+      "counter_move": "Ask: 'Those three sound crisp — what is the fourth factor or cost that got left off the list?'",
+      "practice_drill": "Take one messy project update and compress its core pitch into one balanced 3-part sentence; pause 1 second before the third part.",
+      "non_fit_warning": "Feels rehearsed or theatrical if used in every paragraph of a casual 1:1."
+    },
+    {
+      "id": "antithesis-sharp-contrast",
+      "family": "rhetorical_devices",
+      "title": "Antithesis (Sharp Side-by-Side Contrast)",
+      "structural_formula": "Place what you reject directly beside what you choose in matching grammatical form ('Not X, but Y').",
+      "ethical_use": "Clarifies strategy and boundaries instantly in speeches and executive rooms ('We are not optimizing for raw speed; we are optimizing for predictable delivery').",
+      "propaganda_mirror": "Abused as a false binary to caricature an opponent's nuanced position into an absurd extreme.",
+      "counter_move": "Say: 'That contrast is clean, but it leaves out the middle option we actually face.'",
+      "practice_drill": "Write and speak aloud 3 'Not X — Y' contrast lines for an upcoming presentation or decision.",
+      "non_fit_warning": "Backfires when the room needs nuance and synthesis rather than a sharp dividing line."
+    },
+    {
+      "id": "anaphora-rhythmic-repetition",
+      "family": "rhetorical_devices",
+      "title": "Anaphora (Repeated Opening Stem)",
+      "structural_formula": "Repeat the same 2–4 word opening across 3 consecutive sentences to build momentum and clarity.",
+      "ethical_use": "Builds emotional and structural rhythm in keynotes, tributes, or rallying closes ('When we measure X… When we share Y… When we fix Z…').",
+      "propaganda_mirror": "Used in demagogic rallies to bypass critical scrutiny through hypnotic repetition rather than evidence.",
+      "counter_move": "Separate rhythm from proof: 'Ignoring the repetition for a second, which of those three claims actually has data behind it?'",
+      "practice_drill": "Deliver a 30-second closing arc repeating one 3-word stem three times, slowing slightly on the final beat.",
+      "non_fit_warning": "Overkill in routine status meetings; reserve for high-stakes openings or closes."
+    },
+    {
+      "id": "enthymeme-shared-premise",
+      "family": "rhetorical_devices",
+      "title": "Enthymeme (Lead From a Shared Premise)",
+      "structural_formula": "Anchor your argument in one value the audience already agrees with, then show your recommendation follows naturally.",
+      "ethical_use": "Reduces defensiveness in skeptical rooms by starting from common ground instead of lecturing from your own priorities.",
+      "propaganda_mirror": "Smuggles an unexamined or biased hidden premise underneath a patriotic or moral truism.",
+      "counter_move": "Surface the hidden bridge: 'I agree with the starting value, but what is the unstated step connecting it to that conclusion?'",
+      "practice_drill": "State your stakeholder's top priority first, then bridge in two sentences to your recommendation.",
+      "non_fit_warning": "Fails if you misread the room's actual priority and assume agreement that isn't there."
+    },
+    {
+      "id": "value-frame-elevation",
+      "family": "framing",
+      "title": "Value-Frame Elevation",
+      "structural_formula": "Lift a narrow tactical dispute up one level to the shared outcome or principle both sides care about.",
+      "ethical_use": "Breaks deadlocks in meetings and debates by shifting from 'my feature vs. your feature' to 'what keeps customer trust intact.'",
+      "propaganda_mirror": "Used to dodge concrete accountability by retreating into vague high-altitude slogans.",
+      "counter_move": "Ground it back down: 'We both care about that principle — what does it require us to change on Monday?'",
+      "practice_drill": "Take a current disagreement and speak a 30-second reframe that names the shared goal first.",
+      "non_fit_warning": "Sounds evasive if you elevate the frame before answering a direct factual question."
+    },
+    {
+      "id": "hostile-premise-refusal",
+      "family": "framing",
+      "title": "Hostile Premise Refusal",
+      "structural_formula": "Pause, calmly name the flawed assumption inside the question, replace it with the accurate frame, then answer.",
+      "ethical_use": "Essential in adversarial Q&As, media interviews, and tough executive reviews so you don't defend inside a trap.",
+      "propaganda_mirror": "Used by bad-faith speakers to dismiss legitimate tough questions as 'unfair' without answering.",
+      "counter_move": "Stay factual: 'Set the phrasing aside — what is your direct answer to the underlying number?'",
+      "practice_drill": "Practice responding to 'Why did your team fail to plan for this?' with a 2-second pause, calm premise reset, and factual answer.",
+      "non_fit_warning": "Sounds defensive if the question was genuinely curious rather than loaded."
+    },
+    {
+      "id": "strategic-concession-pivot",
+      "family": "framing",
+      "title": "Strategic Concession Before Pivot",
+      "structural_formula": "Explicitly grant the strongest true point in the opposing view, pause, then pivot with 'and here is the decisive constraint.'",
+      "ethical_use": "Builds immediate credibility in debates and skeptical rooms because listeners see you actually understood their concern.",
+      "propaganda_mirror": "Used as performative 'both-sides' theater ('I hear you, totally fair') before ignoring the concern completely.",
+      "counter_move": "Test the concession: 'If that point is genuinely true, how does it change your actual recommendation?'",
+      "practice_drill": "In 45 seconds, steelman the strongest objection to your own idea before giving your pivot.",
+      "non_fit_warning": "Weakens your position if you concede your own core premise instead of a bounded tradeoff."
+    },
+    {
+      "id": "metaphor-mental-model-anchor",
+      "family": "framing",
+      "title": "Metaphor & Mental-Model Anchoring",
+      "structural_formula": "Introduce one concrete everyday analogy early, then reuse its vocabulary to explain complex tradeoffs.",
+      "ethical_use": "Makes technical, legal, or financial talks effortless to follow for mixed audiences (like 3Blue1Brown or top science explainers).",
+      "propaganda_mirror": "Weaponized metaphors (e.g., disease, invasion, war frames) trigger fear and dehumanization instead of clear thinking.",
+      "counter_move": "Break the spell: 'That analogy is vivid, but where does it stop matching the real facts?'",
+      "practice_drill": "Explain one complex topic from your work in 60 seconds using one concrete physical analogy, then explicitly name one place the analogy breaks down.",
+      "non_fit_warning": "Confuses experts if the metaphor oversimplifies a critical technical edge case."
+    },
+    {
+      "id": "pre-suasion-orientation",
+      "family": "ethical_persuasion",
+      "title": "Pre-Suasion (Orient Attention Before the Ask)",
+      "structural_formula": "Before making a recommendation, focus the room's attention on the exact problem or criterion that makes the recommendation legible.",
+      "ethical_use": "Prevents listeners from dismissing a solution before they feel the problem it solves.",
+      "propaganda_mirror": "Used in priming manipulation to trigger fear or outrage right before pushing an unrelated agenda.",
+      "counter_move": "Check the sequence: 'Before we react to that framing, let's list all the criteria that matter here, not just the first one.'",
+      "practice_drill": "Spend 20 seconds orienting the listener to one concrete cost of inaction, pause 1 second, then deliver your 1-sentence recommendation.",
+      "non_fit_warning": "Backfires with time-starved executives who explicitly asked for the bottom line first."
+    },
+    {
+      "id": "denominator-backed-social-proof",
+      "family": "ethical_persuasion",
+      "title": "Social Proof With Honest Denominators",
+      "structural_formula": "Cite real adoption or peer examples alongside the exact sample size and boundary ('7 of 10 pilot teams saw X; 3 did not because Y').",
+      "ethical_use": "Demonstrates real-world credibility without exaggerating or cherry-picking.",
+      "propaganda_mirror": "Bandwagon propaganda ('everyone agrees', 'huge momentum') hides tiny or biased denominators.",
+      "counter_move": "Ask calmly: 'Out of how many total cases, and who did it not work for?'",
+      "practice_drill": "Rewrite one vague claim ('people love this') into a concrete denominator-backed statement with one honest caveat.",
+      "non_fit_warning": "Fails if your example group is obviously dissimilar to the audience in the room."
+    },
+    {
+      "id": "contrast-first-recommendation",
+      "family": "ethical_persuasion",
+      "title": "Contrast-First Option Framing",
+      "structural_formula": "Present 2–3 realistic options with honest tradeoffs before recommending one, rather than presenting a single take-it-or-leave-it demand.",
+      "ethical_use": "Gives decision-makers real agency and prevents reactive pushback.",
+      "propaganda_mirror": "Decoy/anchoring manipulation inserts an absurd extreme option solely to make a bad proposal look 'moderate.'",
+      "counter_move": "Spot the decoy: 'Option A isn't realistic — what is the strongest genuine alternative to Option B?'",
+      "practice_drill": "Present a real decision in 60 seconds: Option A (tradeoff), Option B (tradeoff), and why you recommend one.",
+      "non_fit_warning": "Wastes time on trivial low-stakes choices where the room just wants you to decide."
+    },
+    {
+      "id": "tactical-empathy-labeling",
+      "family": "ethical_persuasion",
+      "title": "Tactical Empathy & Neutral Labeling",
+      "structural_formula": "Name the unspoken emotion or constraint in the room neutrally ('It sounds like the timeline feels tight'), then pause silently.",
+      "ethical_use": "De-escalates tense negotiations and invites the other person to correct or deepen your understanding.",
+      "propaganda_mirror": "Fake empathy ('I feel your pain') used as a scripted preface to steamroll someone's objection.",
+      "counter_move": "Check behavior over tone: 'I appreciate you naming that — how does the actual plan address it?'",
+      "practice_drill": "Practice saying two neutral labels ('It sounds like…', 'It seems like…') followed by a full 3-second silent pause.",
+      "non_fit_warning": "Feels patronizing if delivered with a rehearsed therapy voice or inaccurate mind-reading."
+    },
+    {
+      "id": "false-dilemma-disarm",
+      "family": "propaganda_defense",
+      "title": "False Dilemma / Binary Trap Disarm",
+      "structural_formula": "Name the artificial 'either/or' squeeze, introduce a third concrete path, and shift the room to comparing tradeoffs.",
+      "ethical_use": "Protects clear thinking in polarized debates, sales pitches, and urgent executive meetings.",
+      "propaganda_mirror": "Classic propaganda move ('you're either with us or against us', 'act today or lose everything') designed to shut down deliberation.",
+      "counter_move": "Say: 'Those aren't the only two doors — here is a third option that protects X without sacrificing Y.'",
+      "practice_drill": "Respond in 30 seconds to 'Either we cut quality or we miss the launch' by calmly naming a scoped third option.",
+      "non_fit_warning": "Avoid inventing fake third options when a genuine hard binary constraint actually exists."
+    },
+    {
+      "id": "glittering-generality-test",
+      "family": "propaganda_defense",
+      "title": "Glittering Generality → Concrete Test",
+      "structural_formula": "Translate abstract virtue words ('innovation', 'freedom', 'excellence', 'alignment') into one observable behavior or measurable tradeoff.",
+      "ethical_use": "Sharpens your own speeches so your words mean something real — and exposes hollow buzzwords in debates.",
+      "propaganda_mirror": "Propaganda wraps controversial actions in universally liked abstract words so critics look opposed to virtue itself.",
+      "counter_move": "Ask cleanly: 'In concrete terms, what changes on the ground if we do this vs. if we don't?'",
+      "practice_drill": "Take one buzzword-heavy paragraph from your work and rewrite it in plain, concrete everyday verbs.",
+      "non_fit_warning": "Don't sound pedantic in ceremonial or celebratory moments where shared values are the point."
+    },
+    {
+      "id": "fear-urgency-deescalation",
+      "family": "propaganda_defense",
+      "title": "Fear Appeal & Artificial Urgency De-Escalation",
+      "structural_formula": "Slow your pace, separate the real risk from the emotional urgency, and ask for the concrete timeline and evidence.",
+      "ethical_use": "Keeps rooms rational during crises, high-pressure pitches, or fear-driven political rhetoric.",
+      "propaganda_mirror": "Manufactured panic shuts down analytical thinking and forces hasty consent.",
+      "counter_move": "Say calmly: 'Let's slow down for 30 seconds — what is the actual deadline, and what evidence tells us the risk is immediate?'",
+      "practice_drill": "Practice lowering your volume and slowing your pace by 20% while answering an urgent, high-stress prompt.",
+      "non_fit_warning": "Do not downplay genuine safety emergencies where fast action is truly required."
+    },
+    {
+      "id": "card-stacking-missing-denominator",
+      "family": "propaganda_defense",
+      "title": "Card-Stacking & Missing-Denominator Check",
+      "structural_formula": "When hearing a one-sided highlight reel, ask for the baseline, the counterexamples, and what was excluded.",
+      "ethical_use": "Makes your own arguments far more trustworthy when you proactively show the baseline and counterexamples yourself.",
+      "propaganda_mirror": "Card-stacking selects only favorable facts, anecdotes, or charts while hiding the denominator and failures.",
+      "counter_move": "Ask: 'What is the baseline we're comparing against, and where did this approach fail or underperform?'",
+      "practice_drill": "Deliver a 45-second pitch for an idea you like, deliberately including one baseline number and one honest counterexample.",
+      "non_fit_warning": "Keep the tone curious rather than prosecutorial so the room stays open."
+    }
+  ]
+}

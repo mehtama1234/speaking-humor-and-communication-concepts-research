@@ -123,6 +123,90 @@
         "explicit_structural_signposting",
         "rhythmic_stress_for_intelligibility"
       ]
+    },
+    {
+      "wave": "wave-3",
+      "genre": "rhetoric_and_courses",
+      "slug": "mit-ocw-rhetoric-wave-3",
+      "portal": "youtube",
+      "title": "MIT OCW How to Speak & Open University Rhetoric Lectures",
+      "url": "https://www.youtube.com/@mitocw/videos",
+      "target_sample_size": 20,
+      "why_it_matters": "First-principles speaking heuristics, empowerment promises, cycling ideas, and classical argumentation structure.",
+      "expected_novel_themes": [
+        "empowerment_promise_opening",
+        "cycling_key_idea_three_ways"
+      ]
+    },
+    {
+      "wave": "wave-4",
+      "genre": "adversarial_qa_and_debate",
+      "slug": "munk-debates-wave-4",
+      "portal": "youtube",
+      "title": "Munk Debates & Intelligence Squared Live Debates",
+      "url": "https://www.youtube.com/@MunkDebates/videos",
+      "target_sample_size": 25,
+      "why_it_matters": "High-stakes opening statements, sharp antithesis, live rebuttal, and audience-persuasion shifts.",
+      "expected_novel_themes": [
+        "hostile_premise_refusal",
+        "antithesis_rebuttal_anchor"
+      ]
+    },
+    {
+      "wave": "wave-4",
+      "genre": "political_speeches_and_rhetoric",
+      "slug": "american-rhetoric-wave-4",
+      "portal": "web_archive",
+      "title": "American Rhetoric Top 100 Speeches Archive",
+      "url": "https://www.americanrhetoric.com/top100speechesall.html",
+      "target_sample_size": 30,
+      "why_it_matters": "Clean punctuated transcripts of landmark speeches showcasing tricolon, anaphora, antithesis, and moral framing.",
+      "expected_novel_themes": [
+        "tricolon_cadence_close",
+        "anaphora_momentum_build"
+      ]
+    },
+    {
+      "wave": "wave-4",
+      "genre": "political_speeches_and_rhetoric",
+      "slug": "miller-center-speeches-wave-4",
+      "portal": "web_archive",
+      "title": "Miller Center Presidential Speeches & Debate Transcripts",
+      "url": "https://millercenter.org/the-presidency/presidential-speeches",
+      "target_sample_size": 25,
+      "why_it_matters": "Crisis framing, national value elevation, and adversarial presidential debate recovery moves.",
+      "expected_novel_themes": [
+        "value_frame_elevation",
+        "crisis_calm_orientation"
+      ]
+    },
+    {
+      "wave": "wave-4",
+      "genre": "persuasion_and_influence",
+      "slug": "negotiation-persuasion-wave-4",
+      "portal": "youtube",
+      "title": "Behavioral Persuasion, Framing & Negotiation Breakdowns",
+      "url": "https://www.youtube.com/@TalksatGoogle/videos",
+      "target_sample_size": 25,
+      "why_it_matters": "Pre-suasion, tactical empathy, contrast-first options, and ethical influence under resistance.",
+      "expected_novel_themes": [
+        "pre_suasion_attention_anchor",
+        "tactical_empathy_label_and_pause"
+      ]
+    },
+    {
+      "wave": "wave-4",
+      "genre": "propaganda_and_framing_literacy",
+      "slug": "framing-propaganda-literacy-wave-4",
+      "portal": "youtube",
+      "title": "Political Framing, Rhetoric Analysis & Propaganda Counter-Framing",
+      "url": "https://www.youtube.com/@TheNerdwriter/videos",
+      "target_sample_size": 20,
+      "why_it_matters": "Teaches how manipulative frames, false dilemmas, and card-stacking work — and how to disarm them calmly.",
+      "expected_novel_themes": [
+        "false_dilemma_third_door",
+        "glittering_generality_concrete_test"
+      ]
     }
   ]
 }
