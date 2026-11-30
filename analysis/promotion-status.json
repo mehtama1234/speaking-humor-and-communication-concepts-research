@@ -1,0 +1,303 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-30",
+  "status": "no_human_records_received",
+  "claim_boundary": "Fail-closed promotion manifest. Solo practice_record and informal local_listener_check entries inform speaker revision only and never promote a job beyond provisional.",
+  "thresholds": {
+    "independently_reviewed": {
+      "min_independent_reviewers": 2
+    },
+    "learner_tested": {
+      "min_independent_reviewers": 2,
+      "min_consented_learner_pilots": 5
+    },
+    "outcome_tested": {
+      "min_independent_reviewers": 2,
+      "min_consented_learner_pilots": 5,
+      "min_blinded_listener_outcomes": 10
+    }
+  },
+  "summary": {
+    "total_jobs": 18,
+    "promoted_jobs": 0,
+    "tier_counts": {
+      "provisional": 18,
+      "independently_reviewed": 0,
+      "learner_tested": 0,
+      "outcome_tested": 0
+    },
+    "rejected_or_synthetic_records": 0
+  },
+  "jobs": [
+    {
+      "canonical_job": "opening",
+      "label": "Opening",
+      "promotion_tier": "provisional",
+      "independent_reviewer_count": 0,
+      "learner_pilot_count": 0,
+      "blinded_listener_count": 0,
+      "practice_reps_logged": 0,
+      "local_listener_checks": {
+        "matched": 0,
+        "partial": 0,
+        "missed": 0
+      },
+      "next_gate": "Complete 2 independent reviewer confirmation(s)"
+    },
+    {
+      "canonical_job": "closing",
+      "label": "Closing",
+      "promotion_tier": "provisional",
+      "independent_reviewer_count": 0,
+      "learner_pilot_count": 0,
+      "blinded_listener_count": 0,
+      "practice_reps_logged": 0,
+      "local_listener_checks": {
+        "matched": 0,
+        "partial": 0,
+        "missed": 0
+      },
+      "next_gate": "Complete 2 independent reviewer confirmation(s)"
+    },
+    {
+      "canonical_job": "question",
+      "label": "Question",
+      "promotion_tier": "provisional",
+      "independent_reviewer_count": 0,
+      "learner_pilot_count": 0,
+      "blinded_listener_count": 0,
+      "practice_reps_logged": 0,
+      "local_listener_checks": {
+        "matched": 0,
+        "partial": 0,
+        "missed": 0
+      },
+      "next_gate": "Complete 2 independent reviewer confirmation(s)"
+    },
+    {
+      "canonical_job": "answer_or_response",
+      "label": "Answer Or Response",
+      "promotion_tier": "provisional",
+      "independent_reviewer_count": 0,
+      "learner_pilot_count": 0,
+      "blinded_listener_count": 0,
+      "practice_reps_logged": 0,
+      "local_listener_checks": {
+        "matched": 0,
+        "partial": 0,
+        "missed": 0
+      },
+      "next_gate": "Complete 2 independent reviewer confirmation(s)"
+    },
+    {
+      "canonical_job": "story_or_personal_experience",
+      "label": "Story Or Personal Experience",
+      "promotion_tier": "provisional",
+      "independent_reviewer_count": 0,
+      "learner_pilot_count": 0,
+      "blinded_listener_count": 0,
+      "practice_reps_logged": 0,
+      "local_listener_checks": {
+        "matched": 0,
+        "partial": 0,
+        "missed": 0
+      },
+      "next_gate": "Complete 2 independent reviewer confirmation(s)"
+    },
+    {
+      "canonical_job": "example_or_case",
+      "label": "Example Or Case",
+      "promotion_tier": "provisional",
+      "independent_reviewer_count": 0,
+      "learner_pilot_count": 0,
+      "blinded_listener_count": 0,
+      "practice_reps_logged": 0,
+      "local_listener_checks": {
+        "matched": 0,
+        "partial": 0,
+        "missed": 0
+      },
+      "next_gate": "Complete 2 independent reviewer confirmation(s)"
+    },
+    {
+      "canonical_job": "contrast_or_disagreement",
+      "label": "Contrast Or Disagreement",
+      "promotion_tier": "provisional",
+      "independent_reviewer_count": 0,
+      "learner_pilot_count": 0,
+      "blinded_listener_count": 0,
+      "practice_reps_logged": 0,
+      "local_listener_checks": {
+        "matched": 0,
+        "partial": 0,
+        "missed": 0
+      },
+      "next_gate": "Complete 2 independent reviewer confirmation(s)"
+    },
+    {
+      "canonical_job": "correction_or_reframe",
+      "label": "Correction Or Reframe",
+      "promotion_tier": "provisional",
+      "independent_reviewer_count": 0,
+      "learner_pilot_count": 0,
+      "blinded_listener_count": 0,
+      "practice_reps_logged": 0,
+      "local_listener_checks": {
+        "matched": 0,
+        "partial": 0,
+        "missed": 0
+      },
+      "next_gate": "Complete 2 independent reviewer confirmation(s)"
+    },
+    {
+      "canonical_job": "repair_or_self_correction",
+      "label": "Repair Or Self Correction",
+      "promotion_tier": "provisional",
+      "independent_reviewer_count": 0,
+      "learner_pilot_count": 0,
+      "blinded_listener_count": 0,
+      "practice_reps_logged": 0,
+      "local_listener_checks": {
+        "matched": 0,
+        "partial": 0,
+        "missed": 0
+      },
+      "next_gate": "Complete 2 independent reviewer confirmation(s)"
+    },
+    {
+      "canonical_job": "qualification_or_boundary",
+      "label": "Qualification Or Boundary",
+      "promotion_tier": "provisional",
+      "independent_reviewer_count": 0,
+      "learner_pilot_count": 0,
+      "blinded_listener_count": 0,
+      "practice_reps_logged": 0,
+      "local_listener_checks": {
+        "matched": 0,
+        "partial": 0,
+        "missed": 0
+      },
+      "next_gate": "Complete 2 independent reviewer confirmation(s)"
+    },
+    {
+      "canonical_job": "definition_or_explanation",
+      "label": "Definition Or Explanation",
+      "promotion_tier": "provisional",
+      "independent_reviewer_count": 0,
+      "learner_pilot_count": 0,
+      "blinded_listener_count": 0,
+      "practice_reps_logged": 0,
+      "local_listener_checks": {
+        "matched": 0,
+        "partial": 0,
+        "missed": 0
+      },
+      "next_gate": "Complete 2 independent reviewer confirmation(s)"
+    },
+    {
+      "canonical_job": "transition_or_structure",
+      "label": "Transition Or Structure",
+      "promotion_tier": "provisional",
+      "independent_reviewer_count": 0,
+      "learner_pilot_count": 0,
+      "blinded_listener_count": 0,
+      "practice_reps_logged": 0,
+      "local_listener_checks": {
+        "matched": 0,
+        "partial": 0,
+        "missed": 0
+      },
+      "next_gate": "Complete 2 independent reviewer confirmation(s)"
+    },
+    {
+      "canonical_job": "callback_or_repetition",
+      "label": "Callback Or Repetition",
+      "promotion_tier": "provisional",
+      "independent_reviewer_count": 0,
+      "learner_pilot_count": 0,
+      "blinded_listener_count": 0,
+      "practice_reps_logged": 0,
+      "local_listener_checks": {
+        "matched": 0,
+        "partial": 0,
+        "missed": 0
+      },
+      "next_gate": "Complete 2 independent reviewer confirmation(s)"
+    },
+    {
+      "canonical_job": "humor_or_rapport",
+      "label": "Humor Or Rapport",
+      "promotion_tier": "provisional",
+      "independent_reviewer_count": 0,
+      "learner_pilot_count": 0,
+      "blinded_listener_count": 0,
+      "practice_reps_logged": 0,
+      "local_listener_checks": {
+        "matched": 0,
+        "partial": 0,
+        "missed": 0
+      },
+      "next_gate": "Complete 2 independent reviewer confirmation(s)"
+    },
+    {
+      "canonical_job": "credit_or_acknowledgment",
+      "label": "Credit Or Acknowledgment",
+      "promotion_tier": "provisional",
+      "independent_reviewer_count": 0,
+      "learner_pilot_count": 0,
+      "blinded_listener_count": 0,
+      "practice_reps_logged": 0,
+      "local_listener_checks": {
+        "matched": 0,
+        "partial": 0,
+        "missed": 0
+      },
+      "next_gate": "Complete 2 independent reviewer confirmation(s)"
+    },
+    {
+      "canonical_job": "call_to_action_or_audience_role",
+      "label": "Call To Action Or Audience Role",
+      "promotion_tier": "provisional",
+      "independent_reviewer_count": 0,
+      "learner_pilot_count": 0,
+      "blinded_listener_count": 0,
+      "practice_reps_logged": 0,
+      "local_listener_checks": {
+        "matched": 0,
+        "partial": 0,
+        "missed": 0
+      },
+      "next_gate": "Complete 2 independent reviewer confirmation(s)"
+    },
+    {
+      "canonical_job": "persuasion_or_advocacy",
+      "label": "Persuasion Or Advocacy",
+      "promotion_tier": "provisional",
+      "independent_reviewer_count": 0,
+      "learner_pilot_count": 0,
+      "blinded_listener_count": 0,
+      "practice_reps_logged": 0,
+      "local_listener_checks": {
+        "matched": 0,
+        "partial": 0,
+        "missed": 0
+      },
+      "next_gate": "Complete 2 independent reviewer confirmation(s)"
+    },
+    {
+      "canonical_job": "reflection_or_value_frame",
+      "label": "Reflection Or Value Frame",
+      "promotion_tier": "provisional",
+      "independent_reviewer_count": 0,
+      "learner_pilot_count": 0,
+      "blinded_listener_count": 0,
+      "practice_reps_logged": 0,
+      "local_listener_checks": {
+        "matched": 0,
+        "partial": 0,
+        "missed": 0
+      },
+      "next_gate": "Complete 2 independent reviewer confirmation(s)"
+    }
+  ]
+}
