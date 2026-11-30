@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Human Pilot &amp; Reviewer Launch Kit — Speaking Practice Studio</title>
+    <meta
+      name="description"
+      content="Zero-login, local-first launch kit for independent reviewers, 7-day learner pilot participants, and blinded listener outcome checks."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./studio.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#pilot-main">Skip to launch kit</a>
+
+    <header class="studio-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <a class="brand-title" href="./studio.html">Speaking Practice Studio</a>
+          <span class="brand-back">Human Pilot &amp; Reviewer Kit</span>
+        </div>
+        <div class="btn-row" style="margin-top: 0">
+          <a class="btn btn-sm" href="./studio.html">Open Studio</a>
+          <a class="btn btn-sm" href="./listener-check.html">2-Min Listener Check</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="studio-main" id="pilot-main" style="max-width: 960px">
+      <div class="section-head">
+        <p class="eyebrow">Real Human Validation · Local-First &amp; Consented</p>
+        <h1>Help Test &amp; Graduate Speaking Lessons</h1>
+        <p class="lead">
+          Every speaking lesson in this system starts labeled <strong>Provisional</strong> until
+          real reviewers, learners, and listeners test it. Pick your role below — nothing is
+          uploaded automatically; you export a clean JSON file to share back.
+        </p>
+      </div>
+
+      <div class="epistemic-strip">
+        <span>All exports feed directly into <code>scripts/ingest_pilot_evidence.py</code>.</span>
+        <span class="badge badge-sage">Zero Tracking · Explicit Consent</span>
+      </div>
+
+      <!-- FLOW A: INDEPENDENT REVIEWER -->
+      <section class="panel-card" id="flow-reviewer">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap">
+          <div>
+            <p class="eyebrow" style="margin-bottom: 4px">Role 1 · 15–25 Minutes</p>
+            <h2 style="margin: 0">Independent Reviewer (Gate 1)</h2>
+          </div>
+          <a class="btn btn-sm" href="./pattern-review-wave-2.html">Open 19-Item Contextual Browser</a>
+        </div>
+        <p style="margin: 10px 0 14px; font-size: 0.92rem; color: var(--ink-soft)">
+          Inspect one communication job's transcript examples and non-fit boundaries in the Studio,
+          then submit your independent judgment below. Two distinct reviewers are required to
+          graduate a job to <strong>Independently Reviewed</strong>.
+        </p>
+        <form class="form-grid" id="reviewer-export-form">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+            <div class="field">
+              <label for="rev-id">Pseudonymous Reviewer ID</label>
+              <input class="search-input" id="rev-id" style="width: 100%" type="text" placeholder="e.g., rev-alex-01" required />
+            </div>
+            <div class="field">
+              <label for="rev-job">Communication Job Reviewed</label>
+              <select class="select-input job-select" id="rev-job" style="width: 100%"></select>
+            </div>
+            <div class="field">
+              <label for="rev-decision">Independent Decision</label>
+              <select class="select-input" id="rev-decision" style="width: 100%">
+                <option value="supported">Supported (examples &amp; boundaries hold)</option>
+                <option value="needs_revision">Needs revision (boundary or quote issue)</option>
+                <option value="unsupported">Unsupported (not recurrent / mislabeled)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="rev-notes">Evidence &amp; Disagreement Notes</label>
+            <textarea class="text-area" id="rev-notes" placeholder="Note which quotes held up and any boundary/non-fit concerns." required></textarea>
+          </div>
+          <div class="btn-row" style="margin-top: 2px">
+            <button class="btn btn-primary" type="submit">Download Independent Review JSON</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- FLOW B: 7-DAY LEARNER PILOT -->
+      <section class="panel-card" id="flow-learner">
+        <p class="eyebrow" style="margin-bottom: 4px">Role 2 · 7-Day Meetings &amp; Presentations Pilot</p>
+        <h2 style="margin: 0 0 10px">Consented Learner Pilot Check (Gate 3)</h2>
+        <p style="margin: 0 0 14px; font-size: 0.92rem; color: var(--ink-soft)">
+          After practicing one communication job across 3 short reps and 1 real room, record what
+          actually transferred — and one situation where you recognized the move would <em>not</em> fit.
+        </p>
+        <form class="form-grid" id="learner-export-form">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+            <div class="field">
+              <label for="lrn-id">Pseudonymous Participant ID</label>
+              <input class="search-input" id="lrn-id" style="width: 100%" type="text" placeholder="e.g., pilot-p01" required />
+            </div>
+            <div class="field">
+              <label for="lrn-job">Communication Job Practiced</label>
+              <select class="select-input job-select" id="lrn-job" style="width: 100%"></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="lrn-transfer">Real-Room Transfer: How did you adapt this move in your own words?</label>
+            <textarea class="text-area" id="lrn-transfer" placeholder="Describe the real meeting/talk and what you said." required></textarea>
+          </div>
+          <div class="field">
+            <label for="lrn-nonfit">Non-Fit Check: Name one situation where you would NOT use this move</label>
+            <input class="search-input" id="lrn-nonfit" style="width: 100%" type="text" placeholder="e.g., When an executive only wants a 5-second yes/no." required />
+          </div>
+          <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem; color: var(--ink-soft)">
+            <input type="checkbox" id="lrn-consent" required style="margin-top: 4px" />
+            <span>I consent to sharing this pseudonymous pilot record to evaluate lesson teachability.</span>
+          </label>
+          <div class="btn-row" style="margin-top: 2px">
+            <button class="btn btn-primary" type="submit">Download Learner Pilot JSON</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- FLOW C: BLINDED LISTENER OUTCOME -->
+      <section class="panel-card" id="flow-listener">
+        <p class="eyebrow" style="margin-bottom: 4px">Role 3 · 2-Minute Blinded Check</p>
+        <h2 style="margin: 0 0 10px">Blinded Listener Outcome Record (Gate 4)</h2>
+        <p style="margin: 0 0 14px; font-size: 0.92rem; color: var(--ink-soft)">
+          Used when evaluating locked speech clips or live test runs without knowing which lesson
+          condition the speaker used. Measures recall and clarity — never speaker charisma.
+        </p>
+        <form class="form-grid" id="blinded-export-form">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+            <div class="field">
+              <label for="bl-stimulus">Stimulus / Clip ID</label>
+              <input class="search-input" id="bl-stimulus" style="width: 100%" type="text" placeholder="e.g., stim-01-a" required />
+            </div>
+            <div class="field">
+              <label for="bl-job">Target Communication Job</label>
+              <select class="select-input job-select" id="bl-job" style="width: 100%"></select>
+            </div>
+            <div class="field">
+              <label for="bl-clarity">First-Listen Clarity</label>
+              <select class="select-input" id="bl-clarity" style="width: 100%">
+                <option value="matched">Clear on first listen</option>
+                <option value="partial">Partially clear</option>
+                <option value="missed">Unclear / drifted</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="bl-recall">In one sentence, what main point did you recall?</label>
+            <textarea class="text-area" id="bl-recall" placeholder="Write the takeaway in your own words." required></textarea>
+          </div>
+          <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem; color: var(--ink-soft)">
+            <input type="checkbox" id="bl-consent" required style="margin-top: 4px" />
+            <span>I consent to sharing this blinded listener record for outcome evaluation.</span>
+          </label>
+          <div class="btn-row" style="margin-top: 2px">
+            <button class="btn btn-primary" type="submit">Download Blinded Listener JSON</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel-card" id="pilot-preview-panel" hidden>
+        <p class="eyebrow">Latest Export Generated</p>
+        <h3 id="pilot-preview-title">JSON Ready</h3>
+        <pre id="pilot-preview-json" style="background: var(--surface-tint); padding: 14px; border-radius: var(--radius-sm); overflow-x: auto; font-family: var(--font-mono); font-size: 0.8rem"></pre>
+      </section>
+    </main>
+
+    <div class="status-toast" id="status-toast" role="status" aria-live="polite"></div>
+
+    <script src="./studio-data.js"></script>
+    <script>
+      (() => {
+        "use strict";
+        const jobs = window.SPEAKING_STUDIO_DATA?.communication_jobs || [];
+        const optionsHtml = jobs
+          .map((j) => `<option value="${j.canonical_job}">${j.label}</option>`)
+          .join("");
+        document.querySelectorAll(".job-select").forEach((sel) => {
+          sel.innerHTML = optionsHtml;
+        });
+
+        function toast(msg) {
+          const el = document.getElementById("status-toast");
+          el.textContent = msg;
+          el.classList.add("is-visible");
+          clearTimeout(toast._t);
+          toast._t = setTimeout(() => el.classList.remove("is-visible"), 2600);
+        }
+
+        function emitExport(filename, record, title) {
+          const text = JSON.stringify(record, null, 2) + "\n";
+          const blob = new Blob([text], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          a.click();
+          URL.revokeObjectURL(url);
+
+          document.getElementById("pilot-preview-title").textContent = title;
+          document.getElementById("pilot-preview-json").textContent = text;
+          document.getElementById("pilot-preview-panel").hidden = false;
+          toast(`Downloaded ${filename}`);
+        }
+
+        document.getElementById("reviewer-export-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const job = document.getElementById("rev-job").value;
+          const record = {
+            schema_version: "1.0",
+            record_type: "independent_review_record",
+            recorded_at: new Date().toISOString(),
+            reviewer_id: document.getElementById("rev-id").value.trim(),
+            canonical_job: job,
+            decision: document.getElementById("rev-decision").value,
+            notes: document.getElementById("rev-notes").value.trim(),
+            synthetic: false,
+          };
+          emitExport(`independent-review-${job}.json`, record, `Independent Review (${job})`);
+        });
+
+        document.getElementById("learner-export-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const job = document.getElementById("lrn-job").value;
+          const record = {
+            schema_version: "1.0",
+            record_type: "learner_pilot_record",
+            recorded_at: new Date().toISOString(),
+            participant_id: document.getElementById("lrn-id").value.trim(),
+            canonical_job: job,
+            transfer_example: document.getElementById("lrn-transfer").value.trim(),
+            non_fit_identified: document.getElementById("lrn-nonfit").value.trim(),
+            consent_confirmed: true,
+            synthetic: false,
+          };
+          emitExport(`learner-pilot-${job}.json`, record, `Learner Pilot Record (${job})`);
+        });
+
+        document.getElementById("blinded-export-form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const job = document.getElementById("bl-job").value;
+          const record = {
+            schema_version: "1.0",
+            record_type: "blinded_listener_outcome",
+            recorded_at: new Date().toISOString(),
+            stimulus_id: document.getElementById("bl-stimulus").value.trim(),
+            canonical_job: job,
+            clarity_alignment: document.getElementById("bl-clarity").value,
+            main_point_recalled: document.getElementById("bl-recall").value.trim(),
+            consent_confirmed: true,
+            synthetic: false,
+          };
+          emitExport(`blinded-listener-${job}.json`, record, `Blinded Listener Outcome (${job})`);
+        });
+      })();
+    </script>
+  </body>
+</html>

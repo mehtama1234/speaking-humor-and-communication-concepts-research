@@ -172,6 +172,18 @@ def main() -> int:
                     assert page.locator("#lc-output-panel").is_visible()
                     assert "Prioritize the Q3 migration" in page.locator("#lc-summary-text").inner_text()
 
+                # 10. Verify Human Pilot & Reviewer Launch Kit (site/pilot-kit.html)
+                page.goto(f"http://127.0.0.1:{port}/site/pilot-kit.html", wait_until="networkidle")
+                overflow_pk = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                assert not overflow_pk, f"Horizontal overflow on pilot-kit.html at width={width}"
+                assert page.locator("#rev-job option").count() == 18
+                if width == 1280:
+                    page.fill("#rev-id", "rev-smoke-01")
+                    page.fill("#rev-notes", "Examples and non-fit boundaries hold clearly.")
+                    page.locator('#reviewer-export-form button[type="submit"]').click()
+                    assert page.locator("#pilot-preview-panel").is_visible()
+                    assert "independent_review_record" in page.locator("#pilot-preview-json").inner_text()
+
                 page.close()
             browser.close()
     finally:
@@ -179,7 +191,7 @@ def main() -> int:
 
     assert not console_errors, f"Console errors: {console_errors}"
     assert not page_errors, f"Page errors: {page_errors}"
-    print("PASS: Speaking Practice Studio Phase 3 smoke test (390px & 1280px, Acoustic Mirror + Take Delta + Adaptive Queue + PWA + Listener Check, 0 errors)")
+    print("PASS: Speaking Practice Studio full smoke test (390px & 1280px, Studio + Rehearsal + Rhetoric + Acoustic Mirror + PWA + Listener Check + Pilot Kit, 0 errors)")
     return 0
 
 
