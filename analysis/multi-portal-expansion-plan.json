@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "plan_id": "multi-portal-wave-3-4-expansion",
+  "status": "planned_provisional_expansion",
+  "claim_boundary": "This registry plans bounded, multi-genre source waves for pattern discovery. Adding a channel or portal does not promote patterns or validate effectiveness until contextual review and human validation gates close.",
+  "sampling_guardrails": {
+    "target_items_per_wave": [20, 40],
+    "metadata_profile": "slim_v1",
+    "require_genre_contrast": true,
+    "require_novel_pattern_check": true
+  },
+  "waves": [
+    {
+      "wave": "wave-3",
+      "genre": "adversarial_qa_and_debate",
+      "slug": "oxford-union-wave-3",
+      "portal": "youtube",
+      "title": "Oxford Union Debates & Q&A",
+      "url": "https://www.youtube.com/@OxfordUnion/videos",
+      "target_sample_size": 25,
+      "why_it_matters": "Tests holding calm under interruption, reframing loaded premises, conceding without losing authority, and persuasive closing arcs.",
+      "expected_novel_themes": [
+        "hostile_premise_refusal",
+        "strategic_concession_before_pivot",
+        "interruption_yield_and_reclaim"
+      ]
+    },
+    {
+      "wave": "wave-3",
+      "genre": "adversarial_qa_and_debate",
+      "slug": "stanford-gsb-qa-wave-3",
+      "portal": "youtube",
+      "title": "Stanford GSB View From The Top & Founder Q&A",
+      "url": "https://www.youtube.com/@StanfordGSB/videos",
+      "target_sample_size": 25,
+      "why_it_matters": "Captures unscripted executive Q&A, tradeoff framing, uncertainty boundaries, and crisp bottom-line answers.",
+      "expected_novel_themes": [
+        "tradeoff_explicit_framing",
+        "bounded_uncertainty_with_decision"
+      ]
+    },
+    {
+      "wave": "wave-3",
+      "genre": "technical_and_complex_explainers",
+      "slug": "3blue1brown-wave-3",
+      "portal": "youtube",
+      "title": "3Blue1Brown Mathematical & Visual Explanations",
+      "url": "https://www.youtube.com/@3blue1brown/videos",
+      "target_sample_size": 20,
+      "why_it_matters": "Gold standard for layered explanation, intuitive motivation before formal definitions, and visual-verbal synchronization.",
+      "expected_novel_themes": [
+        "intuition_before_formalism",
+        "guided_question_scaffolding",
+        "visual_anchor_callback"
+      ]
+    },
+    {
+      "wave": "wave-3",
+      "genre": "technical_and_complex_explainers",
+      "slug": "veritasium-wave-3",
+      "portal": "youtube",
+      "title": "Veritasium Science & Misconception Framing",
+      "url": "https://www.youtube.com/@veritasium/videos",
+      "target_sample_size": 20,
+      "why_it_matters": "Strong counter-intuitive hooks, misconception-first openings, and narrative tension in technical explanation.",
+      "expected_novel_themes": [
+        "misconception_first_hook",
+        "progressive_mystery_resolution"
+      ]
+    },
+    {
+      "wave": "wave-4",
+      "genre": "executive_and_investor_rooms",
+      "slug": "yc-founder-talks-wave-4",
+      "portal": "youtube",
+      "title": "Y Combinator Startup & Pitch Communication",
+      "url": "https://www.youtube.com/@ycombinator/videos",
+      "target_sample_size": 25,
+      "why_it_matters": "Dense, zero-fluff business clarity, problem-solution compression, and objection pre-emption.",
+      "expected_novel_themes": [
+        "one_sentence_value_compression",
+        "objection_preemption_with_evidence"
+      ]
+    },
+    {
+      "wave": "wave-4",
+      "genre": "executive_and_investor_rooms",
+      "slug": "public-earnings-qa-wave-4",
+      "portal": "earnings",
+      "title": "Public Earnings Call Analyst Q&A Transcripts",
+      "url": "https://www.sec.gov/edgar/searchedgar/companysearch",
+      "target_sample_size": 20,
+      "why_it_matters": "Real-world skeptical rooms where executives handle sharp quantitative pushback without evading or overpromising.",
+      "expected_novel_themes": [
+        "metric_anchored_boundary",
+        "calm_non_defensive_pushback"
+      ]
+    },
+    {
+      "wave": "wave-4",
+      "genre": "storytelling_and_live_timing",
+      "slug": "the-moth-wave-4",
+      "portal": "podcast",
+      "title": "The Moth True Stories Told Live",
+      "url": "https://themoth.org/stories",
+      "target_sample_size": 25,
+      "why_it_matters": "Pure unscripted live storytelling — scene-before-lesson, emotional restraint, stakes escalation, and earned endings.",
+      "expected_novel_themes": [
+        "in_medias_res_scene_entry",
+        "understated_turn_without_preaching"
+      ]
+    },
+    {
+      "wave": "wave-4",
+      "genre": "multilingual_and_global_clarity",
+      "slug": "global-keynotes-wave-4",
+      "portal": "youtube",
+      "title": "International Technical & Policy Keynotes (Multilingual Speakers)",
+      "url": "https://www.youtube.com/@TEDx/videos",
+      "target_sample_size": 25,
+      "why_it_matters": "Demonstrates high intelligibility via deliberate pacing, signposting, and rhythmic emphasis across diverse accents.",
+      "expected_novel_themes": [
+        "explicit_structural_signposting",
+        "rhythmic_stress_for_intelligibility"
+      ]
+    }
+  ]
+}
