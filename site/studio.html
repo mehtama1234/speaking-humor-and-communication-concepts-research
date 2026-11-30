@@ -164,8 +164,11 @@
               <h3 style="margin: 0">Your Talk Outline (<span id="talk-beat-count">0</span> beats)</h3>
             </div>
             <div class="btn-row" style="margin-top: 0">
-              <button class="btn btn-sm btn-primary" id="btn-copy-talk-md" type="button">Copy Markdown Outline</button>
-              <button class="btn btn-sm" id="btn-clear-talk" type="button">Clear Outline</button>
+              <button class="btn btn-sm btn-primary" id="btn-rehearse-talk" type="button">Rehearse This Talk</button>
+              <button class="btn btn-sm" id="btn-starter-update" type="button">Starter: 3-Min Update</button>
+              <button class="btn btn-sm" id="btn-starter-keynote" type="button">Starter: 5-Min Talk</button>
+              <button class="btn btn-sm" id="btn-copy-talk-md" type="button">Copy Markdown</button>
+              <button class="btn btn-sm" id="btn-clear-talk" type="button">Clear</button>
             </div>
           </div>
           <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 12px">
@@ -609,6 +612,87 @@
         </div>
       </section>
     </main>
+
+    <section class="rehearse-overlay" id="rehearse-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="rehearse-talk-title">
+      <div class="rehearse-shell">
+        <div class="rehearse-topbar">
+          <div>
+            <p class="eyebrow" style="margin-bottom: 4px">Full-Talk Cue-Card Rehearsal · Route, Not Script</p>
+            <h2 id="rehearse-talk-title" style="margin: 0">Untitled Talk</h2>
+          </div>
+          <div class="btn-row" style="margin-top: 0; align-items: center">
+            <span class="badge badge-neutral" id="rehearse-total-clock">Total 00:00</span>
+            <button class="btn btn-sm btn-dark" id="btn-rehearse-rec" type="button">Record Full Run</button>
+            <button class="btn btn-sm" id="btn-rehearse-close" type="button">Exit Rehearsal</button>
+          </div>
+        </div>
+
+        <div class="beat-pills" id="rehearse-beat-pills"></div>
+
+        <div class="interruption-banner" id="rehearse-interruption" hidden>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px">
+            <span class="badge badge-provisional">Surprise Room Interruption</span>
+            <span class="timer-phase" id="rehearse-interrupt-clock" style="margin: 0">Hold 3s deliberate silence…</span>
+          </div>
+          <p class="prompt-text" id="rehearse-interrupt-question" style="margin-bottom: 10px"></p>
+          <p style="margin: 0 0 12px; font-size: 0.88rem; color: var(--warn)">
+            Move #3 &amp; #15: Pause cleanly, answer the core question in 1–2 sentences, then bridge back to your current beat.
+          </p>
+          <button class="btn btn-primary btn-sm" id="btn-return-to-route" type="button">
+            Answered — Return to Route
+          </button>
+        </div>
+
+        <div id="rehearse-active-stage">
+          <article class="cue-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap">
+              <span class="badge badge-neutral" id="rehearse-beat-counter">Beat 1 of 1</span>
+              <span class="badge badge-sage" id="rehearse-beat-clock">Beat 00:00 / 00:45</span>
+            </div>
+            <h3 class="cue-card-title" id="rehearse-beat-title"></h3>
+            <p id="rehearse-beat-guidance" style="margin: 0; font-size: 0.94rem; color: var(--ink-soft)"></p>
+            <div class="cue-card-note" id="rehearse-beat-note"></div>
+            <div class="progress-track">
+              <div class="progress-fill" id="rehearse-beat-progress"></div>
+            </div>
+            <div class="btn-row" style="justify-content: space-between">
+              <div class="btn-row" style="margin-top: 0">
+                <button class="btn" id="btn-rehearse-prev" type="button">&larr; Prev Beat</button>
+                <button class="btn btn-primary" id="btn-rehearse-next" type="button">Next Beat &rarr;</button>
+              </div>
+              <div class="btn-row" style="margin-top: 0">
+                <button class="btn" id="btn-fire-interruption" type="button">Fire Surprise Question</button>
+                <button class="btn btn-dark" id="btn-rehearse-finish" type="button">Finish Talk</button>
+              </div>
+            </div>
+          </article>
+          <p style="margin: 12px 0 0; font-size: 0.82rem; color: var(--ink-muted)">
+            Shortcuts: <code>&rarr;</code> Next beat · <code>&larr;</code> Prev beat · <code>Esc</code> Exit rehearsal.
+          </p>
+        </div>
+
+        <div class="panel-card" id="rehearse-summary" hidden>
+          <p class="eyebrow">Rehearsal Complete</p>
+          <h3>Full-Talk Timing &amp; Recovery Summary</h3>
+          <div class="stat-strip" id="rehearse-summary-stats" style="margin-top: 14px"></div>
+          <div id="rehearse-beat-breakdown"></div>
+          <div id="rehearse-acoustic-wrap" hidden style="margin-top: 16px">
+            <audio class="audio-player" id="rehearse-audio-player" controls></audio>
+            <div class="acoustic-panel" style="margin-top: 10px">
+              <canvas class="acoustic-canvas" id="rehearse-acoustic-canvas"></canvas>
+              <div class="acoustic-metrics" id="rehearse-acoustic-metrics"></div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btn-save-talk-rehearsal" type="button">
+              Save Full Talk Rehearsal to Ledger
+            </button>
+            <button class="btn" id="btn-rehearse-again" type="button">Run Again</button>
+            <button class="btn" id="btn-rehearse-done-close" type="button">Back to Studio</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <footer class="studio-footer">
       <span>
