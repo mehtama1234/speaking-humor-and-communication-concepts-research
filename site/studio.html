@@ -137,6 +137,9 @@
             <button class="subtab-btn" data-subtab="rhetoric" type="button">
               16 Rhetoric &amp; Framing
             </button>
+            <button class="subtab-btn" data-subtab="arenas" type="button">
+              12 Arena Deconstructions
+            </button>
             <button class="subtab-btn" data-subtab="jobs" type="button">
               18 Jobs
             </button>
@@ -148,7 +151,7 @@
             class="search-input"
             id="library-search"
             type="search"
-            placeholder="Search moves, themes, rhetoric, framing, propaganda defense, or jobs..."
+            placeholder="Search moves, hearings, courts, debates, speeches, rhetoric, or jobs..."
             aria-label="Search library"
           />
         </div>
@@ -167,6 +170,63 @@
           <button class="btn btn-sm" data-rfam="ethical_persuasion" type="button">Ethical Persuasion (4)</button>
           <button class="btn btn-sm" data-rfam="propaganda_defense" type="button">Propaganda Defense (4)</button>
         </div>
+
+        <div class="btn-row" id="arena-filter-bar" hidden style="margin-top: -8px; margin-bottom: 18px">
+          <button class="btn btn-sm btn-dark" data-arena="all" type="button">All Arenas (12)</button>
+          <button class="btn btn-sm" data-arena="congressional_hearings" type="button">Congressional Hearings (3)</button>
+          <button class="btn btn-sm" data-arena="courtroom_cross_exam" type="button">Courtroom &amp; Oral Arg (3)</button>
+          <button class="btn btn-sm" data-arena="motivational_and_great_speeches" type="button">Great &amp; Motivational (3)</button>
+          <button class="btn btn-sm" data-arena="live_debates" type="button">Live Debates (3)</button>
+        </div>
+
+        <section class="panel-card" id="clip-deconstructor-panel" hidden style="margin-bottom: 22px">
+          <p class="eyebrow" style="margin-bottom: 4px">Interactive 6-Pass Deconstructor</p>
+          <h3 style="margin: 0 0 8px">Dissect Any Hearing, Cross-Exam, Debate, or Speech Clip</h3>
+          <p style="margin: 0 0 12px; font-size: 0.88rem; color: var(--ink-soft)">
+            Turn any 3–5 minute clip into a reusable speaking skeleton saved locally in your browser.
+          </p>
+          <form class="form-grid" id="clip-deconstruct-form" style="margin-top: 0">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+              <div class="field">
+                <label for="dec-title">Clip / Speaker / Hearing Name</label>
+                <input class="search-input" id="dec-title" style="width: 100%" type="text" placeholder="e.g., Senate Oversight Q&A — Two-Track Reset" required />
+              </div>
+              <div class="field">
+                <label for="dec-arena">Arena</label>
+                <select class="select-input" id="dec-arena" style="width: 100%">
+                  <option value="congressional_hearings">Congressional Hearing</option>
+                  <option value="courtroom_cross_exam">Courtroom / Oral Argument</option>
+                  <option value="motivational_and_great_speeches">Great / Motivational Speech</option>
+                  <option value="live_debates">Live Debate</option>
+                </select>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+              <div class="field">
+                <label for="dec-moves">Pass 1 — Turn-by-Turn Move Verbs</label>
+                <input class="search-input" id="dec-moves" style="width: 100%" type="text" placeholder="e.g., Pause -> Separate tracks -> Answer fact -> Reframe" required />
+              </div>
+              <div class="field">
+                <label for="dec-turning">Pass 2 &amp; 3 — Turning Point &amp; Delivery Cue</label>
+                <input class="search-input" id="dec-turning" style="width: 100%" type="text" placeholder="e.g., 2s silence + 'That combines two separate things'" required />
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+              <div class="field">
+                <label for="dec-skeleton">Pass 4 — Reusable [A]/[B] Skeleton</label>
+                <input class="search-input" id="dec-skeleton" style="width: 100%" type="text" placeholder="e.g., Before I answer [X], let's separate [A] and [B]..." required />
+              </div>
+              <div class="field">
+                <label for="dec-nonfit">Pass 5 — Non-Fit Warning (Where It Backfires)</label>
+                <input class="search-input" id="dec-nonfit" style="width: 100%" type="text" placeholder="e.g., Sounds evasive on a simple fair question" required />
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top: 2px">
+              <button class="btn btn-sm btn-primary" type="submit">Save 6-Pass Breakdown &amp; Add to Talk</button>
+            </div>
+          </form>
+          <div id="saved-deconstructions-list" style="margin-top: 12px"></div>
+        </section>
 
         <section class="panel-card" id="talk-architect-panel" style="margin-bottom: 22px">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">

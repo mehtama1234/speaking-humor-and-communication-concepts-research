@@ -207,6 +207,35 @@
         "false_dilemma_third_door",
         "glittering_generality_concrete_test"
       ]
+    },
+    {
+      "wave": "wave-4",
+      "genre": "congressional_hearings_and_interrogation",
+      "slug": "cspan-congress-hearings-wave-4",
+      "portal": "youtube",
+      "title": "C-SPAN Congressional Hearings & Oversight Questioning",
+      "url": "https://www.youtube.com/@CSPAN/videos",
+      "target_sample_size": 25,
+      "why_it_matters": "High-pressure 5-minute questioning clocks, yes/no trap defenses, escalating record locks, and calm interruption recovery.",
+      "expected_novel_themes": [
+        "two_track_premise_separation",
+        "escalating_record_lock",
+        "interruption_yield_and_reclaim"
+      ]
+    },
+    {
+      "wave": "wave-4",
+      "genre": "courtroom_and_oral_argument",
+      "slug": "oyez-scotus-arguments-wave-4",
+      "portal": "web_archive",
+      "title": "Oyez US Supreme Court Oral Arguments (Synced Audio & Transcripts)",
+      "url": "https://www.oyez.org/cases",
+      "target_sample_size": 25,
+      "why_it_matters": "Rapid-fire analytical hypotheticals, direct concession-and-guardrail pivots, and crisp structured advocacy under constant interruption.",
+      "expected_novel_themes": [
+        "hypothetical_direct_concession_pivot",
+        "one_fact_precision_ladder"
+      ]
     }
   ]
 }

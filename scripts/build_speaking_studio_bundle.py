@@ -652,6 +652,13 @@ def load_rhetoric_pack() -> dict[str, Any]:
     return {"status": "provisional_rhetorical_framework", "families": [], "cards": []}
 
 
+def load_arena_pack() -> dict[str, Any]:
+    path = ROOT / "analysis/arena-deconstruction-pack.json"
+    if path.is_file():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return {"status": "provisional_deconstruction_framework", "arenas": [], "deconstructions": []}
+
+
 def main() -> int:
     approaches = parse_approaches()
     curricula = parse_curricula()
@@ -666,6 +673,7 @@ def main() -> int:
     promotion_status = load_promotion_status()
     novel_candidates = load_novel_candidates()
     rhetoric_pack = load_rhetoric_pack()
+    arena_pack = load_arena_pack()
 
     promo_by_job = {row["canonical_job"]: row for row in promotion_status.get("jobs", [])}
     for j in jobs:
@@ -682,6 +690,7 @@ def main() -> int:
     assert len(style_concepts) == 23, f"Expected 23 style concepts, found {len(style_concepts)}"
     assert len(novel_candidates.get("candidates", [])) == 15, "Expected 15 novel pattern candidates"
     assert len(rhetoric_pack.get("cards", [])) == 16, "Expected 16 rhetoric/framing/propaganda defense cards"
+    assert len(arena_pack.get("deconstructions", [])) == 12, "Expected 12 high-stakes arena deconstructions"
     assert len(prompt_families) >= 7, f"Expected >=7 prompt families, found {len(prompt_families)}"
     assert len(checklists) >= 5, f"Expected >=5 checklists, found {len(checklists)}"
     assert len(missions) >= 10, f"Expected >=10 missions, found {len(missions)}"
@@ -690,14 +699,14 @@ def main() -> int:
         assert j["status"] == "provisional_not_validated", f"Unexpected job status: {j['card_id']}"
 
     bundle = {
-        "schema_version": "1.3",
+        "schema_version": "1.4",
         "product": "Speaking Practice Studio",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "epistemic_boundary": (
             "All 18 communication-job cards, 55 presentation themes/subthemes, 24 compound triads, "
-            "16 rhetoric/framing/propaganda-defense moves, 15 novel multi-genre candidate themes, "
-            "and 27 approaches remain provisional until independent review, learner pilot, and "
-            "blinded listener outcome gates close."
+            "16 rhetoric/framing/propaganda-defense moves, 12 high-stakes arena deconstructions, "
+            "15 novel multi-genre candidate themes, and 27 approaches remain provisional until "
+            "independent review, learner pilot, and blinded listener outcome gates close."
         ),
         "counts": {
             "approaches": len(approaches),
@@ -707,6 +716,7 @@ def main() -> int:
             "compound_triads": len(compound_triads),
             "style_concepts": len(style_concepts),
             "rhetoric_cards": len(rhetoric_pack.get("cards", [])),
+            "arena_deconstructions": len(arena_pack.get("deconstructions", [])),
             "novel_candidates": len(novel_candidates.get("candidates", [])),
             "promoted_jobs": promotion_status.get("summary", {}).get("promoted_jobs", 0),
             "prompt_families": len(prompt_families),
@@ -719,6 +729,7 @@ def main() -> int:
         "promotion_status": promotion_status,
         "novel_pattern_candidates": novel_candidates,
         "rhetoric_persuasion_pack": rhetoric_pack,
+        "arena_deconstruction_pack": arena_pack,
         "diagnostic": {
             "rooms": DIAGNOSTIC_ROOMS,
             "frictions": DIAGNOSTIC_FRICTIONS,
@@ -753,6 +764,7 @@ def main() -> int:
         f"{bundle['counts']['compound_triads']} triads, "
         f"{bundle['counts']['style_concepts']} style concepts, "
         f"{bundle['counts']['rhetoric_cards']} rhetoric/framing cards, "
+        f"{bundle['counts']['arena_deconstructions']} arena deconstructions, "
         f"{bundle['counts']['novel_candidates']} novel candidates."
     )
     return 0

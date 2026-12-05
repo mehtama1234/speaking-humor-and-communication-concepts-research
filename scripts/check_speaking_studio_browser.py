@@ -82,6 +82,19 @@ def main() -> int:
                     assert page.locator("#study-drawer").is_visible()
                     assert "Counter-move:" in page.locator("#study-drawer").inner_text()
 
+                    page.locator('[data-subtab="arenas"]').click()
+                    assert page.locator("#library-grid .item-card").count() == 12
+                    page.locator("#library-grid [data-study-arena]").first.click()
+                    assert page.locator("#study-drawer").is_visible()
+                    assert "pass 4 — reusable" in page.locator("#study-drawer").inner_text().lower()
+                    page.fill("#dec-title", "House Oversight Hearing — Two-Track Reset")
+                    page.fill("#dec-moves", "Pause -> Separate tracks -> Answer fact")
+                    page.fill("#dec-turning", "2s silence before separating bundle")
+                    page.fill("#dec-skeleton", "Before I answer [X], let's separate [A] and [B].")
+                    page.fill("#dec-nonfit", "Do not split simple fair questions.")
+                    page.locator('#clip-deconstruct-form button[type="submit"]').click()
+                    assert page.locator("#saved-deconstructions-list .plan-item").count() == 1
+
                     # 2c. Switch to 18 Communication Jobs tab
                     page.locator('[data-subtab="jobs"]').click()
                     assert page.locator("#library-grid .item-card").count() == 18
