@@ -1,0 +1,27 @@
+{
+  "portal": "millercenter-speeches",
+  "arena": "motivational_keynote",
+  "generated_at": "2026-12-06T02:30:42.354397+00:00",
+  "items": [
+    {
+      "id": "lincoln-1863-gettysburg",
+      "title": "November 19, 1863: Gettysburg Address",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/november-19-1863-gettysburg-address",
+      "turn_count": 3,
+      "word_count": 264,
+      "unique_speakers": 1,
+      "turns_file": "turns/lincoln-1863-gettysburg.json",
+      "clean_file": "clean/lincoln-1863-gettysburg.txt"
+    },
+    {
+      "id": "lincoln-1865-second-inaugural",
+      "title": "March 4, 1865: Second Inaugural Address",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/march-4-1865-second-inaugural-address",
+      "turn_count": 4,
+      "word_count": 697,
+      "unique_speakers": 1,
+      "turns_file": "turns/lincoln-1865-second-inaugural.json",
+      "clean_file": "clean/lincoln-1865-second-inaugural.txt"
+    }
+  ]
+}

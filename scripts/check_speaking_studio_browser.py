@@ -96,8 +96,9 @@ def main() -> int:
                     assert page.locator("#saved-deconstructions-list .plan-item").count() == 1
 
                     page.locator('[data-subtab="synthesis"]').click()
-                    assert page.locator("#library-grid .item-card").count() >= 10
+                    assert page.locator("#library-grid .item-card").count() >= 11
                     assert "Warmth vs. Authority" in page.locator("#library-grid").inner_text()
+                    assert "Primary-Source Adversarial Turn Analysis" in page.locator("#library-grid").inner_text()
 
                     page.locator('[data-subtab="master"]').click()
                     assert page.locator("#master-engine-bar").is_visible()
@@ -120,10 +121,21 @@ def main() -> int:
                     page.locator('[data-subtab="curricula"]').click()
                     assert page.locator("#library-grid .item-card").count() == 11
 
-                    # 4. Launch Practice Lab, exercise On-Device Acoustic Delivery Mirror (Take 1 vs Take 2)
+                    # 4. Launch Practice Lab, exercise Live Adversarial Sparring Arena + Acoustic Mirror
                     page.locator("#tab-practice").click()
                     assert page.locator("#view-practice.is-active").is_visible()
                     assert page.locator("#adaptive-queue-list .adaptive-item").count() == 3
+                    assert page.locator("#sparring-arena-panel").is_visible()
+                    page.fill(
+                        "#sparring-response-input",
+                        "Senator, that blends two distinct issues: timing and intent. On timing, yes—disclosure went out 18 hours late on March 4. On intent, no—engineering logs show zero concealment.",
+                    )
+                    page.locator("#btn-sparring-grade").click()
+                    assert "4 / 4 Gates Passed" in page.locator("#sparring-feedback").inner_text()
+                    page.locator("#btn-sparring-model").click()
+                    assert page.locator("#sparring-model-box").is_visible()
+                    page.locator("#btn-sparring-next").click()
+                    assert "Round 2 of 3" in page.locator("#sparring-round-badge").inner_text()
 
                     page.locator("#btn-sample-before").click()
                     page.locator("#acoustic-panel").wait_for(state="visible", timeout=5000)

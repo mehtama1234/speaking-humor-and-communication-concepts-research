@@ -1,0 +1,37 @@
+{
+  "portal": "govinfo-congress",
+  "arena": "congressional_hearing",
+  "generated_at": "2026-12-06T02:30:41.982376+00:00",
+  "items": [
+    {
+      "id": "chrg-118shrg55135",
+      "title": "ADMINISTRATION OF UPCOMING ELECTIONS",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg55135/html/CHRG-118shrg55135.htm",
+      "turn_count": 115,
+      "word_count": 15598,
+      "unique_speakers": 55,
+      "turns_file": "turns/chrg-118shrg55135.json",
+      "clean_file": "clean/chrg-118shrg55135.txt"
+    },
+    {
+      "id": "chrg-118shrg55132",
+      "title": "COMMODITY PROGRAMS, CREDIT, AND CROP INSURANCE--PART 1: PRODUCER PERSPECTIVES ON THE FARM SAFETY NET",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg55132/html/CHRG-118shrg55132.htm",
+      "turn_count": 208,
+      "word_count": 28232,
+      "unique_speakers": 94,
+      "turns_file": "turns/chrg-118shrg55132.json",
+      "clean_file": "clean/chrg-118shrg55132.txt"
+    },
+    {
+      "id": "chrg-118shrg55133",
+      "title": "COMMODITY PROGRAMS, CREDIT, AND CROP INSURANCE--PART 2: INDUSTRY PERSPECTIVES ON RISK MANAGEMENT AND ACCESS TO CREDIT",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg55133/html/CHRG-118shrg55133.htm",
+      "turn_count": 116,
+      "word_count": 15987,
+      "unique_speakers": 50,
+      "turns_file": "turns/chrg-118shrg55133.json",
+      "clean_file": "clean/chrg-118shrg55133.txt"
+    }
+  ]
+}

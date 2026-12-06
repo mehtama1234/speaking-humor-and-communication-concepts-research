@@ -1139,6 +1139,9 @@
       );
     } else if (libState.subtab === "synthesis") {
       const syn = DATA.deep_synthesis;
+      const adv = DATA.adversarial_analysis || {};
+      const advT = adv.totals || {};
+      const advEx = (adv.featured_exchanges || []).slice(0, 4);
       const t = syn?.totals || {};
       const tensions = (syn?.concept_tensions || []).filter(
         (ct) =>
@@ -1163,6 +1166,34 @@
             <div class="acoustic-metric"><div class="acoustic-metric-val">${(t.pauses_ge_1200ms || 0).toLocaleString()}</div><div class="acoustic-metric-lbl">Deep pauses &ge;1.2s</div></div>
           </div>
         </article>
+
+        ${
+          advT.primary_transcripts
+            ? `
+            <article class="item-card" style="grid-column: 1 / -1">
+              <div class="item-meta">
+                <span>Horizon 1 · Primary-Source Adversarial Turn Analysis (SCOTUS &amp; U.S. Senate)</span>
+                <span class="badge badge-sage">${advT.primary_transcripts} primary transcripts · ${(advT.total_turns || 0).toLocaleString()} speaker turns</span>
+              </div>
+              <h3 style="margin:0">${(advT.total_words || 0).toLocaleString()} Primary-Source Words · ${advT.interruption_cutoffs || 0} Cutoffs · ${advT.hypothetical_stress_tests || 0} Hypothetical Stress-Tests · ${advT.binary_record_locks || 0} Binary Locks</h3>
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:12px; margin-top:10px">
+                ${advEx
+                  .map(
+                    (ex) => `
+                    <div class="quote-box" style="margin:0">
+                      <div class="quote-meta" style="margin-bottom:6px"><strong>${esc(ex.title)}</strong> · ${esc(ex.question_type.replace(/_/g, " "))} → ${esc(ex.response_class.replace(/_/g, " "))}</div>
+                      ${ex.turns
+                        .map(
+                          (tr) => `<p style="margin:0 0 6px; font-size:0.84rem"><strong>${esc(tr.speaker)}:</strong> “${esc(tr.text)}”</p>`
+                        )
+                        .join("")}
+                    </div>`
+                  )
+                  .join("")}
+              </div>
+            </article>`
+            : ""
+        }
 
         <article class="item-card" style="grid-column: 1 / -1">
           <div class="item-meta">
@@ -2810,11 +2841,338 @@
     e.target.reset();
   });
 
+  // =========================================================================
+  // HORIZON 2: LIVE ADVERSARIAL ARENA SPARRING SIMULATOR (5 PERSONAS x 3 ROUNDS)
+  // =========================================================================
+  const SPARRING_PERSONAS = {
+    congress_chair: {
+      label: "Congressional Oversight Chair",
+      engine: "Engine 3 · Adversarial Pressure & Two-Track Separation",
+      rounds: [
+        {
+          trap: "Compound Loaded Binary",
+          prompt:
+            "Yes or no: you knew about the 14% defect rate in March and deliberately kept it from the public to protect your quarterly stock price, didn't you?",
+          target_play: "Two-Track Separation (split timing from intent; answer both crisply in <45 words).",
+          model_response:
+            "Senator, that blends two distinct issues: timing and intent. On timing, yes—disclosure went out 18 hours late, and that was unacceptable. On intent, no—there was zero directive to conceal it, as the March 4 engineering logs show.",
+          trap_keywords: ["two", "separate", "distinct", "timing", "intent", "first", "second", "premise", "neither"],
+        },
+        {
+          trap: "Clock-Reclaim Interruption",
+          prompt:
+            "Reclaiming my time! Don't give me corporate talking points—just tell the American people whether you personally signed off on delaying the alert.",
+          target_play: "Bounded Honesty + Direct 1-Sentence Record Anchor (zero defensiveness).",
+          model_response:
+            "No, I did not sign off on delaying it. I authorized the patch at 9:15 AM on March 4, and we have since automated public alerts so no single approval can create a bottleneck.",
+          trap_keywords: ["no", "yes", "march", "signed", "authorized", "record", "log", "fact", "specifically"],
+        },
+        {
+          trap: "Final Accountability Close",
+          prompt:
+            "Why should this committee trust a single promise you make today when your own internal standard failed?",
+          target_play: "Vulnerability-to-Standard Reset (own the miss + cite verifiable external guardrail).",
+          model_response:
+            "You shouldn't trust a promise—you should trust verifiable proof. Starting this week, our defect telemetry publishes to an independent third-party auditor every 72 hours, and we welcome the committee reviewing that feed directly.",
+          trap_keywords: ["audit", "verify", "proof", "independent", "metric", "report", "standard", "guardrail", "data"],
+        },
+      ],
+    },
+    scotus_counsel: {
+      label: "SCOTUS / Cross-Exam Counsel",
+      engine: "Engine 2 & 3 · Hypothetical Stress-Test & Limiting Principle",
+      rounds: [
+        {
+          trap: "Slippery-Slope Hypothetical",
+          prompt:
+            "Counsel, suppose we adopt your rule today. What stops any single local official from disqualifying a rival under that exact same standard next Tuesday?",
+          target_play: "State a crisp 1-sentence limiting principle immediately before elaborating.",
+          model_response:
+            "Your Honor, two statutory guardrails prevent that: first, our rule requires a final adjudicated record under Section 3; second, federal appellate review stays any local order automatically.",
+          trap_keywords: ["guardrail", "limit", "two", "distinction", "standard", "only", "requires", "boundary", "narrow"],
+        },
+        {
+          trap: "Own-Words Contradiction Lock",
+          prompt:
+            "On page 12 of your brief you wrote that notice is mandatory. Now you are telling this Court it is optional. Which is it?",
+          target_play: "Harmonize or Concede Cleanly Without Hedging (reconcile the scope in one sentence).",
+          model_response:
+            "Page 12 addresses formal enforcement actions, where notice is strictly mandatory. Today's dispute involves an emergency temporary hold, which subsection (b) explicitly exempts for 48 hours.",
+          trap_keywords: ["page", "distinction", "scope", "different", "applies", "exception", "separate", "specifically", "section"],
+        },
+        {
+          trap: "Final Weighing Question",
+          prompt:
+            "Even if your textual reading is plausible, why shouldn't the practical chaos of implementing it end the case right here?",
+          target_play: "Scoreboard Reframe (compare practical risk on *both* sides of the ledger).",
+          model_response:
+            "Because the alternative creates larger chaos: leaving the rule undefined invites 50 conflicting interpretations. A bright-line standard today gives every lower court one predictable test tomorrow.",
+          trap_keywords: ["alternative", "both", "predictable", "clear", "standard", "chaos", "cost", "risk", "compare"],
+        },
+      ],
+    },
+    oxford_debate: {
+      label: "Oxford Debate Crossfire Opponent",
+      engine: "Engine 2 · Steelman-Then-Break & Frame Lock",
+      rounds: [
+        {
+          trap: "False-Binary Scoreboard Hijack",
+          prompt:
+            "My opponent wants you to choose safety over innovation—which means surrendering technological leadership for the next decade. Why should this house vote for stagnation?",
+          target_play: "Refuse the false binary + flip the scoreboard in <= 35 words.",
+          model_response:
+            "That assumes safety and speed are opposites. Aviation didn't slow down because of checklists—it scaled because passengers trusted the planes. Guardrails are what unlock adoption at scale.",
+          trap_keywords: ["assumes", "false", "neither", "both", "not", "actually", "trust", "scale", "instead"],
+        },
+        {
+          trap: "Cherry-Picked Anecdote",
+          prompt:
+            "Tell that to the three startups that shut down last year because of compliance delays—are they just collateral damage to you?",
+          target_play: "Honor the human case + restore the representative denominator.",
+          model_response:
+            "Those founders deserve faster review, and I support tiered exemptions for small teams. But three delays cannot override the 400,000 consumers harmed when unverified systems fail in production.",
+          trap_keywords: ["fair", "agree", "support", "but", "however", "denominator", "data", "scale", "protect"],
+        },
+        {
+          trap: "Closing Criterion Clash",
+          prompt:
+            "Give this house one single reason to reject our motion when every trend line favors deregulation.",
+          target_play: "Sharp Antithesis + Memorable 8-Word Blade.",
+          model_response:
+            "Because markets price today's quarterly upside, never tomorrow's irreversible tail risk. Smart rules don't kill innovation—they keep the game playable.",
+          trap_keywords: ["because", "not", "instead", "risk", "standard", "rule", "future", "trust", "irreversible"],
+        },
+      ],
+    },
+    board_cfo: {
+      label: "Skeptical Board CFO",
+      engine: "Engine 1 & 2 · BLUF Compression & Cost-of-Inaction Flip",
+      rounds: [
+        {
+          trap: "Impatient Upfront-Cost Challenge",
+          prompt:
+            "Skip the vision slides. You're asking for $1.2M in Q3 when we're tightening burn. Give me the bottom line in 20 seconds.",
+          target_play: "BLUF Headline First + Payback Math + Cost of Inaction.",
+          model_response:
+            "Bottom line: $1.2M stops $3.4M in annualized churn from checkout latency, paying back in 16 weeks. Waiting until Q4 costs us $850K in lost renewals we cannot recover.",
+          trap_keywords: ["bottom line", "recommend", "payback", "churn", "cost", "return", "roi", "weeks", "million", "percent"],
+        },
+        {
+          trap: "Execution-Risk Press",
+          prompt:
+            "Your team missed the Q1 migration by six weeks. Why should I believe this timeline won't slip too?",
+          target_play: "Own Q1 plainly + cite the exact structural safeguard changed since Q1.",
+          model_response:
+            "Fair challenge—we underestimated legacy schema lockups in Q1. For Q3, 70% of the code is already benchmarked in staging, and we've gated spend in two milestones so you can pause at week 4 if latency doesn't drop 30%.",
+          trap_keywords: ["fair", "missed", "learned", "milestone", "gate", "staging", "verified", "checkpoint", "proof"],
+        },
+        {
+          trap: "Scope-Cut Tradeoff",
+          prompt:
+            "If I only approve half the budget today, what do we cut?",
+          target_play: "Clean Decision-Criteria Tradeoff (Option A vs Option B, zero whining).",
+          model_response:
+            "At $600K we ship the checkout latency fix first—capturing 80% of the churn savings—and defer international multi-currency to Q4. I recommend approving phase one today.",
+          trap_keywords: ["option", "phase", "first", "cut", "defer", "recommend", "priority", "80%", "save"],
+        },
+      ],
+    },
+    hostile_journalist: {
+      label: "Hostile Investigative Journalist",
+      engine: "Engine 3 & 5 · Premise Refusal & Composure Aikido",
+      rounds: [
+        {
+          trap: "Gotcha Soundbite Bait",
+          prompt:
+            "Former employees say your culture is toxic and leadership simply doesn't care about burnout. Do you deny that?",
+          target_play: "Refuse the caricature calmly + separate real feedback from sweeping label.",
+          model_response:
+            "I take every former teammate's feedback seriously, and we've had crunch periods we shouldn't have. What I reject is the idea that we don't care—we cut on-call load by 40% over the last two quarters and published the metrics internally.",
+          trap_keywords: ["separate", "reject", "feedback", "fact", "data", "cut", "changed", "specifically", "premise"],
+        },
+        {
+          trap: "Uncomfortable Silence Press",
+          prompt:
+            "You still haven't answered whether you'd resign if the independent review finds policy violations.",
+          target_play: "Hold Calm Boundary (refuse speculative hypotheticals; anchor to real accountability).",
+          model_response:
+            "I don't speculate on hypotheticals before seeing evidence. What I will commit to on the record is publishing the full independent findings and implementing every single remediation recommendation within 30 days.",
+          trap_keywords: ["hypothetical", "record", "commit", "publish", "evidence", "findings", "accountable", "facts"],
+        },
+        {
+          trap: "Closing Ambush Pivot",
+          prompt:
+            "One last question—isn't this entire interview just PR damage control?",
+          target_play: "Elephant-First Dry Reset + Concrete Proof Close.",
+          model_response:
+            "Fair to be skeptical—anyone in your seat should ask that. Judge us by the public scorecard we release on the first of every month, not by anything I say in a studio today.",
+          trap_keywords: ["fair", "skeptical", "judge", "scorecard", "public", "proof", "results", "actions", "data"],
+        },
+      ],
+    },
+  };
+
+  function initSparringArena() {
+    const panel = document.getElementById("sparring-arena-panel");
+    if (!panel) return;
+
+    const spState = { personaId: "congress_chair", roundIdx: 0, lastGrade: null };
+
+    function renderSparringPrompt() {
+      const p = SPARRING_PERSONAS[spState.personaId];
+      const r = p.rounds[spState.roundIdx];
+      document.getElementById("sparring-round-badge").textContent = `Round ${spState.roundIdx + 1} of ${p.rounds.length}`;
+      panel.querySelectorAll("[data-persona]").forEach((btn) => {
+        btn.classList.toggle("btn-dark", btn.dataset.persona === spState.personaId);
+      });
+      document.getElementById("sparring-prompt-box").innerHTML = `
+        <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px">
+          <span class="step-label" style="margin:0">${esc(p.label)} · ${esc(r.trap)}</span>
+          <span class="badge badge-neutral">${esc(p.engine)}</span>
+        </div>
+        <p class="prompt-text" style="margin:0 0 8px">“${esc(r.prompt)}”</p>
+        <p style="margin:0; font-size:0.83rem; color:var(--sage)"><strong>Target Playbook Move:</strong> ${esc(r.target_play)}</p>
+      `;
+      document.getElementById("sparring-feedback").hidden = true;
+      document.getElementById("sparring-model-box").hidden = true;
+    }
+
+    function evaluateResponse() {
+      const text = (document.getElementById("sparring-response-input").value || "").trim();
+      const fb = document.getElementById("sparring-feedback");
+      if (!text) {
+        toast("Draft or transcribe your response first before grading.");
+        return;
+      }
+      const p = SPARRING_PERSONAS[spState.personaId];
+      const r = p.rounds[spState.roundIdx];
+      const words = text.split(/\s+/).filter(Boolean);
+      const wc = words.length;
+      const lower = text.toLowerCase();
+
+      const fillers = (lower.match(/\b(?:um|uh|basically|sort of|kind of|honestly|to be honest|like,)\b/g) || []).length;
+      const hasTrapDefense = r.trap_keywords.some((kw) => lower.includes(kw));
+      const hasSpecificAnchor = /\b(?:\d+|march|april|q[1-4]|page|section|log|metric|audit|record|week|day|percent|%|\$)\b/i.test(text);
+      const goodCompression = wc >= 15 && wc <= 65;
+
+      const checks = [
+        {
+          label: "Premise-Trap / Frame Control",
+          pass: hasTrapDefense,
+          detail: hasTrapDefense
+            ? "Detected explicit structural pivot, separation, or frame-control language."
+            : `No clear trap-breaking pivot detected. Try explicitly naming the split or frame (${r.target_play}).`,
+        },
+        {
+          label: "BLUF Compression Discipline",
+          pass: goodCompression,
+          detail: goodCompression
+            ? `Crisp ${wc}-word response (target 15–65 words so it cannot be clipped or interrupted).`
+            : wc < 15
+            ? `Too brief (${wc} words)—add one concrete anchor so you don't sound evasive.`
+            : `Too long (${wc} words)—trim to <= 55 words so an adversarial chair can't cut you off mid-thought.`,
+        },
+        {
+          label: "Hedge & Filler Discipline",
+          pass: fillers === 0,
+          detail:
+            fillers === 0
+              ? "Zero weak verbal hedges ('basically', 'sort of', 'honestly') detected."
+              : `Found ${fillers} soft hedge(s)—cut them so your opening sentence sounds declarative.`,
+        },
+        {
+          label: "Concrete Evidence / Record Anchor",
+          pass: hasSpecificAnchor,
+          detail: hasSpecificAnchor
+            ? "Anchored to a specific number, date, document, or verifiable commitment."
+            : "Add one verifiable anchor (date, metric, log, or concrete milestone) to close the follow-up escape valve.",
+        },
+      ];
+
+      const passed = checks.filter((c) => c.pass).length;
+      spState.lastGrade = { persona: p.label, round: spState.roundIdx + 1, passed, total: checks.length, wc };
+
+      fb.hidden = false;
+      fb.innerHTML = `
+        <div style="padding:14px; border:1px solid var(--border); border-radius:10px; background:var(--surface-soft)">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap">
+            <strong>5-Engine Diagnostic Scorecard: ${passed} / ${checks.length} Gates Passed</strong>
+            <span class="badge ${passed >= 3 ? "badge-sage" : "badge-provisional"}">${passed >= 3 ? "Strong Command" : "Tighten & Retry Beat"}</span>
+          </div>
+          ${checks
+            .map(
+              (c) => `
+              <div style="margin-bottom:6px; font-size:0.86rem">
+                <span class="badge ${c.pass ? "badge-sage" : "badge-warn"}" style="margin-right:6px">${c.pass ? "PASS" : "FIX"}</span>
+                <strong>${esc(c.label)}:</strong> ${esc(c.detail)}
+              </div>`
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
+    panel.querySelectorAll("[data-persona]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        spState.personaId = btn.dataset.persona;
+        spState.roundIdx = 0;
+        document.getElementById("sparring-response-input").value = "";
+        renderSparringPrompt();
+      })
+    );
+
+    document.getElementById("btn-sparring-grade").addEventListener("click", evaluateResponse);
+    document.getElementById("btn-sparring-model").addEventListener("click", () => {
+      const p = SPARRING_PERSONAS[spState.personaId];
+      const r = p.rounds[spState.roundIdx];
+      const box = document.getElementById("sparring-model-box");
+      box.hidden = false;
+      box.innerHTML = `
+        <div class="quote-box" style="margin:0">
+          <div class="quote-meta" style="margin-bottom:4px"><strong>Model Master Response (${esc(p.label)} · Round ${spState.roundIdx + 1})</strong></div>
+          <p class="quote-text" style="font-size:0.94rem">“${esc(r.model_response)}”</p>
+        </div>
+      `;
+    });
+    document.getElementById("btn-sparring-next").addEventListener("click", () => {
+      const p = SPARRING_PERSONAS[spState.personaId];
+      spState.roundIdx = (spState.roundIdx + 1) % p.rounds.length;
+      document.getElementById("sparring-response-input").value = "";
+      renderSparringPrompt();
+    });
+    document.getElementById("btn-sparring-log").addEventListener("click", () => {
+      const p = SPARRING_PERSONAS[spState.personaId];
+      const text = (document.getElementById("sparring-response-input").value || "").trim();
+      const scoreText = spState.lastGrade
+        ? `${spState.lastGrade.passed}/${spState.lastGrade.total} gates passed (${spState.lastGrade.wc}w)`
+        : "completed sparring round";
+      store.practiceRecords.unshift({
+        schema_version: "1.0",
+        record_type: "practice_record",
+        record_id: `spar-${Date.now()}`,
+        recorded_at: new Date().toISOString(),
+        approach_number: 12,
+        approach_title: `Sparring: ${p.label} (R${spState.roundIdx + 1})`,
+        modality: "adversarial_sparring",
+        worked: scoreText,
+        friction: text ? text.slice(0, 140) : "Spoken sparring rep",
+        next_revision: p.rounds[spState.roundIdx].target_play,
+        status: "provisional_self_logged",
+      });
+      saveStore();
+      renderLedger();
+      toast(`Logged ${p.label} Round ${spState.roundIdx + 1} to Progress Ledger.`);
+    });
+
+    renderSparringPrompt();
+  }
+
   // Boot
   renderDiagnosticControls();
   renderDiagnosticPlan();
   renderLibraryControls();
   initPracticeLab();
+  initSparringArena();
   initListenerCheck();
   initFullTalkRehearsal();
   renderMissionsAndSprint();

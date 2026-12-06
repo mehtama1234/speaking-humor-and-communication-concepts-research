@@ -1,0 +1,465 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-06T02:31:25.213412+00:00",
+  "epistemic_status": "provisional",
+  "epistemic_note": "Speaker-turn adversarial graph analysis across real primary-source Supreme Court oral arguments (Oyez API), U.S. Senate hearings (GovInfo GPO), and landmark historical speeches (Miller Center). Structural turn metrics are provisional and do not prove causal effectiveness.",
+  "totals": {
+    "primary_transcripts": 11,
+    "total_turns": 3441,
+    "total_words": 196111,
+    "interruption_cutoffs": 813,
+    "rapid_exchanges": 1105,
+    "hypothetical_stress_tests": 104,
+    "binary_record_locks": 39,
+    "direct_closed_answers": 23,
+    "premise_separations": 10,
+    "long_pivots": 29
+  },
+  "transcript_metrics": [
+    {
+      "id": "chrg-118shrg55135",
+      "portal": "govinfo-congress",
+      "arena": "congressional_hearing",
+      "title": "ADMINISTRATION OF UPCOMING ELECTIONS",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg55135/html/CHRG-118shrg55135.htm",
+      "turns": 115,
+      "words": 15598,
+      "unique_speakers": 55,
+      "median_turn_words": 63,
+      "interruption_cutoffs": 6,
+      "rapid_exchanges": 11,
+      "hypothetical_stress_tests": 2,
+      "binary_record_locks": 2,
+      "direct_closed_answers": 0,
+      "premise_separations": 0,
+      "long_pivots": 2
+    },
+    {
+      "id": "chrg-118shrg55132",
+      "portal": "govinfo-congress",
+      "arena": "congressional_hearing",
+      "title": "COMMODITY PROGRAMS, CREDIT, AND CROP INSURANCE--PART 1: PRODUCER PERSPECTIVES ON THE FARM SAFETY NET",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg55132/html/CHRG-118shrg55132.htm",
+      "turns": 208,
+      "words": 28232,
+      "unique_speakers": 94,
+      "median_turn_words": 73.0,
+      "interruption_cutoffs": 1,
+      "rapid_exchanges": 15,
+      "hypothetical_stress_tests": 2,
+      "binary_record_locks": 6,
+      "direct_closed_answers": 2,
+      "premise_separations": 0,
+      "long_pivots": 3
+    },
+    {
+      "id": "chrg-118shrg55133",
+      "portal": "govinfo-congress",
+      "arena": "congressional_hearing",
+      "title": "COMMODITY PROGRAMS, CREDIT, AND CROP INSURANCE--PART 2: INDUSTRY PERSPECTIVES ON RISK MANAGEMENT AND ACCESS TO CREDIT",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg55133/html/CHRG-118shrg55133.htm",
+      "turns": 116,
+      "words": 15987,
+      "unique_speakers": 50,
+      "median_turn_words": 81.5,
+      "interruption_cutoffs": 1,
+      "rapid_exchanges": 9,
+      "hypothetical_stress_tests": 1,
+      "binary_record_locks": 1,
+      "direct_closed_answers": 0,
+      "premise_separations": 0,
+      "long_pivots": 1
+    },
+    {
+      "id": "lincoln-1863-gettysburg",
+      "portal": "millercenter-speeches",
+      "arena": "motivational_keynote",
+      "title": "November 19, 1863: Gettysburg Address",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/november-19-1863-gettysburg-address",
+      "turns": 3,
+      "words": 264,
+      "unique_speakers": 1,
+      "median_turn_words": 72,
+      "interruption_cutoffs": 0,
+      "rapid_exchanges": 0,
+      "hypothetical_stress_tests": 0,
+      "binary_record_locks": 0,
+      "direct_closed_answers": 0,
+      "premise_separations": 0,
+      "long_pivots": 0
+    },
+    {
+      "id": "lincoln-1865-second-inaugural",
+      "portal": "millercenter-speeches",
+      "arena": "motivational_keynote",
+      "title": "March 4, 1865: Second Inaugural Address",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/march-4-1865-second-inaugural-address",
+      "turns": 4,
+      "words": 697,
+      "unique_speakers": 1,
+      "median_turn_words": 115.0,
+      "interruption_cutoffs": 0,
+      "rapid_exchanges": 0,
+      "hypothetical_stress_tests": 1,
+      "binary_record_locks": 0,
+      "direct_closed_answers": 0,
+      "premise_separations": 0,
+      "long_pivots": 0
+    },
+    {
+      "id": "scotus-2023-23-719",
+      "portal": "oyez-scotus",
+      "arena": "courtroom_cross_exam",
+      "title": "Trump v. Anderson (Oral Argument - February 08, 2024)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25586",
+      "turns": 689,
+      "words": 23285,
+      "unique_speakers": 12,
+      "median_turn_words": 15,
+      "interruption_cutoffs": 186,
+      "rapid_exchanges": 285,
+      "hypothetical_stress_tests": 15,
+      "binary_record_locks": 6,
+      "direct_closed_answers": 4,
+      "premise_separations": 1,
+      "long_pivots": 4
+    },
+    {
+      "id": "scotus-2022-20-1199",
+      "portal": "oyez-scotus",
+      "arena": "courtroom_cross_exam",
+      "title": "Students for Fair Admissions v. President and Fellows of Harvard College (Oral Argument - October 31, 2022)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25450",
+      "turns": 420,
+      "words": 19201,
+      "unique_speakers": 11,
+      "median_turn_words": 18.0,
+      "interruption_cutoffs": 113,
+      "rapid_exchanges": 167,
+      "hypothetical_stress_tests": 10,
+      "binary_record_locks": 2,
+      "direct_closed_answers": 0,
+      "premise_separations": 0,
+      "long_pivots": 5
+    },
+    {
+      "id": "scotus-2022-21-1333",
+      "portal": "oyez-scotus",
+      "arena": "courtroom_cross_exam",
+      "title": "Gonzalez v. Google LLC (Oral Argument - February 21, 2023)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25504",
+      "turns": 543,
+      "words": 27332,
+      "unique_speakers": 12,
+      "median_turn_words": 23,
+      "interruption_cutoffs": 144,
+      "rapid_exchanges": 176,
+      "hypothetical_stress_tests": 21,
+      "binary_record_locks": 7,
+      "direct_closed_answers": 4,
+      "premise_separations": 3,
+      "long_pivots": 6
+    },
+    {
+      "id": "scotus-2023-22-277",
+      "portal": "oyez-scotus",
+      "arena": "courtroom_cross_exam",
+      "title": "Moody v. NetChoice, LLC (Oral Argument - February 26, 2024)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25612",
+      "turns": 499,
+      "words": 25766,
+      "unique_speakers": 12,
+      "median_turn_words": 24,
+      "interruption_cutoffs": 132,
+      "rapid_exchanges": 154,
+      "hypothetical_stress_tests": 14,
+      "binary_record_locks": 11,
+      "direct_closed_answers": 7,
+      "premise_separations": 2,
+      "long_pivots": 3
+    },
+    {
+      "id": "scotus-2023-22-451",
+      "portal": "oyez-scotus",
+      "arena": "courtroom_cross_exam",
+      "title": "Loper Bright Enterprises v. Raimondo (Oral Argument - January 17, 2024)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25560",
+      "turns": 210,
+      "words": 14681,
+      "unique_speakers": 10,
+      "median_turn_words": 22.0,
+      "interruption_cutoffs": 48,
+      "rapid_exchanges": 65,
+      "hypothetical_stress_tests": 4,
+      "binary_record_locks": 1,
+      "direct_closed_answers": 1,
+      "premise_separations": 0,
+      "long_pivots": 0
+    },
+    {
+      "id": "scotus-2022-21-476",
+      "portal": "oyez-scotus",
+      "arena": "courtroom_cross_exam",
+      "title": "303 Creative LLC v. Elenis (Oral Argument - December 05, 2022)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25462",
+      "turns": 634,
+      "words": 25068,
+      "unique_speakers": 12,
+      "median_turn_words": 19.5,
+      "interruption_cutoffs": 182,
+      "rapid_exchanges": 223,
+      "hypothetical_stress_tests": 34,
+      "binary_record_locks": 3,
+      "direct_closed_answers": 5,
+      "premise_separations": 4,
+      "long_pivots": 5
+    }
+  ],
+  "featured_exchanges": [
+    {
+      "portal": "oyez-scotus",
+      "arena": "courtroom_cross_exam",
+      "source_id": "scotus-2023-23-719",
+      "title": "Trump v. Anderson (Oral Argument - February 08, 2024)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25586",
+      "question_type": "binary_record_lock",
+      "response_class": "premise_separation_or_pushback",
+      "turns": [
+        {
+          "speaker": "Neil Gorsuch",
+          "start_seconds": 5943.11,
+          "text": "But, before -- befo re we get to that, though, just the distinction between \"office\" and \"officer,\" do you --do you agree that the Constitution does make that distinction, particularly with respect to the Speaker and President Pro Tem?"
+        },
+        {
+          "speaker": "Jason C. Murray",
+          "start_seconds": 5954.43,
+          "text": "The Constitution makes that distinction, but the -- at least in Section 3, an officer of the United States is a person who swears an oath and holds an office. Now the President Pro Tem and the Speaker of the House, they don't swear a constitutional oath in that capacity. They swear a constitutional oath if they are a s"
+        },
+        {
+          "speaker": "Neil Gorsuch",
+          "start_seconds": 5979.49,
+          "text": "You agree they are officers who don't hold an office?"
+        }
+      ]
+    },
+    {
+      "portal": "oyez-scotus",
+      "arena": "courtroom_cross_exam",
+      "source_id": "scotus-2023-23-719",
+      "title": "Trump v. Anderson (Oral Argument - February 08, 2024)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25586",
+      "question_type": "hypothetical_stress_test",
+      "response_class": "balanced_explanation",
+      "turns": [
+        {
+          "speaker": "Samuel A. Alito, Jr.",
+          "start_seconds": 5300.26,
+          "text": "Yeah, but you're really not answering my question. It's not helpful if you don't do that. We have -- suppose we have two different records, two different bodies of evidence, two different rulings on questions of admissibility, two different standards of proof, two different sets of fact findings by two different judges"
+        },
+        {
+          "speaker": "Jason C. Murray",
+          "start_seconds": 5323.51,
+          "text": "Well, first, this Court would set the legal standard, and then it would decide which view of the record was -- was correct, I think, under that -- if -- if this Court had two cases --"
+        },
+        {
+          "speaker": "Samuel A. Alito, Jr.",
+          "start_seconds": 5331.49,
+          "text": "Which view of -- which view of what record?"
+        }
+      ]
+    },
+    {
+      "portal": "oyez-scotus",
+      "arena": "courtroom_cross_exam",
+      "source_id": "scotus-2023-23-719",
+      "title": "Trump v. Anderson (Oral Argument - February 08, 2024)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25586",
+      "question_type": "binary_record_lock",
+      "response_class": "balanced_explanation",
+      "turns": [
+        {
+          "speaker": "Sonia Sotomayor",
+          "start_seconds": 2212.45,
+          "text": "A bit of a gerrymandered rule, isn't it, designed to benefit only your client?"
+        },
+        {
+          "speaker": "Jonathan F. Mitchell",
+          "start_seconds": 2217.37,
+          "text": "I certainly wouldn't call it gerrymandered. That implies nefarious intent. We're --"
+        },
+        {
+          "speaker": "Sonia Sotomayor",
+          "start_seconds": 2220.92,
+          "text": "Well, that you didn't make it up. I know some scholars have been discussing it. But just so we're clear, under that reading, only --only the Petitioner is disqualified because virtually every other president except Washington --"
+        }
+      ]
+    },
+    {
+      "portal": "oyez-scotus",
+      "arena": "courtroom_cross_exam",
+      "source_id": "scotus-2022-21-1333",
+      "title": "Gonzalez v. Google LLC (Oral Argument - February 21, 2023)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25504",
+      "question_type": "hypothetical_stress_test",
+      "response_class": "direct_closed_answer",
+      "turns": [
+        {
+          "speaker": "Elena Kagan",
+          "start_seconds": 7560.76,
+          "text": "Just suppose that this were a pro-ISIS algorithm. In other words, it was an algorithm that was designed to give people ISIS videos, even if they hadn't requested them or hadn't shown any interest in them. Still the same answer, that -- that -- that -- that a claim built on that would get 230 protection?"
+        },
+        {
+          "speaker": "Lisa S. Blatt",
+          "start_seconds": 7584.08,
+          "text": "Yes, except for the way Justice Sotomayor raised it, which is material support. So, if there's any -- I mean, there's a criminal exception. So, if you have material supporting collusion with ISIS, that's excepted from the statute. But, if I can just take the notion of algorithms, either they're raising --"
+        },
+        {
+          "speaker": "Elena Kagan",
+          "start_seconds": 7598.23,
+          "text": "But -- but -- but what I take you to be saying is that in general -- and this goes back to Justice Thomas's very first question --"
+        }
+      ]
+    },
+    {
+      "portal": "oyez-scotus",
+      "arena": "courtroom_cross_exam",
+      "source_id": "scotus-2022-21-1333",
+      "title": "Gonzalez v. Google LLC (Oral Argument - February 21, 2023)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25504",
+      "question_type": "hypothetical_stress_test",
+      "response_class": "premise_separation_or_pushback",
+      "turns": [
+        {
+          "speaker": "Amy Coney Barrett",
+          "start_seconds": 7753.0,
+          "text": "Okay. But what if -- what if -- I'm sorry, but I just want to make sure in Justice Kagan's example, what if the criteria, the sorting mechanism, was really defamatory or pro-ISIS? I guess I don't see analytically why your argument wouldn't say, as Justice Kagan said, that, yeah, 230 applies to that."
+        },
+        {
+          "speaker": "Lisa S. Blatt",
+          "start_seconds": 7770.16,
+          "text": "Well, it -- I mean, it's similar to your -- your 303 case. You can make a distinction between content choices in terms of how you would organize or deal with any kind of publication, whether it's a book, a newspaper, a television channel, that kind of stuff, and that is inherent to all publishing. But you --"
+        }
+      ]
+    },
+    {
+      "portal": "oyez-scotus",
+      "arena": "courtroom_cross_exam",
+      "source_id": "scotus-2022-21-1333",
+      "title": "Gonzalez v. Google LLC (Oral Argument - February 21, 2023)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25504",
+      "question_type": "hypothetical_stress_test",
+      "response_class": "balanced_explanation",
+      "turns": [
+        {
+          "speaker": "Clarence Thomas",
+          "start_seconds": 1645.27,
+          "text": "What if the -- YouTube, instead of automatically providing this list, which is hard -- it's hard for me because I don't see this as -- I see these as suggestions and not really recommendations because they don't really comment on them. But what if you had to click on something like \"For more like this, click here\"? Wou"
+        },
+        {
+          "speaker": "Eric Schnapper",
+          "start_seconds": 1677.83,
+          "text": "It's -- so you -- you've played one video and they say click here to see another one?"
+        },
+        {
+          "speaker": "Clarence Thomas",
+          "start_seconds": 1683.87,
+          "text": "No, click here if you want suggestions for more like this."
+        }
+      ]
+    },
+    {
+      "portal": "oyez-scotus",
+      "arena": "courtroom_cross_exam",
+      "source_id": "scotus-2023-22-277",
+      "title": "Moody v. NetChoice, LLC (Oral Argument - February 26, 2024)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25612",
+      "question_type": "binary_record_lock",
+      "response_class": "direct_closed_answer",
+      "turns": [
+        {
+          "speaker": "Brett M. Kavanaugh",
+          "start_seconds": 2344.68,
+          "text": "Well, in the Turner case, the intervention was, the Court emphasized, unrelated to the suppression of speech, the antitrust-type intervention there. So I'm not sure when it's related to ensuring relative voices are balanced out or there's fairness in the speech or balance in the speech, that that is covered by Turner. "
+        },
+        {
+          "speaker": "Henry C. Whitaker",
+          "start_seconds": 2369.68,
+          "text": "No, I don't agree with that, Your Honor. Our -- our our interest and our law --"
+        },
+        {
+          "speaker": "Brett M. Kavanaugh",
+          "start_seconds": 2372.89,
+          "text": "What did Turner mean by \"unrelated to\" the suppression of speech?"
+        }
+      ]
+    },
+    {
+      "portal": "oyez-scotus",
+      "arena": "courtroom_cross_exam",
+      "source_id": "scotus-2023-22-277",
+      "title": "Moody v. NetChoice, LLC (Oral Argument - February 26, 2024)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25612",
+      "question_type": "binary_record_lock",
+      "response_class": "direct_closed_answer",
+      "turns": [
+        {
+          "speaker": "Samuel A. Alito, Jr.",
+          "start_seconds": 7023.12,
+          "text": "Could I just ask you to comment on a few things I understood Mr. Clement to say. So I understood him to say that an email -- that the email function could be denied on the basis of -- access to that could be denied on the basis of viewpoint. Direct messaging could be denied on the basis of viewpoint. Do you -- do you a"
+        },
+        {
+          "speaker": "Elizabeth B. Prelogar",
+          "start_seconds": 7042.84,
+          "text": "No, we disagree with that. We think that both direct messaging and email service seems a little more like the pure transmission of communications, so we would likely put those in the box of phone company, the telegraph company, Internet service providers, and so forth. We don't think that that's an inherently expressiv"
+        },
+        {
+          "speaker": "Samuel A. Alito, Jr.",
+          "start_seconds": 7065.57,
+          "text": "Do you -- do you agree that discrimination on the basis of bigness violates the First Amendment?"
+        }
+      ]
+    },
+    {
+      "portal": "govinfo-congress",
+      "arena": "congressional_hearing",
+      "source_id": "chrg-118shrg55135",
+      "title": "ADMINISTRATION OF UPCOMING ELECTIONS",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg55135/html/CHRG-118shrg55135.htm",
+      "question_type": "binary_record_lock",
+      "response_class": "balanced_explanation",
+      "turns": [
+        {
+          "speaker": "Senator Ossoff",
+          "start_seconds": null,
+          "text": "Secretary Allen, does it strike you as proper for the President of the United States to call a State Secretary of State and ask them to find precisely the number of votes they need to win, yes or no?"
+        },
+        {
+          "speaker": "Mr. Allen",
+          "start_seconds": null,
+          "text": "I can tell you that as Secretary in Alabama, I am going to follow the law that Alabama Legislatures laid out for me to follow when administering the elections."
+        }
+      ]
+    },
+    {
+      "portal": "govinfo-congress",
+      "arena": "congressional_hearing",
+      "source_id": "chrg-118shrg55132",
+      "title": "COMMODITY PROGRAMS, CREDIT, AND CROP INSURANCE--PART 1: PRODUCER PERSPECTIVES ON THE FARM SAFETY NET",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg55132/html/CHRG-118shrg55132.htm",
+      "question_type": "binary_record_lock",
+      "response_class": "balanced_explanation",
+      "turns": [
+        {
+          "speaker": "Senator Hoeven. Good",
+          "start_seconds": null,
+          "text": "Along those lines, producers over and over tell me, and I think others, that crop insurance is their No. 1 risk management tool. Would you agree with that, and does that not mean that we need to make sure that it is adequately updated and resourced for them? Would you both agree with that?"
+        },
+        {
+          "speaker": "Senator Hoeven",
+          "start_seconds": null,
+          "text": "How about the countercyclical safety net? Right now we have ARC and PLC. Do you both believe it needs to be updated, both ARC and PLC, so that it provides the necessary support now? Would you both agree with that? Any recommendations you would have to doing that, unless you do not agree. Then I do not want to hear your"
+        }
+      ]
+    }
+  ]
+}
