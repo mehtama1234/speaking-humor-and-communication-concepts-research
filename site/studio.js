@@ -270,6 +270,7 @@
     subtab: "approaches",
     patternCategory: "all",
     rhetoricFamily: "all",
+    arenaFilter: "all",
     query: "",
   };
 
@@ -380,6 +381,14 @@
     const rfamBar = document.getElementById("rhetoric-family-bar");
     if (rfamBar) {
       rfamBar.hidden = libState.subtab !== "rhetoric";
+    }
+    const arenaBar = document.getElementById("arena-filter-bar");
+    if (arenaBar) {
+      arenaBar.hidden = libState.subtab !== "arenas";
+    }
+    const decPanel = document.getElementById("clip-deconstructor-panel");
+    if (decPanel) {
+      decPanel.hidden = libState.subtab !== "arenas";
     }
     renderLibraryGrid();
     renderTalkArchitect();
@@ -724,6 +733,117 @@
         btn.addEventListener("click", () => {
           const card = cards.find((c) => c.id === btn.dataset.addRhetoric);
           if (card) addTalkBeat(card.title, card.family.replace(/_/g, " "), card.structural_formula);
+        })
+      );
+    } else if (libState.subtab === "arenas") {
+      const arenaBar = document.getElementById("arena-filter-bar");
+      if (arenaBar) {
+        arenaBar.hidden = false;
+        arenaBar.querySelectorAll("[data-arena]").forEach((btn) => {
+          btn.classList.toggle("btn-dark", btn.dataset.arena === libState.arenaFilter);
+          btn.onclick = () => {
+            libState.arenaFilter = btn.dataset.arena;
+            renderLibraryGrid();
+          };
+        });
+      }
+      renderSavedDeconstructions();
+      const cards = DATA.arena_deconstruction_pack?.deconstructions || [];
+      const items = cards.filter(
+        (c) =>
+          (libState.arenaFilter === "all" || c.arena === libState.arenaFilter) &&
+          (!q ||
+            c.title.toLowerCase().includes(q) ||
+            c.context_setup.toLowerCase().includes(q) ||
+            c.reusable_skeleton.toLowerCase().includes(q) ||
+            c.turning_point.toLowerCase().includes(q))
+      );
+      grid.innerHTML = items
+        .map(
+          (c) => `
+          <article class="item-card">
+            <div class="item-meta">
+              <span>${esc(c.arena.replace(/_/g, " "))}</span>
+              <span class="badge badge-neutral">${c.turn_by_turn_moves.length} beats</span>
+            </div>
+            <h3 style="margin:0">${esc(c.title)}</h3>
+            <p>${esc(c.context_setup)}</p>
+            <p style="font-size:0.84rem; color:var(--sage)"><strong>Skeleton:</strong> ${esc(c.reusable_skeleton)}</p>
+            <div class="btn-row" style="margin-top:auto">
+              <button class="btn btn-sm btn-primary" data-study-arena="${esc(c.id)}" type="button">Turn-by-Turn Breakdown</button>
+              <button class="btn btn-sm" data-add-arena="${esc(c.id)}" type="button">+ Talk</button>
+            </div>
+          </article>`
+        )
+        .join("");
+
+      grid.querySelectorAll("[data-study-arena]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const card = cards.find((c) => c.id === btn.dataset.studyArena);
+          if (!card) return;
+          const drawer = document.getElementById("study-drawer");
+          drawer.hidden = false;
+          drawer.innerHTML = `
+            <div class="drawer-header">
+              <div>
+                <div style="display:flex; gap:8px; align-items:center; margin-bottom:6px; flex-wrap:wrap">
+                  <span class="eyebrow" style="margin:0">${esc(card.arena.replace(/_/g, " "))}</span>
+                  <span class="badge badge-provisional">6-Pass Deconstruction</span>
+                </div>
+                <h2 style="margin-bottom:6px">${esc(card.title)}</h2>
+                <p style="margin:0; color:var(--ink-soft)">${esc(card.context_setup)}</p>
+              </div>
+              <button class="btn btn-sm" id="close-drawer" type="button">Close</button>
+            </div>
+            <div class="detail-section">
+              <h4>Pass 1 — Turn-by-Turn Move Sequence</h4>
+              ${card.turn_by_turn_moves
+                .map(
+                  (m) => `
+                  <div class="plan-item" style="padding:10px 0">
+                    <strong>Beat ${m.beat} · ${esc(m.move_verb)}</strong>
+                    <div class="quote-box" style="margin:6px 0">
+                      <p class="quote-text" style="font-size:0.94rem">“${esc(m.example_line)}”</p>
+                      <div class="quote-meta">Why it works: ${esc(m.why_it_works)}</div>
+                    </div>
+                  </div>`
+                )
+                .join("")}
+            </div>
+            <div class="detail-section">
+              <h4>Pass 2 &amp; 3 — Turning Point &amp; Delivery Mechanics</h4>
+              <p style="margin:0 0 6px; color:var(--ink-soft)"><strong>10-Second Turning Point:</strong> ${esc(card.turning_point)}</p>
+              <p style="margin:0; color:var(--ink-soft)"><strong>Delivery Cues:</strong> ${esc(card.delivery_cues)}</p>
+            </div>
+            <div class="detail-section">
+              <h4>Pass 4 — Reusable [A]/[B] Skeleton</h4>
+              <div class="quote-box"><p class="quote-text" style="font-size:0.95rem">${esc(card.reusable_skeleton)}</p></div>
+            </div>
+            <div class="detail-section">
+              <h4>Pass 5 — Non-Fit Warning</h4>
+              <div class="nonfit-box">${esc(card.non_fit_warning)}</div>
+            </div>
+            <div class="detail-section">
+              <h4>Pass 6 — Immediate Transfer Drill &amp; Primary Sources</h4>
+              <p style="margin:0 0 6px; color:var(--ink-soft)"><strong>Drill:</strong> ${esc(card.transfer_drill)}</p>
+              <p style="margin:0; font-size:0.84rem; color:var(--ink-muted)"><strong>Study primary sources:</strong> ${esc(card.primary_sources_to_study)}</p>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="drawer-add-arena" type="button">+ Add Skeleton to Talk Outline</button>
+            </div>
+          `;
+          document.getElementById("close-drawer").addEventListener("click", () => (drawer.hidden = true));
+          document.getElementById("drawer-add-arena").addEventListener("click", () => {
+            addTalkBeat(card.title, card.arena.replace(/_/g, " "), card.reusable_skeleton);
+          });
+          drawer.scrollIntoView({ behavior: "smooth", block: "start" });
+        })
+      );
+
+      grid.querySelectorAll("[data-add-arena]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const card = cards.find((c) => c.id === btn.dataset.addArena);
+          if (card) addTalkBeat(card.title, card.arena.replace(/_/g, " "), card.reusable_skeleton);
         })
       );
     } else if (libState.subtab === "jobs") {
@@ -2269,6 +2389,48 @@
       else if (e.key === "ArrowLeft") document.getElementById("btn-rehearse-prev")?.click();
     });
   }
+
+  function renderSavedDeconstructions() {
+    const el = document.getElementById("saved-deconstructions-list");
+    if (!el) return;
+    const list = store.deconstructions || [];
+    if (!list.length) {
+      el.innerHTML = "";
+      return;
+    }
+    el.innerHTML = `
+      <span class="step-label" style="margin-bottom:6px">Your Saved 6-Pass Deconstructions (${list.length})</span>
+      ${list
+        .map(
+          (d) => `
+          <div class="plan-item" style="padding:8px 0">
+            <strong>${esc(d.title)}</strong> <span class="badge badge-neutral">${esc(d.arena.replace(/_/g, " "))}</span>
+            <p style="margin:4px 0 0; font-size:0.84rem; color:var(--ink-soft)"><strong>Moves:</strong> ${esc(d.moves)} · <strong>Skeleton:</strong> ${esc(d.skeleton)}</p>
+          </div>`
+        )
+        .join("")}
+    `;
+  }
+
+  document.getElementById("clip-deconstruct-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!Array.isArray(store.deconstructions)) store.deconstructions = [];
+    const entry = {
+      id: `dec-${Date.now()}`,
+      recorded_at: new Date().toISOString(),
+      title: document.getElementById("dec-title").value.trim(),
+      arena: document.getElementById("dec-arena").value,
+      moves: document.getElementById("dec-moves").value.trim(),
+      turning_point: document.getElementById("dec-turning").value.trim(),
+      skeleton: document.getElementById("dec-skeleton").value.trim(),
+      non_fit: document.getElementById("dec-nonfit").value.trim(),
+    };
+    store.deconstructions.unshift(entry);
+    saveStore();
+    addTalkBeat(entry.title, entry.arena.replace(/_/g, " "), entry.skeleton);
+    renderSavedDeconstructions();
+    e.target.reset();
+  });
 
   // Boot
   renderDiagnosticControls();
