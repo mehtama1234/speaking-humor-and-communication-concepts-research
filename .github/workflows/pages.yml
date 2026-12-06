@@ -22,6 +22,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Verify static Studio bundle before deploy
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          required = [
+              "site/index.html",
+              "site/studio.html",
+              "site/pilot-kit.html",
+              "site/listener-check.html",
+              "site/studio-data.json",
+              "site/studio-data.js",
+              "site/speech-diagnostic.js",
+              "site/sw.js",
+              "site/manifest.webmanifest",
+          ]
+          missing = [p for p in required if not Path(p).is_file()]
+          assert not missing, f"Missing required static Studio files: {missing}"
+
+          data = json.loads(Path("site/studio-data.json").read_text(encoding="utf-8"))
+          assert data.get("schema_version") == "2.0", f"Expected schema_version 2.0, got {data.get('schema_version')}"
+          promoted = data.get("counts", {}).get("promoted_jobs")
+          assert promoted == 0, f"Expected counts.promoted_jobs == 0, got {promoted}"
+          print("Static Studio bundle verified: schema_version=2.0, promoted_jobs=0")
+          PY
+      - name: Ensure .nojekyll
+        run: touch site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -517,8 +517,8 @@ def validate() -> list[str]:
         errors.append(f"missing studio data bundle: {STUDIO_DATA_PATH}")
     else:
         studio_data = load(STUDIO_DATA_PATH)
-        if studio_data.get("schema_version") != "1.9":
-            errors.append(f"studio-data.json expected schema_version '1.9', found {studio_data.get('schema_version')!r}")
+        if studio_data.get("schema_version") != "2.0":
+            errors.append(f"studio-data.json expected schema_version '2.0', found {studio_data.get('schema_version')!r}")
         counts = studio_data.get("counts", {})
         if (counts.get("primary_adversarial_transcripts") or 0) < 100:
             errors.append(
@@ -526,8 +526,15 @@ def validate() -> list[str]:
             )
         if counts.get("speaker_archetypes") != 8:
             errors.append(f"studio-data.json expected speaker_archetypes == 8, found {counts.get('speaker_archetypes')}")
+        if (counts.get("evidence_search_excerpts") or 0) < 300:
+            errors.append(
+                f"studio-data.json expected evidence_search_excerpts >= 300, found {counts.get('evidence_search_excerpts')}"
+            )
         if counts.get("promoted_jobs") != 0:
             errors.append(f"studio-data.json expected promoted_jobs == 0, found {counts.get('promoted_jobs')}")
+        ev_idx = studio_data.get("evidence_search_index", {})
+        if ev_idx.get("epistemic_status") != "provisional" or ev_idx.get("promoted_jobs") != 0:
+            errors.append("studio-data.json evidence_search_index must be provisional with promoted_jobs == 0")
         studio_jobs = studio_data.get("communication_jobs", [])
         studio_job_ids = {j.get("canonical_job") for j in studio_jobs if j.get("canonical_job")}
         if len(studio_job_ids) != 18:

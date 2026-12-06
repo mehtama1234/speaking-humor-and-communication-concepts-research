@@ -1282,6 +1282,123 @@ h3 {
   color: var(--ink);
 }
 
+/* Campaign 3: Personal Speech Diagnostic Workbench, Proof Finder, & Backup Status */
+#speech-diagnostic-panel,
+#proof-finder-bar,
+#lab-diagnostic-drill-banner,
+#view-ledger .panel-card,
+#view-ledger code,
+[data-proof-card] {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+#speech-diagnostic-panel .badge,
+#proof-finder-bar .badge,
+#lab-diagnostic-drill-banner .badge,
+[data-proof-card] .badge {
+  white-space: normal;
+  max-width: 100%;
+  line-height: 1.3;
+}
+
+.diag-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin-top: 14px;
+}
+
+.diag-benchmark-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.diag-metric-tile {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-tint);
+  min-width: 0;
+}
+
+.diag-metric-tile.is-strong {
+  border-left: 4px solid var(--sage);
+}
+
+.diag-metric-tile.is-watch {
+  border-left: 4px solid var(--accent);
+}
+
+.diag-metric-tile.is-gap {
+  border-left: 4px solid #b91c1c;
+}
+
+.diag-metric-val {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 4px 0 2px;
+}
+
+.diag-playbook-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.diag-weakest-box {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--surface-tint);
+  overflow-wrap: anywhere;
+}
+
+.proof-filter-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.proof-filter-row .select-input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.proof-citation {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.proof-load-more-wrap {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+#backup-restore-status.is-error {
+  border-left: 4px solid #b91c1c;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+#backup-restore-status.is-ok {
+  border-left: 4px solid var(--sage);
+}
+
 @media (max-width: 860px) {
   .two-col {
     grid-template-columns: 1fr;
@@ -1304,6 +1421,12 @@ h3 {
   }
 
   .delta-snippets-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .diag-benchmark-grid,
+  .diag-playbook-grid,
+  .proof-filter-row {
     grid-template-columns: 1fr;
   }
 }
