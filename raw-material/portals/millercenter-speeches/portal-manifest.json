@@ -1,8 +1,18 @@
 {
   "portal": "millercenter-speeches",
   "arena": "motivational_keynote",
-  "generated_at": "2026-12-06T02:30:42.354397+00:00",
+  "generated_at": "2026-12-06T03:15:40.705379+00:00",
   "items": [
+    {
+      "id": "washington-1796-farewell",
+      "title": "September 19, 1796: Farewell Address",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/september-19-1796-farewell-address",
+      "turn_count": 49,
+      "word_count": 6063,
+      "unique_speakers": 1,
+      "turns_file": "turns/washington-1796-farewell.json",
+      "clean_file": "clean/washington-1796-farewell.txt"
+    },
     {
       "id": "lincoln-1863-gettysburg",
       "title": "November 19, 1863: Gettysburg Address",
@@ -22,6 +32,126 @@
       "unique_speakers": 1,
       "turns_file": "turns/lincoln-1865-second-inaugural.json",
       "clean_file": "clean/lincoln-1865-second-inaugural.txt"
+    },
+    {
+      "id": "fdr-1933-first-inaugural",
+      "title": "March 4, 1933: First Inaugural Address",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/march-4-1933-first-inaugural-address",
+      "turn_count": 26,
+      "word_count": 1893,
+      "unique_speakers": 1,
+      "turns_file": "turns/fdr-1933-first-inaugural.json",
+      "clean_file": "clean/fdr-1933-first-inaugural.txt"
+    },
+    {
+      "id": "fdr-1941-four-freedoms",
+      "title": "January 6, 1941: State of the Union (Four Freedoms)",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/january-6-1941-state-union-four-freedoms",
+      "turn_count": 87,
+      "word_count": 3279,
+      "unique_speakers": 1,
+      "turns_file": "turns/fdr-1941-four-freedoms.json",
+      "clean_file": "clean/fdr-1941-four-freedoms.txt"
+    },
+    {
+      "id": "fdr-1941-pearl-harbor",
+      "title": "December 8, 1941: Address to Congress Requesting a Declaration of War",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/december-8-1941-address-congress-requesting-declaration-war",
+      "turn_count": 16,
+      "word_count": 514,
+      "unique_speakers": 1,
+      "turns_file": "turns/fdr-1941-pearl-harbor.json",
+      "clean_file": "clean/fdr-1941-pearl-harbor.txt"
+    },
+    {
+      "id": "truman-1947-truman-doctrine",
+      "title": "March 12, 1947: Truman Doctrine",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/march-12-1947-truman-doctrine",
+      "turn_count": 57,
+      "word_count": 2196,
+      "unique_speakers": 1,
+      "turns_file": "turns/truman-1947-truman-doctrine.json",
+      "clean_file": "clean/truman-1947-truman-doctrine.txt"
+    },
+    {
+      "id": "eisenhower-1961-farewell",
+      "title": "January 17, 1961: Farewell Address",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/january-17-1961-farewell-address",
+      "turn_count": 33,
+      "word_count": 1820,
+      "unique_speakers": 1,
+      "turns_file": "turns/eisenhower-1961-farewell.json",
+      "clean_file": "clean/eisenhower-1961-farewell.txt"
+    },
+    {
+      "id": "jfk-1961-inaugural",
+      "title": "January 20, 1961: Inaugural Address",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/january-20-1961-inaugural-address",
+      "turn_count": 27,
+      "word_count": 1336,
+      "unique_speakers": 1,
+      "turns_file": "turns/jfk-1961-inaugural.json",
+      "clean_file": "clean/jfk-1961-inaugural.txt"
+    },
+    {
+      "id": "jfk-1962-rice-moon",
+      "title": "September 12, 1962: Address on the Space Effort",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/september-12-1962-address-space-effort",
+      "turn_count": 31,
+      "word_count": 2197,
+      "unique_speakers": 1,
+      "turns_file": "turns/jfk-1962-rice-moon.json",
+      "clean_file": "clean/jfk-1962-rice-moon.txt"
+    },
+    {
+      "id": "jfk-1962-cuban-missile-crisis",
+      "title": "October 22, 1962: Address on the Buildup of Arms in Cuba",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/october-22-1962-address-buildup-arms-cuba",
+      "turn_count": 29,
+      "word_count": 2397,
+      "unique_speakers": 1,
+      "turns_file": "turns/jfk-1962-cuban-missile-crisis.json",
+      "clean_file": "clean/jfk-1962-cuban-missile-crisis.txt"
+    },
+    {
+      "id": "jfk-1963-ich-bin-ein-berliner",
+      "title": "June 26, 1963: \"Ich bin ein Berliner\" Speech",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/june-26-1963-ich-bin-ein-berliner-speech",
+      "turn_count": 8,
+      "word_count": 673,
+      "unique_speakers": 1,
+      "turns_file": "turns/jfk-1963-ich-bin-ein-berliner.json",
+      "clean_file": "clean/jfk-1963-ich-bin-ein-berliner.txt"
+    },
+    {
+      "id": "lbj-1965-voting-rights",
+      "title": "March 15, 1965: Speech Before Congress on Voting Rights",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/march-15-1965-speech-congress-voting-rights",
+      "turn_count": 90,
+      "word_count": 3691,
+      "unique_speakers": 1,
+      "turns_file": "turns/lbj-1965-voting-rights.json",
+      "clean_file": "clean/lbj-1965-voting-rights.txt"
+    },
+    {
+      "id": "reagan-1986-challenger",
+      "title": "January 28, 1986: Address on the Space Shuttle \"Challenger\"",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/january-28-1986-address-space-shuttle-challenger",
+      "turn_count": 7,
+      "word_count": 649,
+      "unique_speakers": 1,
+      "turns_file": "turns/reagan-1986-challenger.json",
+      "clean_file": "clean/reagan-1986-challenger.txt"
+    },
+    {
+      "id": "reagan-1987-brandenburg-gate",
+      "title": "June 12, 1987: Address from the Brandenburg Gate (Berlin Wall)",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/june-12-1987-address-brandenburg-gate-berlin-wall",
+      "turn_count": 26,
+      "word_count": 2676,
+      "unique_speakers": 1,
+      "turns_file": "turns/reagan-1987-brandenburg-gate.json",
+      "clean_file": "clean/reagan-1987-brandenburg-gate.txt"
     }
   ]
 }

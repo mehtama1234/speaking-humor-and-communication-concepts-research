@@ -1,4 +1,4 @@
-const CACHE_NAME = "speaking-practice-studio-v8";
+const CACHE_NAME = "speaking-practice-studio-v9";
 const PRECACHE_URLS = [
   "./studio.html",
   "./studio.css",

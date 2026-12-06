@@ -17,6 +17,7 @@ from __future__ import annotations
 import html as html_lib
 import json
 import re
+import time
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -27,32 +28,87 @@ PORTALS_ROOT = ROOT / "raw-material" / "portals"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; SpeakingResearchAtlas/1.0)"}
 
 OYEZ_CASES: list[tuple[str, str]] = [
+    # Original 6
     ("2023", "23-719"),   # Trump v. Anderson
     ("2022", "20-1199"),  # Students for Fair Admissions v. Harvard
     ("2022", "21-1333"),  # Gonzalez v. Google
     ("2023", "22-277"),   # Moody v. NetChoice
     ("2023", "22-451"),   # Loper Bright Enterprises v. Raimondo
     ("2022", "21-476"),   # 303 Creative LLC v. Elenis
+    # Expanded 19 (total 25 SCOTUS oral arguments)
+    ("2024", "23-477"),   # United States v. Skrmetti
+    ("2024", "23-852"),   # Bondi v. VanDerStok
+    ("2024", "23-753"),   # City and County of San Francisco v. EPA
+    ("2024", "23-970"),   # NVIDIA Corporation v. E. Ohman J:or Fonder AB
+    ("2024", "23-980"),   # Facebook v. Amalgamated Bank
+    ("2024", "22-7466"),  # Glossip v. Oklahoma
+    ("2023", "22-448"),   # CFPB v. Community Financial Services Association of America
+    ("2023", "22-859"),   # SEC v. Jarkesy
+    ("2023", "22-915"),   # United States v. Rahimi
+    ("2023", "22-555"),   # NetChoice, LLC v. Paxton
+    ("2023", "22-611"),   # Lindke v. Freed
+    ("2023", "22-807"),   # Alexander v. South Carolina State Conference of the NAACP
+    ("2023", "22-800"),   # Moore v. United States
+    ("2022", "21-454"),   # Sackett v. Environmental Protection Agency
+    ("2022", "21-869"),   # Andy Warhol Foundation for the Visual Arts, Inc. v. Goldsmith
+    ("2022", "21-1271"),  # Moore v. Harper
+    ("2022", "21-468"),   # National Pork Producers Council v. Ross
+    ("2021", "19-1392"),  # Dobbs v. Jackson Women's Health Organization
+    ("2021", "20-843"),   # New York State Rifle & Pistol Association Inc. v. Bruen
 ]
 
 GOVINFO_HEARINGS: list[str] = [
+    # Original 3
     "CHRG-118shrg55135",  # Administration of Upcoming Elections
     "CHRG-118shrg55132",  # Commodity Programs, Credit, and Crop Insurance Part 1
     "CHRG-118shrg55133",  # Commodity Programs, Credit, and Crop Insurance Part 2
+    # Expanded 12 (total 15 Congressional oversight hearings)
+    "CHRG-118shrg54719",  # The Cyber Safety Review Board: Expectations, Outcomes, and Enduring Questions
+    "CHRG-118shrg54677",  # The Use of Artificial Intelligence at the Library of Congress, GPO, and Smithsonian
+    "CHRG-118shrg55395",  # Reforming Federal Records Management to Improve Transparency and Accountability
+    "CHRG-118shrg56046",  # Streamlining the Federal Cybersecurity Regulatory Process
+    "CHRG-118shrg55278",  # The President's Fiscal Year 2025 Budget Proposal
+    "CHRG-118shrg54922",  # The Great Tax Escape: Closing Corporate Loopholes
+    "CHRG-118shrg55848",  # Addressing Long COVID: Advancing Research and Improving Patient Care
+    "CHRG-118shrg55341",  # Medicare and Medicare Advantage: Challenges and Opportunities
+    "CHRG-118shrg54921",  # Investing in the Future: Safeguarding Municipal Bonds from Climate Risk
+    "CHRG-118shrg55276",  # No Rights to Speak Of: Economic Harms of Restricting Reproductive Freedom
+    "CHRG-118hhrg54769",  # Overseeing the Department of Health and Human Services' Compliance with Congress
+    "CHRG-118hhrg54582",  # The Next Generation: Empowering American Nuclear Energy
 ]
 
-MILLER_SPEECHES: list[tuple[str, str]] = [
-    ("jfk-1961-inaugural", "https://millercenter.org/the-presidency/presidential-speeches/january-20-1961-inaugural-address"),
-    ("fdr-1933-first-inaugural", "https://millercenter.org/the-presidency/presidential-speeches/march-4-1933-first-inaugural-address"),
-    ("lincoln-1863-gettysburg", "https://millercenter.org/the-presidency/presidential-speeches/november-19-1863-gettysburg-address"),
-    ("lincoln-1865-second-inaugural", "https://millercenter.org/the-presidency/presidential-speeches/march-4-1865-second-inaugural-address"),
+MILLER_SPEECHES: list[tuple[str, str, str]] = [
+    ("washington-1796-farewell", "George Washington", "https://millercenter.org/the-presidency/presidential-speeches/september-19-1796-farewell-address"),
+    ("lincoln-1863-gettysburg", "Abraham Lincoln", "https://millercenter.org/the-presidency/presidential-speeches/november-19-1863-gettysburg-address"),
+    ("lincoln-1865-second-inaugural", "Abraham Lincoln", "https://millercenter.org/the-presidency/presidential-speeches/march-4-1865-second-inaugural-address"),
+    ("fdr-1933-first-inaugural", "Franklin D. Roosevelt", "https://millercenter.org/the-presidency/presidential-speeches/march-4-1933-first-inaugural-address"),
+    ("fdr-1941-four-freedoms", "Franklin D. Roosevelt", "https://millercenter.org/the-presidency/presidential-speeches/january-6-1941-state-union-four-freedoms"),
+    ("fdr-1941-pearl-harbor", "Franklin D. Roosevelt", "https://millercenter.org/the-presidency/presidential-speeches/december-8-1941-address-congress-requesting-declaration-war"),
+    ("truman-1947-truman-doctrine", "Harry S. Truman", "https://millercenter.org/the-presidency/presidential-speeches/march-12-1947-truman-doctrine"),
+    ("eisenhower-1961-farewell", "Dwight D. Eisenhower", "https://millercenter.org/the-presidency/presidential-speeches/january-17-1961-farewell-address"),
+    ("jfk-1961-inaugural", "John F. Kennedy", "https://millercenter.org/the-presidency/presidential-speeches/january-20-1961-inaugural-address"),
+    ("jfk-1962-rice-moon", "John F. Kennedy", "https://millercenter.org/the-presidency/presidential-speeches/september-12-1962-address-space-effort"),
+    ("jfk-1962-cuban-missile-crisis", "John F. Kennedy", "https://millercenter.org/the-presidency/presidential-speeches/october-22-1962-address-buildup-arms-cuba"),
+    ("jfk-1963-ich-bin-ein-berliner", "John F. Kennedy", "https://millercenter.org/the-presidency/presidential-speeches/june-26-1963-ich-bin-ein-berliner-speech"),
+    ("lbj-1965-voting-rights", "Lyndon B. Johnson", "https://millercenter.org/the-presidency/presidential-speeches/march-15-1965-speech-congress-voting-rights"),
+    ("reagan-1986-challenger", "Ronald Reagan", "https://millercenter.org/the-presidency/presidential-speeches/january-28-1986-address-space-shuttle-challenger"),
+    ("reagan-1987-brandenburg-gate", "Ronald Reagan", "https://millercenter.org/the-presidency/presidential-speeches/june-12-1987-address-brandenburg-gate-berlin-wall"),
 ]
 
 
-def fetch_text(url: str, timeout: int = 15) -> str:
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8", errors="ignore")
+def fetch_text(url: str, timeout: int = 20, retries: int = 3, backoff: float = 0.8) -> str:
+    last_exc: Exception | None = None
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read().decode("utf-8", errors="ignore")
+        except Exception as exc:
+            last_exc = exc
+            if attempt + 1 < retries:
+                time.sleep(backoff * (attempt + 1))
+    assert last_exc is not None
+    raise last_exc
 
 
 def clean_ws(text: str) -> str:
@@ -103,6 +159,7 @@ def ingest_oyez() -> dict[str, Any]:
             case = json.loads(fetch_text(case_url))
             oa_list = case.get("oral_argument_audio") or []
             if not oa_list:
+                print(f"  [oyez] SKIP {term}/{docket}: no oral_argument_audio", flush=True)
                 continue
             oa_url = oa_list[0]["href"]
             oa = json.loads(fetch_text(oa_url))
@@ -127,14 +184,19 @@ def ingest_oyez() -> dict[str, Any]:
                     )
                     idx += 1
             if not turns:
+                print(f"  [oyez] SKIP {term}/{docket}: 0 turns", flush=True)
                 continue
             item_id = f"scotus-{term}-{docket}"
             title = f"{case.get('name', docket)} ({oa.get('title', 'Oral Argument')})"
             meta = write_portal_item(portal_dir, item_id, title, oa_url, turns)
             items.append(meta)
-            print(f"  [oyez] {item_id}: {meta['turn_count']} turns, {meta['word_count']} words ({meta['unique_speakers']} speakers)")
+            print(
+                f"  [oyez] {item_id}: {meta['turn_count']} turns, {meta['word_count']} words ({meta['unique_speakers']} speakers)",
+                flush=True,
+            )
+            time.sleep(0.15)
         except Exception as exc:
-            print(f"  [oyez] SKIP {term}/{docket}: {exc}")
+            print(f"  [oyez] SKIP {term}/{docket}: {exc}", flush=True)
 
     manifest = {
         "portal": "oyez-scotus",
@@ -158,9 +220,10 @@ def parse_govinfo_hearing_turns(raw_html: str) -> tuple[str, list[dict[str, Any]
     body = re.sub(r"<[^>]+>", "", body)
     body = html_lib.unescape(body)
 
-    # Match GPO congressional speaker labels like "    Senator Klobuchar. " or "    Mr. Smith. "
+    # Match GPO congressional speaker labels like "    Senator Klobuchar. " or "    Mr. Smith of Texas. "
+    # Require capitalized name tokens (with optional single hyphen/apostrophe) and exclude '.' so dialogue never bleeds in.
     speaker_re = re.compile(
-        r"(?m)^\s{2,10}((?:Chair(?:man|woman|person)?|Senator|Representative|Mr\.|Ms\.|Mrs\.|Dr\.|Secretary|Director|General|Judge|Ambassador)\s+[A-Z][A-Za-z'\-\. ]{1,35})\.\s+"
+        r"(?m)^\s{2,10}((?:Chair(?:man|woman|person)?|Senator|Representative|Mr\.|Ms\.|Mrs\.|Dr\.|Secretary|Director|General|Judge|Ambassador)\s+[A-Z][A-Za-z']*(?:-[A-Z][A-Za-z']*)?(?:\s+(?:of\s+[A-Z][A-Za-z']*(?:\s+[A-Z][A-Za-z']*)?|[A-Z][A-Za-z']*(?:-[A-Z][A-Za-z']*)?)){0,2})(?<!\s[A-Z])\.\s+"
     )
     matches = list(speaker_re.finditer(body))
     turns: list[dict[str, Any]] = []
@@ -199,16 +262,21 @@ def ingest_govinfo() -> dict[str, Any]:
     for pkg_id in GOVINFO_HEARINGS:
         url = f"https://www.govinfo.gov/content/pkg/{pkg_id}/html/{pkg_id}.htm"
         try:
-            raw_html = fetch_text(url, timeout=20)
+            raw_html = fetch_text(url, timeout=25)
             title, turns = parse_govinfo_hearing_turns(raw_html)
             if not turns:
+                print(f"  [govinfo] SKIP {pkg_id}: 0 turns", flush=True)
                 continue
             item_id = pkg_id.lower()
             meta = write_portal_item(portal_dir, item_id, title, url, turns)
             items.append(meta)
-            print(f"  [govinfo] {item_id}: {meta['turn_count']} turns, {meta['word_count']} words ({meta['unique_speakers']} speakers)")
+            print(
+                f"  [govinfo] {item_id}: {meta['turn_count']} turns, {meta['word_count']} words ({meta['unique_speakers']} speakers)",
+                flush=True,
+            )
+            time.sleep(0.15)
         except Exception as exc:
-            print(f"  [govinfo] SKIP {pkg_id}: {exc}")
+            print(f"  [govinfo] SKIP {pkg_id}: {exc}", flush=True)
 
     manifest = {
         "portal": "govinfo-congress",
@@ -222,16 +290,21 @@ def ingest_govinfo() -> dict[str, Any]:
     return manifest
 
 
-def parse_miller_speech(raw_html: str) -> tuple[str, list[dict[str, Any]]]:
+def parse_miller_speech(raw_html: str, speaker_name: str) -> tuple[str, list[dict[str, Any]]]:
     title_m = re.search(r"<title[^>]*>(.*?)</title>", raw_html, re.S | re.I)
     title = clean_ws(html_lib.unescape(title_m.group(1))).replace(" | Miller Center", "") if title_m else "Historical Speech"
 
-    # Extract transcript container paragraphs
-    sec_m = re.search(r'class="view-transcript"[^>]*>(.*?)</div>\s*</div>', raw_html, re.S | re.I)
+    # Match transcript-inner BEFORE view-transcript so the expandable button wrapper never shadows the body
+    sec_m = re.search(r'class="transcript-inner"[^>]*>(.*?)</div>', raw_html, re.S | re.I)
     if not sec_m:
-        sec_m = re.search(r'class="transcript-inner"[^>]*>(.*?)</div>', raw_html, re.S | re.I)
+        sec_m = re.search(r'class="view-transcript"[^>]*>(.*?)</div>\s*</div>', raw_html, re.S | re.I)
     block = sec_m.group(1) if sec_m else raw_html
     paras = re.findall(r"<p[^>]*>(.*?)</p>", block, re.S | re.I)
+    if len(paras) <= 2:
+        source_html = "\n".join(paras) if paras else block
+        split_paras = re.split(r"<br\s*/?>", source_html, flags=re.I)
+        if len(split_paras) > len(paras):
+            paras = split_paras
 
     turns: list[dict[str, Any]] = []
     for p in paras:
@@ -243,7 +316,7 @@ def parse_miller_speech(raw_html: str) -> tuple[str, list[dict[str, Any]]]:
         turns.append(
             {
                 "turn_index": len(turns),
-                "speaker": title.split(":")[0].strip(),
+                "speaker": speaker_name,
                 "start_seconds": None,
                 "end_seconds": None,
                 "text": text,
@@ -257,17 +330,22 @@ def ingest_miller() -> dict[str, Any]:
     portal_dir.mkdir(parents=True, exist_ok=True)
     items: list[dict[str, Any]] = []
 
-    for slug, url in MILLER_SPEECHES:
+    for slug, speaker_name, url in MILLER_SPEECHES:
         try:
-            raw_html = fetch_text(url, timeout=15)
-            title, turns = parse_miller_speech(raw_html)
+            raw_html = fetch_text(url, timeout=20)
+            title, turns = parse_miller_speech(raw_html, speaker_name)
             if not turns:
+                print(f"  [miller] SKIP {slug}: 0 paragraphs", flush=True)
                 continue
             meta = write_portal_item(portal_dir, slug, title, url, turns)
             items.append(meta)
-            print(f"  [miller] {slug}: {meta['turn_count']} paragraphs, {meta['word_count']} words")
+            print(
+                f"  [miller] {slug}: {meta['turn_count']} paragraphs, {meta['word_count']} words ({speaker_name})",
+                flush=True,
+            )
+            time.sleep(0.15)
         except Exception as exc:
-            print(f"  [miller] SKIP {slug}: {exc}")
+            print(f"  [miller] SKIP {slug}: {exc}", flush=True)
 
     manifest = {
         "portal": "millercenter-speeches",
@@ -282,14 +360,17 @@ def ingest_miller() -> dict[str, Any]:
 
 
 def main() -> None:
-    print("Ingesting real primary-source adversarial & great-speech corpora...")
+    print("Ingesting real primary-source adversarial & great-speech corpora...", flush=True)
     oyez = ingest_oyez()
     govinfo = ingest_govinfo()
     miller = ingest_miller()
     total_items = len(oyez["items"]) + len(govinfo["items"]) + len(miller["items"])
     total_turns = sum(i["turn_count"] for p in (oyez, govinfo, miller) for i in p["items"])
     total_words = sum(i["word_count"] for p in (oyez, govinfo, miller) for i in p["items"])
-    print(f"Done: {total_items} primary-source transcripts, {total_turns} turns/paragraphs, {total_words:,} words.")
+    print(
+        f"Done: {total_items} primary-source transcripts, {total_turns} turns/paragraphs, {total_words:,} words.",
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Unified 5-Engine Master Speaking, Interrogation & Persuasion Architecture
 
-> **Epistemic Status: `provisional`.** Built on top of the 27 concrete speaking moves in [transcript-backed-concrete-speaking-approaches.md](transcript-backed-concrete-speaking-approaches.md) and grounded in verbatim discourse excerpts mined from all 480 local transcripts (14 corpora). Raw Congressional hearings, courtroom trials, and formal Oxford debates are modeled as structured arena frameworks and proxied locally by trial-lawyer and hostile-interview transcripts until dedicated hearing/court/debate transcript waves are ingested.
+> **Epistemic Status: `provisional`.** Built on top of the 27 concrete speaking moves in [transcript-backed-concrete-speaking-approaches.md](transcript-backed-concrete-speaking-approaches.md), grounded in verbatim discourse excerpts mined from 480 local transcripts (14 corpora), and wired with real primary-source verbatim exchanges from Oyez U.S. Supreme Court oral arguments and GovInfo U.S. Senate oversight hearings (`analysis/adversarial-turn-analysis.json`) across all 8 Engine 2 & Engine 3 subthemes. All structural claims remain provisional until independent review, learner pilot, and blinded listener outcome gates close.
 
 ## Architecture Overview
 
@@ -9,6 +9,7 @@
 - **Atomic Micro-Techniques:** `60` (3 per subtheme, with templates, delivery cues & failure modes)
 - **End-to-End Strategic Playbooks:** `15` (3 per engine, each with 4 beats & a 90-second drill)
 - **Cross-Arena Transfer Matrix:** `6` arenas (Congressional Hearing, Courtroom Cross-Exam, Formal Debate, Motivational Keynote, Executive Q&A, Stand-up & Storytelling)
+- **Primary-Source Verbatim Proofs Wired (Engines 2 & 3):** `16` distinct exchanges (1 Oyez SCOTUS + 1 GovInfo U.S. Senate per subtheme)
 
 ---
 ## Engine 1: Attention & Predictive Control — *Owning Working Memory & Prediction Error*
@@ -155,6 +156,15 @@
   - **Executive Q&A:** Ask 'Which risk are we more willing to own—schedule slip or scope cut?' instead of 'Are we worried?'
   - **Stand-up & Storytelling:** Embed an absurd premise as normal background reality to heighten comic contrast.
 - **Verbatim Local Proof (`charisma-on-command-wave-1` @ `00:04:48.400`):** ">> I'm Mr. Kimber's advisor and accountant. >> I'm Mr. Kimber's advisor and accountant. >> AND I'M THE [&nbsp;__&nbsp;] BOSS, OKAY? I AM >> AND I'M THE [&nbsp;__&nbsp;] BOSS, OKAY? I AM"
+- **Primary-Source Verbatim Proofs (SCOTUS & U.S. Senate):**
+  - **[SCOTUS — National Pork Producers Council v. Ross (Oral Argument - October 11, 2022)]** (`hypothetical_stress_test` → `balanced_explanation`, frame: `frame_adopted`, overlap: `27.3%`, interruption recovery: `true`):
+    - **Ketanji Brown Jackson @ `7739.49s`:** "Assume they -- isn't the -- isn't the -- the only thing that they have to show is, under Pike balancing, whatever the burdens are that they allege, plausibly outweigh whatever benefits or interests that California might have?"
+    - **Jeffrey A. Lamken @ `7753.09s`:** "Okay, but once you have a health and safety interest, they must show facts that plausibly show that California does not have a legitimate health and safety interest, that it's not even arguable. California is not required to wait for people to get sick, die, or end up in the hospital before it regulates. Maine versus T"
+    - **Ketanji Brown Jackson @ `7770.9s`:** "All right. Thank you."
+  - **[U.S. Senate — MEDICARE AND MEDICARE ADVANTAGE: CHALLENGES AND OPPORTUNITIES WITH ENROLLMENT]** (`binary_record_lock` → `balanced_explanation`, frame: `frame_partial_negotiation`, overlap: `16.7%`):
+    - **Senator Ricketts:** "What was your knowledge of Medicare and Medicare Advantage before you had to go through this process? What did you know about it, leading up to your retirement?"
+    - **Mr. Lange:** "I had none. I wasn't smart, Senator. I didn't save a nest egg. Through all my entire retirement experience, I can say that is my biggest mistake, so I am kind of winging it. I have a little bit of money, but not much, and we are worried about the unplanned things coming up."
+    - **Senator Ricketts:** "Would you say that your level of knowledge was actually pretty typical, though, for people in your situation?"
 
 #### Scoreboard Hijacking (Reframing the Criterion) (`scoreboard-hijacking`)
 - **Why it works:** Debates are rarely won on raw data; they are won by shifting which metric the room treats as decisive.
@@ -173,6 +183,14 @@
   - **Executive Q&A:** Reframe an engineering delay from 'missed date' to 'prevented a P0 outage at launch.'
   - **Stand-up & Storytelling:** Flip an embarrassing personal failure into proof of absurd resilience.
 - **Verbatim Local Proof (`ted-wave-2-starter` @ `00:06:14.772`):** "Compare that to what the business model of media is for the last 10 years, which is not filling in the holes in the cheese, but instead, basically, lighting the cheese on fire, right?"
+- **Primary-Source Verbatim Proofs (SCOTUS & U.S. Senate):**
+  - **[SCOTUS — Moore v. United States (Oral Argument - December 05, 2023)]** (`adversarial_probe` → `balanced_explanation`, frame: `frame_resisted`, overlap: `5.6%`, interruption recovery: `true`):
+    - **Ketanji Brown Jackson @ `2845.51s`:** "All right. Let me ask you about realization, going back to Justice Thomas's very first question, and what the definition is. I guess I'm trying to understand whether you think Congress has the authority to define what constitutes realization or not. Is that something you are giving to the Court through constitutional i"
+    - **Andrew M. Grossman @ `2871.08s`:** "Well, I think, as an initial matter, yes, I mean, Congress does get deference on that. But it actually has to try to do that, which is not what it did in this case. I mean, again, the tax here on its face turns on ownership of property on a particular date, and it doesn't take into account it would --"
+    - **Ketanji Brown Jackson @ `2885.44s`:** "No, I guess I don't understand your answer. If Congress -- could we find that there is realization in this case, that there is realization? Like, who -- who makes the definition of "realization"? Could the Court determine that there's realization here under a "
+  - **[U.S. Senate — COMMODITY PROGRAMS, CREDIT, AND CROP INSURANCE--PART 1: PRODUCER PERSPECTIVES ON THE FARM SAFETY NET]** (`binary_record_lock` → `direct_closed_answer`, frame: `frame_resisted`, overlap: `12.5%`):
+    - **Senator Smith:** "Right. Everybody has been saying today that everything is local, and one size does not fit all, and those FSA offices need to support that. Mr. Ragland, did you want to jump in here?"
+    - **Mr. Ragland:** "Yes. I actually serve on my local county committee, but sadly I have never been able to attend that in my own county. In my career of farming, we have never had our own office because we lost it several years ago. I echo the comments. The county committee is vitally important for that local touch and understanding what"
 
 #### Steelman-Then-Break (Inoculation) (`steelman-then-break`)
 - **Why it works:** Stating an opponent's best case better than they can disarms confirmation bias and gives you massive fairness credibility before you pivot.
@@ -191,6 +209,14 @@
   - **Executive Q&A:** Voice the CFO's exact budget objection out loud before showing the payback sensitivity.
   - **Stand-up & Storytelling:** Validate the audience's likely reaction ('I know what you're thinking...') before flipping it.
 - **Verbatim Local Proof (`jefferson-fisher-wave-1` @ `00:35:39.520`):** "while you're brushing your teeth. That's a good point. I'm going to say this. You a good point. I'm going to say this. You want to focus on what's the ultimate ass"
+- **Primary-Source Verbatim Proofs (SCOTUS & U.S. Senate):**
+  - **[SCOTUS — Gonzalez v. Google LLC (Oral Argument - February 21, 2023)]** (`hypothetical_stress_test` → `direct_closed_answer`, frame: `frame_resisted`, overlap: `7.1%`):
+    - **Elena Kagan @ `7560.76s`:** "Just suppose that this were a pro-ISIS algorithm. In other words, it was an algorithm that was designed to give people ISIS videos, even if they hadn't requested them or hadn't shown any interest in them. Still the same answer, that -- that -- that -- that a claim built on that would get 230 protection?"
+    - **Lisa S. Blatt @ `7584.08s`:** "Yes, except for the way Justice Sotomayor raised it, which is material support. So, if there's any -- I mean, there's a criminal exception. So, if you have material supporting collusion with ISIS, that's excepted from the statute. But, if I can just take the notion of algorithms, either they're raising --"
+    - **Elena Kagan @ `7598.23s`:** "But -- but -- but what I take you to be saying is that in general -- and this goes back to Justice Thomas's very first question --"
+  - **[U.S. Senate — THE CYBER SAFETY REVIEW BOARD: EXPECTATIONS, OUTCOMES, AND ENDURING QUESTIONS]** (`adversarial_probe` → `direct_closed_answer`, frame: `frame_resisted`, overlap: `0.0%`):
+    - **Senator Blumenthal:** "Do Mr. Miller or Mr. Herr have any observations on these questions?"
+    - **Mr. Miller:** "Yes. Thanks, Senator Blumenthal. I think on this second question regarding whether criteria for membership could be established by an Executive Order, it is not clear to me whether you could use an EO to do that or not. But I would say that, our members believe that whatever the process is for establishing the membersh"
 
 #### Category Migration (Cooling or Elevating Stakes) (`category-migration`)
 - **Why it works:** Every issue sits in a mental category (technical, financial, legal, moral, identity); moving it across categories changes the emotional rules of the room.
@@ -209,6 +235,15 @@
   - **Executive Q&A:** Cool a heated cross-team turf war by migrating it into a shared customer-latency metric.
   - **Stand-up & Storytelling:** Escalate a tiny mundane annoyance (airport boarding) into mock-epic moral tragedy.
 - **Verbatim Local Proof (`ted-wave-2-starter` @ `00:05:36.033`):** "which takes an expert human mathematician maybe up to an hour to check. And we all know the exponential trend that AI is on. So we can expect it’s not going to be one proof in an afternoon --"
+- **Primary-Source Verbatim Proofs (SCOTUS & U.S. Senate):**
+  - **[SCOTUS — Moore v. Harper (Oral Argument - December 07, 2022)]** (`hypothetical_stress_test` → `balanced_explanation`, frame: `frame_resisted`, overlap: `0.0%`):
+    - **Samuel A. Alito, Jr. @ `4503.11s`:** "Mr. Katyal, can I ask you some questions about the boundaries of your argument. So suppose a state constitution says that congressional districts will be determined by the state supreme court exercising legislative power. Is that consistent with the Elections Clause?"
+    - **Neal Kumar Katyal @ `4525.28s`:** "We don't think it would be, Your Honor. So we think, in general, there may be some redefinition of the legislature that Arizonans -- the Arizona decision might permit. That isn't what we are arguing here. We're talking about ordinary checks and balances like judicial review, and so --"
+    - **Samuel A. Alito, Jr. @ `4538.95s`:** "All right. Suppose that the state constitution says that the legislature can adopt congressional maps, but in that instance, the state supreme court shall sit as a Council of Revision to determine whether the maps are fair."
+  - **[U.S. Senate — NO RIGHTS TO SPEAK OF: THE ECONOMIC HARMS OF RESTRICTING REPRODUCTIVE FREEDOM]** (`hypothetical_stress_test` → `balanced_explanation`, frame: `frame_adopted`, overlap: `44.4%`):
+    - **Senator Merkley:** "Thank you very much. And Dr. Zahedi-Spung, I want to turn back to you. Based on your experience now in Colorado, let's say with the expanded access to abortion after the Dobbs decision, have you seen an increase in the number of folks coming into Colorado from out-of-state?"
+    - **Dr. Zahedi-Spung:** "Thank you for that question, first off, but we've certainly seen an increase in the number of abortion care procedures that we're providing. Our group has seen an eight times increase in care provision in the last year and a half since the Dobbs decision in addition to about a 40 percent increase in procedural abortion"
+    - **Senator Merkley:** "Has that created delays in the state for a woman's access to reproductive care?"
 
 ### End-to-End Strategic Playbooks
 
@@ -274,6 +309,15 @@
   - **Executive Q&A:** Walk a skeptical leader through 3 agreed constraints before presenting the inevitable resource trade-off.
   - **Stand-up & Storytelling:** Lead the audience through 3 undeniable everyday truths before landing an absurd conclusion.
 - **Verbatim Local Proof (`charisma-on-command-wave-1` @ `00:04:48.400`):** ">> I'm Mr. Kimber's advisor and accountant. >> I'm Mr. Kimber's advisor and accountant. >> AND I'M THE [&nbsp;__&nbsp;] BOSS, OKAY? I AM >> AND I'M THE [&nbsp;__&nbsp;] BOSS, OKAY? I AM"
+- **Primary-Source Verbatim Proofs (SCOTUS & U.S. Senate):**
+  - **[SCOTUS — Moody v. NetChoice, LLC (Oral Argument - February 26, 2024)]** (`binary_record_lock` → `direct_closed_answer`, frame: `unclassified`, overlap: `n/a`, interruption recovery: `true`):
+    - **Brett M. Kavanaugh @ `2344.68s`:** "Well, in the Turner case, the intervention was, the Court emphasized, unrelated to the suppression of speech, the antitrust-type intervention there. So I'm not sure when it's related to ensuring relative voices are balanced out or there's fairness in the speech or balance in the speech, that that is covered by Turner. "
+    - **Henry C. Whitaker @ `2369.68s`:** "No, I don't agree with that, Your Honor. Our -- our our interest and our law --"
+    - **Brett M. Kavanaugh @ `2372.89s`:** "What did Turner mean by "unrelated to" the suppression of speech?"
+  - **[U.S. Senate — OVERSEEING THE DEPARTMENT OF HEALTH AND HUMAN SERVICES' COMPLIANCE WITH CONGRESS]** (`binary_record_lock` → `balanced_explanation`, frame: `unclassified`, overlap: `n/a`):
+    - **Dr. Wenstrup:** "Thank you. Would you take that for the record? Yes or no."
+    - **Dr. Egorin:** "Congressman, if it is submitted as a question for the record, we are happy to be responsive."
+    - **Dr. Wenstrup:** "It will be. Do you commit to produce every responsive document in the Department's possession?"
 
 #### Precision Interruption & Time Reclaim (`precision-interruption-reclaim`)
 - **Why it works:** In timed or hostile exchanges, letting a speaker filibuster surrenders both the clock and the emotional frame; shouting looks petty, while calm surgical reclaim looks authoritative.
@@ -292,6 +336,15 @@
   - **Executive Q&A:** Interrupt a derailing tangent in a board review: 'Great point for offline—let's lock the Q3 decision first.'
   - **Stand-up & Storytelling:** Shut down a loud talker with calm micro-timing so the rest of the room cheers.
 - **Verbatim Local Proof (`alexander-lyon-wave-1` @ `00:04:45.014`):** "That's when you use this option. I don't know, but here's what I do know, or here's what I can tell you. So far, that was all Slice 1, the biggest slice of the video."
+- **Primary-Source Verbatim Proofs (SCOTUS & U.S. Senate):**
+  - **[SCOTUS — Students for Fair Admissions v. President and Fellows of Harvard College (Oral Argument - October 31, 2022)]** (`interruption_floor_reclaim` → `substantive_interruption_recovery`, frame: `frame_resisted`, overlap: `8.3%`, interruption recovery: `true`):
+    - **Cameron T. Norris @ `950.26s`:** "I -- I believe it was. And it was in response to a -- an entire system that had been built up of de jure discrimination. I think those were remedial statutes as well. And even the --"
+    - **Sonia Sotomayor @ `959.28s`:** "So, even if we have de jure discrimination now or segregation now, Congress can't look at that? Because we certainly have de jure segregation. Races are treated very differently in our society in terms of their access to opportunity."
+    - **Cameron T. Norris @ `976.83s`:** "I -- I believe that the remedial exception is still good law. It was one of the two things that justifies the use of race in education that this Court identified in Parents Involved. However, Harvard has not made that argument and has no factual record that you would need to support that argument. It does not justify i"
+  - **[U.S. Senate — THE NEXT GENERATION: EMPOWERING AMERICAN NUCLEAR ENERGY]** (`interruption_floor_reclaim` → `substantive_interruption_recovery`, frame: `frame_resisted`, overlap: `0.0%`, interruption recovery: `true`):
+    - **Mr. Fry:** "But you do see the recycling as part of the nuclear future, given the lofty goals set by----"
+    - **Dr. Huff:** "Yes, we continue in DOE to do research and development, to find options that will meet economic and technical challenges."
+    - **Mr. Fry:** "Thank you. What steps has the NRC taken to modify the licensing process, and how will these modifications help to streamline the construction of reactors?"
 
 #### The Evasion Mirror (`evasion-mirror`)
 - **Why it works:** Calling someone 'evasive' sounds like an opinion; repeating the exact unanswered question word-for-word, slower and softer, lets the entire room *hear* the dodge themselves.
@@ -310,6 +363,15 @@
   - **Executive Q&A:** Spot vague status updates ('making progress') and ask: 'Will it ship Friday, yes or no?'
   - **Stand-up & Storytelling:** Repeat an absurd quote deadpan so the audience hears how ridiculous it sounds.
 - **Verbatim Local Proof (`charisma-on-command-wave-1` @ `00:04:48.400`):** ">> I'm Mr. Kimber's advisor and accountant. >> I'm Mr. Kimber's advisor and accountant. >> AND I'M THE [&nbsp;__&nbsp;] BOSS, OKAY? I AM >> AND I'M THE [&nbsp;__&nbsp;] BOSS, OKAY? I AM"
+- **Primary-Source Verbatim Proofs (SCOTUS & U.S. Senate):**
+  - **[SCOTUS — Sackett v. Environmental Protection Agency (Oral Argument - October 03, 2022)]** (`adversarial_probe` → `direct_closed_answer`, frame: `frame_resisted`, overlap: `6.2%`, interruption recovery: `true`):
+    - **Amy Coney Barrett @ `873.11s`:** "And can I ask just a clarifying question to Justice Kavanaugh's? If you could help me with the timing, cause, as Justice Kavanaugh says, you know, one argument that the government makes and that would have some force is that the regulation defined "adjacent" in the way Justice Kavanaugh's pointing out. What is the timi"
+    - **Damien M. Schiff @ `895.47s`:** "Yes, Justice Barrett. My understanding -- and it was actually a regulation from the Army Corps, not from the EPA. But the Army Corps had a series of regulations, and the final version was issued in 1977, I think shortly before -- I think maybe --"
+    - **Amy Coney Barrett @ `908.73s`:** "So it wasn't like an old soil. It was pretty proximate in time to the enactment of 1344(g)?"
+  - **[U.S. Senate — THE USE OF ARTIFICIAL INTELLIGENCE AT THE LIBRARY OF CONGRESS, GOVERNMENT PUBLISHING OFFICE, AND SMITHSONIAN INSTITUTION]** (`adversarial_probe` → `long_pivot_or_filibuster`, frame: `frame_resisted`, overlap: `0.0%`, interruption recovery: `true`):
+    - **Senator Fischer:** "You know, you mentioned in your testimony, a lot of--the three interesting examples you gave of how you are using AI right now. How do you decide on a case-by-case basis when you are ready to test that on that project, whether you think it is safe at that point in time, or if you are just trying to gather information?"
+    - **Mr. Halpern:** "We already have a very robust system for evaluating software and hardware for deployment at GPO. Much of what we do is mission critical to the Congress, so we need to make sure that anything we deploy does not interfere with our ability to deliver for our customers, whether that is the House or the Senate, or our State"
+    - **Senator Fischer:** "What does that mean, the risks of introducing variables--?"
 
 #### Defensive Trap-Breaking & Two-Track Separation (`defensive-trap-breaking`)
 - **Why it works:** Hostile questions often weld a false premise to a real question; answering 'yes' or 'no' directly validates the trap, while dodging looks guilty.
@@ -328,6 +390,14 @@
   - **Executive Q&A:** Handle a brutal board question ('Did engineering drop the ball?') with calm accountability + root cause.
   - **Stand-up & Storytelling:** Defuse a hostile heckle by separating the person's energy from the room's fun.
 - **Verbatim Local Proof (`alexander-lyon-wave-1` @ `00:04:45.014`):** "That's when you use this option. I don't know, but here's what I do know, or here's what I can tell you. So far, that was all Slice 1, the biggest slice of the video."
+- **Primary-Source Verbatim Proofs (SCOTUS & U.S. Senate):**
+  - **[SCOTUS — Dobbs v. Jackson Women's Health Organization (Oral Argument - December 01, 2021)]** (`hypothetical_stress_test` → `premise_separation_or_pushback`, frame: `frame_partial_negotiation`, overlap: `21.4%`, interruption recovery: `true`):
+    - **Neil Gorsuch @ `3631.68s`:** "No, no, no, I'm asking -- I know -- I know -- we're fighting the hypothetical here, counsel, all right? Accept the hypothetical. Hypothetically, the Court were to extend the undue burden standard to regulations prior to viability, would that be workable or would that not be workable in your view?"
+    - **Julie Rikelman @ `3647.69s`:** "Without viability, it would not be workable, Your Honor, because it would ultimately, again, always come down to a claim that states can bar a certain category of people from exercising this right simply because of the number of people in the category, and that's not a workable standard and it's not a constitutional st"
+    - **Neil Gorsuch @ `3664.15s`:** "I appreciate that clarification. Thank you."
+  - **[U.S. Senate — INVESTING IN THE FUTURE: SAFEGUARDING MUNICIPAL BONDS FROM CLIMATE RISK]** (`adversarial_probe` → `premise_separation_or_pushback`, frame: `unclassified`, overlap: `n/a`):
+    - **Senator Kennedy:** "Okay. Well, don't you think we ought to look into how much it is going to cost?"
+    - **Mr. Doe:** "Again, that's around that area, that's not an area of expertise. I am really focused on addressing the updating of infrastructure for our state and local governments."
 
 ### End-to-End Strategic Playbooks
 

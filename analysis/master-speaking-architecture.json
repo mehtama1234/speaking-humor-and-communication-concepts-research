@@ -1,14 +1,15 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-06T01:07:11.682448+00:00",
+  "generated_at": "2026-12-06T03:30:50.812883+00:00",
   "epistemic_status": "provisional",
-  "epistemic_note": "Unified 5-Engine Master Speaking Architecture synthesizing cognitive mechanisms, 20 repeatable subthemes, 60 atomic micro-techniques, 6-arena cross-transfer matrices, 15 multi-beat strategic playbooks, and verbatim excerpts mined from 480 local transcripts across 14 corpora. Raw Congressional hearing, courtroom trial, and Oxford debate transcripts are currently modeled via structured arena frameworks and proxied locally by trial-lawyer (jefferson-fisher-wave-1) and hostile-interview (ultraspeaking-wave-1) transcripts. All findings remain provisional until independent review, learner pilot, and blinded listener gates close.",
+  "epistemic_note": "Unified 5-Engine Master Speaking Architecture synthesizing cognitive mechanisms, 20 repeatable subthemes, 60 atomic micro-techniques, 6-arena cross-transfer matrices, 15 multi-beat strategic playbooks, verbatim excerpts mined from 480 local transcripts across 14 corpora, and 16 primary-source verbatim exchanges wired directly from 55 real Oyez U.S. Supreme Court oral arguments, GovInfo U.S. Senate oversight hearings, and Miller Center landmark speeches (analysis/adversarial-turn-analysis.json). Formal Oxford debate remains modeled via structured arena frameworks. All findings remain provisional until independent review, learner pilot, and blinded listener gates close.",
   "summary": {
     "engines": 5,
     "subthemes": 20,
     "micro_techniques": 60,
     "playbooks": 15,
-    "arenas": 6
+    "arenas": 6,
+    "primary_source_proofs_wired": 16
   },
   "arenas": [
     {
@@ -163,7 +164,8 @@
             "excerpt": "three, beyond the moment. Most people three, beyond the moment. Most people think the work ends the second you walk think the work ends the second you walk"
           }
         ]
-      }
+      },
+      "primary_source_proofs": []
     },
     {
       "id": "contrastive-framing",
@@ -246,7 +248,8 @@
             "excerpt": "so their attention is not just on me, it's on the activity, whatever that was. it's on the activity, whatever that was. So, that's how I recommend you start in"
           }
         ]
-      }
+      },
+      "primary_source_proofs": []
     },
     {
       "id": "cognitive-compression",
@@ -330,7 +333,8 @@
             "excerpt": "with you and I don't want to break my work because I've agreed to it. The key work because I've agreed to it. The key is for both people, you stay within that"
           }
         ]
-      }
+      },
+      "primary_source_proofs": []
     },
     {
       "id": "cadence-acoustic-sculpting",
@@ -414,7 +418,8 @@
             "excerpt": "song should have been over in 9 seconds. song should have been over in 9 seconds. It's an easy question. If you don't know It's an easy question. If you don't know"
           }
         ]
-      }
+      },
+      "primary_source_proofs": []
     },
     {
       "id": "presupposition-engineering",
@@ -498,7 +503,67 @@
             "excerpt": ">> And so what do I say? I start to jump in >> And so what do I say? I start to jump in and go oh so you want me to do this? You and go oh so you want me to do this? You"
           }
         ]
-      }
+      },
+      "primary_source_proofs": [
+        {
+          "arena": "courtroom_cross_exam",
+          "portal": "oyez-scotus",
+          "source_id": "scotus-2022-21-468",
+          "title": "National Pork Producers Council v. Ross (Oral Argument - October 11, 2022)",
+          "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25447",
+          "question_type": "hypothetical_stress_test",
+          "response_class": "balanced_explanation",
+          "frame_stance": "frame_adopted",
+          "frame_lexical_overlap": 0.2727,
+          "interruption_recovery": true,
+          "turns": [
+            {
+              "speaker": "Ketanji Brown Jackson",
+              "start_seconds": 7739.49,
+              "text": "Assume they -- isn't the -- isn't the -- the only thing that they have to show is, under Pike balancing, whatever the burdens are that they allege, plausibly outweigh whatever benefits or interests that California might have?"
+            },
+            {
+              "speaker": "Jeffrey A. Lamken",
+              "start_seconds": 7753.09,
+              "text": "Okay, but once you have a health and safety interest, they must show facts that plausibly show that California does not have a legitimate health and safety interest, that it's not even arguable. California is not required to wait for people to get sick, die, or end up in the hospital before it regulates. Maine versus T"
+            },
+            {
+              "speaker": "Ketanji Brown Jackson",
+              "start_seconds": 7770.9,
+              "text": "All right. Thank you."
+            }
+          ]
+        },
+        {
+          "arena": "congressional_hearing",
+          "portal": "govinfo-congress",
+          "source_id": "chrg-118shrg55341",
+          "title": "MEDICARE AND MEDICARE ADVANTAGE: CHALLENGES AND OPPORTUNITIES WITH ENROLLMENT",
+          "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg55341/html/CHRG-118shrg55341.htm",
+          "question_type": "binary_record_lock",
+          "response_class": "balanced_explanation",
+          "frame_stance": "frame_partial_negotiation",
+          "frame_lexical_overlap": 0.1667,
+          "interruption_recovery": false,
+          "turns": [
+            {
+              "speaker": "Senator Ricketts",
+              "start_seconds": null,
+              "text": "What was your knowledge of Medicare and Medicare Advantage before you had to go through this process? What did you know about it, leading up to your retirement?"
+            },
+            {
+              "speaker": "Mr. Lange",
+              "start_seconds": null,
+              "text": "I had none. I wasn't smart, Senator. I didn't save a nest egg. Through all my entire retirement experience, I can say that is my biggest mistake, so I am kind of winging it. I have a little bit of money, but not much, and we are worried about the unplanned things coming up."
+            },
+            {
+              "speaker": "Senator Ricketts",
+              "start_seconds": null,
+              "text": "Would you say that your level of knowledge was actually pretty typical, though, for people in your situation?"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "scoreboard-hijacking",
@@ -581,7 +646,62 @@
             "excerpt": "so their attention is not just on me, it's on the activity, whatever that was. it's on the activity, whatever that was. So, that's how I recommend you start in"
           }
         ]
-      }
+      },
+      "primary_source_proofs": [
+        {
+          "arena": "courtroom_cross_exam",
+          "portal": "oyez-scotus",
+          "source_id": "scotus-2023-22-800",
+          "title": "Moore v. United States (Oral Argument - December 05, 2023)",
+          "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25502",
+          "question_type": "adversarial_probe",
+          "response_class": "balanced_explanation",
+          "frame_stance": "frame_resisted",
+          "frame_lexical_overlap": 0.0556,
+          "interruption_recovery": true,
+          "turns": [
+            {
+              "speaker": "Ketanji Brown Jackson",
+              "start_seconds": 2845.51,
+              "text": "All right. Let me ask you about realization, going back to Justice Thomas's very first question, and what the definition is. I guess I'm trying to understand whether you think Congress has the authority to define what constitutes realization or not. Is that something you are giving to the Court through constitutional i"
+            },
+            {
+              "speaker": "Andrew M. Grossman",
+              "start_seconds": 2871.08,
+              "text": "Well, I think, as an initial matter, yes, I mean, Congress does get deference on that. But it actually has to try to do that, which is not what it did in this case. I mean, again, the tax here on its face turns on ownership of property on a particular date, and it doesn't take into account it would --"
+            },
+            {
+              "speaker": "Ketanji Brown Jackson",
+              "start_seconds": 2885.44,
+              "text": "No, I guess I don't understand your answer. If Congress -- could we find that there is realization in this case, that there is realization? Like, who -- who makes the definition of \"realization\"? Could the Court determine that there's realization here under a "
+            }
+          ]
+        },
+        {
+          "arena": "congressional_hearing",
+          "portal": "govinfo-congress",
+          "source_id": "chrg-118shrg55132",
+          "title": "COMMODITY PROGRAMS, CREDIT, AND CROP INSURANCE--PART 1: PRODUCER PERSPECTIVES ON THE FARM SAFETY NET",
+          "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg55132/html/CHRG-118shrg55132.htm",
+          "question_type": "binary_record_lock",
+          "response_class": "direct_closed_answer",
+          "frame_stance": "frame_resisted",
+          "frame_lexical_overlap": 0.125,
+          "interruption_recovery": false,
+          "turns": [
+            {
+              "speaker": "Senator Smith",
+              "start_seconds": null,
+              "text": "Right. Everybody has been saying today that everything is local, and one size does not fit all, and those FSA offices need to support that. Mr. Ragland, did you want to jump in here?"
+            },
+            {
+              "speaker": "Mr. Ragland",
+              "start_seconds": null,
+              "text": "Yes. I actually serve on my local county committee, but sadly I have never been able to attend that in my own county. In my career of farming, we have never had our own office because we lost it several years ago. I echo the comments. The county committee is vitally important for that local touch and understanding what"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "steelman-then-break",
@@ -665,7 +785,62 @@
             "excerpt": "know what? That's a good question. I'm really not sure. I'm not sure. It's not really not sure. I'm not sure. It's not that you're that you don't have your own"
           }
         ]
-      }
+      },
+      "primary_source_proofs": [
+        {
+          "arena": "courtroom_cross_exam",
+          "portal": "oyez-scotus",
+          "source_id": "scotus-2022-21-1333",
+          "title": "Gonzalez v. Google LLC (Oral Argument - February 21, 2023)",
+          "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25504",
+          "question_type": "hypothetical_stress_test",
+          "response_class": "direct_closed_answer",
+          "frame_stance": "frame_resisted",
+          "frame_lexical_overlap": 0.0714,
+          "interruption_recovery": false,
+          "turns": [
+            {
+              "speaker": "Elena Kagan",
+              "start_seconds": 7560.76,
+              "text": "Just suppose that this were a pro-ISIS algorithm. In other words, it was an algorithm that was designed to give people ISIS videos, even if they hadn't requested them or hadn't shown any interest in them. Still the same answer, that -- that -- that -- that a claim built on that would get 230 protection?"
+            },
+            {
+              "speaker": "Lisa S. Blatt",
+              "start_seconds": 7584.08,
+              "text": "Yes, except for the way Justice Sotomayor raised it, which is material support. So, if there's any -- I mean, there's a criminal exception. So, if you have material supporting collusion with ISIS, that's excepted from the statute. But, if I can just take the notion of algorithms, either they're raising --"
+            },
+            {
+              "speaker": "Elena Kagan",
+              "start_seconds": 7598.23,
+              "text": "But -- but -- but what I take you to be saying is that in general -- and this goes back to Justice Thomas's very first question --"
+            }
+          ]
+        },
+        {
+          "arena": "congressional_hearing",
+          "portal": "govinfo-congress",
+          "source_id": "chrg-118shrg54719",
+          "title": "THE CYBER SAFETY REVIEW BOARD: EXPECTATIONS, OUTCOMES, AND ENDURING QUESTIONS",
+          "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg54719/html/CHRG-118shrg54719.htm",
+          "question_type": "adversarial_probe",
+          "response_class": "direct_closed_answer",
+          "frame_stance": "frame_resisted",
+          "frame_lexical_overlap": 0.0,
+          "interruption_recovery": false,
+          "turns": [
+            {
+              "speaker": "Senator Blumenthal",
+              "start_seconds": null,
+              "text": "Do Mr. Miller or Mr. Herr have any observations on these questions?"
+            },
+            {
+              "speaker": "Mr. Miller",
+              "start_seconds": null,
+              "text": "Yes. Thanks, Senator Blumenthal. I think on this second question regarding whether criteria for membership could be established by an Executive Order, it is not clear to me whether you could use an EO to do that or not. But I would say that, our members believe that whatever the process is for establishing the membersh"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "category-migration",
@@ -748,7 +923,67 @@
             "excerpt": "to deal with a toxic person or a bully? >> When you're dealing with bullies, we all >> When you're dealing with bullies, we all know from growing up, it's these people"
           }
         ]
-      }
+      },
+      "primary_source_proofs": [
+        {
+          "arena": "courtroom_cross_exam",
+          "portal": "oyez-scotus",
+          "source_id": "scotus-2022-21-1271",
+          "title": "Moore v. Harper (Oral Argument - December 07, 2022)",
+          "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25468",
+          "question_type": "hypothetical_stress_test",
+          "response_class": "balanced_explanation",
+          "frame_stance": "frame_resisted",
+          "frame_lexical_overlap": 0.0,
+          "interruption_recovery": false,
+          "turns": [
+            {
+              "speaker": "Samuel A. Alito, Jr.",
+              "start_seconds": 4503.11,
+              "text": "Mr. Katyal, can I ask you some questions about the boundaries of your argument. So suppose a state constitution says that congressional districts will be determined by the state supreme court exercising legislative power. Is that consistent with the Elections Clause?"
+            },
+            {
+              "speaker": "Neal Kumar Katyal",
+              "start_seconds": 4525.28,
+              "text": "We don't think it would be, Your Honor. So we think, in general, there may be some redefinition of the legislature that Arizonans -- the Arizona decision might permit. That isn't what we are arguing here. We're talking about ordinary checks and balances like judicial review, and so --"
+            },
+            {
+              "speaker": "Samuel A. Alito, Jr.",
+              "start_seconds": 4538.95,
+              "text": "All right. Suppose that the state constitution says that the legislature can adopt congressional maps, but in that instance, the state supreme court shall sit as a Council of Revision to determine whether the maps are fair."
+            }
+          ]
+        },
+        {
+          "arena": "congressional_hearing",
+          "portal": "govinfo-congress",
+          "source_id": "chrg-118shrg55276",
+          "title": "NO RIGHTS TO SPEAK OF: THE ECONOMIC HARMS OF RESTRICTING REPRODUCTIVE FREEDOM",
+          "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg55276/html/CHRG-118shrg55276.htm",
+          "question_type": "hypothetical_stress_test",
+          "response_class": "balanced_explanation",
+          "frame_stance": "frame_adopted",
+          "frame_lexical_overlap": 0.4444,
+          "interruption_recovery": false,
+          "turns": [
+            {
+              "speaker": "Senator Merkley",
+              "start_seconds": null,
+              "text": "Thank you very much. And Dr. Zahedi-Spung, I want to turn back to you. Based on your experience now in Colorado, let's say with the expanded access to abortion after the Dobbs decision, have you seen an increase in the number of folks coming into Colorado from out-of-state?"
+            },
+            {
+              "speaker": "Dr. Zahedi-Spung",
+              "start_seconds": null,
+              "text": "Thank you for that question, first off, but we've certainly seen an increase in the number of abortion care procedures that we're providing. Our group has seen an eight times increase in care provision in the last year and a half since the Dobbs decision in addition to about a 40 percent increase in procedural abortion"
+            },
+            {
+              "speaker": "Senator Merkley",
+              "start_seconds": null,
+              "text": "Has that created delays in the state for a woman's access to reproductive care?"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "funnel-box-in-sequence",
@@ -831,7 +1066,67 @@
             "excerpt": ">> And so what do I say? I start to jump in >> And so what do I say? I start to jump in and go oh so you want me to do this? You and go oh so you want me to do this? You"
           }
         ]
-      }
+      },
+      "primary_source_proofs": [
+        {
+          "arena": "courtroom_cross_exam",
+          "portal": "oyez-scotus",
+          "source_id": "scotus-2023-22-277",
+          "title": "Moody v. NetChoice, LLC (Oral Argument - February 26, 2024)",
+          "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25612",
+          "question_type": "binary_record_lock",
+          "response_class": "direct_closed_answer",
+          "frame_stance": "unclassified",
+          "frame_lexical_overlap": null,
+          "interruption_recovery": true,
+          "turns": [
+            {
+              "speaker": "Brett M. Kavanaugh",
+              "start_seconds": 2344.68,
+              "text": "Well, in the Turner case, the intervention was, the Court emphasized, unrelated to the suppression of speech, the antitrust-type intervention there. So I'm not sure when it's related to ensuring relative voices are balanced out or there's fairness in the speech or balance in the speech, that that is covered by Turner. "
+            },
+            {
+              "speaker": "Henry C. Whitaker",
+              "start_seconds": 2369.68,
+              "text": "No, I don't agree with that, Your Honor. Our -- our our interest and our law --"
+            },
+            {
+              "speaker": "Brett M. Kavanaugh",
+              "start_seconds": 2372.89,
+              "text": "What did Turner mean by \"unrelated to\" the suppression of speech?"
+            }
+          ]
+        },
+        {
+          "arena": "congressional_hearing",
+          "portal": "govinfo-congress",
+          "source_id": "chrg-118hhrg54769",
+          "title": "OVERSEEING THE DEPARTMENT OF HEALTH AND HUMAN SERVICES' COMPLIANCE WITH CONGRESS",
+          "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118hhrg54769/html/CHRG-118hhrg54769.htm",
+          "question_type": "binary_record_lock",
+          "response_class": "balanced_explanation",
+          "frame_stance": "unclassified",
+          "frame_lexical_overlap": null,
+          "interruption_recovery": false,
+          "turns": [
+            {
+              "speaker": "Dr. Wenstrup",
+              "start_seconds": null,
+              "text": "Thank you. Would you take that for the record? Yes or no."
+            },
+            {
+              "speaker": "Dr. Egorin",
+              "start_seconds": null,
+              "text": "Congressman, if it is submitted as a question for the record, we are happy to be responsive."
+            },
+            {
+              "speaker": "Dr. Wenstrup",
+              "start_seconds": null,
+              "text": "It will be. Do you commit to produce every responsive document in the Department's possession?"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "precision-interruption-reclaim",
@@ -914,7 +1209,67 @@
             "excerpt": "flight is something that has to happen when you come with physical contact. No, when you come with physical contact. No, that's not true. It happens every day in"
           }
         ]
-      }
+      },
+      "primary_source_proofs": [
+        {
+          "arena": "courtroom_cross_exam",
+          "portal": "oyez-scotus",
+          "source_id": "scotus-2022-20-1199",
+          "title": "Students for Fair Admissions v. President and Fellows of Harvard College (Oral Argument - October 31, 2022)",
+          "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25450",
+          "question_type": "interruption_floor_reclaim",
+          "response_class": "substantive_interruption_recovery",
+          "frame_stance": "frame_resisted",
+          "frame_lexical_overlap": 0.0833,
+          "interruption_recovery": true,
+          "turns": [
+            {
+              "speaker": "Cameron T. Norris",
+              "start_seconds": 950.26,
+              "text": "I -- I believe it was. And it was in response to a -- an entire system that had been built up of de jure discrimination. I think those were remedial statutes as well. And even the --"
+            },
+            {
+              "speaker": "Sonia Sotomayor",
+              "start_seconds": 959.28,
+              "text": "So, even if we have de jure discrimination now or segregation now, Congress can't look at that? Because we certainly have de jure segregation. Races are treated very differently in our society in terms of their access to opportunity."
+            },
+            {
+              "speaker": "Cameron T. Norris",
+              "start_seconds": 976.83,
+              "text": "I -- I believe that the remedial exception is still good law. It was one of the two things that justifies the use of race in education that this Court identified in Parents Involved. However, Harvard has not made that argument and has no factual record that you would need to support that argument. It does not justify i"
+            }
+          ]
+        },
+        {
+          "arena": "congressional_hearing",
+          "portal": "govinfo-congress",
+          "source_id": "chrg-118hhrg54582",
+          "title": "THE NEXT GENERATION: EMPOWERING AMERICAN NUCLEAR ENERGY",
+          "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118hhrg54582/html/CHRG-118hhrg54582.htm",
+          "question_type": "interruption_floor_reclaim",
+          "response_class": "substantive_interruption_recovery",
+          "frame_stance": "frame_resisted",
+          "frame_lexical_overlap": 0.0,
+          "interruption_recovery": true,
+          "turns": [
+            {
+              "speaker": "Mr. Fry",
+              "start_seconds": null,
+              "text": "But you do see the recycling as part of the nuclear future, given the lofty goals set by----"
+            },
+            {
+              "speaker": "Dr. Huff",
+              "start_seconds": null,
+              "text": "Yes, we continue in DOE to do research and development, to find options that will meet economic and technical challenges."
+            },
+            {
+              "speaker": "Mr. Fry",
+              "start_seconds": null,
+              "text": "Thank you. What steps has the NRC taken to modify the licensing process, and how will these modifications help to streamline the construction of reactors?"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "evasion-mirror",
@@ -997,7 +1352,67 @@
             "excerpt": ">> And so what do I say? I start to jump in >> And so what do I say? I start to jump in and go oh so you want me to do this? You and go oh so you want me to do this? You"
           }
         ]
-      }
+      },
+      "primary_source_proofs": [
+        {
+          "arena": "courtroom_cross_exam",
+          "portal": "oyez-scotus",
+          "source_id": "scotus-2022-21-454",
+          "title": "Sackett v. Environmental Protection Agency (Oral Argument - October 03, 2022)",
+          "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25446",
+          "question_type": "adversarial_probe",
+          "response_class": "direct_closed_answer",
+          "frame_stance": "frame_resisted",
+          "frame_lexical_overlap": 0.0625,
+          "interruption_recovery": true,
+          "turns": [
+            {
+              "speaker": "Amy Coney Barrett",
+              "start_seconds": 873.11,
+              "text": "And can I ask just a clarifying question to Justice Kavanaugh's? If you could help me with the timing, cause, as Justice Kavanaugh says, you know, one argument that the government makes and that would have some force is that the regulation defined \"adjacent\" in the way Justice Kavanaugh's pointing out. What is the timi"
+            },
+            {
+              "speaker": "Damien M. Schiff",
+              "start_seconds": 895.47,
+              "text": "Yes, Justice Barrett. My understanding -- and it was actually a regulation from the Army Corps, not from the EPA. But the Army Corps had a series of regulations, and the final version was issued in 1977, I think shortly before -- I think maybe --"
+            },
+            {
+              "speaker": "Amy Coney Barrett",
+              "start_seconds": 908.73,
+              "text": "So it wasn't like an old soil. It was pretty proximate in time to the enactment of 1344(g)?"
+            }
+          ]
+        },
+        {
+          "arena": "congressional_hearing",
+          "portal": "govinfo-congress",
+          "source_id": "chrg-118shrg54677",
+          "title": "THE USE OF ARTIFICIAL INTELLIGENCE AT THE LIBRARY OF CONGRESS, GOVERNMENT PUBLISHING OFFICE, AND SMITHSONIAN INSTITUTION",
+          "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg54677/html/CHRG-118shrg54677.htm",
+          "question_type": "adversarial_probe",
+          "response_class": "long_pivot_or_filibuster",
+          "frame_stance": "frame_resisted",
+          "frame_lexical_overlap": 0.0,
+          "interruption_recovery": true,
+          "turns": [
+            {
+              "speaker": "Senator Fischer",
+              "start_seconds": null,
+              "text": "You know, you mentioned in your testimony, a lot of--the three interesting examples you gave of how you are using AI right now. How do you decide on a case-by-case basis when you are ready to test that on that project, whether you think it is safe at that point in time, or if you are just trying to gather information?"
+            },
+            {
+              "speaker": "Mr. Halpern",
+              "start_seconds": null,
+              "text": "We already have a very robust system for evaluating software and hardware for deployment at GPO. Much of what we do is mission critical to the Congress, so we need to make sure that anything we deploy does not interfere with our ability to deliver for our customers, whether that is the House or the Senate, or our State"
+            },
+            {
+              "speaker": "Senator Fischer",
+              "start_seconds": null,
+              "text": "What does that mean, the risks of introducing variables--?"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "defensive-trap-breaking",
@@ -1083,7 +1498,62 @@
             "excerpt": "flight is something that has to happen when you come with physical contact. No, when you come with physical contact. No, that's not true. It happens every day in"
           }
         ]
-      }
+      },
+      "primary_source_proofs": [
+        {
+          "arena": "courtroom_cross_exam",
+          "portal": "oyez-scotus",
+          "source_id": "scotus-2021-19-1392",
+          "title": "Dobbs v. Jackson Women's Health Organization (Oral Argument - December 01, 2021)",
+          "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25358",
+          "question_type": "hypothetical_stress_test",
+          "response_class": "premise_separation_or_pushback",
+          "frame_stance": "frame_partial_negotiation",
+          "frame_lexical_overlap": 0.2143,
+          "interruption_recovery": true,
+          "turns": [
+            {
+              "speaker": "Neil Gorsuch",
+              "start_seconds": 3631.68,
+              "text": "No, no, no, I'm asking -- I know -- I know -- we're fighting the hypothetical here, counsel, all right? Accept the hypothetical. Hypothetically, the Court were to extend the undue burden standard to regulations prior to viability, would that be workable or would that not be workable in your view?"
+            },
+            {
+              "speaker": "Julie Rikelman",
+              "start_seconds": 3647.69,
+              "text": "Without viability, it would not be workable, Your Honor, because it would ultimately, again, always come down to a claim that states can bar a certain category of people from exercising this right simply because of the number of people in the category, and that's not a workable standard and it's not a constitutional st"
+            },
+            {
+              "speaker": "Neil Gorsuch",
+              "start_seconds": 3664.15,
+              "text": "I appreciate that clarification. Thank you."
+            }
+          ]
+        },
+        {
+          "arena": "congressional_hearing",
+          "portal": "govinfo-congress",
+          "source_id": "chrg-118shrg54921",
+          "title": "INVESTING IN THE FUTURE: SAFEGUARDING MUNICIPAL BONDS FROM CLIMATE RISK",
+          "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg54921/html/CHRG-118shrg54921.htm",
+          "question_type": "adversarial_probe",
+          "response_class": "premise_separation_or_pushback",
+          "frame_stance": "unclassified",
+          "frame_lexical_overlap": null,
+          "interruption_recovery": false,
+          "turns": [
+            {
+              "speaker": "Senator Kennedy",
+              "start_seconds": null,
+              "text": "Okay. Well, don't you think we ought to look into how much it is going to cost?"
+            },
+            {
+              "speaker": "Mr. Doe",
+              "start_seconds": null,
+              "text": "Again, that's around that area, that's not an area of expertise. I am really focused on addressing the updating of infrastructure for our state and local governments."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "micro-story-macro-truth",
@@ -1165,7 +1635,8 @@
             "excerpt": "too. She talking crazy. And I remember too. She talking crazy. And I remember the day when it hit the fan, man, I was the day when it hit the fan, man, I was"
           }
         ]
-      }
+      },
+      "primary_source_proofs": []
     },
     {
       "id": "vulnerability-to-authority",
@@ -1249,7 +1720,8 @@
             "excerpt": "know what? That's a good question. I'm really not sure. I'm not sure. It's not really not sure. I'm not sure. It's not that you're that you don't have your own"
           }
         ]
-      }
+      },
+      "primary_source_proofs": []
     },
     {
       "id": "rhythmic-escalation-anaphora",
@@ -1333,7 +1805,8 @@
             "excerpt": "song should have been over in 9 seconds. song should have been over in 9 seconds. It's an easy question. If you don't know It's an easy question. If you don't know"
           }
         ]
-      }
+      },
+      "primary_source_proofs": []
     },
     {
       "id": "identity-elevation-agency",
@@ -1416,7 +1889,8 @@
             "excerpt": "to deal with a toxic person or a bully? >> When you're dealing with bullies, we all >> When you're dealing with bullies, we all know from growing up, it's these people"
           }
         ]
-      }
+      },
+      "primary_source_proofs": []
     },
     {
       "id": "assumption-snap-reinterpretation",
@@ -1498,7 +1972,8 @@
             "excerpt": ">> Interesting. I'm sure they love that. >> Interesting. I'm sure they love that. >> I [laughter] think they get paid they >> I [laughter] think they get paid they"
           }
         ]
-      }
+      },
+      "primary_source_proofs": []
     },
     {
       "id": "status-calibration",
@@ -1580,7 +2055,8 @@
             "excerpt": ">> Interesting. I'm sure they love that. >> Interesting. I'm sure they love that. >> I [laughter] think they get paid they >> I [laughter] think they get paid they"
           }
         ]
-      }
+      },
+      "primary_source_proofs": []
     },
     {
       "id": "callback-insider-architecture",
@@ -1661,7 +2137,8 @@
             "excerpt": ">> Interesting. I'm sure they love that. >> Interesting. I'm sure they love that. >> I [laughter] think they get paid they >> I [laughter] think they get paid they"
           }
         ]
-      }
+      },
+      "primary_source_proofs": []
     },
     {
       "id": "hostility-aikido-recovery",
@@ -1746,7 +2223,8 @@
             "excerpt": "flight is something that has to happen when you come with physical contact. No, when you come with physical contact. No, that's not true. It happens every day in"
           }
         ]
-      }
+      },
+      "primary_source_proofs": []
     }
   ],
   "playbooks": [
