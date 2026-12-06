@@ -138,6 +138,8 @@ def main() -> int:
     if not args.skip_studio_rebuild:
         run_step([py, "scripts/discover_novel_patterns.py"], dry_run=args.dry_run)
         run_step([py, "scripts/run_deep_cross_corpus_analysis.py"], dry_run=args.dry_run)
+        run_step([py, "scripts/run_deep_discourse_miner.py"], dry_run=args.dry_run)
+        run_step([py, "scripts/build_master_speaking_architecture.py"], dry_run=args.dry_run)
         run_step([py, "scripts/build_speaking_studio_bundle.py"], dry_run=args.dry_run)
         run_step(["bash", "scripts/validate_all.sh"], dry_run=args.dry_run)
 

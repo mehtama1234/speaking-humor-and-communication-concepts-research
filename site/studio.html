@@ -125,6 +125,9 @@
             <button class="subtab-btn is-active" data-subtab="approaches" type="button">
               27 Moves
             </button>
+            <button class="subtab-btn" data-subtab="master" type="button">
+              5-Engine Playbooks
+            </button>
             <button class="subtab-btn" data-subtab="patterns" type="button">
               55 Themes &amp; Subthemes
             </button>
@@ -154,9 +157,28 @@
             class="search-input"
             id="library-search"
             type="search"
-            placeholder="Search moves, hearings, courts, debates, speeches, rhetoric, or jobs..."
+            placeholder="Search moves, 5-engine playbooks, hearings, courts, debates, speeches, rhetoric, or jobs..."
             aria-label="Search library"
           />
+        </div>
+
+        <div class="btn-row" id="master-engine-bar" hidden style="margin-top: -8px; margin-bottom: 10px">
+          <button class="btn btn-sm btn-dark" data-mengine="all" type="button">All 5 Engines</button>
+          <button class="btn btn-sm" data-mengine="attention_predictive_control" type="button">1. Attention &amp; Prediction</button>
+          <button class="btn btn-sm" data-mengine="frame_reality_control" type="button">2. Frame &amp; Reality</button>
+          <button class="btn btn-sm" data-mengine="adversarial_interrogation" type="button">3. Interrogation &amp; Pressure</button>
+          <button class="btn btn-sm" data-mengine="emotional_transport_elevation" type="button">4. Transport &amp; Elevation</button>
+          <button class="btn btn-sm" data-mengine="humor_status_recovery" type="button">5. Humor &amp; Status</button>
+        </div>
+
+        <div class="btn-row" id="master-arena-bar" hidden style="margin-top: 0; margin-bottom: 18px">
+          <span style="font-size: 0.82rem; font-weight: 600; color: var(--ink-muted); align-self: center">Arena Lens:</span>
+          <button class="btn btn-sm btn-dark" data-marena="congressional_hearing" type="button">Congressional Hearing</button>
+          <button class="btn btn-sm" data-marena="courtroom_cross_exam" type="button">Courtroom Cross-Exam</button>
+          <button class="btn btn-sm" data-marena="formal_debate" type="button">Formal Debate</button>
+          <button class="btn btn-sm" data-marena="motivational_keynote" type="button">Motivational Keynote</button>
+          <button class="btn btn-sm" data-marena="executive_qa" type="button">Executive Q&amp;A</button>
+          <button class="btn btn-sm" data-marena="standup_storytelling" type="button">Stand-up &amp; Story</button>
         </div>
 
         <div class="btn-row" id="pattern-category-bar" hidden style="margin-top: -8px; margin-bottom: 18px">

@@ -666,6 +666,13 @@ def load_deep_synthesis() -> dict[str, Any]:
     return {"status": "provisional_cross_corpus_structural_analysis", "totals": {}, "concept_tensions": []}
 
 
+def load_master_architecture() -> dict[str, Any]:
+    path = ROOT / "analysis/master-speaking-architecture.json"
+    if path.is_file():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return {"epistemic_status": "provisional", "summary": {}, "arenas": [], "engines": [], "subthemes": [], "playbooks": []}
+
+
 def main() -> int:
     approaches = parse_approaches()
     curricula = parse_curricula()
@@ -682,6 +689,7 @@ def main() -> int:
     rhetoric_pack = load_rhetoric_pack()
     arena_pack = load_arena_pack()
     deep_synthesis = load_deep_synthesis()
+    master_architecture = load_master_architecture()
 
     promo_by_job = {row["canonical_job"]: row for row in promotion_status.get("jobs", [])}
     for j in jobs:
@@ -700,6 +708,9 @@ def main() -> int:
     assert len(rhetoric_pack.get("cards", [])) == 16, "Expected 16 rhetoric/framing/propaganda defense cards"
     assert len(arena_pack.get("deconstructions", [])) == 12, "Expected 12 high-stakes arena deconstructions"
     assert len(deep_synthesis.get("concept_tensions", [])) == 8, "Expected 8 concept tension rules"
+    assert len(master_architecture.get("engines", [])) == 5, "Expected 5 master speaking engines"
+    assert len(master_architecture.get("subthemes", [])) == 20, "Expected 20 master subthemes"
+    assert len(master_architecture.get("playbooks", [])) == 15, "Expected 15 master playbooks"
     assert len(prompt_families) >= 7, f"Expected >=7 prompt families, found {len(prompt_families)}"
     assert len(checklists) >= 5, f"Expected >=5 checklists, found {len(checklists)}"
     assert len(missions) >= 10, f"Expected >=10 missions, found {len(missions)}"
@@ -708,12 +719,13 @@ def main() -> int:
         assert j["status"] == "provisional_not_validated", f"Unexpected job status: {j['card_id']}"
 
     bundle = {
-        "schema_version": "1.5",
+        "schema_version": "1.6",
         "product": "Speaking Practice Studio",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "epistemic_boundary": (
             "All 18 communication-job cards, 55 presentation themes/subthemes, 24 compound triads, "
             "16 rhetoric/framing/propaganda-defense moves, 12 high-stakes arena deconstructions, "
+            "5 master engines / 20 subthemes / 60 micro-techniques / 15 playbooks, "
             "15 novel multi-genre candidate themes, and 27 approaches remain provisional until "
             "independent review, learner pilot, and blinded listener outcome gates close."
         ),
@@ -727,6 +739,10 @@ def main() -> int:
             "rhetoric_cards": len(rhetoric_pack.get("cards", [])),
             "arena_deconstructions": len(arena_pack.get("deconstructions", [])),
             "concept_tensions": len(deep_synthesis.get("concept_tensions", [])),
+            "master_engines": len(master_architecture.get("engines", [])),
+            "master_subthemes": len(master_architecture.get("subthemes", [])),
+            "master_micro_techniques": master_architecture.get("summary", {}).get("micro_techniques", 60),
+            "master_playbooks": len(master_architecture.get("playbooks", [])),
             "novel_candidates": len(novel_candidates.get("candidates", [])),
             "promoted_jobs": promotion_status.get("summary", {}).get("promoted_jobs", 0),
             "prompt_families": len(prompt_families),
@@ -741,6 +757,7 @@ def main() -> int:
         "rhetoric_persuasion_pack": rhetoric_pack,
         "arena_deconstruction_pack": arena_pack,
         "deep_synthesis": deep_synthesis,
+        "master_architecture": master_architecture,
         "diagnostic": {
             "rooms": DIAGNOSTIC_ROOMS,
             "frictions": DIAGNOSTIC_FRICTIONS,
@@ -776,7 +793,8 @@ def main() -> int:
         f"{bundle['counts']['style_concepts']} style concepts, "
         f"{bundle['counts']['rhetoric_cards']} rhetoric/framing cards, "
         f"{bundle['counts']['arena_deconstructions']} arena deconstructions, "
-        f"{bundle['counts']['concept_tensions']} concept tensions."
+        f"{bundle['counts']['concept_tensions']} concept tensions, "
+        f"{bundle['counts']['master_engines']} master engines / {bundle['counts']['master_playbooks']} playbooks."
     )
     return 0
 

@@ -38,6 +38,10 @@ jobs:
           assert d["counts"]["rhetoric_cards"] == 16
           assert d["counts"]["arena_deconstructions"] == 12
           assert d["counts"]["concept_tensions"] == 8
+          assert d["counts"]["master_engines"] == 5
+          assert d["counts"]["master_subthemes"] == 20
+          assert d["counts"]["master_micro_techniques"] == 60
+          assert d["counts"]["master_playbooks"] == 15
           assert d["counts"]["novel_candidates"] == 15
           assert all(j["status"] == "provisional_not_validated" for j in d["communication_jobs"])
           promo = json.load(open("analysis/promotion-status.json"))
@@ -45,7 +49,7 @@ jobs:
           m = json.load(open("site/manifest.webmanifest"))
           assert m["name"] == "Speaking Practice Studio"
           import pathlib
-          for req in ("site/sw.js", "site/acoustic-mirror.js", "site/listener-check.html", "site/pilot-kit.html", "analysis/novel-pattern-candidates.json", "analysis/deep-cross-corpus-synthesis.json"):
+          for req in ("site/sw.js", "site/acoustic-mirror.js", "site/listener-check.html", "site/pilot-kit.html", "analysis/novel-pattern-candidates.json", "analysis/deep-cross-corpus-synthesis.json", "analysis/deep-discourse-excerpts.json", "analysis/master-speaking-architecture.json"):
               assert pathlib.Path(req).is_file(), f"missing {req}"
           print("Studio bundle, promotion manifest & PWA assets valid:", d["counts"])
           '

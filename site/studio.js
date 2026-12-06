@@ -271,6 +271,8 @@
     patternCategory: "all",
     rhetoricFamily: "all",
     arenaFilter: "all",
+    masterEngine: "all",
+    masterArena: "congressional_hearing",
     query: "",
   };
 
@@ -390,6 +392,20 @@
     if (decPanel) {
       decPanel.hidden = libState.subtab !== "arenas";
     }
+    const masterEngineBar = document.getElementById("master-engine-bar");
+    if (masterEngineBar) {
+      masterEngineBar.hidden = libState.subtab !== "master";
+      masterEngineBar.querySelectorAll("[data-mengine]").forEach((btn) => {
+        btn.classList.toggle("btn-dark", btn.dataset.mengine === libState.masterEngine);
+      });
+    }
+    const masterArenaBar = document.getElementById("master-arena-bar");
+    if (masterArenaBar) {
+      masterArenaBar.hidden = libState.subtab !== "master";
+      masterArenaBar.querySelectorAll("[data-marena]").forEach((btn) => {
+        btn.classList.toggle("btn-dark", btn.dataset.marena === libState.masterArena);
+      });
+    }
     renderLibraryGrid();
     renderTalkArchitect();
   }
@@ -405,6 +421,20 @@
   document.querySelectorAll("[data-pcat]").forEach((btn) => {
     btn.addEventListener("click", () => {
       libState.patternCategory = btn.dataset.pcat;
+      renderLibraryControls();
+    });
+  });
+
+  document.querySelectorAll("[data-mengine]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      libState.masterEngine = btn.dataset.mengine;
+      renderLibraryControls();
+    });
+  });
+
+  document.querySelectorAll("[data-marena]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      libState.masterArena = btn.dataset.marena;
       renderLibraryControls();
     });
   });
@@ -537,6 +567,267 @@
         btn.addEventListener("click", () => {
           const a = approachByNum.get(Number(btn.dataset.addMove));
           if (a) addTalkBeat(`#${a.number} ${a.title}`, "concrete move", a.summary);
+        })
+      );
+    } else if (libState.subtab === "master") {
+      const ma = DATA.master_architecture || {};
+      const engines = ma.engines || [];
+      const arenas = ma.arenas || [];
+      const engineById = new Map(engines.map((e) => [e.id, e]));
+      const activeArenaObj = arenas.find((a) => a.id === libState.masterArena) || {
+        id: libState.masterArena,
+        label: libState.masterArena.replace(/_/g, " "),
+      };
+
+      const filteredPlaybooks = (ma.playbooks || []).filter((pb) => {
+        if (libState.masterEngine !== "all" && pb.engine_id !== libState.masterEngine) return false;
+        if (!q) return true;
+        return (
+          pb.name.toLowerCase().includes(q) ||
+          pb.when_to_deploy.toLowerCase().includes(q) ||
+          pb.beats.some((b) => b.action.toLowerCase().includes(q) || b.example_line.toLowerCase().includes(q))
+        );
+      });
+
+      const filteredSubthemes = (ma.subthemes || []).filter((st) => {
+        if (libState.masterEngine !== "all" && st.engine_id !== libState.masterEngine) return false;
+        if (!q) return true;
+        return (
+          st.name.toLowerCase().includes(q) ||
+          st.cognitive_mechanism.toLowerCase().includes(q) ||
+          st.counter_move.toLowerCase().includes(q) ||
+          st.micro_techniques.some((m) => m.name.toLowerCase().includes(q) || m.template.toLowerCase().includes(q))
+        );
+      });
+
+      const selectedEngineObj =
+        libState.masterEngine !== "all" ? engineById.get(libState.masterEngine) : null;
+
+      grid.innerHTML = `
+        <article class="item-card" style="grid-column: 1 / -1">
+          <div class="item-meta">
+            <span>Unified First-Principles Operating System</span>
+            <span class="badge badge-provisional">${ma.summary?.engines || 5} Engines · ${ma.summary?.subthemes || 20} Subthemes · ${ma.summary?.micro_techniques || 60} Micro-Techniques · ${ma.summary?.playbooks || 15} Playbooks</span>
+          </div>
+          ${
+            selectedEngineObj
+              ? `
+                <h3 style="margin:0">Engine ${selectedEngineObj.number}: ${esc(selectedEngineObj.name)} — ${esc(selectedEngineObj.subtitle)}</h3>
+                <p style="margin:6px 0 4px"><strong>Core Mechanism:</strong> ${esc(selectedEngineObj.core_mechanism)}</p>
+                <p style="margin:0; font-size:0.88rem; color:var(--ink-soft)"><strong>Diagnostic Question:</strong> ${esc(selectedEngineObj.primary_question)} · <strong style="color:var(--warn)">Failure Signature:</strong> ${esc(selectedEngineObj.failure_signature)}</p>
+              `
+              : `
+                <h3 style="margin:0">5 Master Engines of Persuasion, Interrogation &amp; Command</h3>
+                <p style="margin:6px 0 0; color:var(--ink-soft)">Showing <strong>${filteredPlaybooks.length} End-to-End Strategic Playbooks</strong> and <strong>${filteredSubthemes.length} Repeatable Subthemes</strong> viewed through the <strong>${esc(activeArenaObj.label)}</strong> lens. Switch the Engine or Arena Lens above to see how the exact same psychological mechanism mutates across hearings, courtrooms, debates, keynotes, executive Q&amp;A, and comedy.</p>
+              `
+          }
+        </article>
+
+        ${filteredPlaybooks
+          .map((pb) => {
+            const eng = engineById.get(pb.engine_id);
+            const arenaMatch = (pb.target_arenas || []).includes(libState.masterArena);
+            return `
+              <article class="item-card" style="${arenaMatch ? "border-color: var(--accent);" : ""}">
+                <div class="item-meta">
+                  <span>Engine ${eng ? eng.number : ""} · Strategy Playbook</span>
+                  <span class="badge ${arenaMatch ? "badge-sage" : "badge-neutral"}">${pb.beats.length} beats${arenaMatch ? " · Top Fit" : ""}</span>
+                </div>
+                <h3 style="margin:0">${esc(pb.name)}</h3>
+                <p style="font-size:0.88rem">${esc(pb.when_to_deploy)}</p>
+                <p style="font-size:0.82rem; color:var(--sage); margin:0"><strong>Escape valves closed:</strong> ${esc(pb.escape_valves_closed)}</p>
+                <div class="btn-row" style="margin-top:auto">
+                  <button class="btn btn-sm btn-primary" data-study-playbook="${esc(pb.id)}" type="button">Inspect ${pb.beats.length}-Beat Playbook</button>
+                  <button class="btn btn-sm" data-load-playbook="${esc(pb.id)}" type="button">+ Load Beats to Talk</button>
+                  <button class="btn btn-sm" data-drill-playbook="${esc(pb.id)}" type="button">90s Drill</button>
+                </div>
+              </article>`;
+          })
+          .join("")}
+
+        ${filteredSubthemes
+          .map((st) => {
+            const eng = engineById.get(st.engine_id);
+            const arenaTip = st.cross_arena_transfer?.[libState.masterArena] || "";
+            const sig = st.corpus_signal || {};
+            return `
+              <article class="item-card">
+                <div class="item-meta">
+                  <span>Engine ${eng ? eng.number : ""} · Subtheme</span>
+                  <span class="badge badge-provisional">${st.micro_techniques.length} techniques · ${sig.corpora_covered || 0}/14 corpora</span>
+                </div>
+                <h3 style="margin:0">${esc(st.name)}</h3>
+                <p style="font-size:0.86rem">${esc(st.cognitive_mechanism)}</p>
+                <p style="font-size:0.83rem; color:var(--ink-soft); margin:0"><strong>In ${esc(activeArenaObj.label)}:</strong> ${esc(arenaTip)}</p>
+                <div class="btn-row" style="margin-top:auto">
+                  <button class="btn btn-sm btn-primary" data-study-subtheme="${esc(st.id)}" type="button">Techniques, Transfer &amp; Proof</button>
+                </div>
+              </article>`;
+          })
+          .join("")}
+      `;
+
+      grid.querySelectorAll("[data-study-playbook]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const pb = (ma.playbooks || []).find((p) => p.id === btn.dataset.studyPlaybook);
+          if (!pb) return;
+          const eng = engineById.get(pb.engine_id);
+          const drawer = document.getElementById("study-drawer");
+          drawer.hidden = false;
+          drawer.innerHTML = `
+            <div class="drawer-header">
+              <div>
+                <div style="display:flex; gap:8px; align-items:center; margin-bottom:6px; flex-wrap:wrap">
+                  <span class="eyebrow" style="margin:0">Engine ${eng ? eng.number : ""} · ${esc(eng ? eng.name : "")}</span>
+                  <span class="badge badge-provisional">End-to-End Strategic Playbook</span>
+                </div>
+                <h2 style="margin-bottom:6px">${esc(pb.name)}</h2>
+                <p style="margin:0; color:var(--ink-soft)">${esc(pb.when_to_deploy)}</p>
+              </div>
+              <button class="btn btn-sm" id="close-drawer" type="button">Close</button>
+            </div>
+            <div class="detail-section">
+              <h4>Step-by-Step Beat Execution</h4>
+              ${pb.beats
+                .map(
+                  (b) => `
+                  <div class="plan-item" style="padding:10px 0">
+                    <strong>${esc(b.beat_label)}</strong> — ${esc(b.action)}
+                    <div class="quote-box" style="margin:6px 0">
+                      <p class="quote-text" style="font-size:0.94rem">“${esc(b.example_line)}”</p>
+                      <div class="quote-meta">Prosody / Delivery Cue: ${esc(b.prosody_cue)}</div>
+                    </div>
+                  </div>`
+                )
+                .join("")}
+            </div>
+            <div class="detail-section">
+              <h4>Live Room Signals &amp; Counter / Recovery</h4>
+              <p style="margin:0 0 8px; color:var(--ink-soft)"><strong>Live Room Signal:</strong> ${esc(pb.live_room_signals)}</p>
+              <div class="nonfit-box"><strong>Counter / Failure Guard:</strong> ${esc(pb.counter_strategy)}</div>
+            </div>
+            <div class="detail-section">
+              <h4>90-Second Spoken Drill</h4>
+              <p style="margin:0; color:var(--ink-soft)">${esc(pb.drill_90s)}</p>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="drawer-load-playbook" type="button">+ Load All ${pb.beats.length} Beats into Talk Outline</button>
+              <button class="btn" id="drawer-drill-playbook" type="button">Launch 90s Drill in Practice Lab</button>
+            </div>
+          `;
+          document.getElementById("close-drawer").addEventListener("click", () => (drawer.hidden = true));
+          document.getElementById("drawer-load-playbook").addEventListener("click", () => {
+            pb.beats.forEach((b) => addTalkBeat(`${pb.name} — ${b.beat_label}`, "playbook beat", `${b.action} | Cue: ${b.prosody_cue}`));
+          });
+          document.getElementById("drawer-drill-playbook").addEventListener("click", () => {
+            const firstMove = (pb.linked_moves && pb.linked_moves[0]) || 4;
+            loadLabPreset(firstMove);
+            switchView("practice");
+          });
+          drawer.scrollIntoView({ behavior: "smooth", block: "start" });
+        })
+      );
+
+      grid.querySelectorAll("[data-load-playbook]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const pb = (ma.playbooks || []).find((p) => p.id === btn.dataset.loadPlaybook);
+          if (!pb) return;
+          pb.beats.forEach((b) => addTalkBeat(`${pb.name} — ${b.beat_label}`, "playbook beat", `${b.action} | Cue: ${b.prosody_cue}`));
+        })
+      );
+
+      grid.querySelectorAll("[data-drill-playbook]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const pb = (ma.playbooks || []).find((p) => p.id === btn.dataset.drillPlaybook);
+          if (!pb) return;
+          const firstMove = (pb.linked_moves && pb.linked_moves[0]) || 4;
+          loadLabPreset(firstMove);
+          switchView("practice");
+        })
+      );
+
+      grid.querySelectorAll("[data-study-subtheme]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const st = (ma.subthemes || []).find((s) => s.id === btn.dataset.studySubtheme);
+          if (!st) return;
+          const eng = engineById.get(st.engine_id);
+          const sig = st.corpus_signal || {};
+          const drawer = document.getElementById("study-drawer");
+          drawer.hidden = false;
+          drawer.innerHTML = `
+            <div class="drawer-header">
+              <div>
+                <div style="display:flex; gap:8px; align-items:center; margin-bottom:6px; flex-wrap:wrap">
+                  <span class="eyebrow" style="margin:0">Engine ${eng ? eng.number : ""} · ${esc(eng ? eng.name : "")}</span>
+                  <span class="badge badge-provisional">${sig.total_window_matches || 0} mined matches · ${sig.corpora_covered || 0}/14 corpora</span>
+                </div>
+                <h2 style="margin-bottom:6px">${esc(st.name)}</h2>
+                <p style="margin:0; color:var(--ink-soft)">${esc(st.cognitive_mechanism)}</p>
+              </div>
+              <button class="btn btn-sm" id="close-drawer" type="button">Close</button>
+            </div>
+            <div class="detail-section">
+              <h4>Linguistic &amp; Prosody Blueprint</h4>
+              <p style="margin:0; color:var(--ink-soft)">${esc(st.linguistic_prosody_blueprint)}</p>
+            </div>
+            <div class="detail-section">
+              <h4>3 Atomic Micro-Techniques</h4>
+              ${st.micro_techniques
+                .map(
+                  (mt, idx) => `
+                  <div class="plan-item" style="padding:10px 0">
+                    <strong>${idx + 1}. ${esc(mt.name)}</strong>
+                    <div class="quote-box" style="margin:6px 0">
+                      <p class="quote-text" style="font-size:0.94rem">“${esc(mt.template)}”</p>
+                      <div class="quote-meta">Delivery Cue: ${esc(mt.delivery_cue)}</div>
+                    </div>
+                    <p style="margin:0; font-size:0.83rem; color:var(--warn)"><strong>Failure mode:</strong> ${esc(mt.failure_mode)}</p>
+                  </div>`
+                )
+                .join("")}
+            </div>
+            <div class="detail-section">
+              <h4>6-Arena Cross-Transfer Matrix</h4>
+              ${arenas
+                .map(
+                  (ar) => `
+                  <p style="margin:0 0 6px; font-size:0.88rem; color:var(--ink-soft)">
+                    <strong>${esc(ar.label)}:</strong> ${esc(st.cross_arena_transfer?.[ar.id] || "")}
+                  </p>`
+                )
+                .join("")}
+            </div>
+            <div class="detail-section">
+              <h4>Counter-Move (Defense When Deployed Against You)</h4>
+              <div class="nonfit-box">${esc(st.counter_move)}</div>
+            </div>
+            ${
+              (sig.top_excerpts || []).length
+                ? `<div class="detail-section">
+                    <h4>Mined Verbatim Transcript Proof (480 Local Transcripts)</h4>
+                    ${sig.top_excerpts
+                      .map(
+                        (ex) => `
+                        <div class="quote-box">
+                          <p class="quote-text">“${esc(ex.excerpt)}”</p>
+                          <div class="quote-meta">${esc(ex.corpus)} · ${esc(ex.file)} · ${esc(ex.start)}</div>
+                        </div>`
+                      )
+                      .join("")}
+                  </div>`
+                : ""
+            }
+            <div class="btn-row">
+              ${(st.linked_moves || [])
+                .map((num) => `<button class="btn btn-sm" data-jump-move-master="${num}" type="button">Study Move #${num}</button>`)
+                .join("")}
+            </div>
+          `;
+          document.getElementById("close-drawer").addEventListener("click", () => (drawer.hidden = true));
+          drawer.querySelectorAll("[data-jump-move-master]").forEach((mbtn) =>
+            mbtn.addEventListener("click", () => openMoveDrawer(Number(mbtn.dataset.jumpMoveMaster)))
+          );
+          drawer.scrollIntoView({ behavior: "smooth", block: "start" });
         })
       );
     } else if (libState.subtab === "patterns") {
