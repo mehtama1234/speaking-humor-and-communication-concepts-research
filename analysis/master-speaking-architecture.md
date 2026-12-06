@@ -161,10 +161,10 @@
     - **Ketanji Brown Jackson @ `7739.49s`:** "Assume they -- isn't the -- isn't the -- the only thing that they have to show is, under Pike balancing, whatever the burdens are that they allege, plausibly outweigh whatever benefits or interests that California might have?"
     - **Jeffrey A. Lamken @ `7753.09s`:** "Okay, but once you have a health and safety interest, they must show facts that plausibly show that California does not have a legitimate health and safety interest, that it's not even arguable. California is not required to wait for people to get sick, die, or end up in the hospital before it regulates. Maine versus T"
     - **Ketanji Brown Jackson @ `7770.9s`:** "All right. Thank you."
-  - **[U.S. Senate — MEDICARE AND MEDICARE ADVANTAGE: CHALLENGES AND OPPORTUNITIES WITH ENROLLMENT]** (`binary_record_lock` → `balanced_explanation`, frame: `frame_partial_negotiation`, overlap: `16.7%`):
-    - **Senator Ricketts:** "What was your knowledge of Medicare and Medicare Advantage before you had to go through this process? What did you know about it, leading up to your retirement?"
-    - **Mr. Lange:** "I had none. I wasn't smart, Senator. I didn't save a nest egg. Through all my entire retirement experience, I can say that is my biggest mistake, so I am kind of winging it. I have a little bit of money, but not much, and we are worried about the unplanned things coming up."
-    - **Senator Ricketts:** "Would you say that your level of knowledge was actually pretty typical, though, for people in your situation?"
+  - **[U.S. Senate — THE CONSEQUENCES OF SOFT-ON-CRIME POLICIES]** (`binary_record_lock` → `balanced_explanation`, frame: `frame_partial_negotiation`, overlap: `11.1%`):
+    - **Mr. Tiffany:** "Mr. Schultz, yes or no, are you surprised people are leaving Minnesota in droves at this point in part because of the increase in crime?"
+    - **Mr. Schultz:** "I hear that story every day around the State and hope people will stay, but I understand it."
+    - **Mr. Tiffany:** "Are people in Western Wisconsin right to be concerned that this crime wave in the Twin Cities may end up over in their back door as suburbs of the Twin Cities?"
 
 #### Scoreboard Hijacking (Reframing the Criterion) (`scoreboard-hijacking`)
 - **Why it works:** Debates are rarely won on raw data; they are won by shifting which metric the room treats as decisive.
@@ -214,9 +214,10 @@
     - **Elena Kagan @ `7560.76s`:** "Just suppose that this were a pro-ISIS algorithm. In other words, it was an algorithm that was designed to give people ISIS videos, even if they hadn't requested them or hadn't shown any interest in them. Still the same answer, that -- that -- that -- that a claim built on that would get 230 protection?"
     - **Lisa S. Blatt @ `7584.08s`:** "Yes, except for the way Justice Sotomayor raised it, which is material support. So, if there's any -- I mean, there's a criminal exception. So, if you have material supporting collusion with ISIS, that's excepted from the statute. But, if I can just take the notion of algorithms, either they're raising --"
     - **Elena Kagan @ `7598.23s`:** "But -- but -- but what I take you to be saying is that in general -- and this goes back to Justice Thomas's very first question --"
-  - **[U.S. Senate — THE CYBER SAFETY REVIEW BOARD: EXPECTATIONS, OUTCOMES, AND ENDURING QUESTIONS]** (`adversarial_probe` → `direct_closed_answer`, frame: `frame_resisted`, overlap: `0.0%`):
-    - **Senator Blumenthal:** "Do Mr. Miller or Mr. Herr have any observations on these questions?"
-    - **Mr. Miller:** "Yes. Thanks, Senator Blumenthal. I think on this second question regarding whether criteria for membership could be established by an Executive Order, it is not clear to me whether you could use an EO to do that or not. But I would say that, our members believe that whatever the process is for establishing the membersh"
+  - **[U.S. Senate — DEFENDING AMERICA FROM THE CHINESE COMMUNIST PARTY'S POLITICAL WARFARE, PART I]** (`adversarial_probe` → `balanced_explanation`, frame: `frame_partial_negotiation`, overlap: `14.3%`, interruption recovery: `true`):
+    - **Chairman Comer:** "Are you saying the bank statement is a Russian disinformation that the Bidens took $9,000 from China?"
+    - **Mr. Raskin:** "I agree that you have been talking about bank statements for more than a year, but they do not show anything other than there was no crime."
+    - **Chairman Comer:** "So, it is OK, as Tony Bobulinski said, for China to bribe Joe Biden's family with $9 million?"
 
 #### Category Migration (Cooling or Elevating Stakes) (`category-migration`)
 - **Why it works:** Every issue sits in a mental category (technical, financial, legal, moral, identity); moving it across categories changes the emotional rules of the room.
@@ -240,10 +241,10 @@
     - **Samuel A. Alito, Jr. @ `4503.11s`:** "Mr. Katyal, can I ask you some questions about the boundaries of your argument. So suppose a state constitution says that congressional districts will be determined by the state supreme court exercising legislative power. Is that consistent with the Elections Clause?"
     - **Neal Kumar Katyal @ `4525.28s`:** "We don't think it would be, Your Honor. So we think, in general, there may be some redefinition of the legislature that Arizonans -- the Arizona decision might permit. That isn't what we are arguing here. We're talking about ordinary checks and balances like judicial review, and so --"
     - **Samuel A. Alito, Jr. @ `4538.95s`:** "All right. Suppose that the state constitution says that the legislature can adopt congressional maps, but in that instance, the state supreme court shall sit as a Council of Revision to determine whether the maps are fair."
-  - **[U.S. Senate — NO RIGHTS TO SPEAK OF: THE ECONOMIC HARMS OF RESTRICTING REPRODUCTIVE FREEDOM]** (`hypothetical_stress_test` → `balanced_explanation`, frame: `frame_adopted`, overlap: `44.4%`):
-    - **Senator Merkley:** "Thank you very much. And Dr. Zahedi-Spung, I want to turn back to you. Based on your experience now in Colorado, let's say with the expanded access to abortion after the Dobbs decision, have you seen an increase in the number of folks coming into Colorado from out-of-state?"
-    - **Dr. Zahedi-Spung:** "Thank you for that question, first off, but we've certainly seen an increase in the number of abortion care procedures that we're providing. Our group has seen an eight times increase in care provision in the last year and a half since the Dobbs decision in addition to about a 40 percent increase in procedural abortion"
-    - **Senator Merkley:** "Has that created delays in the state for a woman's access to reproductive care?"
+  - **[U.S. Senate — OVERSEEING THE DEPARTMENT OF HEALTH AND HUMAN SERVICES' COMPLIANCE WITH CONGRESS]** (`hypothetical_stress_test` → `balanced_explanation`, frame: `frame_resisted`, overlap: `0.0%`):
+    - **Dr. Wenstrup:** "OK. And how many have gone through review? I would imagine that would have to be something that you will get back to us on."
+    - **Dr. Egorin:** "Congressman, I am here to speak about our responsiveness across the Department, consistent with my role, and----"
+    - **Dr. Wenstrup:** "I am here to ask you about process and where you are in the process. If you can't answer it, that is fine. If you have to take it for the record, then please do so."
 
 ### End-to-End Strategic Playbooks
 
@@ -314,10 +315,10 @@
     - **Brett M. Kavanaugh @ `2344.68s`:** "Well, in the Turner case, the intervention was, the Court emphasized, unrelated to the suppression of speech, the antitrust-type intervention there. So I'm not sure when it's related to ensuring relative voices are balanced out or there's fairness in the speech or balance in the speech, that that is covered by Turner. "
     - **Henry C. Whitaker @ `2369.68s`:** "No, I don't agree with that, Your Honor. Our -- our our interest and our law --"
     - **Brett M. Kavanaugh @ `2372.89s`:** "What did Turner mean by "unrelated to" the suppression of speech?"
-  - **[U.S. Senate — OVERSEEING THE DEPARTMENT OF HEALTH AND HUMAN SERVICES' COMPLIANCE WITH CONGRESS]** (`binary_record_lock` → `balanced_explanation`, frame: `unclassified`, overlap: `n/a`):
-    - **Dr. Wenstrup:** "Thank you. Would you take that for the record? Yes or no."
-    - **Dr. Egorin:** "Congressman, if it is submitted as a question for the record, we are happy to be responsive."
-    - **Dr. Wenstrup:** "It will be. Do you commit to produce every responsive document in the Department's possession?"
+  - **[U.S. Senate — PHA OVERSIGHT: HOW SCANDALS AND MISMANAGEMENT HARM RESIDENTS AND TAXPAYERS]** (`binary_record_lock` → `direct_closed_answer`, frame: `frame_resisted`, overlap: `0.0%`):
+    - **Ms. Tlaib:** "Yes, $60 to 90 billion. Those are the amounts. Did you know that Mr. Doherty?"
+    - **Mr. Doherty:** "Yes. I would imagine that it is severely underfunded, which was also what made it more frustrating for me----"
+    - **Ms. Tlaib:** "Yes. Mr. Doherty [continuing]. because we had limited resources."
 
 #### Precision Interruption & Time Reclaim (`precision-interruption-reclaim`)
 - **Why it works:** In timed or hostile exchanges, letting a speaker filibuster surrenders both the clock and the emotional frame; shouting looks petty, while calm surgical reclaim looks authoritative.
@@ -341,10 +342,10 @@
     - **Cameron T. Norris @ `950.26s`:** "I -- I believe it was. And it was in response to a -- an entire system that had been built up of de jure discrimination. I think those were remedial statutes as well. And even the --"
     - **Sonia Sotomayor @ `959.28s`:** "So, even if we have de jure discrimination now or segregation now, Congress can't look at that? Because we certainly have de jure segregation. Races are treated very differently in our society in terms of their access to opportunity."
     - **Cameron T. Norris @ `976.83s`:** "I -- I believe that the remedial exception is still good law. It was one of the two things that justifies the use of race in education that this Court identified in Parents Involved. However, Harvard has not made that argument and has no factual record that you would need to support that argument. It does not justify i"
-  - **[U.S. Senate — THE NEXT GENERATION: EMPOWERING AMERICAN NUCLEAR ENERGY]** (`interruption_floor_reclaim` → `substantive_interruption_recovery`, frame: `frame_resisted`, overlap: `0.0%`, interruption recovery: `true`):
-    - **Mr. Fry:** "But you do see the recycling as part of the nuclear future, given the lofty goals set by----"
-    - **Dr. Huff:** "Yes, we continue in DOE to do research and development, to find options that will meet economic and technical challenges."
-    - **Mr. Fry:** "Thank you. What steps has the NRC taken to modify the licensing process, and how will these modifications help to streamline the construction of reactors?"
+  - **[U.S. Senate — COUNTERING CHINA ON THE WORLD STAGE: EMPOWERING AMERICAN BUSINESSES AND DENYING CHINESE MILITARY OUR TECHNOLOGY]** (`interruption_floor_reclaim` → `substantive_interruption_recovery`, frame: `frame_resisted`, overlap: `0.0%`, interruption recovery: `true`):
+    - **Mr. Estevez:** "For the most part, it is a presumption of denial. There are licenses frankly to give desks and chairs and stuff like that----"
+    - **Mr. Barr:** "OK. All right. Mr. Estevez [continuing]. Which would be weird that the Chinese would be buying desks and chairs from us. But so be it. OK. I'll take that trade."
+    - **Mr. Estevez:** "But for stuff that's meaningful to a military organization, no."
 
 #### The Evasion Mirror (`evasion-mirror`)
 - **Why it works:** Calling someone 'evasive' sounds like an opinion; repeating the exact unanswered question word-for-word, slower and softer, lets the entire room *hear* the dodge themselves.
@@ -368,10 +369,10 @@
     - **Amy Coney Barrett @ `873.11s`:** "And can I ask just a clarifying question to Justice Kavanaugh's? If you could help me with the timing, cause, as Justice Kavanaugh says, you know, one argument that the government makes and that would have some force is that the regulation defined "adjacent" in the way Justice Kavanaugh's pointing out. What is the timi"
     - **Damien M. Schiff @ `895.47s`:** "Yes, Justice Barrett. My understanding -- and it was actually a regulation from the Army Corps, not from the EPA. But the Army Corps had a series of regulations, and the final version was issued in 1977, I think shortly before -- I think maybe --"
     - **Amy Coney Barrett @ `908.73s`:** "So it wasn't like an old soil. It was pretty proximate in time to the enactment of 1344(g)?"
-  - **[U.S. Senate — THE USE OF ARTIFICIAL INTELLIGENCE AT THE LIBRARY OF CONGRESS, GOVERNMENT PUBLISHING OFFICE, AND SMITHSONIAN INSTITUTION]** (`adversarial_probe` → `long_pivot_or_filibuster`, frame: `frame_resisted`, overlap: `0.0%`, interruption recovery: `true`):
-    - **Senator Fischer:** "You know, you mentioned in your testimony, a lot of--the three interesting examples you gave of how you are using AI right now. How do you decide on a case-by-case basis when you are ready to test that on that project, whether you think it is safe at that point in time, or if you are just trying to gather information?"
-    - **Mr. Halpern:** "We already have a very robust system for evaluating software and hardware for deployment at GPO. Much of what we do is mission critical to the Congress, so we need to make sure that anything we deploy does not interfere with our ability to deliver for our customers, whether that is the House or the Senate, or our State"
-    - **Senator Fischer:** "What does that mean, the risks of introducing variables--?"
+  - **[U.S. Senate — RISKY RESEARCH: OVERSIGHT OF U.S. TAXPAYER FUNDED HIGH RISK VIRUS RESEARCH]** (`hypothetical_stress_test` → `long_pivot_or_filibuster`, frame: `frame_resisted`, overlap: `0.0%`, interruption recovery: `true`):
+    - **Senator Johnson:** "You are a doctor. What happens when you have a lipid nanoparticle bio distributing, and let's say this modified mRNA attaches to a heart muscle. It injects itself into the cells, causes that heart muscle cell to produce a spike protein. Correct. Which is toxic to the body, and then what does the body do?"
+    - **Dr. Redfield:** "It has a very strong pro-inflammatory response, which is problematic. Again, I think, Senator, what you are getting at, which I am 100 percent agreeing with you, is I think there was not appropriate transparency from the beginning about the potential side effects of these vaccines. I do think there was inappropriate de"
+    - **Senator Johnson:** "Again, I appreciate your admitting side effects. But you have to admit, the people at the agencies, the Dr. Marks, the Dr. Woodcock, they are still by and large denying this, right? They are saying, well, they are rare, and they are mild, they are not rare, th"
 
 #### Defensive Trap-Breaking & Two-Track Separation (`defensive-trap-breaking`)
 - **Why it works:** Hostile questions often weld a false premise to a real question; answering 'yes' or 'no' directly validates the trap, while dodging looks guilty.
@@ -395,9 +396,10 @@
     - **Neil Gorsuch @ `3631.68s`:** "No, no, no, I'm asking -- I know -- I know -- we're fighting the hypothetical here, counsel, all right? Accept the hypothetical. Hypothetically, the Court were to extend the undue burden standard to regulations prior to viability, would that be workable or would that not be workable in your view?"
     - **Julie Rikelman @ `3647.69s`:** "Without viability, it would not be workable, Your Honor, because it would ultimately, again, always come down to a claim that states can bar a certain category of people from exercising this right simply because of the number of people in the category, and that's not a workable standard and it's not a constitutional st"
     - **Neil Gorsuch @ `3664.15s`:** "I appreciate that clarification. Thank you."
-  - **[U.S. Senate — INVESTING IN THE FUTURE: SAFEGUARDING MUNICIPAL BONDS FROM CLIMATE RISK]** (`adversarial_probe` → `premise_separation_or_pushback`, frame: `unclassified`, overlap: `n/a`):
-    - **Senator Kennedy:** "Okay. Well, don't you think we ought to look into how much it is going to cost?"
-    - **Mr. Doe:** "Again, that's around that area, that's not an area of expertise. I am really focused on addressing the updating of infrastructure for our state and local governments."
+  - **[U.S. Senate — THE BIDEN ADMINISTRATION'S REGULATORY AND POLICYMAKING EFFORTS TO UNDERMINE U.S. IMMIGRATION LAW]** (`adversarial_probe` → `premise_separation_or_pushback`, frame: `frame_resisted`, overlap: `33.3%`):
+    - **Mr. Biggs:** "Let us go back to parole. If you get parole, do you get legal work status for 2 years?"
+    - **Mr. Homan:** "Yes, you can get work status, but two things we got fixed that said that was wrong. First of all, most of the fentanyl does not come through the port of entry."
+    - **Mr. Biggs:** "I will get to that. Let us get to the parole question."
 
 ### End-to-End Strategic Playbooks
 

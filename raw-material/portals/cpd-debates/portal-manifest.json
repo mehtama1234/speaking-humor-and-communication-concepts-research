@@ -1,0 +1,207 @@
+{
+  "portal": "cpd-debates",
+  "arena": "formal_debate",
+  "generated_at": "2026-12-06T04:32:51.544256+00:00",
+  "items": [
+    {
+      "id": "cpd-2020-presidential-1",
+      "title": "2020 First Presidential Debate (Trump-Biden)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/september-29-2020-debate-transcript/",
+      "turn_count": 856,
+      "word_count": 19265,
+      "unique_speakers": 3,
+      "turns_file": "turns/cpd-2020-presidential-1.json",
+      "clean_file": "clean/cpd-2020-presidential-1.txt"
+    },
+    {
+      "id": "cpd-2020-vp",
+      "title": "2020 Vice Presidential Debate (Harris-Pence)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/vice-presidential-debate-at-the-university-of-utah-in-salt-lake-city-utah/",
+      "turn_count": 244,
+      "word_count": 15126,
+      "unique_speakers": 3,
+      "turns_file": "turns/cpd-2020-vp.json",
+      "clean_file": "clean/cpd-2020-vp.txt"
+    },
+    {
+      "id": "cpd-2020-presidential-2",
+      "title": "2020 Second Presidential Debate (Trump-Biden)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/october-22-2020-debate-transcript/",
+      "turn_count": 352,
+      "word_count": 18196,
+      "unique_speakers": 3,
+      "turns_file": "turns/cpd-2020-presidential-2.json",
+      "clean_file": "clean/cpd-2020-presidential-2.txt"
+    },
+    {
+      "id": "cpd-2016-presidential-1",
+      "title": "2016 First Presidential Debate (Clinton-Trump)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/september-26-2016-debate-transcript/",
+      "turn_count": 308,
+      "word_count": 16782,
+      "unique_speakers": 3,
+      "turns_file": "turns/cpd-2016-presidential-1.json",
+      "clean_file": "clean/cpd-2016-presidential-1.txt"
+    },
+    {
+      "id": "cpd-2016-vp",
+      "title": "2016 Vice Presidential Debate (Kaine-Pence)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/october-4-2016-debate-transcript/",
+      "turn_count": 500,
+      "word_count": 17837,
+      "unique_speakers": 3,
+      "turns_file": "turns/cpd-2016-vp.json",
+      "clean_file": "clean/cpd-2016-vp.txt"
+    },
+    {
+      "id": "cpd-2016-presidential-2",
+      "title": "2016 Second Presidential Debate (Clinton-Trump Town Hall)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/october-9-2016-debate-transcript/",
+      "turn_count": 294,
+      "word_count": 16203,
+      "unique_speakers": 5,
+      "turns_file": "turns/cpd-2016-presidential-2.json",
+      "clean_file": "clean/cpd-2016-presidential-2.txt"
+    },
+    {
+      "id": "cpd-2016-presidential-3",
+      "title": "2016 Third Presidential Debate (Clinton-Trump)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/october-19-2016-debate-transcript/",
+      "turn_count": 334,
+      "word_count": 16587,
+      "unique_speakers": 3,
+      "turns_file": "turns/cpd-2016-presidential-3.json",
+      "clean_file": "clean/cpd-2016-presidential-3.txt"
+    },
+    {
+      "id": "cpd-2012-presidential-1",
+      "title": "2012 First Presidential Debate (Obama-Romney)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/october-3-2012-debate-transcript/",
+      "turn_count": 206,
+      "word_count": 16835,
+      "unique_speakers": 3,
+      "turns_file": "turns/cpd-2012-presidential-1.json",
+      "clean_file": "clean/cpd-2012-presidential-1.txt"
+    },
+    {
+      "id": "cpd-2012-vp",
+      "title": "2012 Vice Presidential Debate (Biden-Ryan)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/october-11-2012-the-biden-romney-vice-presidential-debate/",
+      "turn_count": 418,
+      "word_count": 16522,
+      "unique_speakers": 3,
+      "turns_file": "turns/cpd-2012-vp.json",
+      "clean_file": "clean/cpd-2012-vp.txt"
+    },
+    {
+      "id": "cpd-2012-presidential-2",
+      "title": "2012 Second Presidential Debate (Obama-Romney)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/october-16-2012-the-second-obama-romney-presidential-debate/",
+      "turn_count": 265,
+      "word_count": 18061,
+      "unique_speakers": 4,
+      "turns_file": "turns/cpd-2012-presidential-2.json",
+      "clean_file": "clean/cpd-2012-presidential-2.txt"
+    },
+    {
+      "id": "cpd-2012-presidential-3",
+      "title": "2012 Third Presidential Debate (Obama-Romney)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/october-22-2012-the-third-obama-romney-presidential-debate/",
+      "turn_count": 201,
+      "word_count": 17131,
+      "unique_speakers": 6,
+      "turns_file": "turns/cpd-2012-presidential-3.json",
+      "clean_file": "clean/cpd-2012-presidential-3.txt"
+    },
+    {
+      "id": "cpd-2008-presidential-1",
+      "title": "2008 First Presidential Debate (Obama-McCain)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/2008-debate-transcript/",
+      "turn_count": 378,
+      "word_count": 32571,
+      "unique_speakers": 3,
+      "turns_file": "turns/cpd-2008-presidential-1.json",
+      "clean_file": "clean/cpd-2008-presidential-1.txt"
+    },
+    {
+      "id": "cpd-2008-vp",
+      "title": "2008 Vice Presidential Debate (Biden-Palin)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/2008-debate-transcript-2/",
+      "turn_count": 163,
+      "word_count": 16914,
+      "unique_speakers": 3,
+      "turns_file": "turns/cpd-2008-vp.json",
+      "clean_file": "clean/cpd-2008-vp.txt"
+    },
+    {
+      "id": "cpd-2008-presidential-2",
+      "title": "2008 Second Presidential Debate (Obama-McCain)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/october-7-2008-debate-transcrip/",
+      "turn_count": 145,
+      "word_count": 15916,
+      "unique_speakers": 4,
+      "turns_file": "turns/cpd-2008-presidential-2.json",
+      "clean_file": "clean/cpd-2008-presidential-2.txt"
+    },
+    {
+      "id": "cpd-2008-presidential-3",
+      "title": "2008 Third Presidential Debate (Obama-McCain)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/october-15-2008-debate-transcript/",
+      "turn_count": 171,
+      "word_count": 15250,
+      "unique_speakers": 3,
+      "turns_file": "turns/cpd-2008-presidential-3.json",
+      "clean_file": "clean/cpd-2008-presidential-3.txt"
+    },
+    {
+      "id": "cpd-1980-presidential-2",
+      "title": "1980 Presidential Debate (Carter-Reagan)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/october-28-1980-debate-transcript/",
+      "turn_count": 126,
+      "word_count": 15082,
+      "unique_speakers": 12,
+      "turns_file": "turns/cpd-1980-presidential-2.json",
+      "clean_file": "clean/cpd-1980-presidential-2.txt"
+    },
+    {
+      "id": "cpd-1980-presidential-1",
+      "title": "1980 Presidential Debate (Reagan-Anderson)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/september-21-1980-debate-transcript/",
+      "turn_count": 74,
+      "word_count": 10083,
+      "unique_speakers": 15,
+      "turns_file": "turns/cpd-1980-presidential-1.json",
+      "clean_file": "clean/cpd-1980-presidential-1.txt"
+    },
+    {
+      "id": "cpd-1976-presidential-2",
+      "title": "1976 Second Presidential Debate (Ford-Carter)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/october-6-1976-debate-transcript/",
+      "turn_count": 89,
+      "word_count": 13155,
+      "unique_speakers": 7,
+      "turns_file": "turns/cpd-1976-presidential-2.json",
+      "clean_file": "clean/cpd-1976-presidential-2.txt"
+    },
+    {
+      "id": "cpd-1960-presidential-1",
+      "title": "1960 First Presidential Debate (Kennedy-Nixon)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/september-26-1960-debate-transcript/",
+      "turn_count": 64,
+      "word_count": 10835,
+      "unique_speakers": 11,
+      "turns_file": "turns/cpd-1960-presidential-1.json",
+      "clean_file": "clean/cpd-1960-presidential-1.txt"
+    },
+    {
+      "id": "cpd-1960-presidential-4",
+      "title": "1960 Fourth Presidential Debate (Kennedy-Nixon)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/october-21-1960-debate-transcript/",
+      "turn_count": 49,
+      "word_count": 10766,
+      "unique_speakers": 8,
+      "turns_file": "turns/cpd-1960-presidential-4.json",
+      "clean_file": "clean/cpd-1960-presidential-4.txt"
+    }
+  ]
+}

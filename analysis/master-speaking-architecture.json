@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-06T03:30:50.812883+00:00",
+  "generated_at": "2026-12-06T04:33:05.400579+00:00",
   "epistemic_status": "provisional",
-  "epistemic_note": "Unified 5-Engine Master Speaking Architecture synthesizing cognitive mechanisms, 20 repeatable subthemes, 60 atomic micro-techniques, 6-arena cross-transfer matrices, 15 multi-beat strategic playbooks, verbatim excerpts mined from 480 local transcripts across 14 corpora, and 16 primary-source verbatim exchanges wired directly from 55 real Oyez U.S. Supreme Court oral arguments, GovInfo U.S. Senate oversight hearings, and Miller Center landmark speeches (analysis/adversarial-turn-analysis.json). Formal Oxford debate remains modeled via structured arena frameworks. All findings remain provisional until independent review, learner pilot, and blinded listener gates close.",
+  "epistemic_note": "Unified 5-Engine Master Speaking Architecture synthesizing cognitive mechanisms, 20 repeatable subthemes, 60 atomic micro-techniques, 6-arena cross-transfer matrices, 15 multi-beat strategic playbooks, verbatim excerpts mined from 480 local transcripts across 14 corpora, and 16 primary-source verbatim exchanges wired directly from 105 real primary-source transcripts spanning Oyez U.S. Supreme Court oral arguments, GovInfo U.S. Congressional oversight hearings, Commission on Presidential Debates formal debates, and Miller Center landmark speeches (analysis/adversarial-turn-analysis.json). All findings remain provisional until independent review, learner pilot, and blinded listener gates close.",
   "summary": {
     "engines": 5,
     "subthemes": 20,
@@ -537,29 +537,29 @@
         {
           "arena": "congressional_hearing",
           "portal": "govinfo-congress",
-          "source_id": "chrg-118shrg55341",
-          "title": "MEDICARE AND MEDICARE ADVANTAGE: CHALLENGES AND OPPORTUNITIES WITH ENROLLMENT",
-          "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg55341/html/CHRG-118shrg55341.htm",
+          "source_id": "chrg-118hhrg56839",
+          "title": "THE CONSEQUENCES OF SOFT-ON-CRIME POLICIES",
+          "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118hhrg56839/html/CHRG-118hhrg56839.htm",
           "question_type": "binary_record_lock",
           "response_class": "balanced_explanation",
           "frame_stance": "frame_partial_negotiation",
-          "frame_lexical_overlap": 0.1667,
+          "frame_lexical_overlap": 0.1111,
           "interruption_recovery": false,
           "turns": [
             {
-              "speaker": "Senator Ricketts",
+              "speaker": "Mr. Tiffany",
               "start_seconds": null,
-              "text": "What was your knowledge of Medicare and Medicare Advantage before you had to go through this process? What did you know about it, leading up to your retirement?"
+              "text": "Mr. Schultz, yes or no, are you surprised people are leaving Minnesota in droves at this point in part because of the increase in crime?"
             },
             {
-              "speaker": "Mr. Lange",
+              "speaker": "Mr. Schultz",
               "start_seconds": null,
-              "text": "I had none. I wasn't smart, Senator. I didn't save a nest egg. Through all my entire retirement experience, I can say that is my biggest mistake, so I am kind of winging it. I have a little bit of money, but not much, and we are worried about the unplanned things coming up."
+              "text": "I hear that story every day around the State and hope people will stay, but I understand it."
             },
             {
-              "speaker": "Senator Ricketts",
+              "speaker": "Mr. Tiffany",
               "start_seconds": null,
-              "text": "Would you say that your level of knowledge was actually pretty typical, though, for people in your situation?"
+              "text": "Are people in Western Wisconsin right to be concerned that this crime wave in the Twin Cities may end up over in their back door as suburbs of the Twin Cities?"
             }
           ]
         }
@@ -819,24 +819,29 @@
         {
           "arena": "congressional_hearing",
           "portal": "govinfo-congress",
-          "source_id": "chrg-118shrg54719",
-          "title": "THE CYBER SAFETY REVIEW BOARD: EXPECTATIONS, OUTCOMES, AND ENDURING QUESTIONS",
-          "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg54719/html/CHRG-118shrg54719.htm",
+          "source_id": "chrg-118hhrg55455",
+          "title": "DEFENDING AMERICA FROM THE CHINESE COMMUNIST PARTY'S POLITICAL WARFARE, PART I",
+          "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118hhrg55455/html/CHRG-118hhrg55455.htm",
           "question_type": "adversarial_probe",
-          "response_class": "direct_closed_answer",
-          "frame_stance": "frame_resisted",
-          "frame_lexical_overlap": 0.0,
-          "interruption_recovery": false,
+          "response_class": "balanced_explanation",
+          "frame_stance": "frame_partial_negotiation",
+          "frame_lexical_overlap": 0.1429,
+          "interruption_recovery": true,
           "turns": [
             {
-              "speaker": "Senator Blumenthal",
+              "speaker": "Chairman Comer",
               "start_seconds": null,
-              "text": "Do Mr. Miller or Mr. Herr have any observations on these questions?"
+              "text": "Are you saying the bank statement is a Russian disinformation that the Bidens took $9,000 from China?"
             },
             {
-              "speaker": "Mr. Miller",
+              "speaker": "Mr. Raskin",
               "start_seconds": null,
-              "text": "Yes. Thanks, Senator Blumenthal. I think on this second question regarding whether criteria for membership could be established by an Executive Order, it is not clear to me whether you could use an EO to do that or not. But I would say that, our members believe that whatever the process is for establishing the membersh"
+              "text": "I agree that you have been talking about bank statements for more than a year, but they do not show anything other than there was no crime."
+            },
+            {
+              "speaker": "Chairman Comer",
+              "start_seconds": null,
+              "text": "So, it is OK, as Tony Bobulinski said, for China to bribe Joe Biden's family with $9 million?"
             }
           ]
         }
@@ -957,29 +962,29 @@
         {
           "arena": "congressional_hearing",
           "portal": "govinfo-congress",
-          "source_id": "chrg-118shrg55276",
-          "title": "NO RIGHTS TO SPEAK OF: THE ECONOMIC HARMS OF RESTRICTING REPRODUCTIVE FREEDOM",
-          "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg55276/html/CHRG-118shrg55276.htm",
+          "source_id": "chrg-118hhrg54769",
+          "title": "OVERSEEING THE DEPARTMENT OF HEALTH AND HUMAN SERVICES' COMPLIANCE WITH CONGRESS",
+          "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118hhrg54769/html/CHRG-118hhrg54769.htm",
           "question_type": "hypothetical_stress_test",
           "response_class": "balanced_explanation",
-          "frame_stance": "frame_adopted",
-          "frame_lexical_overlap": 0.4444,
+          "frame_stance": "frame_resisted",
+          "frame_lexical_overlap": 0.0,
           "interruption_recovery": false,
           "turns": [
             {
-              "speaker": "Senator Merkley",
+              "speaker": "Dr. Wenstrup",
               "start_seconds": null,
-              "text": "Thank you very much. And Dr. Zahedi-Spung, I want to turn back to you. Based on your experience now in Colorado, let's say with the expanded access to abortion after the Dobbs decision, have you seen an increase in the number of folks coming into Colorado from out-of-state?"
+              "text": "OK. And how many have gone through review? I would imagine that would have to be something that you will get back to us on."
             },
             {
-              "speaker": "Dr. Zahedi-Spung",
+              "speaker": "Dr. Egorin",
               "start_seconds": null,
-              "text": "Thank you for that question, first off, but we've certainly seen an increase in the number of abortion care procedures that we're providing. Our group has seen an eight times increase in care provision in the last year and a half since the Dobbs decision in addition to about a 40 percent increase in procedural abortion"
+              "text": "Congressman, I am here to speak about our responsiveness across the Department, consistent with my role, and----"
             },
             {
-              "speaker": "Senator Merkley",
+              "speaker": "Dr. Wenstrup",
               "start_seconds": null,
-              "text": "Has that created delays in the state for a woman's access to reproductive care?"
+              "text": "I am here to ask you about process and where you are in the process. If you can't answer it, that is fine. If you have to take it for the record, then please do so."
             }
           ]
         }
@@ -1100,29 +1105,29 @@
         {
           "arena": "congressional_hearing",
           "portal": "govinfo-congress",
-          "source_id": "chrg-118hhrg54769",
-          "title": "OVERSEEING THE DEPARTMENT OF HEALTH AND HUMAN SERVICES' COMPLIANCE WITH CONGRESS",
-          "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118hhrg54769/html/CHRG-118hhrg54769.htm",
+          "source_id": "chrg-118hhrg56520",
+          "title": "PHA OVERSIGHT: HOW SCANDALS AND MISMANAGEMENT HARM RESIDENTS AND TAXPAYERS",
+          "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118hhrg56520/html/CHRG-118hhrg56520.htm",
           "question_type": "binary_record_lock",
-          "response_class": "balanced_explanation",
-          "frame_stance": "unclassified",
-          "frame_lexical_overlap": null,
+          "response_class": "direct_closed_answer",
+          "frame_stance": "frame_resisted",
+          "frame_lexical_overlap": 0.0,
           "interruption_recovery": false,
           "turns": [
             {
-              "speaker": "Dr. Wenstrup",
+              "speaker": "Ms. Tlaib",
               "start_seconds": null,
-              "text": "Thank you. Would you take that for the record? Yes or no."
+              "text": "Yes, $60 to 90 billion. Those are the amounts. Did you know that Mr. Doherty?"
             },
             {
-              "speaker": "Dr. Egorin",
+              "speaker": "Mr. Doherty",
               "start_seconds": null,
-              "text": "Congressman, if it is submitted as a question for the record, we are happy to be responsive."
+              "text": "Yes. I would imagine that it is severely underfunded, which was also what made it more frustrating for me----"
             },
             {
-              "speaker": "Dr. Wenstrup",
+              "speaker": "Ms. Tlaib",
               "start_seconds": null,
-              "text": "It will be. Do you commit to produce every responsive document in the Department's possession?"
+              "text": "Yes. Mr. Doherty [continuing]. because we had limited resources."
             }
           ]
         }
@@ -1243,9 +1248,9 @@
         {
           "arena": "congressional_hearing",
           "portal": "govinfo-congress",
-          "source_id": "chrg-118hhrg54582",
-          "title": "THE NEXT GENERATION: EMPOWERING AMERICAN NUCLEAR ENERGY",
-          "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118hhrg54582/html/CHRG-118hhrg54582.htm",
+          "source_id": "chrg-118hhrg56650",
+          "title": "COUNTERING CHINA ON THE WORLD STAGE: EMPOWERING AMERICAN BUSINESSES AND DENYING CHINESE MILITARY OUR TECHNOLOGY",
+          "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118hhrg56650/html/CHRG-118hhrg56650.htm",
           "question_type": "interruption_floor_reclaim",
           "response_class": "substantive_interruption_recovery",
           "frame_stance": "frame_resisted",
@@ -1253,19 +1258,19 @@
           "interruption_recovery": true,
           "turns": [
             {
-              "speaker": "Mr. Fry",
+              "speaker": "Mr. Estevez",
               "start_seconds": null,
-              "text": "But you do see the recycling as part of the nuclear future, given the lofty goals set by----"
+              "text": "For the most part, it is a presumption of denial. There are licenses frankly to give desks and chairs and stuff like that----"
             },
             {
-              "speaker": "Dr. Huff",
+              "speaker": "Mr. Barr",
               "start_seconds": null,
-              "text": "Yes, we continue in DOE to do research and development, to find options that will meet economic and technical challenges."
+              "text": "OK. All right. Mr. Estevez [continuing]. Which would be weird that the Chinese would be buying desks and chairs from us. But so be it. OK. I'll take that trade."
             },
             {
-              "speaker": "Mr. Fry",
+              "speaker": "Mr. Estevez",
               "start_seconds": null,
-              "text": "Thank you. What steps has the NRC taken to modify the licensing process, and how will these modifications help to streamline the construction of reactors?"
+              "text": "But for stuff that's meaningful to a military organization, no."
             }
           ]
         }
@@ -1386,29 +1391,29 @@
         {
           "arena": "congressional_hearing",
           "portal": "govinfo-congress",
-          "source_id": "chrg-118shrg54677",
-          "title": "THE USE OF ARTIFICIAL INTELLIGENCE AT THE LIBRARY OF CONGRESS, GOVERNMENT PUBLISHING OFFICE, AND SMITHSONIAN INSTITUTION",
-          "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg54677/html/CHRG-118shrg54677.htm",
-          "question_type": "adversarial_probe",
+          "source_id": "chrg-118shrg56403",
+          "title": "RISKY RESEARCH: OVERSIGHT OF U.S. TAXPAYER FUNDED HIGH RISK VIRUS RESEARCH",
+          "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg56403/html/CHRG-118shrg56403.htm",
+          "question_type": "hypothetical_stress_test",
           "response_class": "long_pivot_or_filibuster",
           "frame_stance": "frame_resisted",
           "frame_lexical_overlap": 0.0,
           "interruption_recovery": true,
           "turns": [
             {
-              "speaker": "Senator Fischer",
+              "speaker": "Senator Johnson",
               "start_seconds": null,
-              "text": "You know, you mentioned in your testimony, a lot of--the three interesting examples you gave of how you are using AI right now. How do you decide on a case-by-case basis when you are ready to test that on that project, whether you think it is safe at that point in time, or if you are just trying to gather information?"
+              "text": "You are a doctor. What happens when you have a lipid nanoparticle bio distributing, and let's say this modified mRNA attaches to a heart muscle. It injects itself into the cells, causes that heart muscle cell to produce a spike protein. Correct. Which is toxic to the body, and then what does the body do?"
             },
             {
-              "speaker": "Mr. Halpern",
+              "speaker": "Dr. Redfield",
               "start_seconds": null,
-              "text": "We already have a very robust system for evaluating software and hardware for deployment at GPO. Much of what we do is mission critical to the Congress, so we need to make sure that anything we deploy does not interfere with our ability to deliver for our customers, whether that is the House or the Senate, or our State"
+              "text": "It has a very strong pro-inflammatory response, which is problematic. Again, I think, Senator, what you are getting at, which I am 100 percent agreeing with you, is I think there was not appropriate transparency from the beginning about the potential side effects of these vaccines. I do think there was inappropriate de"
             },
             {
-              "speaker": "Senator Fischer",
+              "speaker": "Senator Johnson",
               "start_seconds": null,
-              "text": "What does that mean, the risks of introducing variables--?"
+              "text": "Again, I appreciate your admitting side effects. But you have to admit, the people at the agencies, the Dr. Marks, the Dr. Woodcock, they are still by and large denying this, right? They are saying, well, they are rare, and they are mild, they are not rare, th"
             }
           ]
         }
@@ -1532,24 +1537,29 @@
         {
           "arena": "congressional_hearing",
           "portal": "govinfo-congress",
-          "source_id": "chrg-118shrg54921",
-          "title": "INVESTING IN THE FUTURE: SAFEGUARDING MUNICIPAL BONDS FROM CLIMATE RISK",
-          "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg54921/html/CHRG-118shrg54921.htm",
+          "source_id": "chrg-118hhrg54569",
+          "title": "THE BIDEN ADMINISTRATION'S REGULATORY AND POLICYMAKING EFFORTS TO UNDERMINE U.S. IMMIGRATION LAW",
+          "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118hhrg54569/html/CHRG-118hhrg54569.htm",
           "question_type": "adversarial_probe",
           "response_class": "premise_separation_or_pushback",
-          "frame_stance": "unclassified",
-          "frame_lexical_overlap": null,
+          "frame_stance": "frame_resisted",
+          "frame_lexical_overlap": 0.3333,
           "interruption_recovery": false,
           "turns": [
             {
-              "speaker": "Senator Kennedy",
+              "speaker": "Mr. Biggs",
               "start_seconds": null,
-              "text": "Okay. Well, don't you think we ought to look into how much it is going to cost?"
+              "text": "Let us go back to parole. If you get parole, do you get legal work status for 2 years?"
             },
             {
-              "speaker": "Mr. Doe",
+              "speaker": "Mr. Homan",
               "start_seconds": null,
-              "text": "Again, that's around that area, that's not an area of expertise. I am really focused on addressing the updating of infrastructure for our state and local governments."
+              "text": "Yes, you can get work status, but two things we got fixed that said that was wrong. First of all, most of the fentanyl does not come through the port of entry."
+            },
+            {
+              "speaker": "Mr. Biggs",
+              "start_seconds": null,
+              "text": "I will get to that. Let us get to the parole question."
             }
           ]
         }

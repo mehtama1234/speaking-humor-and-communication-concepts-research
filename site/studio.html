@@ -26,7 +26,8 @@
       <div class="header-inner">
         <div class="brand-group">
           <a class="brand-title" href="./studio.html">Speaking Practice Studio</a>
-          <a class="brand-back" href="./earlier-index.html">Atlas</a>
+          <a class="brand-back" href="./index.html">Atlas</a>
+          <a class="brand-back" href="./pilot-kit.html">Pilot Kit</a>
           <a class="brand-back" href="./speaking-practice.html">Full Book</a>
         </div>
         <nav class="studio-tabs" aria-label="Studio workspace views">
@@ -146,6 +147,9 @@
             <button class="subtab-btn" data-subtab="synthesis" type="button">
               Deep Synthesis
             </button>
+            <button class="subtab-btn" data-subtab="archetypes" type="button">
+              8 Archetypes &amp; Signatures
+            </button>
             <button class="subtab-btn" data-subtab="jobs" type="button">
               18 Jobs
             </button>
@@ -157,7 +161,7 @@
             class="search-input"
             id="library-search"
             type="search"
-            placeholder="Search moves, 5-engine playbooks, hearings, courts, debates, speeches, rhetoric, or jobs..."
+            placeholder="Search moves, 5-engine playbooks, archetypes, hearings, courts, debates, speeches, rhetoric, or jobs..."
             aria-label="Search library"
           />
         </div>
@@ -180,6 +184,8 @@
           <button class="btn btn-sm" data-marena="executive_qa" type="button">Executive Q&amp;A</button>
           <button class="btn btn-sm" data-marena="standup_storytelling" type="button">Stand-up &amp; Story</button>
         </div>
+
+        <div class="btn-row" id="archetype-arena-bar" hidden style="margin-top: 0; margin-bottom: 18px"></div>
 
         <div class="btn-row" id="pattern-category-bar" hidden style="margin-top: -8px; margin-bottom: 18px">
           <button class="btn btn-sm btn-dark" data-pcat="all" type="button">All (55)</button>
@@ -381,7 +387,7 @@
           </div>
 
           <div class="field" style="margin-top: 12px">
-            <label for="sparring-response-input">Your Spoken / Drafted Response (aim for 20–55 crisp words)</label>
+            <label for="sparring-response-input">Your Spoken / Drafted Response (15–65 crisp words; target 20–55)</label>
             <textarea
               class="text-area"
               id="sparring-response-input"
@@ -397,6 +403,7 @@
           </div>
           <div id="sparring-feedback" hidden style="margin-top: 14px"></div>
           <div id="sparring-model-box" hidden style="margin-top: 12px"></div>
+          <div id="sparring-delta-replay" hidden style="margin-top: 14px"></div>
 
           <details class="sparring-custom-details" id="custom-scenario-details">
             <summary>Custom Scenario Builder (Create &amp; Save Your Own Adversarial Persona)</summary>
@@ -730,7 +737,7 @@
 
         <div class="stat-strip">
           <div class="stat-tile">
-            <div class="stat-value">0 / 18</div>
+            <div class="stat-value" id="validation-promoted-stat">0 / 18</div>
             <div class="stat-label">Promoted communication jobs</div>
           </div>
           <div class="stat-tile">

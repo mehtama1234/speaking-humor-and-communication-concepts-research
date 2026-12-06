@@ -1478,11 +1478,11 @@ def build_architecture() -> dict[str, Any]:
             "20 repeatable subthemes, 60 atomic micro-techniques, 6-arena cross-transfer matrices, "
             "15 multi-beat strategic playbooks, verbatim excerpts mined from 480 local transcripts "
             f"across 14 corpora, and {total_primary_proofs} primary-source verbatim exchanges wired "
-            f"directly from {primary_transcripts_count} real Oyez U.S. Supreme Court oral arguments, "
-            "GovInfo U.S. Senate oversight hearings, and Miller Center landmark speeches "
-            "(analysis/adversarial-turn-analysis.json). Formal Oxford debate remains modeled via "
-            "structured arena frameworks. All findings remain provisional until independent review, "
-            "learner pilot, and blinded listener gates close."
+            f"directly from {primary_transcripts_count} real primary-source transcripts spanning "
+            "Oyez U.S. Supreme Court oral arguments, GovInfo U.S. Congressional oversight hearings, "
+            "Commission on Presidential Debates formal debates, and Miller Center landmark speeches "
+            "(analysis/adversarial-turn-analysis.json). All findings remain provisional until "
+            "independent review, learner pilot, and blinded listener gates close."
         ),
         "summary": {
             "engines": len(ENGINES),

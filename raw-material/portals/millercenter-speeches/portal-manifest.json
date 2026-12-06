@@ -1,7 +1,7 @@
 {
   "portal": "millercenter-speeches",
   "arena": "motivational_keynote",
-  "generated_at": "2026-12-06T03:15:40.705379+00:00",
+  "generated_at": "2026-12-06T04:32:43.753556+00:00",
   "items": [
     {
       "id": "washington-1796-farewell",
@@ -152,6 +152,156 @@
       "unique_speakers": 1,
       "turns_file": "turns/reagan-1987-brandenburg-gate.json",
       "clean_file": "clean/reagan-1987-brandenburg-gate.txt"
+    },
+    {
+      "id": "lincoln-1861-first-inaugural",
+      "title": "March 4, 1861: First Inaugural Address",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/march-4-1861-first-inaugural-address",
+      "turn_count": 40,
+      "word_count": 3621,
+      "unique_speakers": 1,
+      "turns_file": "turns/lincoln-1861-first-inaugural.json",
+      "clean_file": "clean/lincoln-1861-first-inaugural.txt"
+    },
+    {
+      "id": "wilson-1917-war-message",
+      "title": "April 2, 1917: Address to Congress Requesting a Declaration of War Against Germany",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/april-2-1917-address-congress-requesting-declaration-war",
+      "turn_count": 31,
+      "word_count": 3666,
+      "unique_speakers": 1,
+      "turns_file": "turns/wilson-1917-war-message.json",
+      "clean_file": "clean/wilson-1917-war-message.txt"
+    },
+    {
+      "id": "wilson-1918-fourteen-points",
+      "title": "January 8, 1918: Wilson's \"Fourteen Points\"",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/january-8-1918-wilsons-fourteen-points",
+      "turn_count": 24,
+      "word_count": 2484,
+      "unique_speakers": 1,
+      "turns_file": "turns/wilson-1918-fourteen-points.json",
+      "clean_file": "clean/wilson-1918-fourteen-points.txt"
+    },
+    {
+      "id": "fdr-1933-fireside-chat-1",
+      "title": "March 12, 1933: Fireside Chat 1: On the Banking Crisis",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/march-12-1933-fireside-chat-1-banking-crisis",
+      "turn_count": 21,
+      "word_count": 1793,
+      "unique_speakers": 1,
+      "turns_file": "turns/fdr-1933-fireside-chat-1.json",
+      "clean_file": "clean/fdr-1933-fireside-chat-1.txt"
+    },
+    {
+      "id": "fdr-1940-arsenal-democracy",
+      "title": "December 29, 1940: Fireside Chat 16: On the \"Arsenal of Democracy\"",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/december-29-1940-fireside-chat-16-arsenal-democracy",
+      "turn_count": 80,
+      "word_count": 4039,
+      "unique_speakers": 1,
+      "turns_file": "turns/fdr-1940-arsenal-democracy.json",
+      "clean_file": "clean/fdr-1940-arsenal-democracy.txt"
+    },
+    {
+      "id": "nixon-1952-checkers",
+      "title": "September 23, 1952: \"Checkers\" Speech",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/september-23-1952-checkers-speech",
+      "turn_count": 85,
+      "word_count": 4635,
+      "unique_speakers": 1,
+      "turns_file": "turns/nixon-1952-checkers.json",
+      "clean_file": "clean/nixon-1952-checkers.txt"
+    },
+    {
+      "id": "jfk-1963-american-university",
+      "title": "June 10, 1963: American University Commencement",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/june-10-1963-american-university-commencement",
+      "turn_count": 43,
+      "word_count": 3387,
+      "unique_speakers": 1,
+      "turns_file": "turns/jfk-1963-american-university.json",
+      "clean_file": "clean/jfk-1963-american-university.txt"
+    },
+    {
+      "id": "jfk-1963-civil-rights",
+      "title": "June 11, 1963: Address on Civil Rights",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/june-11-1963-address-civil-rights",
+      "turn_count": 35,
+      "word_count": 1973,
+      "unique_speakers": 1,
+      "turns_file": "turns/jfk-1963-civil-rights.json",
+      "clean_file": "clean/jfk-1963-civil-rights.txt"
+    },
+    {
+      "id": "lbj-1964-great-society",
+      "title": "May 22, 1964: Remarks at the University of Michigan",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/may-22-1964-remarks-university-michigan",
+      "turn_count": 42,
+      "word_count": 1807,
+      "unique_speakers": 1,
+      "turns_file": "turns/lbj-1964-great-society.json",
+      "clean_file": "clean/lbj-1964-great-society.txt"
+    },
+    {
+      "id": "nixon-1974-resignation",
+      "title": "August 8, 1974: Address to the Nation Announcing Decision To Resign the Office of President",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/august-8-1974-address-nation-announcing-decision-resign-office",
+      "turn_count": 35,
+      "word_count": 1790,
+      "unique_speakers": 1,
+      "turns_file": "turns/nixon-1974-resignation.json",
+      "clean_file": "clean/nixon-1974-resignation.txt"
+    },
+    {
+      "id": "carter-1979-crisis-confidence",
+      "title": "July 15, 1979: \"Crisis of Confidence\" Speech",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/july-15-1979-crisis-confidence-speech",
+      "turn_count": 74,
+      "word_count": 3593,
+      "unique_speakers": 1,
+      "turns_file": "turns/carter-1979-crisis-confidence.json",
+      "clean_file": "clean/carter-1979-crisis-confidence.txt"
+    },
+    {
+      "id": "reagan-1983-evil-empire",
+      "title": "March 8, 1983: \"Evil Empire\" Speech",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/march-8-1983-evil-empire-speech",
+      "turn_count": 55,
+      "word_count": 3844,
+      "unique_speakers": 1,
+      "turns_file": "turns/reagan-1983-evil-empire.json",
+      "clean_file": "clean/reagan-1983-evil-empire.txt"
+    },
+    {
+      "id": "reagan-1984-d-day-40th",
+      "title": "June 6, 1984: 40th Anniversary of D-Day",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/june-6-1984-40th-anniversary-d-day",
+      "turn_count": 27,
+      "word_count": 1838,
+      "unique_speakers": 1,
+      "turns_file": "turns/reagan-1984-d-day-40th.json",
+      "clean_file": "clean/reagan-1984-d-day-40th.txt"
+    },
+    {
+      "id": "bush-2001-9-11-address",
+      "title": "September 20, 2001: Address on the U.S. Response to the Attacks of September 11",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/september-20-2001-address-us-response-attacks-september-11",
+      "turn_count": 56,
+      "word_count": 2955,
+      "unique_speakers": 1,
+      "turns_file": "turns/bush-2001-9-11-address.json",
+      "clean_file": "clean/bush-2001-9-11-address.txt"
+    },
+    {
+      "id": "obama-2015-selma-50th",
+      "title": "March 7, 2015: Remarks at the 50th Anniversary of the Selma Marches",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/march-7-2015-remarks-50th-anniversary-selma-marches",
+      "turn_count": 59,
+      "word_count": 3648,
+      "unique_speakers": 1,
+      "turns_file": "turns/obama-2015-selma-50th.json",
+      "clean_file": "clean/obama-2015-selma-50th.txt"
     }
   ]
 }

@@ -680,6 +680,21 @@ def load_adversarial_analysis() -> dict[str, Any]:
     return {"epistemic_status": "provisional", "totals": {}, "transcript_metrics": [], "featured_exchanges": []}
 
 
+def load_speaker_archetypes() -> dict[str, Any]:
+    path = ROOT / "analysis/speaker-archetypes.json"
+    if path.is_file():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return {
+        "epistemic_status": "provisional",
+        "promoted_jobs": 0,
+        "total_jobs": 18,
+        "totals": {},
+        "arena_signatures": [],
+        "role_signatures": [],
+        "archetypes": [],
+    }
+
+
 def main() -> int:
     approaches = parse_approaches()
     curricula = parse_curricula()
@@ -698,6 +713,7 @@ def main() -> int:
     deep_synthesis = load_deep_synthesis()
     master_architecture = load_master_architecture()
     adversarial_analysis = load_adversarial_analysis()
+    speaker_archetypes = load_speaker_archetypes()
 
     promo_by_job = {row["canonical_job"]: row for row in promotion_status.get("jobs", [])}
     for j in jobs:
@@ -722,8 +738,14 @@ def main() -> int:
     assert (
         master_architecture.get("summary", {}).get("primary_source_proofs_wired", 0) == 16
     ), "Expected 16 primary-source proofs wired in master architecture"
-    assert adversarial_analysis.get("totals", {}).get("primary_transcripts", 0) >= 50, "Expected >=50 primary adversarial transcripts"
+    assert adversarial_analysis["totals"]["primary_transcripts"] >= 100, "Expected >=100 primary adversarial transcripts"
     assert len(adversarial_analysis.get("featured_exchanges", [])) >= 16, "Expected >=16 featured adversarial exchanges"
+    assert len(speaker_archetypes.get("archetypes", [])) == 8, "Expected 8 master speaker archetypes"
+    assert speaker_archetypes.get("epistemic_status") == "provisional", "Expected provisional speaker_archetypes"
+    assert all(
+        a.get("status") == "provisional" for a in speaker_archetypes.get("archetypes", [])
+    ), "Expected all speaker archetypes to have status == 'provisional'"
+    assert promotion_status["summary"]["promoted_jobs"] == 0, "Expected 0 promoted jobs until human pilot gates close"
     assert len(prompt_families) >= 7, f"Expected >=7 prompt families, found {len(prompt_families)}"
     assert len(checklists) >= 5, f"Expected >=5 checklists, found {len(checklists)}"
     assert len(missions) >= 10, f"Expected >=10 missions, found {len(missions)}"
@@ -732,14 +754,15 @@ def main() -> int:
         assert j["status"] == "provisional_not_validated", f"Unexpected job status: {j['card_id']}"
 
     bundle = {
-        "schema_version": "1.8",
+        "schema_version": "1.9",
         "product": "Speaking Practice Studio",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "epistemic_boundary": (
             "All 18 communication-job cards, 55 presentation themes/subthemes, 24 compound triads, "
             "16 rhetoric/framing/propaganda-defense moves, 12 high-stakes arena deconstructions, "
             "5 master engines / 20 subthemes / 60 micro-techniques / 15 playbooks, "
-            "primary-source SCOTUS & Senate turn analyses, 15 novel multi-genre candidate themes, "
+            "8 speaker archetypes & arena signatures, "
+            "primary-source SCOTUS, Senate, Debate & Keynote turn analyses, 15 novel multi-genre candidate themes, "
             "and 27 approaches remain provisional until independent review, learner pilot, and blinded listener outcome gates close."
         ),
         "counts": {
@@ -759,6 +782,8 @@ def main() -> int:
             "primary_source_proofs_wired": master_architecture.get("summary", {}).get("primary_source_proofs_wired", 0),
             "primary_adversarial_transcripts": adversarial_analysis.get("totals", {}).get("primary_transcripts", 0),
             "primary_adversarial_exchanges": len(adversarial_analysis.get("featured_exchanges", [])),
+            "speaker_archetypes": len(speaker_archetypes["archetypes"]),
+            "archetype_arenas": len(speaker_archetypes["arena_signatures"]),
             "novel_candidates": len(novel_candidates.get("candidates", [])),
             "promoted_jobs": promotion_status.get("summary", {}).get("promoted_jobs", 0),
             "prompt_families": len(prompt_families),
@@ -775,6 +800,7 @@ def main() -> int:
         "deep_synthesis": deep_synthesis,
         "master_architecture": master_architecture,
         "adversarial_analysis": adversarial_analysis,
+        "speaker_archetypes": speaker_archetypes,
         "diagnostic": {
             "rooms": DIAGNOSTIC_ROOMS,
             "frictions": DIAGNOSTIC_FRICTIONS,
@@ -802,7 +828,7 @@ def main() -> int:
         encoding="utf-8",
     )
     print(
-        f"Built Speaking Studio bundle: {bundle['counts']['approaches']} approaches, "
+        f"Built Speaking Studio bundle (schema {bundle['schema_version']}): {bundle['counts']['approaches']} approaches, "
         f"{bundle['counts']['curricula']} curricula, {bundle['counts']['communication_jobs']} jobs "
         f"({bundle['counts']['promoted_jobs']}/18 promoted), "
         f"{bundle['counts']['presentation_patterns']} themes/subthemes, "
@@ -812,7 +838,8 @@ def main() -> int:
         f"{bundle['counts']['arena_deconstructions']} arena deconstructions, "
         f"{bundle['counts']['concept_tensions']} concept tensions, "
         f"{bundle['counts']['master_engines']} master engines / {bundle['counts']['master_playbooks']} playbooks, "
-        f"{bundle['counts']['primary_adversarial_transcripts']} primary adversarial transcripts."
+        f"{bundle['counts']['primary_adversarial_transcripts']} primary adversarial transcripts, "
+        f"{bundle['counts']['speaker_archetypes']} speaker archetypes across {bundle['counts']['archetype_arenas']} arenas."
     )
     return 0
 

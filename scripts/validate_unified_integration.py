@@ -46,6 +46,14 @@ WAVE_2_CONTEXT_REVIEW_REQUEST_PATH = ROOT / "analysis" / "wave-2-context-review-
 WAVE_2_KEYWORD_LEADS_PATH = ROOT / "analysis" / "wave-2-keyword-leads.json"
 BEST_SPEECH_ROOT = ROOT.parent / "best-speech-analysis"
 CANONICAL_JOBS_PATH = BEST_SPEECH_ROOT / "research" / "communication-job-curriculum-index.json"
+REPO2_PROMOTION_READINESS_PATH = BEST_SPEECH_ROOT / "research" / "communication-job-promotion-readiness.json"
+REPO2_SHARED_CARDS_PATH = BEST_SPEECH_ROOT / "research" / "shared-lesson-cards.json"
+PROMOTION_STATUS_PATH = ROOT / "analysis" / "promotion-status.json"
+STUDIO_DATA_PATH = ROOT / "site" / "studio-data.json"
+SPEAKER_ARCHETYPES_PATH = ROOT / "analysis" / "speaker-archetypes.json"
+SITE_INDEX_PATH = ROOT / "site" / "index.html"
+SITE_STUDIO_PATH = ROOT / "site" / "studio.html"
+SITE_PILOT_KIT_PATH = ROOT / "site" / "pilot-kit.html"
 
 
 def load(path: Path):
@@ -485,6 +493,112 @@ def validate() -> list[str]:
             errors.append("source-pattern browser smoke is not passing")
         if smoke.get("queue_item_count") != 107:
             errors.append("source-pattern browser smoke queue count mismatch")
+
+    # Campaign 2 cross-repo contract hardening: 0/18 promoted parity, schema 1.9, archetypes, onboarding funnel
+    promo_job_ids: set[str] | None = None
+    if not PROMOTION_STATUS_PATH.is_file():
+        errors.append(f"missing promotion status manifest: {PROMOTION_STATUS_PATH}")
+    else:
+        promo_status = load(PROMOTION_STATUS_PATH)
+        promo_summary = promo_status.get("summary", {})
+        if promo_summary.get("total_jobs") != 18:
+            errors.append(f"promotion-status.json expected 18 total_jobs, found {promo_summary.get('total_jobs')}")
+        if promo_summary.get("promoted_jobs") != 0:
+            errors.append(f"promotion-status.json expected 0 promoted_jobs, found {promo_summary.get('promoted_jobs')}")
+        promo_jobs = promo_status.get("jobs", [])
+        promo_job_ids = {j.get("canonical_job") for j in promo_jobs if j.get("canonical_job")}
+        if len(promo_job_ids) != 18:
+            errors.append(f"promotion-status.json expected 18 unique canonical_job IDs, found {len(promo_job_ids)}")
+        if any(j.get("promotion_tier") != "provisional" for j in promo_jobs):
+            errors.append("promotion-status.json must keep all 18 jobs at promotion_tier == 'provisional'")
+
+    studio_job_ids: set[str] | None = None
+    if not STUDIO_DATA_PATH.is_file():
+        errors.append(f"missing studio data bundle: {STUDIO_DATA_PATH}")
+    else:
+        studio_data = load(STUDIO_DATA_PATH)
+        if studio_data.get("schema_version") != "1.9":
+            errors.append(f"studio-data.json expected schema_version '1.9', found {studio_data.get('schema_version')!r}")
+        counts = studio_data.get("counts", {})
+        if (counts.get("primary_adversarial_transcripts") or 0) < 100:
+            errors.append(
+                f"studio-data.json expected primary_adversarial_transcripts >= 100, found {counts.get('primary_adversarial_transcripts')}"
+            )
+        if counts.get("speaker_archetypes") != 8:
+            errors.append(f"studio-data.json expected speaker_archetypes == 8, found {counts.get('speaker_archetypes')}")
+        if counts.get("promoted_jobs") != 0:
+            errors.append(f"studio-data.json expected promoted_jobs == 0, found {counts.get('promoted_jobs')}")
+        studio_jobs = studio_data.get("communication_jobs", [])
+        studio_job_ids = {j.get("canonical_job") for j in studio_jobs if j.get("canonical_job")}
+        if len(studio_job_ids) != 18:
+            errors.append(f"studio-data.json expected 18 unique canonical_job IDs, found {len(studio_job_ids)}")
+        if any(j.get("status") != "provisional_not_validated" for j in studio_jobs):
+            errors.append("studio-data.json must keep all 18 communication_jobs at status == 'provisional_not_validated'")
+
+    if not SPEAKER_ARCHETYPES_PATH.is_file():
+        errors.append(f"missing speaker archetypes artifact: {SPEAKER_ARCHETYPES_PATH}")
+    else:
+        archetypes_doc = load(SPEAKER_ARCHETYPES_PATH)
+        if archetypes_doc.get("epistemic_status") != "provisional":
+            errors.append(f"speaker-archetypes.json expected epistemic_status == 'provisional', found {archetypes_doc.get('epistemic_status')!r}")
+        if archetypes_doc.get("promoted_jobs") != 0:
+            errors.append(f"speaker-archetypes.json expected promoted_jobs == 0, found {archetypes_doc.get('promoted_jobs')}")
+        totals = archetypes_doc.get("totals", {})
+        if (totals.get("primary_transcripts") or 0) < 100:
+            errors.append(f"speaker-archetypes.json expected primary_transcripts >= 100, found {totals.get('primary_transcripts')}")
+        if (totals.get("total_transcripts") or 0) < 580:
+            errors.append(f"speaker-archetypes.json expected total_transcripts >= 580, found {totals.get('total_transcripts')}")
+        archetypes_list = archetypes_doc.get("archetypes", [])
+        if len(archetypes_list) != 8:
+            errors.append(f"speaker-archetypes.json expected 8 archetypes, found {len(archetypes_list)}")
+        if any(a.get("status") != "provisional" for a in archetypes_list):
+            errors.append("speaker-archetypes.json must keep all 8 archetypes at status == 'provisional'")
+
+    if BEST_SPEECH_ROOT.is_dir():
+        repo2_readiness_ids: set[str] | None = None
+        if not REPO2_PROMOTION_READINESS_PATH.is_file():
+            errors.append(f"missing Repo 2 promotion readiness file: {REPO2_PROMOTION_READINESS_PATH}")
+        else:
+            r2_readiness = load(REPO2_PROMOTION_READINESS_PATH)
+            if r2_readiness.get("promotion_ready_count") != 0:
+                errors.append(f"Repo 2 promotion readiness expected promotion_ready_count == 0, found {r2_readiness.get('promotion_ready_count')}")
+            r2_cards = r2_readiness.get("cards", [])
+            repo2_readiness_ids = {c.get("canonical_job") for c in r2_cards if c.get("canonical_job")}
+            if len(repo2_readiness_ids) != 18:
+                errors.append(f"Repo 2 promotion readiness expected 18 unique canonical_job IDs, found {len(repo2_readiness_ids)}")
+
+        repo2_shared_ids: set[str] | None = None
+        if not REPO2_SHARED_CARDS_PATH.is_file():
+            errors.append(f"missing Repo 2 shared lesson cards file: {REPO2_SHARED_CARDS_PATH}")
+        else:
+            r2_shared = load(REPO2_SHARED_CARDS_PATH)
+            shared_cards = r2_shared.get("cards", [])
+            repo2_shared_ids = {c.get("canonical_job") for c in shared_cards if c.get("canonical_job")}
+            if len(repo2_shared_ids) != 18:
+                errors.append(f"Repo 2 shared-lesson-cards.json expected 18 unique canonical_job IDs, found {len(repo2_shared_ids)}")
+            if any(c.get("status") != "provisional_not_validated" for c in shared_cards):
+                errors.append("Repo 2 shared-lesson-cards.json must keep all 18 cards at status == 'provisional_not_validated'")
+
+        if promo_job_ids and studio_job_ids and promo_job_ids != studio_job_ids:
+            errors.append("canonical_job IDs mismatch between Repo 1 promotion-status.json and studio-data.json")
+        if studio_job_ids and repo2_shared_ids and studio_job_ids != repo2_shared_ids:
+            errors.append("canonical_job IDs mismatch between Repo 1 studio-data.json and Repo 2 shared-lesson-cards.json")
+        if repo2_shared_ids and repo2_readiness_ids and repo2_shared_ids != repo2_readiness_ids:
+            errors.append("canonical_job IDs mismatch between Repo 2 shared-lesson-cards.json and communication-job-promotion-readiness.json")
+
+    onboarding_checks = [
+        (SITE_INDEX_PATH, ("studio.html", "pilot-kit.html", "speaking-practice.html")),
+        (SITE_STUDIO_PATH, ("index.html", "pilot-kit.html")),
+        (SITE_PILOT_KIT_PATH, ("index.html", "studio.html")),
+    ]
+    for page_path, required_links in onboarding_checks:
+        if not page_path.is_file():
+            errors.append(f"missing onboarding funnel page: {page_path}")
+        else:
+            page_html = page_path.read_text(encoding="utf-8")
+            for href in required_links:
+                if href not in page_html:
+                    errors.append(f"onboarding funnel link '{href}' missing in {page_path.relative_to(ROOT)}")
 
     return errors
 

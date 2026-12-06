@@ -11,5 +11,8 @@ node scripts/validate_markdown_refs.js
 node scripts/validate_analysis_move_first.js
 node --check site/data.js
 node --check site/app.js
+node --check site/studio.js
+node --check site/acoustic-mirror.js
+python3 scripts/ingest_pilot_evidence.py --verify-promotion-gates
 
 echo "All validation checks passed."

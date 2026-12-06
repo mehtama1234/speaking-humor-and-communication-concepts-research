@@ -69,13 +69,32 @@
   const familyById = new Map(DATA.prompt_families.map((f) => [f.id, f]));
   const checklistById = new Map(DATA.preflight_checklists.map((c) => [c.id, c]));
 
-  // Epistemic header summary
+  // Epistemic header summary & dynamic View 6 promotion stat binding
+  const promoSummary = (DATA.promotion_status && DATA.promotion_status.summary) || {};
+  const promotedJobsCount =
+    typeof promoSummary.promoted_jobs === "number"
+      ? promoSummary.promoted_jobs
+      : (DATA.counts.promoted_jobs ?? 0);
+  const totalJobsCount =
+    typeof promoSummary.total_jobs === "number"
+      ? promoSummary.total_jobs
+      : (DATA.counts.communication_jobs ?? 18);
+
   const epistemicSummary = document.getElementById("epistemic-summary");
   if (epistemicSummary) {
+    const primaryCount = DATA.counts.primary_adversarial_transcripts ?? 105;
+    const archetypeCount = DATA.counts.speaker_archetypes ?? 8;
     epistemicSummary.textContent =
       `${DATA.counts.approaches} moves · ${DATA.counts.presentation_patterns} themes/subthemes · ` +
       `${DATA.counts.compound_triads} sequences · ${DATA.counts.style_concepts} style concepts · ` +
-      `${DATA.counts.communication_jobs} jobs · ${DATA.counts.curricula} curricula.`;
+      `${primaryCount} primary transcripts · ${archetypeCount} archetypes · ` +
+      `${DATA.counts.communication_jobs} jobs (${promotedJobsCount}/${totalJobsCount} promoted) · ` +
+      `${DATA.counts.curricula} curricula.`;
+  }
+
+  const validationPromotedStat = document.getElementById("validation-promoted-stat");
+  if (validationPromotedStat) {
+    validationPromotedStat.textContent = `${promotedJobsCount} / ${totalJobsCount}`;
   }
 
   // =========================================================================
@@ -269,6 +288,8 @@
   // =========================================================================
   // VIEW 2: MOVES, THEMES, SEQUENCES, STYLE CONCEPTS, JOBS & TALK ARCHITECT
   // =========================================================================
+  let launchSparringPersona = null;
+
   const libState = {
     subtab: "approaches",
     patternCategory: "all",
@@ -276,6 +297,7 @@
     arenaFilter: "all",
     masterEngine: "all",
     masterArena: "congressional_hearing",
+    archetypeArena: "all",
     query: "",
   };
 
@@ -372,6 +394,28 @@
     }
   });
 
+  function renderArchetypeArenaBar() {
+    const bar = document.getElementById("archetype-arena-bar");
+    if (!bar) return;
+    const arenas = DATA.speaker_archetypes?.arena_signatures || [];
+    bar.innerHTML = `
+      <span style="font-size: 0.82rem; font-weight: 600; color: var(--ink-muted); align-self: center">Arena Filter:</span>
+      <button class="btn btn-sm ${libState.archetypeArena === "all" ? "btn-dark" : ""}" data-arch-arena="all" type="button">All Arenas (${arenas.length})</button>
+      ${arenas
+        .map(
+          (a) =>
+            `<button class="btn btn-sm ${libState.archetypeArena === a.arena_id ? "btn-dark" : ""}" data-arch-arena="${esc(a.arena_id)}" type="button">${esc(a.label)} (${a.transcript_count})</button>`
+        )
+        .join("")}
+    `;
+    bar.querySelectorAll("[data-arch-arena]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        libState.archetypeArena = btn.dataset.archArena;
+        renderLibraryControls();
+      })
+    );
+  }
+
   function renderLibraryControls() {
     document.querySelectorAll(".subtab-btn").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.subtab === libState.subtab);
@@ -408,6 +452,11 @@
       masterArenaBar.querySelectorAll("[data-marena]").forEach((btn) => {
         btn.classList.toggle("btn-dark", btn.dataset.marena === libState.masterArena);
       });
+    }
+    const archArenaBar = document.getElementById("archetype-arena-bar");
+    if (archArenaBar) {
+      archArenaBar.hidden = libState.subtab !== "archetypes";
+      if (!archArenaBar.hidden) renderArchetypeArenaBar();
     }
     renderLibraryGrid();
     renderTalkArchitect();
@@ -1302,6 +1351,195 @@
       grid.querySelectorAll("[data-jump-move-syn]").forEach((btn) =>
         btn.addEventListener("click", () => openMoveDrawer(Number(btn.dataset.jumpMoveSyn)))
       );
+    } else if (libState.subtab === "archetypes") {
+      const sa = DATA.speaker_archetypes || {};
+      const arenas = sa.arena_signatures || [];
+      const roles = sa.role_signatures || [];
+      const allArchetypes = sa.archetypes || [];
+      const totals = sa.totals || {};
+      const totalWordsM = totals.total_words ? `${(totals.total_words / 1_000_000).toFixed(2)}M` : "—";
+      const promotedJobs = sa.promoted_jobs ?? DATA.counts?.promoted_jobs ?? 0;
+      const totalJobs = sa.total_jobs ?? DATA.counts?.communication_jobs ?? 18;
+      const fmtNull = (val, suffix = "") => (val === null || val === undefined ? "—" : `${val}${suffix}`);
+
+      const filteredArchetypes = allArchetypes.filter((a) => {
+        if (libState.archetypeArena !== "all" && a.arena_fit !== libState.archetypeArena) return false;
+        if (!q) return true;
+        return (
+          (a.name || "").toLowerCase().includes(q) ||
+          (a.arena_label || "").toLowerCase().includes(q) ||
+          (a.role_fit || "").toLowerCase().includes(q) ||
+          (a.core_mechanism || "").toLowerCase().includes(q) ||
+          (a.non_fit_boundary || "").toLowerCase().includes(q) ||
+          (a.recommended_moves || []).join(" ").toLowerCase().includes(q)
+        );
+      });
+
+      const visibleRoles =
+        libState.archetypeArena === "all"
+          ? roles
+          : roles.filter((r) => r.arena_id === libState.archetypeArena);
+
+      grid.innerHTML = `
+        <article class="item-card" id="archetype-signature-matrix" style="grid-column: 1 / -1">
+          <div class="item-meta">
+            <span>Quantitative Arena &amp; Role Behavioral Signatures</span>
+            <span class="badge badge-provisional">${totals.total_transcripts || 585} transcripts · ${totalWordsM} words · Provisional · ${promotedJobs}/${totalJobs} promoted</span>
+          </div>
+          <h3 style="margin:0 0 6px">Cross-Arena Behavioral Signature Matrix (${arenas.length} Canonical Arenas · ${roles.length} Speaker Roles)</h3>
+          <p style="margin:0 0 8px; font-size:0.86rem; color:var(--ink-soft)">
+            Computed deterministically across ${totals.primary_transcripts || 105} primary-source portal transcripts + ${totals.youtube_transcripts || 480} YouTube transcripts.
+            Arenas without audio timestamps display <code>—</code> for WPM and pause rates rather than fabricated zeros.
+          </p>
+          <div class="sig-table-wrap">
+            <table class="sig-table">
+              <thead>
+                <tr>
+                  <th>Arena</th>
+                  <th>Files</th>
+                  <th>Med Turn</th>
+                  <th>Med Sent</th>
+                  <th>Med WPM</th>
+                  <th>Pauses &ge;0.6s/1k</th>
+                  <th>Anchors/1k</th>
+                  <th>Questions/1k</th>
+                  <th>Pivots/1k</th>
+                  <th>Cutoffs/1k</th>
+                  <th>We-Ratio</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${arenas
+                  .map(
+                    (a) => `
+                    <tr class="${libState.archetypeArena === a.arena_id ? "is-active-arena" : ""}">
+                      <td><strong>${esc(a.label)}</strong></td>
+                      <td class="num">${a.transcript_count}</td>
+                      <td class="num">${fmtNull(a.median_turn_words, "w")}</td>
+                      <td class="num">${fmtNull(a.median_sentence_words, "w")}</td>
+                      <td class="num">${fmtNull(a.median_wpm)}</td>
+                      <td class="num">${fmtNull(a.pauses_ge_600ms_per_1k)}</td>
+                      <td class="num">${fmtNull(a.anchor_rate_per_1k)}</td>
+                      <td class="num">${fmtNull(a.question_rate_per_1k)}</td>
+                      <td class="num">${fmtNull(a.frame_pivot_rate_per_1k)}</td>
+                      <td class="num">${fmtNull(a.interruption_rate_per_1k)}</td>
+                      <td class="num">${typeof a.pronoun_we_ratio === "number" ? a.pronoun_we_ratio.toFixed(2) : "—"}</td>
+                    </tr>`
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+          <details style="margin-top:8px">
+            <summary style="cursor:pointer; font-size:0.85rem; font-weight:600; color:var(--ink)">
+              Role Behavioral Signatures (${visibleRoles.length} ${libState.archetypeArena === "all" ? "across all arenas" : "in selected arena"})
+            </summary>
+            <div class="sig-table-wrap" style="margin-top:8px">
+              <table class="sig-table">
+                <thead>
+                  <tr>
+                    <th>Speaker Role</th>
+                    <th>Turns</th>
+                    <th>Med Turn</th>
+                    <th>Questions/1k</th>
+                    <th>Hypotheticals/1k</th>
+                    <th>Binary Locks/1k</th>
+                    <th>Premise Sep/1k</th>
+                    <th>Hedges/1k</th>
+                    <th>Anchors/1k</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${visibleRoles
+                    .map(
+                      (r) => `
+                      <tr>
+                        <td><strong>${esc(r.label)}</strong></td>
+                        <td class="num">${r.turn_count}</td>
+                        <td class="num">${fmtNull(r.median_turn_words, "w")}</td>
+                        <td class="num">${fmtNull(r.question_rate_per_1k)}</td>
+                        <td class="num">${fmtNull(r.hypothetical_rate_per_1k)}</td>
+                        <td class="num">${fmtNull(r.binary_lock_rate_per_1k)}</td>
+                        <td class="num">${fmtNull(r.premise_separation_rate_per_1k)}</td>
+                        <td class="num">${fmtNull(r.hedge_rate_per_1k)}</td>
+                        <td class="num">${fmtNull(r.anchor_rate_per_1k)}</td>
+                      </tr>`
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <p style="margin:8px 0 0; font-size:0.79rem; color:var(--ink-muted)">
+            <strong>Epistemic boundary:</strong> ${esc(sa.claim_boundary || "Provisional descriptive signatures only; 0/18 communication jobs promoted.")}
+          </p>
+        </article>
+
+        ${filteredArchetypes
+          .map((a) => {
+            const sm = a.signature_metrics || {};
+            return `
+            <article class="item-card" data-archetype-card="${esc(a.id)}">
+              <div class="item-meta">
+                <span>${esc(a.arena_label || a.arena_fit)} · ${esc((a.role_fit || "").replace(/_/g, " "))}</span>
+                <span class="badge badge-provisional">Provisional</span>
+              </div>
+              <h3 style="margin:0">${esc(a.name)}</h3>
+              <div style="margin:4px 0 6px">
+                <span class="badge badge-neutral">Engine: ${esc((a.primary_engine || "").replace(/_/g, " "))}</span>
+              </div>
+              <p style="font-size:0.86rem; margin:0 0 8px">${esc(a.core_mechanism)}</p>
+              <div class="arch-metrics-grid">
+                <div class="arch-metric-pill">
+                  <strong>${sm.source_transcripts ?? "—"} files</strong>
+                  <span>Source corpus</span>
+                </div>
+                <div class="arch-metric-pill">
+                  <strong>${fmtNull(sm.median_turn_words, "w")}</strong>
+                  <span>Median turn</span>
+                </div>
+                <div class="arch-metric-pill">
+                  <strong>${fmtNull(sm.key_metric_value)}</strong>
+                  <span>${esc(sm.key_metric_label || "Key metric")}</span>
+                </div>
+              </div>
+              <div class="nonfit-box" style="margin:8px 0; font-size:0.82rem">
+                <strong>Non-Fit Warning:</strong> ${esc(a.non_fit_boundary)}
+              </div>
+              <div class="btn-row" style="margin-top:auto">
+                <button class="btn btn-sm btn-primary" data-study-archetype="${esc(a.id)}" type="button">Inspect Archetype</button>
+                <button class="btn btn-sm" data-add-archetype="${esc(a.id)}" type="button">+ Add to Talk</button>
+                <button class="btn btn-sm btn-dark" data-spar-archetype="${esc(a.persona_id || "congress_chair")}" type="button">Spar This Arena →</button>
+              </div>
+            </article>`;
+          })
+          .join("")}
+      `;
+
+      grid.querySelectorAll("[data-study-archetype]").forEach((btn) =>
+        btn.addEventListener("click", () => openArchetypeDrawer(btn.dataset.studyArchetype))
+      );
+      grid.querySelectorAll("[data-add-archetype]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const arch = allArchetypes.find((x) => x.id === btn.dataset.addArchetype);
+          if (arch) {
+            addTalkBeat(
+              arch.name,
+              `Archetype (${arch.arena_label || arch.arena_fit})`,
+              `${arch.core_mechanism} Move: ${(arch.recommended_moves || [])[0] || ""}`
+            );
+          }
+        })
+      );
+      grid.querySelectorAll("[data-spar-archetype]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const pid = btn.dataset.sparArchetype;
+          switchView("practice");
+          if (typeof launchSparringPersona === "function") {
+            launchSparringPersona(pid, true);
+          }
+        })
+      );
     } else if (libState.subtab === "jobs") {
       const items = DATA.communication_jobs.filter(
         (j) =>
@@ -1359,6 +1597,113 @@
         btn.addEventListener("click", () => openCurriculumDrawer(btn.dataset.studyCurr))
       );
     }
+  }
+
+  function openArchetypeDrawer(archId) {
+    const sa = DATA.speaker_archetypes || {};
+    const arch = (sa.archetypes || []).find((a) => a.id === archId);
+    if (!arch) return;
+    const sm = arch.signature_metrics || {};
+    const drawer = document.getElementById("study-drawer");
+    drawer.hidden = false;
+    drawer.innerHTML = `
+      <div class="drawer-header">
+        <div>
+          <div style="display:flex; gap:8px; align-items:center; margin-bottom:6px; flex-wrap:wrap">
+            <span class="eyebrow" style="margin:0">${esc(arch.arena_label || arch.arena_fit)} · ${esc((arch.role_fit || "").replace(/_/g, " "))}</span>
+            <span class="badge badge-provisional">Provisional</span>
+            <span class="badge badge-neutral">Engine: ${esc((arch.primary_engine || "").replace(/_/g, " "))}</span>
+          </div>
+          <h2 style="margin-bottom:6px">${esc(arch.name)}</h2>
+          <p style="margin:0; color:var(--ink-soft)">${esc(arch.core_mechanism)}</p>
+        </div>
+        <button class="btn btn-sm" id="close-drawer" type="button">Close</button>
+      </div>
+
+      <div class="detail-section">
+        <h4>Quantitative Signature</h4>
+        <div class="arch-metrics-grid">
+          <div class="arch-metric-pill">
+            <strong>${sm.source_transcripts ?? "—"}</strong>
+            <span>Source transcripts</span>
+          </div>
+          <div class="arch-metric-pill">
+            <strong>${sm.median_turn_words ?? "—"}w</strong>
+            <span>Median turn words</span>
+          </div>
+          <div class="arch-metric-pill">
+            <strong>${esc((sm.dominant_move_family || "—").replace(/_/g, " "))}</strong>
+            <span>Dominant move family</span>
+          </div>
+          <div class="arch-metric-pill">
+            <strong>${sm.key_metric_value ?? "—"}</strong>
+            <span>${esc(sm.key_metric_label || "Key metric")}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h4>Observable Behavioral Markers</h4>
+        <ul style="margin:0; padding-left:18px; color:var(--ink-soft)">
+          ${(arch.observable_markers || []).map((m) => `<li style="margin-bottom:4px">${esc(m)}</li>`).join("")}
+        </ul>
+      </div>
+
+      <div class="detail-section">
+        <h4>Real Verbatim Transcript Excerpts (${(arch.example_excerpts || []).length})</h4>
+        ${(arch.example_excerpts || [])
+          .map(
+            (ex) => `
+            <div class="quote-box">
+              <div class="quote-meta"><strong>${esc(ex.speaker)}</strong> · <code>${esc(ex.source_id)}</code> · ${esc((ex.arena || "").replace(/_/g, " "))}</div>
+              <p class="quote-text">“${esc(ex.quote)}”</p>
+            </div>`
+          )
+          .join("")}
+      </div>
+
+      <div class="detail-section">
+        <h4>Recommended Practice Moves</h4>
+        <ul style="margin:0; padding-left:18px; color:var(--ink-soft)">
+          ${(arch.recommended_moves || []).map((m) => `<li style="margin-bottom:4px">${esc(m)}</li>`).join("")}
+        </ul>
+      </div>
+
+      <div class="detail-section">
+        <h4>Non-Fit Boundary</h4>
+        <div class="nonfit-box">${esc(arch.non_fit_boundary)}</div>
+      </div>
+
+      <div class="detail-section">
+        <h4>Provisional Epistemic Boundary</h4>
+        <p style="margin:0; font-size:0.84rem; color:var(--ink-muted)">
+          ${esc(sa.claim_boundary || "Provisional descriptive behavioral signature; 0/18 communication jobs promoted until real human pilot gates close.")}
+        </p>
+      </div>
+
+      <div class="btn-row" style="margin-top:14px">
+        <button class="btn btn-sm" id="drawer-add-archetype" type="button">+ Add to Talk</button>
+        <button class="btn btn-sm btn-primary" id="drawer-spar-archetype" type="button">Spar This Arena →</button>
+      </div>
+    `;
+    document.getElementById("close-drawer").addEventListener("click", () => {
+      drawer.hidden = true;
+    });
+    document.getElementById("drawer-add-archetype")?.addEventListener("click", () => {
+      addTalkBeat(
+        arch.name,
+        `Archetype (${arch.arena_label || arch.arena_fit})`,
+        `${arch.core_mechanism} Move: ${(arch.recommended_moves || [])[0] || ""}`
+      );
+    });
+    document.getElementById("drawer-spar-archetype")?.addEventListener("click", () => {
+      drawer.hidden = true;
+      switchView("practice");
+      if (typeof launchSparringPersona === "function") {
+        launchSparringPersona(arch.persona_id || "congress_chair", true);
+      }
+    });
+    drawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   function openMoveDrawer(moveNum) {
@@ -3089,6 +3434,106 @@
     },
   };
 
+  const GATE_PRIORITY = ["premise_trap", "hedge_discipline", "evidence_anchor", "bluf_compression"];
+
+  const ADAPTIVE_GATE_ESCALATIONS = {
+    premise_trap: {
+      gateLabel: "Premise-Trap / Frame Control",
+      r2: {
+        badge: "Adaptive Round 2 Escalation · Premise-Trap Defense",
+        reason: "Round 1 accepted or missed the attacker's hidden premise. Round 2 doubles down with a sharper compound lock.",
+        prompt_addon: "Don't dance around it — you didn't break my premise last round. Answer under MY framing right now!",
+        interruption_prompt: "STOP — You still haven't separated the two premises! Name the split in one clean clause!",
+        target_play: "Explicit Premise Split ('That combines two distinct questions: [A] and [B]') before answering.",
+        extra_keywords: ["separate", "distinct", "premise", "two", "split", "frame", "reframe"],
+      },
+      r3: {
+        badge: "Adaptive Round 3 Escalation · Premise-Trap Lockout",
+        reason: "Final-round stress test on frame control: refuse the false binary and install your own decision criterion.",
+        prompt_addon: "Final chance: accept my yes-or-no label on the record, or admit you have no standard.",
+        interruption_prompt: "Ten seconds — refuse the false binary cleanly and state your governing standard!",
+        target_play: "Premise Refusal + Governing Criterion + Verifiable Proof.",
+        extra_keywords: ["separate", "standard", "criterion", "distinct", "premise", "reframe", "neither"],
+      },
+    },
+    bluf_compression: {
+      gateLabel: "BLUF Compression Discipline",
+      r2: {
+        badge: "Adaptive Round 2 Escalation · BLUF Compression Press",
+        reason: "Round 1 fell outside the 15–65 word compression band. Round 2 cuts your runway in half.",
+        prompt_addon: "You're either dodging with a one-liner or filibustering. Give me the bottom line in 20–55 crisp words — go!",
+        interruption_prompt: "CUT THE PREAMBLE — Headline first, 20 to 55 words total, right now!",
+        target_play: "BLUF Headline First (15–65 words total; 1 sentence verdict + 1 sentence proof).",
+        extra_keywords: ["bottom line", "first", "summary", "directly", "recommend", "point"],
+      },
+      r3: {
+        badge: "Adaptive Round 3 Escalation · 20-Second Gavel Compression",
+        reason: "Final-round compression drill: land verdict + anchor inside 15–65 words before the gavel drops.",
+        prompt_addon: "Clock is at zero. One tight 2–3 sentence answer (15–65 words) with zero throat-clearing.",
+        interruption_prompt: "Five seconds left — land your bottom line in one crisp sentence!",
+        target_play: "Ultra-Compact BLUF (20–55 words) + Concrete Record Anchor.",
+        extra_keywords: ["bottom line", "recommend", "first", "clearly", "directly"],
+      },
+    },
+    hedge_discipline: {
+      gateLabel: "Hedge & Filler Discipline",
+      r2: {
+        badge: "Adaptive Round 2 Escalation · Zero-Hedge Interrogation",
+        reason: "Round 1 contained verbal hedges/fillers ('um', 'basically', 'sort of', 'honestly'). Round 2 exploits hesitation.",
+        prompt_addon: "You sounded unsure last round — 'basically' and 'sort of' won't survive this room. State your position declaratively with zero hedges.",
+        interruption_prompt: "Drop the hedging! State a plain declarative verb — yes, no, or exact number!",
+        target_play: "Zero-Hedge Declarative Opener (ban 'um', 'uh', 'basically', 'sort of', 'kind of', 'honestly').",
+        extra_keywords: ["clearly", "specifically", "directly", "confirm", "fact", "committed"],
+      },
+      r3: {
+        badge: "Adaptive Round 3 Escalation · Declarative Composure Test",
+        reason: "Final-round anti-hedge check: deliver a calm, declarative closing line with zero softeners.",
+        prompt_addon: "No qualifiers, no filler, no 'to be honest.' Give the room one clean declarative commitment.",
+        interruption_prompt: "Zero filler words — give me a crisp declarative commitment on the record!",
+        target_play: "Declarative Verdict + Concrete Anchor (0 hedges/fillers).",
+        extra_keywords: ["confirm", "commit", "fact", "record", "recommend", "clearly"],
+      },
+    },
+    evidence_anchor: {
+      gateLabel: "Concrete Evidence / Record Anchor",
+      r2: {
+        badge: "Adaptive Round 2 Escalation · Record-Anchor Demand",
+        reason: "Round 1 lacked a verifiable number, date, log, or milestone. Round 2 demands hard receipts.",
+        prompt_addon: "That was pure abstraction — you gave me zero numbers or dates. Cite one verifiable metric, log, date, or milestone right now.",
+        interruption_prompt: "HOLD ON — Give me an exact number, date, or document page — no slogans!",
+        target_play: "Hard Record Anchor (cite a specific date, %, $, log, audit, or milestone).",
+        extra_keywords: ["record", "audit", "log", "metric", "milestone", "data", "verified", "checkpoint"],
+      },
+      r3: {
+        badge: "Adaptive Round 3 Escalation · Receipt-or-Retract Finale",
+        reason: "Final-round proof pressure: every claim must close on a verifiable receipt.",
+        prompt_addon: "Put a verifiable number, date, or public checkpoint on the record right now so we can audit it.",
+        interruption_prompt: "Receipts only — cite the exact metric or date before your time expires!",
+        target_play: "Verifiable Receipt Close (number + date/checkpoint + owner).",
+        extra_keywords: ["audit", "record", "metric", "milestone", "scorecard", "data", "verified"],
+      },
+    },
+    all_passed: {
+      gateLabel: "All-4 Mastery Stress-Test",
+      r2: {
+        badge: "Adaptive Round 2 · All-4 Mastery Stress-Test",
+        reason: "Round 1 cleared 4/4 gates. Round 2 raises adversarial tempo and demands you hold all 4 gates under escalation.",
+        prompt_addon: "Clean opening — now let's see if you hold frame, compression, zero hedges, and hard receipts under a sharper follow-up.",
+        interruption_prompt: "Impressive opener, but I'm cutting in early — hold all four gates in one tight recovery!",
+        target_play: "Hold 4/4 Mastery Under Faster Tempo (frame split + 15–65w + 0 hedges + hard anchor).",
+        extra_keywords: ["separate", "record", "metric", "first", "recommend"],
+      },
+      r3: {
+        badge: "Adaptive Round 3 · Championship Closing Stress-Test",
+        reason: "Prior round cleared 4/4 gates. Round 3 tests whether you can close cleanly at 4/4 without drifting.",
+        prompt_addon: "Final gavel stress-test: keep your frame tight, stay inside 15–65 words, zero hedges, and lock in one verifiable receipt.",
+        interruption_prompt: "Final 10 seconds — hold 4/4 precision right through the closing gavel!",
+        target_play: "Championship 4/4 Close (frame + BLUF + 0 hedges + verifiable receipt).",
+        extra_keywords: ["recommend", "record", "metric", "first", "standard", "checkpoint"],
+      },
+    },
+  };
+
   function initSparringArena() {
     const panel = document.getElementById("sparring-arena-panel");
     if (!panel) return;
@@ -3099,6 +3544,8 @@
       personaId: "congress_chair",
       roundIdx: 0,
       lastGrade: null,
+      roundHistory: [],
+      adaptiveTargetGate: null,
       voiceStartMs: null,
       voiceEndMs: null,
       sparringAcoustic: null,
@@ -3147,6 +3594,7 @@
     const customForm = document.getElementById("custom-scenario-form");
     const customDetails = document.getElementById("custom-scenario-details");
     const csSavedList = document.getElementById("cs-saved-list");
+    const deltaReplayEl = document.getElementById("sparring-delta-replay");
 
     function getAllPersonas() {
       const merged = { ...SPARRING_PERSONAS };
@@ -3167,6 +3615,76 @@
       const p = all[spState.personaId];
       if (spState.roundIdx >= p.rounds.length) spState.roundIdx = 0;
       return { p, r: p.rounds[spState.roundIdx] };
+    }
+
+    function getEffectiveRound(p, roundIdx) {
+      const baseRound = p.rounds[roundIdx] || p.rounds[0];
+      const baseKeywords =
+        Array.isArray(baseRound.trap_keywords) && baseRound.trap_keywords.length
+          ? baseRound.trap_keywords
+          : ["separate", "first", "second", "fact", "record"];
+
+      if (roundIdx === 0 || !spState.adaptiveTargetGate) {
+        return {
+          baseRound,
+          escalation: null,
+          gateId: null,
+          gateLabel: null,
+          sourceRound: null,
+          effectivePrompt: baseRound.prompt,
+          effectiveInterruption: baseRound.interruption_prompt,
+          effectiveTargetPlay: baseRound.target_play,
+          effectiveKeywords: baseKeywords,
+        };
+      }
+
+      const gateId = spState.adaptiveTargetGate.gateId;
+      const spec = ADAPTIVE_GATE_ESCALATIONS[gateId];
+      const tier = roundIdx >= 2 ? spec?.r3 : spec?.r2;
+      if (!spec || !tier) {
+        return {
+          baseRound,
+          escalation: null,
+          gateId: null,
+          gateLabel: null,
+          sourceRound: null,
+          effectivePrompt: baseRound.prompt,
+          effectiveInterruption: baseRound.interruption_prompt,
+          effectiveTargetPlay: baseRound.target_play,
+          effectiveKeywords: baseKeywords,
+        };
+      }
+
+      const mergedKeywords = Array.from(new Set([...baseKeywords, ...(tier.extra_keywords || [])]));
+      return {
+        baseRound,
+        escalation: tier,
+        gateId,
+        gateLabel: spec.gateLabel,
+        sourceRound: spState.adaptiveTargetGate.sourceRound || 1,
+        effectivePrompt: `${baseRound.prompt} ${tier.prompt_addon}`,
+        effectiveInterruption: tier.interruption_prompt || baseRound.interruption_prompt,
+        effectiveTargetPlay: `${baseRound.target_play} · Adaptive Focus: ${tier.target_play}`,
+        effectiveKeywords: mergedKeywords,
+      };
+    }
+
+    function resetGauntletState() {
+      spState.roundIdx = 0;
+      spState.lastGrade = null;
+      spState.roundHistory = [];
+      spState.adaptiveTargetGate = null;
+      if (responseInput) responseInput.value = "";
+      stopAnswerClock();
+      resetInterruptionState();
+      const fb = document.getElementById("sparring-feedback");
+      if (fb) fb.hidden = true;
+      const mb = document.getElementById("sparring-model-box");
+      if (mb) mb.hidden = true;
+      if (deltaReplayEl) {
+        deltaReplayEl.hidden = true;
+        deltaReplayEl.innerHTML = "";
+      }
     }
 
     function resetInterruptionState() {
@@ -3239,9 +3757,10 @@
     }
 
     function triggerInterruption(atSec) {
-      const { r } = getActivePersonaAndRound();
+      const { p } = getActivePersonaAndRound();
+      const eff = getEffectiveRound(p, spState.roundIdx);
       const promptText =
-        r.interruption_prompt ||
+        eff.effectiveInterruption ||
         "HOLD ON — I'm reclaiming my time! Answer the core question in one crisp sentence!";
       const elapsedSec = Number((Number.isFinite(atSec) ? atSec : 0).toFixed(1));
       spState.interruption = {
@@ -3493,10 +4012,7 @@
       personaBar.querySelectorAll("[data-persona]").forEach((btn) =>
         btn.addEventListener("click", () => {
           spState.personaId = btn.dataset.persona;
-          spState.roundIdx = 0;
-          if (responseInput) responseInput.value = "";
-          stopAnswerClock();
-          resetInterruptionState();
+          resetGauntletState();
           renderSparringPrompt();
         })
       );
@@ -3506,7 +4022,7 @@
       store.customSparringScenarios = (store.customSparringScenarios || []).filter((cs) => cs.id !== id);
       if (spState.personaId === id) {
         spState.personaId = "congress_chair";
-        spState.roundIdx = 0;
+        resetGauntletState();
       }
       saveStore();
       renderPersonaBar();
@@ -3543,10 +4059,7 @@
       csSavedList.querySelectorAll("[data-launch-cs]").forEach((btn) =>
         btn.addEventListener("click", () => {
           spState.personaId = btn.dataset.launchCs;
-          spState.roundIdx = 0;
-          if (responseInput) responseInput.value = "";
-          stopAnswerClock();
-          resetInterruptionState();
+          resetGauntletState();
           renderSparringPrompt();
         })
       );
@@ -3555,8 +4068,109 @@
       );
     }
 
+    function renderSparringDeltaReplay() {
+      if (!deltaReplayEl) return;
+      const { p } = getActivePersonaAndRound();
+      const lastIdx = p.rounds.length - 1;
+      const r1 = spState.roundHistory[0];
+      const rLast = lastIdx >= 1 ? spState.roundHistory[lastIdx] : null;
+      if (!r1 || !rLast) {
+        deltaReplayEl.hidden = true;
+        deltaReplayEl.innerHTML = "";
+        return;
+      }
+
+      const lastRoundNum = lastIdx + 1;
+      const gateDelta = rLast.passed - r1.passed;
+      const wcDelta = rLast.wc - r1.wc;
+      const fillerDelta = rLast.fillers - r1.fillers;
+      const fmtSigned = (n) => (n > 0 ? `+${n}` : `${n}`);
+
+      const r1Map = new Map((r1.checks || []).map((c) => [c.id, c]));
+      const gatePillsHtml = (rLast.checks || [])
+        .map((c) => {
+          const prev = r1Map.get(c.id);
+          const before = prev?.pass ? "PASS" : "FAIL";
+          const after = c.pass ? "PASS" : "FAIL";
+          const cls = c.pass ? "badge-sage" : "badge-warn";
+          return `<span class="badge ${cls}">${esc(c.label)}: ${before} → ${after}</span>`;
+        })
+        .join("");
+
+      const hasAcoustic = Boolean(r1.acoustic || rLast.acoustic);
+      const r1Wpm = r1.cadence?.estimatedWpm;
+      const rLastWpm = rLast.cadence?.estimatedWpm;
+      const r1Pause = r1.acoustic?.openingPauseSec;
+      const rLastPause = rLast.acoustic?.openingPauseSec;
+      const acousticTileHtml = hasAcoustic
+        ? `
+          <div class="delta-stat-tile">
+            <div class="delta-stat-val">${r1Wpm != null ? `${r1Wpm}` : "—"} → ${rLastWpm != null ? `${rLastWpm}` : "—"} WPM</div>
+            <div class="delta-stat-lbl">Opening pause: ${r1Pause != null ? `${r1Pause.toFixed(2)}s` : "—"} → ${rLastPause != null ? `${rLastPause.toFixed(2)}s` : "—"}</div>
+          </div>`
+        : "";
+
+      deltaReplayEl.hidden = false;
+      deltaReplayEl.innerHTML = `
+        <div class="delta-replay-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap">
+            <div>
+              <p class="eyebrow" style="margin:0 0 2px">Gauntlet Delta Replay</p>
+              <h4 style="margin:0">Round 1 vs. Round ${lastRoundNum} Delta Replay (${esc(p.label)})</h4>
+            </div>
+            <span class="badge ${gateDelta > 0 || rLast.passed === rLast.total ? "badge-sage" : "badge-provisional"}">
+              R1 ${r1.passed}/${r1.total} → R${lastRoundNum} ${rLast.passed}/${rLast.total} (${fmtSigned(gateDelta)})
+            </span>
+          </div>
+
+          <div class="delta-stats-grid">
+            <div class="delta-stat-tile">
+              <div class="delta-stat-val">R1 ${r1.passed}/${r1.total} → R${lastRoundNum} ${rLast.passed}/${rLast.total}</div>
+              <div class="delta-stat-lbl">Gate Score Delta (${fmtSigned(gateDelta)})</div>
+            </div>
+            <div class="delta-stat-tile">
+              <div class="delta-stat-val">${r1.wc}w → ${rLast.wc}w (${fmtSigned(wcDelta)}w)</div>
+              <div class="delta-stat-lbl">Word Count Delta (target 15–65w)</div>
+            </div>
+            <div class="delta-stat-tile">
+              <div class="delta-stat-val">${r1.fillers} → ${rLast.fillers} (${fmtSigned(fillerDelta)})</div>
+              <div class="delta-stat-lbl">Hedge &amp; Filler Delta</div>
+            </div>
+            ${acousticTileHtml}
+          </div>
+
+          <div class="delta-gate-row">${gatePillsHtml}</div>
+
+          <div class="delta-snippets-grid">
+            <div class="delta-snippet">
+              <div style="font-size:0.76rem; font-weight:700; text-transform:uppercase; color:var(--ink-muted); margin-bottom:4px">Round 1 Verbatim (${r1.passed}/${r1.total} · ${r1.wc}w · ${r1.fillers} hedges)</div>
+              “${esc(r1.responseText)}”
+            </div>
+            <div class="delta-snippet">
+              <div style="font-size:0.76rem; font-weight:700; text-transform:uppercase; color:var(--ink-muted); margin-bottom:4px">Round ${lastRoundNum} Verbatim (${rLast.passed}/${rLast.total} · ${rLast.wc}w · ${rLast.fillers} hedges)</div>
+              “${esc(rLast.responseText)}”
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:8px">
+            <button class="btn btn-sm btn-primary" id="btn-sparring-restart" type="button">Restart ${p.rounds.length}-Round Gauntlet</button>
+            <span style="font-size:0.78rem; color:var(--ink-muted)">
+              <strong>Provisional epistemic boundary:</strong> Local deterministic self-practice delta only; 0/18 communication jobs promoted until real human pilot gates close.
+            </span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("btn-sparring-restart")?.addEventListener("click", () => {
+        resetGauntletState();
+        renderSparringPrompt();
+        toast(`Restarted ${p.rounds.length}-round gauntlet at Round 1.`);
+      });
+    }
+
     function renderSparringPrompt() {
       const { p, r } = getActivePersonaAndRound();
+      const eff = getEffectiveRound(p, spState.roundIdx);
       document.getElementById("sparring-round-badge").textContent = `Round ${spState.roundIdx + 1} of ${p.rounds.length}`;
       panel.querySelectorAll("[data-persona]").forEach((btn) => {
         btn.classList.toggle("btn-dark", btn.dataset.persona === spState.personaId);
@@ -3564,16 +4178,32 @@
       if (btnCsDelete) {
         btnCsDelete.hidden = !p.isCustom;
       }
+
+      const adaptiveBannerHtml = eff.escalation
+        ? `
+          <div id="sparring-adaptive-banner" class="nonfit-box" style="margin:10px 0 8px">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px">
+              <strong>${esc(eff.escalation.badge)}</strong>
+              <span class="badge ${eff.gateId === "all_passed" ? "badge-sage" : "badge-warn"}">
+                ${eff.gateId === "all_passed" ? "All-4 Mastery Stress-Test" : `Escalating Round ${eff.sourceRound} Gate: ${esc(eff.gateLabel)}`}
+              </span>
+            </div>
+            <p style="margin:0; font-size:0.83rem">${esc(eff.escalation.reason)}</p>
+          </div>`
+        : "";
+
       document.getElementById("sparring-prompt-box").innerHTML = `
         <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px">
           <span class="step-label" style="margin:0">${esc(p.label)} · ${esc(r.trap)}</span>
           <span class="badge badge-neutral">${esc(p.engine)}</span>
         </div>
-        <p class="prompt-text" style="margin:0 0 8px">“${esc(r.prompt)}”</p>
-        <p style="margin:0; font-size:0.83rem; color:var(--sage)"><strong>Target Playbook Move:</strong> ${esc(r.target_play)}</p>
+        ${adaptiveBannerHtml}
+        <p class="prompt-text" style="margin:0 0 8px">“${esc(eff.effectivePrompt)}”</p>
+        <p style="margin:0; font-size:0.83rem; color:var(--sage)"><strong>Target Playbook Move:</strong> ${esc(eff.effectiveTargetPlay)}</p>
       `;
       document.getElementById("sparring-feedback").hidden = true;
       document.getElementById("sparring-model-box").hidden = true;
+      renderSparringDeltaReplay();
       updateAcousticBadge();
     }
 
@@ -3584,35 +4214,39 @@
         toast("Draft or transcribe your response first before grading.");
         return;
       }
-      const { p, r } = getActivePersonaAndRound();
+      const { p } = getActivePersonaAndRound();
+      const eff = getEffectiveRound(p, spState.roundIdx);
       const words = text.split(/\s+/).filter(Boolean);
       const wc = words.length;
       const lower = text.toLowerCase();
 
       const fillers = (lower.match(/\b(?:um|uh|basically|sort of|kind of|honestly|to be honest|like,)\b/g) || []).length;
-      const keywords = Array.isArray(r.trap_keywords) && r.trap_keywords.length ? r.trap_keywords : ["separate", "first", "second", "fact", "record"];
+      const keywords = eff.effectiveKeywords;
       const hasTrapDefense = keywords.some((kw) => lower.includes(kw.toLowerCase()));
       const hasSpecificAnchor = /\b(?:\d+|march|april|q[1-4]|page|section|log|metric|audit|record|week|day|percent|%|\$)\b/i.test(text);
       const goodCompression = wc >= 15 && wc <= 65;
 
       const checks = [
         {
+          id: "premise_trap",
           label: "Premise-Trap / Frame Control",
           pass: hasTrapDefense,
           detail: hasTrapDefense
             ? "Detected explicit structural pivot, separation, or frame-control language."
-            : `No clear trap-breaking pivot detected. Try explicitly naming the split or frame (${r.target_play}).`,
+            : `No clear trap-breaking pivot detected. Try explicitly naming the split or frame (${eff.effectiveTargetPlay}).`,
         },
         {
+          id: "bluf_compression",
           label: "BLUF Compression Discipline",
           pass: goodCompression,
           detail: goodCompression
             ? `Crisp ${wc}-word response (target 15–65 words so it cannot be clipped or interrupted).`
             : wc < 15
             ? `Too brief (${wc} words)—add one concrete anchor so you don't sound evasive.`
-            : `Too long (${wc} words)—trim to <= 55 words so an adversarial chair can't cut you off mid-thought.`,
+            : `Too long (${wc} words)—trim to <= 65 words (aim 20–55) so an adversarial chair can't cut you off mid-thought.`,
         },
         {
+          id: "hedge_discipline",
           label: "Hedge & Filler Discipline",
           pass: fillers === 0,
           detail:
@@ -3621,6 +4255,7 @@
               : `Found ${fillers} soft hedge(s)—cut them so your opening sentence sounds declarative.`,
         },
         {
+          id: "evidence_anchor",
           label: "Concrete Evidence / Record Anchor",
           pass: hasSpecificAnchor,
           detail: hasSpecificAnchor
@@ -3630,6 +4265,7 @@
       ];
 
       const passed = checks.filter((c) => c.pass).length;
+      const failedGateIds = checks.filter((c) => !c.pass).map((c) => c.id);
       const acoustic = spState.sparringAcoustic || (spState.fuseLabAcoustic ? latestAcoustic : null);
       const cadence = acoustic && window.AcousticMirror?.computeFusedCadence
         ? window.AcousticMirror.computeFusedCadence(acoustic, wc)
@@ -3642,6 +4278,27 @@
         total: checks.length,
         wc,
         cadence,
+      };
+
+      spState.roundHistory[spState.roundIdx] = {
+        round: spState.roundIdx + 1,
+        passed,
+        total: checks.length,
+        checks: checks.map((c) => ({ id: c.id, label: c.label, pass: c.pass, detail: c.detail })),
+        failedGateIds,
+        wc,
+        fillers,
+        responseText: text,
+        cadence,
+        acoustic: acoustic
+          ? {
+              openingPauseSec: acoustic.openingPauseSec,
+              deliberatePauseCount: acoustic.deliberatePauseCount,
+              dynamicRangeDb: acoustic.dynamicRangeDb,
+              speechRatioPct: acoustic.speechRatioPct,
+            }
+          : null,
+        interruption: { ...spState.interruption },
       };
 
       const interruptionBadgeHtml = spState.interruption.triggered
@@ -3712,6 +4369,8 @@
           ${acousticFusionHtml}
         </div>
       `;
+
+      renderSparringDeltaReplay();
     }
 
     // Wire C1 controls
@@ -3787,7 +4446,27 @@
     });
     document.getElementById("btn-sparring-next").addEventListener("click", () => {
       const { p } = getActivePersonaAndRound();
-      spState.roundIdx = (spState.roundIdx + 1) % p.rounds.length;
+      const nextIdx = spState.roundIdx + 1;
+      if (nextIdx >= p.rounds.length) {
+        resetGauntletState();
+        renderSparringPrompt();
+        return;
+      }
+
+      const priorSnap = spState.roundHistory[spState.roundIdx] || spState.roundHistory[0];
+      if (priorSnap) {
+        const failed = priorSnap.failedGateIds || [];
+        if (failed.length > 0) {
+          const targetId = GATE_PRIORITY.find((g) => failed.includes(g)) || failed[0];
+          spState.adaptiveTargetGate = { gateId: targetId, sourceRound: priorSnap.round };
+        } else {
+          spState.adaptiveTargetGate = { gateId: "all_passed", sourceRound: priorSnap.round };
+        }
+      } else {
+        spState.adaptiveTargetGate = null;
+      }
+
+      spState.roundIdx = nextIdx;
       if (responseInput) responseInput.value = "";
       stopAnswerClock();
       resetInterruptionState();
@@ -3911,10 +4590,7 @@
       store.customSparringScenarios.push(newScenario);
       saveStore();
       spState.personaId = newScenario.id;
-      spState.roundIdx = 0;
-      if (responseInput) responseInput.value = "";
-      stopAnswerClock();
-      resetInterruptionState();
+      resetGauntletState();
       renderPersonaBar();
       renderSavedCustomScenarios();
       renderSparringPrompt();
@@ -3922,6 +4598,20 @@
       if (customDetails) customDetails.open = false;
       toast(`Saved & launched custom scenario "${label}".`);
     });
+
+    launchSparringPersona = (personaId, scrollToArena = false) => {
+      const all = getAllPersonas();
+      if (all[personaId]) {
+        spState.personaId = personaId;
+      }
+      resetGauntletState();
+      renderPersonaBar();
+      renderSparringPrompt();
+      if (scrollToArena) {
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      toast(`Loaded ${getAllPersonas()[spState.personaId]?.label || "Sparring Persona"} at Round 1.`);
+    };
 
     updateInitialSttStatus();
     renderPersonaBar();

@@ -1,7 +1,7 @@
 {
   "portal": "govinfo-congress",
   "arena": "congressional_hearing",
-  "generated_at": "2026-12-06T03:23:52.569449+00:00",
+  "generated_at": "2026-12-06T04:32:20.949791+00:00",
   "items": [
     {
       "id": "chrg-118shrg55135",
@@ -152,6 +152,156 @@
       "unique_speakers": 13,
       "turns_file": "turns/chrg-118hhrg54582.json",
       "clean_file": "clean/chrg-118hhrg54582.txt"
+    },
+    {
+      "id": "chrg-118shrg55721",
+      "title": "OPEN HEARING: WORLDWIDE THREATS ASSESSMENT 2024",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg55721/html/CHRG-118shrg55721.htm",
+      "turn_count": 164,
+      "word_count": 17392,
+      "unique_speakers": 22,
+      "turns_file": "turns/chrg-118shrg55721.json",
+      "clean_file": "clean/chrg-118shrg55721.txt"
+    },
+    {
+      "id": "chrg-118shrg56403",
+      "title": "RISKY RESEARCH: OVERSIGHT OF U.S. TAXPAYER FUNDED HIGH RISK VIRUS RESEARCH",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg56403/html/CHRG-118shrg56403.htm",
+      "turn_count": 198,
+      "word_count": 18456,
+      "unique_speakers": 10,
+      "turns_file": "turns/chrg-118shrg56403.json",
+      "clean_file": "clean/chrg-118shrg56403.txt"
+    },
+    {
+      "id": "chrg-118hhrg55455",
+      "title": "DEFENDING AMERICA FROM THE CHINESE COMMUNIST PARTY'S POLITICAL WARFARE, PART I",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118hhrg55455/html/CHRG-118hhrg55455.htm",
+      "turn_count": 455,
+      "word_count": 35999,
+      "unique_speakers": 37,
+      "turns_file": "turns/chrg-118hhrg55455.json",
+      "clean_file": "clean/chrg-118hhrg55455.txt"
+    },
+    {
+      "id": "chrg-118shrg57256",
+      "title": "READING THE ROOM: PREPARING WORKERS FOR AI",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg57256/html/CHRG-118shrg57256.htm",
+      "turn_count": 91,
+      "word_count": 14389,
+      "unique_speakers": 10,
+      "turns_file": "turns/chrg-118shrg57256.json",
+      "clean_file": "clean/chrg-118shrg57256.txt"
+    },
+    {
+      "id": "chrg-118hhrg54569",
+      "title": "THE BIDEN ADMINISTRATION'S REGULATORY AND POLICYMAKING EFFORTS TO UNDERMINE U.S. IMMIGRATION LAW",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118hhrg54569/html/CHRG-118hhrg54569.htm",
+      "turn_count": 500,
+      "word_count": 36293,
+      "unique_speakers": 35,
+      "turns_file": "turns/chrg-118hhrg54569.json",
+      "clean_file": "clean/chrg-118hhrg54569.txt"
+    },
+    {
+      "id": "chrg-118hhrg56071",
+      "title": "[H.A.S.C. No. 118-61] TOO CRITICAL TO FAIL: GETTING SOFTWARE RIGHT IN AN AGE OF RAPID INNOVATION",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118hhrg56071/html/CHRG-118hhrg56071.htm",
+      "turn_count": 85,
+      "word_count": 11894,
+      "unique_speakers": 12,
+      "turns_file": "turns/chrg-118hhrg56071.json",
+      "clean_file": "clean/chrg-118hhrg56071.txt"
+    },
+    {
+      "id": "chrg-118hhrg56650",
+      "title": "COUNTERING CHINA ON THE WORLD STAGE: EMPOWERING AMERICAN BUSINESSES AND DENYING CHINESE MILITARY OUR TECHNOLOGY",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118hhrg56650/html/CHRG-118hhrg56650.htm",
+      "turn_count": 372,
+      "word_count": 22949,
+      "unique_speakers": 26,
+      "turns_file": "turns/chrg-118hhrg56650.json",
+      "clean_file": "clean/chrg-118hhrg56650.txt"
+    },
+    {
+      "id": "chrg-118hhrg56839",
+      "title": "THE CONSEQUENCES OF SOFT-ON-CRIME POLICIES",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118hhrg56839/html/CHRG-118hhrg56839.htm",
+      "turn_count": 131,
+      "word_count": 12643,
+      "unique_speakers": 13,
+      "turns_file": "turns/chrg-118hhrg56839.json",
+      "clean_file": "clean/chrg-118hhrg56839.txt"
+    },
+    {
+      "id": "chrg-118shrg56441",
+      "title": "EXAMINING CBO'S UPDATED 2024-2034 BUDGET AND ECONOMIC OUTLOOK",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg56441/html/CHRG-118shrg56441.htm",
+      "turn_count": 198,
+      "word_count": 12788,
+      "unique_speakers": 11,
+      "turns_file": "turns/chrg-118shrg56441.json",
+      "clean_file": "clean/chrg-118shrg56441.txt"
+    },
+    {
+      "id": "chrg-118shrg56473",
+      "title": "KEEPING OUR PROMISE TO OLDER ADULTS AND PEOPLE WITH DISABILITIES: THE STATUS OF SOCIAL SECURITY TODAY",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg56473/html/CHRG-118shrg56473.htm",
+      "turn_count": 114,
+      "word_count": 15618,
+      "unique_speakers": 8,
+      "turns_file": "turns/chrg-118shrg56473.json",
+      "clean_file": "clean/chrg-118shrg56473.txt"
+    },
+    {
+      "id": "chrg-118shrg57701",
+      "title": "AMERICAN DIPLOMACY AND GLOBAL LEADERSHIP: REVIEW OF THE FISCAL YEAR 2025 STATE DEPARTMENT BUDGET REQUEST",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg57701/html/CHRG-118shrg57701.htm",
+      "turn_count": 256,
+      "word_count": 26565,
+      "unique_speakers": 17,
+      "turns_file": "turns/chrg-118shrg57701.json",
+      "clean_file": "clean/chrg-118shrg57701.txt"
+    },
+    {
+      "id": "chrg-118hhrg56520",
+      "title": "PHA OVERSIGHT: HOW SCANDALS AND MISMANAGEMENT HARM RESIDENTS AND TAXPAYERS",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118hhrg56520/html/CHRG-118hhrg56520.htm",
+      "turn_count": 155,
+      "word_count": 13412,
+      "unique_speakers": 14,
+      "turns_file": "turns/chrg-118hhrg56520.json",
+      "clean_file": "clean/chrg-118hhrg56520.txt"
+    },
+    {
+      "id": "chrg-118hhrg59635",
+      "title": "PROTECTING THE HOMELAND_EXAMINING TSA'S RELATIONSHIPS WITH U.S. ADVERSARIES",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118hhrg59635/html/CHRG-118hhrg59635.htm",
+      "turn_count": 174,
+      "word_count": 10709,
+      "unique_speakers": 9,
+      "turns_file": "turns/chrg-118hhrg59635.json",
+      "clean_file": "clean/chrg-118hhrg59635.txt"
+    },
+    {
+      "id": "chrg-118hhrg62995",
+      "title": "ELIMINATING U.S. AID TO TERRORISTS--NEW POLICIES FOR THE U.S. GOV'T AND ITS PARTNERS",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118hhrg62995/html/CHRG-118hhrg62995.htm",
+      "turn_count": 33,
+      "word_count": 9587,
+      "unique_speakers": 4,
+      "turns_file": "turns/chrg-118hhrg62995.json",
+      "clean_file": "clean/chrg-118hhrg62995.txt"
+    },
+    {
+      "id": "chrg-118shrg57203",
+      "title": "HEARING ON OVERSIGHT OF TOXIC SUBSTANCES CONTROL ACT AMENDMENTS IMPLEMENTATION",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg57203/html/CHRG-118shrg57203.htm",
+      "turn_count": 170,
+      "word_count": 17784,
+      "unique_speakers": 13,
+      "turns_file": "turns/chrg-118shrg57203.json",
+      "clean_file": "clean/chrg-118shrg57203.txt"
     }
   ]
 }
