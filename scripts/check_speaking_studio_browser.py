@@ -37,6 +37,7 @@ def main() -> int:
                     page.on("pageerror", lambda exc: page_errors.append(str(exc)))
                     page.goto(f"http://127.0.0.1:{port}/site/studio.html", wait_until="domcontentloaded")
                     page.wait_for_selector("#room-options .choice-btn", timeout=15000)
+                    page.evaluate("window.__printCalls = 0; window.print = () => { window.__printCalls += 1; };")
 
                     # Check no horizontal overflow
                     overflow = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
@@ -47,9 +48,10 @@ def main() -> int:
                     assert page.locator("#plan-launch-lab").is_visible()
                     assert page.locator('.studio-header a[href="./pilot-kit.html"]').is_visible()
                     assert "0/18 promoted" in page.locator("#epistemic-summary").inner_text()
+                    assert "8 masterclasses" in page.locator("#epistemic-summary").inner_text()
 
                     if width == 390:
-                        # Campaign 3 Track 1 (390px): Speech Diagnostic Workbench + 0 overflow
+                        # Campaign 3 Track 1 + Campaign 4 Track 3a (390px): Speech Diagnostic Workbench + Exports + 0 overflow
                         page.locator("#btn-diag-sample-qa").click()
                         page.locator("#btn-run-speech-diagnostic").click()
                         assert page.locator("#speech-diagnostic-results").is_visible()
@@ -59,11 +61,75 @@ def main() -> int:
                         assert page.locator("#diag-playbook-recs [data-diag-playbook-rec]").count() == 3
                         overflow_diag_390 = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
                         assert not overflow_diag_390, "Horizontal overflow on Speech Diagnostic Workbench at width=390"
+
+                        with page.expect_download() as dl_diag_390:
+                            page.locator("#btn-diag-export-md").click()
+                        diag_md_390 = Path(dl_diag_390.value.path()).read_text(encoding="utf-8")
+                        assert "Provisional (0/18 communication jobs promoted)" in diag_md_390
+                        prev_prints = page.evaluate("window.__printCalls")
+                        page.locator("#btn-diag-print").click()
+                        assert page.evaluate("window.__printCalls") == prev_prints + 1
+                        sheet_diag_390 = page.locator("#studio-print-sheet").inner_html()
+                        assert "Personal Speech Diagnostic Report" in sheet_diag_390 and "0/18" in sheet_diag_390
+
+                        # Campaign 4 Track 2b & 3a (390px): 1-Page War-Room Brief Generator + Exports + 0 overflow
+                        page.locator("#btn-wr-sample").click()
+                        page.locator("#btn-wr-generate").click()
+                        assert page.locator("#war-room-brief-output").is_visible()
+                        wr_banner_390 = page.locator("#wr-brief-banner").inner_text()
+                        assert "Provisional" in wr_banner_390 and "0/18" in wr_banner_390
+                        assert page.locator("#wr-opening-beats .wr-beat-card").count() == 3
+                        assert page.locator("#wr-traps-list .wr-trap-card").count() == 3
+                        assert "Track A" in page.locator("#wr-traps-list").inner_text()
+                        assert "Track B" in page.locator("#wr-traps-list").inner_text()
+                        assert page.locator("#wr-cadence-grid .wr-cadence-tile").count() == 4
+                        overflow_wr_390 = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                        assert not overflow_wr_390, "Horizontal overflow on War-Room Brief Generator at width=390"
+
+                        with page.expect_download() as dl_wr_390:
+                            page.locator("#btn-wr-export-md").click()
+                        wr_md_390 = Path(dl_wr_390.value.path()).read_text(encoding="utf-8")
+                        assert "War-Room Brief" in wr_md_390 and "Provisional (0/18 communication jobs promoted)" in wr_md_390
+                        prev_prints = page.evaluate("window.__printCalls")
+                        page.locator("#btn-wr-print").click()
+                        assert page.evaluate("window.__printCalls") == prev_prints + 1
+                        sheet_wr_390 = page.locator("#studio-print-sheet").inner_html()
+                        assert "War-Room Brief" in sheet_wr_390 and "0/18" in sheet_wr_390
+
                         page.locator("#btn-diag-launch-drill").click()
                         assert page.locator("#view-practice.is-active").is_visible()
                         assert page.locator("#lab-diagnostic-drill-banner").is_visible()
                         overflow_drill_390 = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
                         assert not overflow_drill_390, "Horizontal overflow on Practice Lab diagnostic drill banner at width=390"
+
+                        # Campaign 4 Track 3a (390px): Sparring Delta Replay .md & Print export + 0 overflow
+                        page.locator('#sparring-persona-bar [data-persona="board_cfo"]').click()
+                        page.fill("#sparring-response-input", "Um basically sort of we think things look fine")
+                        page.locator("#btn-sparring-grade").click()
+                        page.locator("#btn-sparring-next").click()
+                        page.fill(
+                            "#sparring-response-input",
+                            "Fair challenge—we missed Q1, so for Q3 we benchmarked 70% in staging and gated spend at week 4 with a 30% latency checkpoint.",
+                        )
+                        page.locator("#btn-sparring-grade").click()
+                        page.locator("#btn-sparring-next").click()
+                        page.fill(
+                            "#sparring-response-input",
+                            "At $600K we ship the checkout latency fix first—capturing 80% of churn savings—and defer multi-currency to Q4. I recommend approving phase one today.",
+                        )
+                        page.locator("#btn-sparring-grade").click()
+                        assert page.locator("#sparring-delta-replay").is_visible()
+                        with page.expect_download() as dl_sp_390:
+                            page.locator("#btn-sparring-export-md").click()
+                        sp_md_390 = Path(dl_sp_390.value.path()).read_text(encoding="utf-8")
+                        assert "Sparring Gauntlet Delta Replay" in sp_md_390 and "Provisional (0/18 communication jobs promoted)" in sp_md_390
+                        prev_prints = page.evaluate("window.__printCalls")
+                        page.locator("#btn-sparring-print").click()
+                        assert page.evaluate("window.__printCalls") == prev_prints + 1
+                        sheet_sp_390 = page.locator("#studio-print-sheet").inner_html()
+                        assert "Sparring Gauntlet Delta Replay" in sheet_sp_390 and "0/18" in sheet_sp_390
+                        overflow_sp_390 = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                        assert not overflow_sp_390, "Horizontal overflow on Sparring Delta Replay at width=390"
 
                         # Verify Archetypes subtab & signature matrix have zero horizontal overflow on mobile
                         page.locator("#tab-library").click()
@@ -71,6 +137,20 @@ def main() -> int:
                         assert page.locator("#archetype-signature-matrix").is_visible()
                         overflow_arch_390 = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
                         assert not overflow_arch_390, "Horizontal overflow on Archetypes subtab at width=390"
+
+                        # Campaign 4 Track 2a (390px): 8 Masterclasses Step-Through Viewer + 0 overflow
+                        page.locator('[data-subtab="masterclasses"]').click()
+                        assert page.locator("#masterclass-viewer-panel").is_visible()
+                        assert page.locator("#library-grid [data-masterclass-card]").count() == 8
+                        assert "0/18" in page.locator("#mc-epistemic-badge").inner_text()
+                        page.locator("#mc-choices-grid [data-mc-choice]").first.click()
+                        assert page.locator("#mc-reveal-box").is_visible()
+                        assert len(page.locator("#mc-verbatim-quote").inner_text().strip()) > 20
+                        assert "/ 1" in page.locator("#mc-score-badge").inner_text()
+                        page.locator("#btn-mc-next").click()
+                        assert "Beat 2 of" in page.locator("#mc-progress-badge").inner_text()
+                        overflow_mc_390 = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                        assert not overflow_mc_390, "Horizontal overflow on Masterclass Step-Through Viewer at width=390"
 
                         # Campaign 3 Track 2 (390px): 300+ Proof Finder + 0 overflow
                         page.locator('[data-subtab="proofs"]').click()
@@ -105,7 +185,7 @@ def main() -> int:
                         assert not overflow_ledger_390, "Horizontal overflow on Ledger view at width=390"
 
                     if width == 1280:
-                        # Campaign 3 Track 1 (1280px): Speech Diagnostic Workbench full flow
+                        # Campaign 3 Track 1 + Campaign 4 Track 3a (1280px): Speech Diagnostic Workbench + Exports
                         page.locator("#btn-diag-sample-qa").click()
                         page.locator("#btn-run-speech-diagnostic").click()
                         assert page.locator("#speech-diagnostic-results").is_visible()
@@ -115,11 +195,46 @@ def main() -> int:
                         assert page.locator("#diag-archetype-match").inner_text().strip() != ""
                         assert page.locator("#diag-playbook-recs [data-diag-playbook-rec]").count() == 3
                         assert page.locator("#diag-weakest-section").is_visible()
+                        with page.expect_download() as dl_diag_1280:
+                            page.locator("#btn-diag-export-md").click()
+                        diag_md_1280 = Path(dl_diag_1280.value.path()).read_text(encoding="utf-8")
+                        assert "Provisional (0/18 communication jobs promoted)" in diag_md_1280
+                        prev_prints = page.evaluate("window.__printCalls")
+                        page.locator("#btn-diag-print").click()
+                        assert page.evaluate("window.__printCalls") == prev_prints + 1
+                        assert "Personal Speech Diagnostic Report" in page.locator("#studio-print-sheet").inner_html()
+
                         page.locator("#btn-diag-save-snapshot").click()
                         diag_saved_cnt = page.evaluate(
                             "(JSON.parse(localStorage.getItem('speaking_practice_studio_state_v1'))?.speechDiagnostics || []).length"
                         )
                         assert diag_saved_cnt == 1, f"Expected 1 saved speech diagnostic snapshot, got {diag_saved_cnt}"
+
+                        # Campaign 4 Track 2b & 3a (1280px): 1-Page War-Room Brief Generator + Exports
+                        page.locator("#btn-wr-sample").click()
+                        page.locator("#btn-wr-generate").click()
+                        assert page.locator("#war-room-brief-output").is_visible()
+                        wr_banner_1280 = page.locator("#wr-brief-banner").inner_text()
+                        assert "Provisional" in wr_banner_1280 and "0/18" in wr_banner_1280
+                        assert page.locator("#wr-opening-beats .wr-beat-card").count() == 3
+                        assert page.locator("#wr-traps-list .wr-trap-card").count() == 3
+                        assert "Track A" in page.locator("#wr-traps-list").inner_text()
+                        assert "Track B" in page.locator("#wr-traps-list").inner_text()
+                        assert page.locator("#wr-cadence-grid .wr-cadence-tile").count() == 4
+                        page.locator("#btn-wr-save").click()
+                        wr_saved_cnt = page.evaluate(
+                            "(JSON.parse(localStorage.getItem('speaking_practice_studio_state_v1'))?.warRoomBriefs || []).length"
+                        )
+                        assert wr_saved_cnt == 1, f"Expected 1 saved war-room brief, got {wr_saved_cnt}"
+                        with page.expect_download() as dl_wr_1280:
+                            page.locator("#btn-wr-export-md").click()
+                        wr_md_1280 = Path(dl_wr_1280.value.path()).read_text(encoding="utf-8")
+                        assert "War-Room Brief" in wr_md_1280 and "Provisional (0/18 communication jobs promoted)" in wr_md_1280
+                        prev_prints = page.evaluate("window.__printCalls")
+                        page.locator("#btn-wr-print").click()
+                        assert page.evaluate("window.__printCalls") == prev_prints + 1
+                        assert "War-Room Brief" in page.locator("#studio-print-sheet").inner_html()
+
                         page.locator("#btn-diag-launch-drill").click()
                         assert page.locator("#view-practice.is-active").is_visible()
                         assert page.locator("#lab-diagnostic-drill-banner").is_visible()
@@ -268,6 +383,20 @@ def main() -> int:
                         assert "Oyez SCOTUS" in drawer_txt_e2 and "GovInfo Congress" in drawer_txt_e2
                         page.locator("#close-drawer").click()
 
+                        # Campaign 4 Track 2a (1280px): 8 Masterclasses Step-Through Viewer
+                        page.locator('[data-subtab="masterclasses"]').click()
+                        assert page.locator("#masterclass-viewer-panel").is_visible()
+                        assert page.locator("#library-grid [data-masterclass-card]").count() == 8
+                        assert "0/18" in page.locator("#mc-epistemic-badge").inner_text()
+                        page.locator("#mc-choices-grid [data-mc-choice]").first.click()
+                        assert page.locator("#mc-reveal-box").is_visible()
+                        assert len(page.locator("#mc-verbatim-quote").inner_text().strip()) > 20
+                        assert "/ 1" in page.locator("#mc-score-badge").inner_text()
+                        page.locator("#btn-mc-next").click()
+                        assert "Beat 2 of" in page.locator("#mc-progress-badge").inner_text()
+                        overflow_mc_1280 = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                        assert not overflow_mc_1280, "Horizontal overflow on Masterclass Step-Through Viewer at width=1280"
+
                         # 2c. Switch to 18 Communication Jobs tab
                         page.locator('[data-subtab="jobs"]').click()
                         assert page.locator("#library-grid .item-card").count() == 18
@@ -376,6 +505,15 @@ def main() -> int:
                         assert "Word Count Delta" in delta_txt
                         assert "Hedge & Filler Delta" in delta_txt
                         assert "Provisional" in delta_txt and "0/18" in delta_txt
+                        with page.expect_download() as dl_sp_1280:
+                            page.locator("#btn-sparring-export-md").click()
+                        sp_md_1280 = Path(dl_sp_1280.value.path()).read_text(encoding="utf-8")
+                        assert "Sparring Gauntlet Delta Replay" in sp_md_1280 and "Provisional (0/18 communication jobs promoted)" in sp_md_1280
+                        prev_prints = page.evaluate("window.__printCalls")
+                        page.locator("#btn-sparring-print").click()
+                        assert page.evaluate("window.__printCalls") == prev_prints + 1
+                        assert "Sparring Gauntlet Delta Replay" in page.locator("#studio-print-sheet").inner_html()
+
                         page.locator("#btn-sparring-restart").click()
                         assert "Round 1 of 3" in page.locator("#sparring-round-badge").inner_text()
                         assert not page.locator("#sparring-delta-replay").is_visible()
@@ -441,10 +579,11 @@ def main() -> int:
                         assert dl_path is not None, "Expected downloaded backup file path"
                         exported_envelope = json.loads(Path(dl_path).read_text(encoding="utf-8"))
                         assert exported_envelope.get("backup_type") == "speaking_practice_studio_full_state"
-                        assert exported_envelope.get("schema_version") == "2.0"
+                        assert exported_envelope.get("schema_version") == "2.1"
                         assert exported_envelope.get("storage_key") == "speaking_practice_studio_state_v1"
                         assert len(exported_envelope.get("state", {}).get("practiceRecords", [])) >= 2
                         assert len(exported_envelope.get("state", {}).get("speechDiagnostics", [])) == 1
+                        assert len(exported_envelope.get("state", {}).get("warRoomBriefs", [])) == 1
                         assert page.locator("#backup-restore-status").is_visible()
 
                         # Inject a custom sparring scenario + clear localStorage, then restore from backup envelope
@@ -491,7 +630,7 @@ def main() -> int:
                         assert page.locator("#promotion-matrix-list .plan-item").count() == 18
                         assert page.locator("#novel-candidates-grid .item-card").count() == 15
 
-                        # 8. Check PWA manifest, service worker activation, and SW v11 cache name
+                        # 8. Check PWA manifest, service worker activation, and SW v12 cache name
                         manifest_ok = page.evaluate(
                             "fetch('./manifest.webmanifest').then(r => r.json()).then(m => m.name === 'Speaking Practice Studio')"
                         )
@@ -501,7 +640,7 @@ def main() -> int:
                         )
                         assert sw_ok, "PWA service worker failed to activate"
                         sw_src = (ROOT / "site/sw.js").read_text(encoding="utf-8")
-                        assert "speaking-practice-studio-v11" in sw_src, "Expected site/sw.js to contain speaking-practice-studio-v11"
+                        assert "speaking-practice-studio-v12" in sw_src, "Expected site/sw.js to contain speaking-practice-studio-v12"
 
                     # 9. Verify standalone shareable 2-minute listener check page
                     page.goto(

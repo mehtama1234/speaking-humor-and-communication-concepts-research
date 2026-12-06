@@ -14,6 +14,8 @@ node --check site/app.js
 node --check site/studio.js
 node --check site/acoustic-mirror.js
 node --check site/speech-diagnostic.js
+node --check site/war-room-brief.js
+node --check site/studio-exports.js
 node --check site/sw.js
 python3 scripts/ingest_pilot_evidence.py --verify-promotion-gates
 

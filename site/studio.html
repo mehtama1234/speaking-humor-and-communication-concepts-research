@@ -167,6 +167,85 @@
             <div id="diag-weakest-section" style="margin-top: 16px"></div>
           </div>
         </section>
+
+        <section class="panel-card" id="war-room-brief-panel" style="margin-top: 22px">
+          <div class="diag-header-row">
+            <div>
+              <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 6px">
+                <span class="eyebrow" style="margin: 0">1-Page Pre-Event War-Room Brief Generator</span>
+                <span class="badge badge-provisional">Provisional · 1-Page Pre-Event Prep · 0/18 Promoted</span>
+              </div>
+              <h3 style="margin: 0 0 4px">Build Your 1-Page Pre-Event War-Room Brief</h3>
+              <p style="margin: 0; font-size: 0.9rem; color: var(--ink-soft)">
+                Generate a 1-page pre-event battle card with 3 structured Opening Beats, Top 3 Expected Traps + Two-Track Counters, and arena-benchmarked target cadence — ready to export as Markdown or Print/PDF.
+              </p>
+            </div>
+          </div>
+
+          <div class="wr-controls-grid" style="margin-top: 14px">
+            <div class="field">
+              <label for="wr-event-type">Event Profile</label>
+              <select class="select-input" id="wr-event-type" style="width: 100%">
+                <option value="executive_qa">Executive &amp; Board Q&amp;A</option>
+                <option value="congressional_hearing">Congressional / Oversight Hearing</option>
+                <option value="courtroom_cross_exam">Courtroom Cross-Exam &amp; Oral Argument</option>
+                <option value="formal_debate">Formal / Live Debate</option>
+                <option value="motivational_keynote">Keynote &amp; Landmark Speech</option>
+                <option value="interview_panel">Media / High-Stakes Interview Panel</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="wr-job-select">Target Communication Job (18 Provisional Jobs)</label>
+              <select class="select-input" id="wr-job-select" style="width: 100%"></select>
+            </div>
+            <div class="field">
+              <label for="wr-audience-input">Target Audience</label>
+              <input
+                class="text-input"
+                id="wr-audience-input"
+                type="text"
+                placeholder="e.g., Board Audit Committee &amp; CFO"
+              />
+            </div>
+          </div>
+
+          <div class="field" style="margin-top: 12px">
+            <label for="wr-topic-input">Topic, Decision &amp; Stakes</label>
+            <textarea
+              class="text-input"
+              id="wr-topic-input"
+              rows="2"
+              placeholder="e.g., Justify pausing two features for 6 weeks to finish the Q3 database migration..."
+            ></textarea>
+          </div>
+
+          <div class="btn-row" style="margin-top: 12px">
+            <button class="btn btn-primary" id="btn-wr-generate" type="button">
+              Generate 1-Page War-Room Brief
+            </button>
+            <button class="btn btn-sm" id="btn-wr-sample" type="button">Load Sample: Board Q&amp;A</button>
+            <button class="btn btn-sm" id="btn-wr-sample-hearing" type="button">Load Sample: Oversight Hearing</button>
+            <button class="btn btn-sm" id="btn-wr-clear" type="button">Clear</button>
+          </div>
+
+          <div id="war-room-brief-output" hidden style="margin-top: 18px">
+            <div class="plan-item" id="wr-brief-banner" style="margin-bottom: 14px"></div>
+            <h4 style="margin: 0 0 8px">1. Opening 3 Beats</h4>
+            <div class="wr-beats-grid" id="wr-opening-beats"></div>
+            <h4 style="margin: 16px 0 8px">2. Top 3 Expected Traps + Two-Track Counters</h4>
+            <div class="wr-traps-grid" id="wr-traps-list"></div>
+            <h4 style="margin: 16px 0 8px">3. Target Cadence &amp; Arena Signatures</h4>
+            <div class="wr-cadence-grid" id="wr-cadence-grid"></div>
+            <div class="plan-item" id="wr-nonfit-box" style="margin-top: 14px"></div>
+            <div class="btn-row" style="margin-top: 14px">
+              <button class="btn btn-sm btn-primary" id="btn-wr-export-md" type="button">Download Brief .md</button>
+              <button class="btn btn-sm" id="btn-wr-copy-md" type="button">Copy Markdown</button>
+              <button class="btn btn-sm" id="btn-wr-print" type="button">Print / PDF</button>
+              <button class="btn btn-sm" id="btn-wr-save" type="button">Save Brief Locally</button>
+              <button class="btn btn-sm" id="btn-wr-add-to-talk" type="button">+ Add Beats to Talk Outline</button>
+            </div>
+          </div>
+        </section>
       </section>
 
       <!-- VIEW 2: MOVES & EVIDENCE LIBRARY -->
@@ -212,6 +291,9 @@
             <button class="subtab-btn" data-subtab="proofs" type="button">
               300+ Proof Finder
             </button>
+            <button class="subtab-btn" data-subtab="masterclasses" type="button">
+              8 Masterclasses
+            </button>
             <button class="subtab-btn" data-subtab="jobs" type="button">
               18 Jobs
             </button>
@@ -223,7 +305,7 @@
             class="search-input"
             id="library-search"
             type="search"
-            placeholder="Search moves, 5-engine playbooks, archetypes, 300+ verbatim proofs, hearings, courts, debates, speeches, rhetoric, or jobs..."
+            placeholder="Search moves, 5-engine playbooks, archetypes, 300+ verbatim proofs, 8 masterclasses, hearings, courts, debates, speeches, rhetoric, or jobs..."
             aria-label="Search library"
           />
         </div>
@@ -274,6 +356,33 @@
             </select>
           </div>
         </div>
+
+        <div class="btn-row" id="masterclass-arena-bar" hidden style="margin-top: 0; margin-bottom: 14px">
+          <button class="btn btn-sm btn-dark" data-mc-arena="all" type="button">All 8 Masterclasses</button>
+          <button class="btn btn-sm" data-mc-arena="courtroom_cross_exam" type="button">SCOTUS Oral Argument (2)</button>
+          <button class="btn btn-sm" data-mc-arena="congressional_hearing" type="button">Senate Hearings (2)</button>
+          <button class="btn btn-sm" data-mc-arena="formal_debate" type="button">Presidential Debates (2)</button>
+          <button class="btn btn-sm" data-mc-arena="motivational_keynote" type="button">Landmark Speeches (2)</button>
+        </div>
+
+        <section class="panel-card" id="masterclass-viewer-panel" hidden style="margin-bottom: 20px">
+          <div class="mc-header-row">
+            <div>
+              <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 6px">
+                <span class="eyebrow" style="margin: 0">Interactive “Predict the Next Move” Masterclass Step-Through</span>
+                <span class="badge badge-provisional" id="mc-epistemic-badge">Provisional · 100% Disk-Verified Verbatim · 0/18 Promoted</span>
+              </div>
+              <h3 id="mc-active-title" style="margin: 0 0 4px">Select a Masterclass Below</h3>
+              <p id="mc-active-meta" class="proof-citation" style="margin: 0"></p>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+              <span class="badge badge-neutral" id="mc-progress-badge">Beat 1 of 7</span>
+              <span class="badge badge-sage" id="mc-score-badge">Score: 0 / 0</span>
+            </div>
+          </div>
+          <div class="progress-track" style="margin: 12px 0"><div class="progress-fill" id="mc-progress-fill"></div></div>
+          <div id="mc-stage"></div>
+        </section>
 
         <div class="btn-row" id="pattern-category-bar" hidden style="margin-top: -8px; margin-bottom: 18px">
           <button class="btn btn-sm btn-dark" data-pcat="all" type="button">All (55)</button>
@@ -1058,11 +1167,15 @@
       </span>
     </footer>
 
+    <section id="studio-print-sheet" class="studio-print-sheet" aria-hidden="true"></section>
+
     <div class="status-toast" id="status-toast" role="status" aria-live="polite"></div>
 
     <script src="./studio-data.js"></script>
     <script src="./acoustic-mirror.js"></script>
     <script src="./speech-diagnostic.js"></script>
+    <script src="./war-room-brief.js"></script>
+    <script src="./studio-exports.js"></script>
     <script src="./studio.js"></script>
   </body>
 </html>

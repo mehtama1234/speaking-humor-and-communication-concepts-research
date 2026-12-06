@@ -1,0 +1,3032 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-06T17:59:32+00:00",
+  "epistemic_status": "provisional",
+  "promoted_jobs": 0,
+  "total_jobs": 18,
+  "claim_boundary": "Provisional multi-turn primary-source masterclasses (8 case studies across 4 portals; 100% exact_literal disk-verified against raw-material/portals/; 0/18 communication jobs promoted until independent human reviewer, learner pilot, and blinded listener outcome gates close).",
+  "totals": {
+    "total_masterclasses": 8,
+    "masterclasses": 8,
+    "total_beats": 56,
+    "disk_verified_beats": 56,
+    "disk_verified_pct": 100.0,
+    "disk_verified_ratio": 1.0,
+    "portals_covered": 4,
+    "arenas_covered": 4
+  },
+  "by_portal": [
+    {
+      "portal": "oyez-scotus",
+      "arena": "courtroom_cross_exam",
+      "arena_label": "Courtroom Cross-Exam",
+      "masterclasses": 2,
+      "beats": 14,
+      "disk_verified_beats": 14
+    },
+    {
+      "portal": "govinfo-congress",
+      "arena": "congressional_hearing",
+      "arena_label": "Congressional Hearing",
+      "masterclasses": 2,
+      "beats": 14,
+      "disk_verified_beats": 14
+    },
+    {
+      "portal": "cpd-debates",
+      "arena": "formal_debate",
+      "arena_label": "Formal Debate",
+      "masterclasses": 2,
+      "beats": 14,
+      "disk_verified_beats": 14
+    },
+    {
+      "portal": "millercenter-speeches",
+      "arena": "motivational_keynote",
+      "arena_label": "Landmark Keynote",
+      "masterclasses": 2,
+      "beats": 14,
+      "disk_verified_beats": 14
+    }
+  ],
+  "masterclasses": [
+    {
+      "id": "mc-01-scotus-trump-v-anderson",
+      "title": "Trump v. Anderson: Surviving the Extreme Hypothetical",
+      "subtitle": "Chief Justice Roberts vs. Jonathan F. Mitchell (SCOTUS Oral Argument, Feb 8, 2024)",
+      "portal": "oyez-scotus",
+      "arena": "courtroom_cross_exam",
+      "arena_label": "Courtroom Cross-Exam",
+      "source_id": "scotus-2023-23-719",
+      "source_title": "Trump v. Anderson (Oral Argument - February 08, 2024)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25586",
+      "source_file": "raw-material/portals/oyez-scotus/clean/scotus-2023-23-719.txt",
+      "turns_file": "raw-material/portals/oyez-scotus/turns/scotus-2023-23-719.json",
+      "epistemic_status": "provisional",
+      "promoted_jobs": 0,
+      "primary_engine": "adversarial_interrogation",
+      "playbook_ids": [
+        "four-beat-cross-exam-ladder",
+        "congressional-witness-two-track"
+      ],
+      "archetype_ids": [
+        "socratic_stress_tester",
+        "composed_premise_separator"
+      ],
+      "canonical_jobs": [
+        "question",
+        "answer_or_response",
+        "contrast_or_disagreement",
+        "correction_or_reframe",
+        "qualification_or_boundary"
+      ],
+      "executive_takeaway": "Answer an extreme edge-case hypothetical directly in word one, concede its unlikeliness without surrendering the governing rule, and anchor the boundary to a settled analogy.",
+      "non_fit_boundary": "Do not use bright-line doctrinal refusal in collaborative product discovery or relationship repair where flexibility is more valuable than a rigid limiting principle.",
+      "beat_count": 7,
+      "beats": [
+        {
+          "beat_id": "mc-01-b01",
+          "beat_number": 1,
+          "turn_index": 4,
+          "speaker": "John G. Roberts, Jr.",
+          "speaker_role": "scotus_justice",
+          "start_seconds": 220.17,
+          "end_seconds": 243.87,
+          "char_start": 3488,
+          "char_end": 3783,
+          "line_start": 9,
+          "line_end": 9,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "Counsel, what if somebody came into a state secretary of state's office and said, I took the oath specified in Section 3, I participated in an insurrection, and I want to be on the ballot? Can the --does the secretary of state have the authority in that situation to say no, you're disqualified?",
+          "word_count": 53,
+          "move_family": "question_hook",
+          "move_label": "Direct Listener Question",
+          "canonical_job": "question",
+          "tactic_label": "Extreme Edge-Case Hypothetical",
+          "predict_next_move": {
+            "prompt": "You are Chief Justice Roberts testing counsel's bright-line rule that states cannot enforce Section 3. How do you stress-test the rule's boundary immediately?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Ask a broad, open-ended history question about the 1868 ratification debates.",
+                "is_actual": false,
+                "feedback": "Open-ended history lets counsel deliver a prepared speech instead of defending the rule's sharpest edge."
+              },
+              {
+                "id": "b",
+                "label": "Construct a worst-case 'admitted insurrectionist' hypothetical and force a binary authority answer.",
+                "is_actual": true,
+                "feedback": "Actual move: removing factual ambiguity forces counsel to defend the pure legal principle."
+              },
+              {
+                "id": "c",
+                "label": "State your own doctrinal conclusion first and ask counsel if they agree.",
+                "is_actual": false,
+                "feedback": "Leading with your own conclusion turns a diagnostic test into an argument before counsel commits."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Roberts strips away every factual dispute by positing a candidate who openly admits taking the oath and participating in an insurrection. That isolates the pure legal rule and forces counsel to commit to a clear yes-or-no boundary.",
+          "two_track_note": "Questioner Track: isolate the pure principle (Track A) by removing factual noise (Track B). Counsel must answer the narrow binary first before explaining the constitutional standard.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-01-b02",
+          "beat_number": 2,
+          "turn_index": 5,
+          "speaker": "Jonathan F. Mitchell",
+          "speaker_role": "scotus_advocate",
+          "start_seconds": 243.87,
+          "end_seconds": 303.12,
+          "char_start": 3807,
+          "char_end": 4102,
+          "line_start": 11,
+          "line_end": 11,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "No, the secretary of state could not do that, consistent with Term Limits, because even if the candidate is an admitted insurrectionist, Section 3 still allows the candidate to run for office and even win election to office and then see whether Congress lifts that disability after the election.",
+          "word_count": 49,
+          "move_family": "contrast_reframe",
+          "move_label": "Contrast & Reframe",
+          "canonical_job": "answer_or_response",
+          "tactic_label": "Direct Word-One Answer + Precedent Anchor",
+          "predict_next_move": {
+            "prompt": "Roberts just hit you with the hardest possible hypothetical ('admitted insurrectionist'). As counsel, what is your highest-leverage opening beat?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Answer 'No' in word one, cite Term Limits immediately, and explain why the Constitution defers disqualification until holding office.",
+                "is_actual": true,
+                "feedback": "Actual move: biting the bullet in word one preserves credibility and keeps the bright-line rule intact."
+              },
+              {
+                "id": "b",
+                "label": "Dismiss the hypothetical as absurd and refuse to engage with an unrealistic scenario.",
+                "is_actual": false,
+                "feedback": "Ducking a Supreme Court hypothetical destroys authority and invites immediate interruption."
+              },
+              {
+                "id": "c",
+                "label": "Concede that an admitted insurrectionist can be barred, then argue your client is different.",
+                "is_actual": false,
+                "feedback": "Surrendering the limiting principle collapses the entire bright-line Term Limits framework."
+              }
+            ],
+            "actual_choice_id": "a"
+          },
+          "breakdown_why_it_worked": "Mitchell answers 'No' in the very first word, signaling total command of his rule's consequences. He immediately grounds the counterintuitive outcome in precedent (Term Limits) and the constitutional text's waiver mechanism.",
+          "two_track_note": "Two-Track Defense: Track A = crisp 'No' answering the hypothetical directly; Track B = governing constitutional rule (Congressional waiver timeline under Section 3).",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-01-b03",
+          "beat_number": 3,
+          "turn_index": 6,
+          "speaker": "John G. Roberts, Jr.",
+          "speaker_role": "scotus_justice",
+          "start_seconds": 303.12,
+          "end_seconds": 317.0,
+          "char_start": 4957,
+          "char_end": 5178,
+          "line_start": 13,
+          "line_end": 13,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "Well, even though it's pretty unlikely or at least would be difficult for an individual who says, you know, I --I am an insurrectionist and I had taken the oath, that would require two -thirds of votes in Congress, right?",
+          "word_count": 40,
+          "move_family": "question_hook",
+          "move_label": "Direct Listener Question",
+          "canonical_job": "question",
+          "tactic_label": "Probability Pressure Lock",
+          "predict_next_move": {
+            "prompt": "Counsel just stood firm on the Congressional waiver timeline. How does Roberts tighten the vise on the real-world plausibility of that waiver?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Shift to an unrelated procedural issue about state standing.",
+                "is_actual": false,
+                "feedback": "Changing subjects releases pressure right when counsel's rule looks most counterintuitive."
+              },
+              {
+                "id": "b",
+                "label": "Pin counsel to the steep two-thirds Congressional threshold with a closed confirmation tag ('right?').",
+                "is_actual": true,
+                "feedback": "Actual move: forcing a small factual admission sets up the next credibility challenge."
+              },
+              {
+                "id": "c",
+                "label": "Deliver a two-minute lecture on separation of powers.",
+                "is_actual": false,
+                "feedback": "Long speeches give counsel time to recover instead of locking down a concession."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Roberts narrows the exchange to an undeniable constitutional fact—a two-thirds vote in Congress—ending with a crisp confirmation tag ('right?'). This compels counsel to agree on the record before Roberts tests its practical absurdity.",
+          "two_track_note": "Questioner Ladder: lock an undisputed micro-fact (Track A: two-thirds threshold) so the next turn can press the practical implication (Track B: unlikeliness).",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-01-b04",
+          "beat_number": 4,
+          "turn_index": 7,
+          "speaker": "Jonathan F. Mitchell",
+          "speaker_role": "scotus_advocate",
+          "start_seconds": 317.0,
+          "end_seconds": 317.58,
+          "char_start": 5202,
+          "char_end": 5210,
+          "line_start": 15,
+          "line_end": 15,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "Correct.",
+          "word_count": 1,
+          "move_family": "compression_headline",
+          "move_label": "Headline Compression",
+          "canonical_job": "answer_or_response",
+          "tactic_label": "One-Word Zero-Friction Concession",
+          "predict_next_move": {
+            "prompt": "Roberts just asked an indisputable factual question ('that would require two-thirds of votes in Congress, right?'). How should counsel respond?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Launch into a defensive qualification about how Congress has granted waivers in the past.",
+                "is_actual": false,
+                "feedback": "Over-explaining an indisputable fact makes counsel look rattled and defensive."
+              },
+              {
+                "id": "b",
+                "label": "Challenge whether two-thirds is really 'unlikely' in modern politics.",
+                "is_actual": false,
+                "feedback": "Fighting a losing probability point wastes credibility better spent on the legal rule."
+              },
+              {
+                "id": "c",
+                "label": "Concede cleanly in a single word: 'Correct.'",
+                "is_actual": true,
+                "feedback": "Actual move: a one-word concession signals composure and builds trust for the pivot ahead."
+              }
+            ],
+            "actual_choice_id": "c"
+          },
+          "breakdown_why_it_worked": "A single-word 'Correct.' eliminates friction and demonstrates intellectual honesty. Never fight an indisputable premise; concede it instantaneously so your next boundary carries maximum weight.",
+          "two_track_note": "Two-Track Discipline: when Track A is an indisputable fact, grant it in one word and hold your fire for the Track B legal standard.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-01-b05",
+          "beat_number": 5,
+          "turn_index": 8,
+          "speaker": "John G. Roberts, Jr.",
+          "speaker_role": "scotus_justice",
+          "start_seconds": 317.58,
+          "end_seconds": 320.91,
+          "char_start": 5234,
+          "char_end": 5274,
+          "line_start": 17,
+          "line_end": 17,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "Well, that's a pretty unlikely scenario.",
+          "word_count": 6,
+          "move_family": "compression_headline",
+          "move_label": "Headline Compression",
+          "canonical_job": "contrast_or_disagreement",
+          "tactic_label": "Deadpan Skepticism Tag",
+          "predict_next_move": {
+            "prompt": "Counsel just conceded 'Correct.' How does Roberts crystallize the practical vulnerability of counsel's rule without asking a long question?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Drop a six-word deadpan summary ('Well, that's a pretty unlikely scenario.') and let silence do the work.",
+                "is_actual": true,
+                "feedback": "Actual move: minimalist understatement forces counsel to bridge the gap between theory and common sense."
+              },
+              {
+                "id": "b",
+                "label": "Accuse counsel of making a bad-faith argument.",
+                "is_actual": false,
+                "feedback": "Hostile escalation undermines judicial authority and puts counsel on sympathetic footing."
+              },
+              {
+                "id": "c",
+                "label": "Move immediately to the next justice without waiting for a response.",
+                "is_actual": false,
+                "feedback": "Moving on forfeits the moment when counsel must justify why unlikeliness doesn't matter."
+              }
+            ],
+            "actual_choice_id": "a"
+          },
+          "breakdown_why_it_worked": "Six understated words apply far more pressure than an angry tirade. By simply naming the improbability and pausing, Roberts hands counsel the burden of proving why probability is legally irrelevant.",
+          "two_track_note": "Adversarial Understatement: a short, calm observation pressures the responder to separate empirical likelihood (Track A) from legal authority (Track B).",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-01-b06",
+          "beat_number": 6,
+          "turn_index": 9,
+          "speaker": "Jonathan F. Mitchell",
+          "speaker_role": "scotus_advocate",
+          "start_seconds": 320.91,
+          "end_seconds": 351.68,
+          "char_start": 5298,
+          "char_end": 5669,
+          "line_start": 19,
+          "line_end": 19,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "It may be unlikely, but no secretary of state is permitted to predict the likelihood of a waiver because, in doing so, they're adding a new qualification to the ability to run for Congress. And the proper analogy, Mr. Chief Justice, is to state residency laws because the Constitution says that a member of Congress must inhabit the state that he represents when elected.",
+          "word_count": 64,
+          "move_family": "concession_pivot",
+          "move_label": "Concession Before Pivot",
+          "canonical_job": "correction_or_reframe",
+          "tactic_label": "Concede-Unlikeliness + Constitutional Analogy Pivot",
+          "predict_next_move": {
+            "prompt": "Roberts just said, 'Well, that's a pretty unlikely scenario.' How do you neutralize the probability objection and seize the frame?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Argue that Congress might actually grant a two-thirds waiver after all.",
+                "is_actual": false,
+                "feedback": "Debating odds traps you on Roberts' scoreboard where you lose on common sense."
+              },
+              {
+                "id": "b",
+                "label": "Concede 'It may be unlikely,' reframe probability prediction as an unlawful extra qualification, and anchor to state residency laws.",
+                "is_actual": true,
+                "feedback": "Actual move: conceding the factual odds frees you to pivot to a familiar, settled constitutional analogy."
+              },
+              {
+                "id": "c",
+                "label": "Repeat your earlier answer word-for-word without adding a concrete analogy.",
+                "is_actual": false,
+                "feedback": "Repetition without a new mental model leaves the bench unconvinced."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Mitchell uses a textbook Concession Before Pivot ('It may be unlikely, but...') to refuse the probability scoreboard entirely. Introducing the state-residency analogy maps an unfamiliar Section 3 dispute onto settled election law the Court already accepts.",
+          "two_track_note": "Two-Track Separation: Track A concedes empirical unlikeliness ('It may be unlikely'); Track B reframes who has institutional authority to predict future compliance.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-01-b07",
+          "beat_number": 7,
+          "turn_index": 13,
+          "speaker": "Jonathan F. Mitchell",
+          "speaker_role": "scotus_advocate",
+          "start_seconds": 367.56,
+          "end_seconds": 414.16,
+          "char_start": 6259,
+          "char_end": 6673,
+          "line_start": 27,
+          "line_end": 27,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "Well, the question would be is that person going to inhabit the state when the election is held. So, if the candidate makes clear, perhaps through a sworn declaration or through his own statements, that he has no intention of relocating to that state before Election Day, then the secretary of state would be enforcing an extant constitutional qualification rather than enforcing a new state-imposed qualification.",
+          "word_count": 66,
+          "move_family": "uncertainty_boundary",
+          "move_label": "Honest Boundary & Qualification",
+          "canonical_job": "qualification_or_boundary",
+          "tactic_label": "Precise Limiting Principle",
+          "predict_next_move": {
+            "prompt": "Roberts just flipped your own residency analogy back on you (an Indiana resident running in Illinois). How do you preserve credibility without breaking your rule?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Abandon the residency analogy and say Section 3 is completely unique.",
+                "is_actual": false,
+                "feedback": "Retreating from your own analogy signals that your principle cannot withstand scrutiny."
+              },
+              {
+                "id": "b",
+                "label": "Say a state can never bar anyone for any reason before Election Day.",
+                "is_actual": false,
+                "feedback": "An absolutist answer ignores sworn impossibility and looks extreme to the Court."
+              },
+              {
+                "id": "c",
+                "label": "Draw a clean limiting principle: enforcing an existing deadline when the candidate disclaims compliance vs. inventing an earlier deadline.",
+                "is_actual": true,
+                "feedback": "Actual move: drawing an exact boundary shows the rule is principled, not absolutist."
+              }
+            ],
+            "actual_choice_id": "c"
+          },
+          "breakdown_why_it_worked": "Rather than over-claiming, Mitchell articulates a crisp limiting principle: a state may enforce an extant constitutional qualification when impossibility is sworn, but may never move the constitutional deadline earlier.",
+          "two_track_note": "Boundary Calibration: Track A grants the narrow edge case (sworn non-relocation); Track B reinforces the core contrast ('extant constitutional qualification' vs. 'new state-imposed qualification').",
+          "epistemic_status": "provisional"
+        }
+      ]
+    },
+    {
+      "id": "mc-02-scotus-gonzalez-v-google",
+      "title": "Gonzalez v. Google: Drawing the Line Under Socratic Fire",
+      "subtitle": "Justices Kagan & Alito vs. Eric Schnapper (SCOTUS Oral Argument, Feb 21, 2023)",
+      "portal": "oyez-scotus",
+      "arena": "courtroom_cross_exam",
+      "arena_label": "Courtroom Cross-Exam",
+      "source_id": "scotus-2022-21-1333",
+      "source_title": "Gonzalez v. Google LLC (Oral Argument - February 21, 2023)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25504",
+      "source_file": "raw-material/portals/oyez-scotus/clean/scotus-2022-21-1333.txt",
+      "turns_file": "raw-material/portals/oyez-scotus/turns/scotus-2022-21-1333.json",
+      "epistemic_status": "provisional",
+      "promoted_jobs": 0,
+      "primary_engine": "adversarial_interrogation",
+      "playbook_ids": [
+        "four-beat-cross-exam-ladder",
+        "presupposition-audit-flip"
+      ],
+      "archetype_ids": [
+        "socratic_stress_tester",
+        "composed_premise_separator"
+      ],
+      "canonical_jobs": [
+        "contrast_or_disagreement",
+        "repair_or_self_correction",
+        "question",
+        "answer_or_response",
+        "qualification_or_boundary"
+      ],
+      "executive_takeaway": "When cross-examiners expose a slippery slope in a technical rule, separating factual admission from statutory scope only survives if you state an unmistakable line.",
+      "non_fit_boundary": "Do not use rapid-fire Socratic line-drawing in psychological-safety coaching or early brainstorming where forcing premature binary boundaries suppresses exploration.",
+      "beat_count": 7,
+      "beats": [
+        {
+          "beat_id": "mc-02-b01",
+          "beat_number": 1,
+          "turn_index": 21,
+          "speaker": "Elena Kagan",
+          "speaker_role": "scotus_justice",
+          "start_seconds": 592.96,
+          "end_seconds": 632.5,
+          "char_start": 8890,
+          "char_end": 9222,
+          "line_start": 43,
+          "line_end": 43,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "You know, I take the point that there are a lot of algorithms that are not going to produce pro-ISIS content and that won't create a problem under this statute, but maybe they'll produce defamatory content or maybe they'll produce content that violates some other law. And your -- your argument can't be limited to this one statute.",
+          "word_count": 58,
+          "move_family": "concession_pivot",
+          "move_label": "Concession Before Pivot",
+          "canonical_job": "contrast_or_disagreement",
+          "tactic_label": "Steelman-Then-Generalize Stress Test",
+          "predict_next_move": {
+            "prompt": "As Justice Kagan, counsel just argued that most neutral algorithms won't trigger terrorism liability. How do you widen the frame to expose systemic risk?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Concede counsel's narrow point on ISIS, then generalize the rule to defamation and every other speech law.",
+                "is_actual": true,
+                "feedback": "Actual move: steelmanning the narrow case makes the systemic blast-radius objection far harder to dodge."
+              },
+              {
+                "id": "b",
+                "label": "Dispute the factual details of how YouTube's recommendation engine works.",
+                "is_actual": false,
+                "feedback": "Fighting technical trivia misses the doctrinal flaw that affects every platform on the internet."
+              },
+              {
+                "id": "c",
+                "label": "Tell counsel that Congress should fix Section 230 instead of the Court.",
+                "is_actual": false,
+                "feedback": "Jumping to institutional deference skips testing whether counsel's statutory reading even works."
+              }
+            ],
+            "actual_choice_id": "a"
+          },
+          "breakdown_why_it_worked": "Kagan begins by validating counsel's narrow point ('I take the point...') before expanding the blast radius to defamation and other speech statutes. Steelmanning first disarms defensiveness and forces counsel to defend the rule at full scale.",
+          "two_track_note": "Questioner Concession-Pivot: Track A acknowledges counsel's narrow terrorism point; Track B widens the scoreboard to every speech-organizing algorithm.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-02-b02",
+          "beat_number": 2,
+          "turn_index": 22,
+          "speaker": "Eric Schnapper",
+          "speaker_role": "scotus_advocate",
+          "start_seconds": 632.5,
+          "end_seconds": 699.41,
+          "char_start": 9773,
+          "char_end": 10015,
+          "line_start": 45,
+          "line_end": 45,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "The defendant's not responsible -- or excuse me -- the defense applies to the video itself that you saw. The question would be whether the thumbnail was actionable. And under -- in most circumstances, thumbnails aren't going to be actionable.",
+          "word_count": 40,
+          "move_family": "uncertainty_boundary",
+          "move_label": "Honest Boundary & Qualification",
+          "canonical_job": "repair_or_self_correction",
+          "tactic_label": "Live Self-Correction + Scope Narrowing",
+          "predict_next_move": {
+            "prompt": "Kagan just expanded your rule to defamation across the whole web. Mid-sentence you start to say 'not responsible' instead of 'defense applies.' What is your best recovery?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Keep talking past the imprecise phrase and hope the justices don't notice.",
+                "is_actual": false,
+                "feedback": "Imprecise legal phrasing in SCOTUS oral argument gets quoted back against you immediately."
+              },
+              {
+                "id": "b",
+                "label": "Self-correct crisply ('or excuse me -- the defense applies'), then narrow liability strictly to whether the thumbnail itself is actionable.",
+                "is_actual": true,
+                "feedback": "Actual move: instant precision repair preserves rigor while isolating the actionable unit."
+              },
+              {
+                "id": "c",
+                "label": "Concede that platforms should be liable for every defamatory video they recommend.",
+                "is_actual": false,
+                "feedback": "Conceding full platform liability validates Kagan's entire internet-breaking fear."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Schnapper catches his own terminology slip in real time ('or excuse me -- the defense applies') and separates the underlying third-party video from the platform's thumbnail. Tightening the unit of analysis attempts to contain Kagan's blast radius.",
+          "two_track_note": "Two-Track Separation: Track A = underlying third-party video (protected by statute); Track B = platform-generated thumbnail (tested separately for actionability).",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-02-b03",
+          "beat_number": 3,
+          "turn_index": 23,
+          "speaker": "Samuel A. Alito, Jr.",
+          "speaker_role": "scotus_justice",
+          "start_seconds": 699.41,
+          "end_seconds": 718.27,
+          "char_start": 10336,
+          "char_end": 10564,
+          "line_start": 47,
+          "line_end": 47,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "I suppose that Google could -- YouTube could display these thumbnails purely at random. But, if it does anything than displaying them purely at random, isn't it organizing and presenting information to people who access YouTube?",
+          "word_count": 36,
+          "move_family": "question_hook",
+          "move_label": "Direct Listener Question",
+          "canonical_job": "question",
+          "tactic_label": "Binary Baseline Reduction",
+          "predict_next_move": {
+            "prompt": "As Justice Alito, counsel is trying to carve out thumbnails from traditional publishing. How do you collapse that distinction into a single binary question?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Ask counsel to read the full legislative history of Section 230(c)(1).",
+                "is_actual": false,
+                "feedback": "Legislative history invites a sprawling monologue instead of pinning down the core concept."
+              },
+              {
+                "id": "b",
+                "label": "Contrast 'purely at random' against 'anything other than random' and ask whether that is organizing and presenting information.",
+                "is_actual": true,
+                "feedback": "Actual move: a clean binary baseline forces counsel to admit that every non-random feed organizes speech."
+              },
+              {
+                "id": "c",
+                "label": "Ask whether Google makes money from advertising next to thumbnails.",
+                "is_actual": false,
+                "feedback": "Revenue motives distract from the statutory text ('publisher or speaker')."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Alito reduces a complex machine-learning problem to a stark binary: 'purely at random' versus 'anything than displaying them purely at random.' That makes the affirmative answer ('organizing and presenting information') virtually inescapable.",
+          "two_track_note": "Cross-Exam Funnel: establish an inescapable factual baseline (Track A: non-random = organizing) before linking it to the statutory trigger (Track B: publishing).",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-02-b04",
+          "beat_number": 4,
+          "turn_index": 24,
+          "speaker": "Eric Schnapper",
+          "speaker_role": "scotus_advocate",
+          "start_seconds": 718.27,
+          "end_seconds": 720.16,
+          "char_start": 10582,
+          "char_end": 10593,
+          "line_start": 49,
+          "line_end": 49,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "Yes, but --",
+          "word_count": 3,
+          "move_family": "concession_pivot",
+          "move_label": "Concession Before Pivot",
+          "canonical_job": "answer_or_response",
+          "tactic_label": "Immediate 'Yes, But' Separation",
+          "predict_next_move": {
+            "prompt": "Alito just asked an inescapable factual question ('isn't it organizing and presenting information?'). How do you answer without surrendering the legal conclusion?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Say 'No' and claim algorithms do not organize information.",
+                "is_actual": false,
+                "feedback": "Denying an obvious technical fact destroys credibility instantly."
+              },
+              {
+                "id": "b",
+                "label": "Say 'Yes' and stop talking completely.",
+                "is_actual": false,
+                "feedback": "Stopping after 'Yes' lets Alito lock the legal conclusion without your statutory boundary."
+              },
+              {
+                "id": "c",
+                "label": "Grant the factual 'Yes' immediately and signal the statutory pivot ('Yes, but --').",
+                "is_actual": true,
+                "feedback": "Actual move: acknowledging the fact while immediately signaling a scope boundary prevents a silent trap."
+              }
+            ],
+            "actual_choice_id": "c"
+          },
+          "breakdown_why_it_worked": "Schnapper avoids denying the obvious by saying 'Yes' in word one, while immediately attaching 'but --' to prevent the factual concession from being treated as a legal surrender.",
+          "two_track_note": "Two-Track Reflex: 'Yes' satisfies Track A (factual truth) while 'but' opens Track B (statutory boundary).",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-02-b05",
+          "beat_number": 5,
+          "turn_index": 26,
+          "speaker": "Eric Schnapper",
+          "speaker_role": "scotus_advocate",
+          "start_seconds": 720.88,
+          "end_seconds": 723.31,
+          "char_start": 10645,
+          "char_end": 10700,
+          "line_start": 53,
+          "line_end": 53,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "-- that doesn't put it within the scope of the statute.",
+          "word_count": 11,
+          "move_family": "contrast_reframe",
+          "move_label": "Contrast & Reframe",
+          "canonical_job": "qualification_or_boundary",
+          "tactic_label": "Statutory Scope Carve-Out",
+          "predict_next_move": {
+            "prompt": "Alito yielded for a split second ('All right.'). You have one short clause to complete your 'Yes, but' boundary. What must it establish?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Explicitly separate organizing information from statutory coverage: '-- that doesn't put it within the scope of the statute.'",
+                "is_actual": true,
+                "feedback": "Actual move: naming the statutory scope boundary cleanly separates fact from legal immunity."
+              },
+              {
+                "id": "b",
+                "label": "Pivot back to the tragic facts of the Paris terrorist attack.",
+                "is_actual": false,
+                "feedback": "Emotional pivoting without answering Alito's statutory question looks evasive."
+              },
+              {
+                "id": "c",
+                "label": "Ask Alito to define what he means by 'random.'",
+                "is_actual": false,
+                "feedback": "Semantic nitpicking wastes your narrow window after a 'Yes, but' pivot."
+              }
+            ],
+            "actual_choice_id": "a"
+          },
+          "breakdown_why_it_worked": "In nine crisp words, Schnapper completes the separation between factual conduct (organizing information) and statutory immunity ('within the scope of the statute'). Keeping the Track B boundary short makes it survivable during fast judicial cross-fire.",
+          "two_track_note": "Track B Completion: always make your post-'but' legal boundary a single punchy clause so it lands even under rapid-fire interruption.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-02-b06",
+          "beat_number": 6,
+          "turn_index": 27,
+          "speaker": "Samuel A. Alito, Jr.",
+          "speaker_role": "scotus_justice",
+          "start_seconds": 723.31,
+          "end_seconds": 727.43,
+          "char_start": 10724,
+          "char_end": 10775,
+          "line_start": 55,
+          "line_end": 55,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "Well, does that -- does that constitute publishing?",
+          "word_count": 8,
+          "move_family": "question_hook",
+          "move_label": "Direct Listener Question",
+          "canonical_job": "question",
+          "tactic_label": "Statutory Term Pin",
+          "predict_next_move": {
+            "prompt": "Counsel just claimed organizing information falls outside the statute's scope. As Alito, what five-word follow-up pins counsel straight back to the statutory text?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Ask counsel whether they agree with the Ninth Circuit's dissent.",
+                "is_actual": false,
+                "feedback": "Asking about another court's opinion lets counsel dodge the core statutory verb."
+              },
+              {
+                "id": "b",
+                "label": "Pin directly to the statutory verb: 'Well, does that -- does that constitute publishing?'",
+                "is_actual": true,
+                "feedback": "Actual move: returning straight to the statutory verb ('publishing') tests whether the carve-out is coherent."
+              },
+              {
+                "id": "c",
+                "label": "Accept counsel's boundary and move to another topic.",
+                "is_actual": false,
+                "feedback": "Accepting an unexplained boundary leaves the central legal question unresolved."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Alito refuses to accept an abstract 'outside the scope' assertion and pulls the exchange directly back to the single operative statutory word: 'publishing.' Short, verb-anchored follow-ups expose whether a speaker's boundary is real.",
+          "two_track_note": "Counter-Move to Weak Track B: when a responder asserts a boundary without proving it, pin them back to the exact operative definition ('does that constitute publishing?').",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-02-b07",
+          "beat_number": 7,
+          "turn_index": 33,
+          "speaker": "Samuel A. Alito, Jr.",
+          "speaker_role": "scotus_justice",
+          "start_seconds": 750.63,
+          "end_seconds": 757.56,
+          "char_start": 11165,
+          "char_end": 11286,
+          "line_start": 67,
+          "line_end": 67,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "Well, that's a different question, though, isn't it? I -- I don't know where you're drawing the line. That's the problem.",
+          "word_count": 21,
+          "move_family": "explicit_signpost",
+          "move_label": "Explicit Structural Signpost",
+          "canonical_job": "contrast_or_disagreement",
+          "tactic_label": "Line-Drawing Verdict Signpost",
+          "predict_next_move": {
+            "prompt": "Counsel admitted thumbnails are 'publishing' and then stumbled trying to separate 'encouraging' from 'organizing.' How does Alito name the exact failure mode?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Interrupt angrily and tell counsel their case is over.",
+                "is_actual": false,
+                "feedback": "Hostility adds heat without clarifying the analytical defect."
+              },
+              {
+                "id": "b",
+                "label": "Switch to asking about European Union platform regulations.",
+                "is_actual": false,
+                "feedback": "Changing frames misses the decisive analytical moment."
+              },
+              {
+                "id": "c",
+                "label": "Diagnose the exact gap cleanly: 'Well, that's a different question, though, isn't it? I -- I don't know where you're drawing the line. That's the problem.'",
+                "is_actual": true,
+                "feedback": "Actual move: naming the missing limiting principle gives the courtroom—and the listener—a crystal-clear diagnosis."
+              }
+            ],
+            "actual_choice_id": "c"
+          },
+          "breakdown_why_it_worked": "Alito delivers a masterclass in diagnostic signposting: he separates the shifted topic ('that's a different question') and names the exact structural defect ('I don't know where you're drawing the line. That's the problem.').",
+          "two_track_note": "Diagnostic Counter-Move: 'Thank you for Track B—now show me the exact line on Track A.' A Two-Track defense collapses if your Track B boundary lacks a crisp decision rule.",
+          "epistemic_status": "provisional"
+        }
+      ]
+    },
+    {
+      "id": "mc-03-senate-blinken-fy25",
+      "title": "Senate Foreign Relations: Binary Record-Lock vs. Two-Track Defense",
+      "subtitle": "Sen. Ted Cruz vs. Sec. Antony Blinken (U.S. Senate Hearing, May 21, 2024)",
+      "portal": "govinfo-congress",
+      "arena": "congressional_hearing",
+      "arena_label": "Congressional Hearing",
+      "source_id": "chrg-118shrg57701",
+      "source_title": "AMERICAN DIPLOMACY AND GLOBAL LEADERSHIP: REVIEW OF THE FISCAL YEAR 2025 STATE DEPARTMENT BUDGET REQUEST",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg57701/html/CHRG-118shrg57701.htm",
+      "source_file": "raw-material/portals/govinfo-congress/clean/chrg-118shrg57701.txt",
+      "turns_file": "raw-material/portals/govinfo-congress/turns/chrg-118shrg57701.json",
+      "epistemic_status": "provisional",
+      "promoted_jobs": 0,
+      "primary_engine": "adversarial_interrogation",
+      "playbook_ids": [
+        "congressional-witness-two-track",
+        "evasion-mirror-clock-reclaim"
+      ],
+      "archetype_ids": [
+        "record_lock_inquisitor",
+        "composed_premise_separator"
+      ],
+      "canonical_jobs": [
+        "transition_or_structure",
+        "correction_or_reframe",
+        "question",
+        "answer_or_response",
+        "persuasion_or_advocacy",
+        "qualification_or_boundary"
+      ],
+      "executive_takeaway": "Under a hostile binary yes/no demand, deliver the direct answer in beat one before separating the loaded premise—and never mirror an interrogator's inflammatory adjectives.",
+      "non_fit_boundary": "Do not use sharp clock-reclaim cutoffs ('I am not interested in a speech') in peer negotiations or team retrospectives where relational trust must survive the meeting.",
+      "beat_count": 7,
+      "beats": [
+        {
+          "beat_id": "mc-03-b01",
+          "beat_number": 1,
+          "turn_index": 192,
+          "speaker": "Senator Cruz",
+          "speaker_role": "congress_questioner",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 139444,
+          "char_end": 139476,
+          "line_start": 385,
+          "line_end": 385,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "I am not interested in a speech.",
+          "word_count": 7,
+          "move_family": "explicit_signpost",
+          "move_label": "Explicit Structural Signpost",
+          "canonical_job": "transition_or_structure",
+          "tactic_label": "Hard Floor-Reclaim Cutoff",
+          "predict_next_move": {
+            "prompt": "As Senator Cruz on a tight 5-minute Senate clock, the witness just started a broad policy explanation. How do you reclaim control of the floor immediately?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Let the witness finish the two-minute explanation so you can rebut it later.",
+                "is_actual": false,
+                "feedback": "On a 5-minute hearing clock, letting a witness run out your time forfeits your entire cross-examination."
+              },
+              {
+                "id": "b",
+                "label": "Cut off the narrative cleanly in seven words: 'I am not interested in a speech.'",
+                "is_actual": true,
+                "feedback": "Actual move: a blunt, short floor-reclaim signals to the room that the clock belongs to the questioner."
+              },
+              {
+                "id": "c",
+                "label": "Ask the committee chair to pause the hearing for a procedural ruling.",
+                "is_actual": false,
+                "feedback": "Procedural detours drain momentum and break the dramatic tension of the cross-exam."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Seven clipped words halt a narrative pivot cold. In time-boxed hearings, identifying the witness's response as 'a speech' frames any long answer as evasion and resets the floor to the questioner's terms.",
+          "two_track_note": "Questioner Clock Control: cut off Track B narrative early so the witness is forced to confront Track A on the record.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-03-b02",
+          "beat_number": 2,
+          "turn_index": 193,
+          "speaker": "Mr. Blinken",
+          "speaker_role": "congress_witness",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 139491,
+          "char_end": 139531,
+          "line_start": 387,
+          "line_end": 387,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "If you do not want to hear my answer----",
+          "word_count": 9,
+          "move_family": "contrast_reframe",
+          "move_label": "Contrast & Reframe",
+          "canonical_job": "correction_or_reframe",
+          "tactic_label": "Fairness Mirror Pushback",
+          "predict_next_move": {
+            "prompt": "The senator just cut you off with 'I am not interested in a speech.' How do you push back on the cutoff without losing composure?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Hold a calm fairness mirror: 'If you do not want to hear my answer----'",
+                "is_actual": true,
+                "feedback": "Actual move: naming the cutoff calmly signals to third-party observers that you are willing to answer if permitted."
+              },
+              {
+                "id": "b",
+                "label": "Raise your voice and talk over the senator for thirty seconds.",
+                "is_actual": false,
+                "feedback": "Shouting matches degrade executive gravitas and make both sides look defensive."
+              },
+              {
+                "id": "c",
+                "label": "Say 'I refuse to answer your questions' and go silent.",
+                "is_actual": false,
+                "feedback": "Refusing to answer hands the questioner an instant headline victory."
+              }
+            ],
+            "actual_choice_id": "a"
+          },
+          "breakdown_why_it_worked": "Blinken avoids shouting and calmly surfaces the procedural asymmetry ('If you do not want to hear my answer'). Even when interrupted, that single clause frames the witness as composed and willing to engage.",
+          "two_track_note": "Witness Composure Check: briefly flag an unfair cutoff, then be ready to deliver Track A in a single word on the very next beat.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-03-b03",
+          "beat_number": 3,
+          "turn_index": 194,
+          "speaker": "Senator Cruz",
+          "speaker_role": "congress_questioner",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 139547,
+          "char_end": 139650,
+          "line_start": 389,
+          "line_end": 389,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "Did you offer the location of senior Hamas officials if they did not invade Rafah? That is a yes or no.",
+          "word_count": 21,
+          "move_family": "question_hook",
+          "move_label": "Direct Listener Question",
+          "canonical_job": "question",
+          "tactic_label": "Binary Record-Lock Demand",
+          "predict_next_move": {
+            "prompt": "The witness pushed back on your cutoff. As Senator Cruz, how do you force a crisp, clip-ready commitment on the specific Washington Post allegation?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Ask an open-ended question about the administration's overall Middle East strategy.",
+                "is_actual": false,
+                "feedback": "Open-ended prompts invite the exact speech you just cut off."
+              },
+              {
+                "id": "b",
+                "label": "Read the entire newspaper article aloud before asking for a reaction.",
+                "is_actual": false,
+                "feedback": "Long recitations burn your own clock and dilute the single factual point."
+              },
+              {
+                "id": "c",
+                "label": "Deliver one sharp factual question and lock the format: 'That is a yes or no.'",
+                "is_actual": true,
+                "feedback": "Actual move: a single-proposition question plus an explicit binary constraint maximizes accountability."
+              }
+            ],
+            "actual_choice_id": "c"
+          },
+          "breakdown_why_it_worked": "Cruz distills the allegation into one concrete, falsifiable proposition ('Did you offer the location of senior Hamas officials if they did not invade Rafah?') and immediately locks the format ('That is a yes or no.').",
+          "two_track_note": "Binary Record Lock: forces Track A to the front of the witness's next sentence so any detour reads immediately as dodging.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-03-b04",
+          "beat_number": 4,
+          "turn_index": 195,
+          "speaker": "Mr. Blinken",
+          "speaker_role": "congress_witness",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 139665,
+          "char_end": 139747,
+          "line_start": 391,
+          "line_end": 391,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "If we--no. If we had the locations, of course, we would provide them irrespective.",
+          "word_count": 14,
+          "move_family": "concession_pivot",
+          "move_label": "Concession Before Pivot",
+          "canonical_job": "answer_or_response",
+          "tactic_label": "Beat-One 'No' + Conditional Premise Separation",
+          "predict_next_move": {
+            "prompt": "Cruz just demanded 'That is a yes or no' on whether you offered Hamas leaders' locations as leverage. What is the strongest Two-Track witness move?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Spend 45 seconds explaining intelligence-sharing protocols before ever saying yes or no.",
+                "is_actual": false,
+                "feedback": "Delaying the binary answer triggers another cutoff and looks evasive on camera."
+              },
+              {
+                "id": "b",
+                "label": "Deliver the crisp 'no' immediately, then separate the false premise ('If we had the locations, of course, we would provide them irrespective.').",
+                "is_actual": true,
+                "feedback": "Actual move: answering Track A first earns the air to dismantle the underlying premise in Track B."
+              },
+              {
+                "id": "c",
+                "label": "Say only 'no' and stay silent.",
+                "is_actual": false,
+                "feedback": "A bare 'no' leaves the false presupposition intact that the U.S. was withholding locations it actually possessed."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Blinken catches himself mid-start ('If we--') and pivots straight into a crisp 'no' before delivering the premise-breaking sentence in just twelve words. Answering Track A first neutralizes the evasion charge and lands Track B cleanly.",
+          "two_track_note": "Textbook Two-Track Separation: Track A = crisp 'no'; Track B = exposes the hidden presupposition ('If we had the locations, of course, we would provide them irrespective.').",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-03-b05",
+          "beat_number": 5,
+          "turn_index": 196,
+          "speaker": "Senator Cruz",
+          "speaker_role": "congress_questioner",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 139763,
+          "char_end": 139923,
+          "line_start": 393,
+          "line_end": 393,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "So this statement--you are saying the Post got it totally wrong, it is utterly false, and anyone who said to the contrary was lying and perjuring themselves----",
+          "word_count": 27,
+          "move_family": "contrast_reframe",
+          "move_label": "Contrast & Reframe",
+          "canonical_job": "persuasion_or_advocacy",
+          "tactic_label": "Escalated Paraphrase Trap",
+          "predict_next_move": {
+            "prompt": "Blinken just answered 'no' cleanly. As Senator Cruz, how do you try to turn a factual denial into a headline clash with the press and anonymous sources?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Thank the Secretary for clarifying and move directly to the next budget item.",
+                "is_actual": false,
+                "feedback": "Accepting the denial ends the adversarial leverage before extracting a sharper contrast."
+              },
+              {
+                "id": "b",
+                "label": "Escalate the witness's neutral 'no' into extreme words ('utterly false', 'lying and perjuring themselves') to bait an overstatement.",
+                "is_actual": true,
+                "feedback": "Actual move: extreme paraphrase traps tempt witnesses either to accept loaded words or look defensive rejecting them."
+              },
+              {
+                "id": "c",
+                "label": "Repeat the exact same yes/no question a second time.",
+                "is_actual": false,
+                "feedback": "Repeating a question already answered 'no' loses momentum."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Cruz stacks three escalating intensifiers ('totally wrong', 'utterly false', 'lying and perjuring themselves') onto Blinken's simple 'no.' If the witness agrees, he looks hyperbolic; if he hedges, he looks like he's walking back his denial.",
+          "two_track_note": "Loaded Paraphrase Trap: bundles a factual denial (Track A) with inflammatory characterizations (Track B) to force the witness onto extreme language.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-03-b06",
+          "beat_number": 6,
+          "turn_index": 197,
+          "speaker": "Mr. Blinken",
+          "speaker_role": "congress_witness",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 139938,
+          "char_end": 140114,
+          "line_start": 395,
+          "line_end": 395,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "That statement is incorrect. We have done and we will continue to do everything we can to, if we can do it, develop the information and share the information. I wish we had it.",
+          "word_count": 34,
+          "move_family": "uncertainty_boundary",
+          "move_label": "Honest Boundary & Qualification",
+          "canonical_job": "correction_or_reframe",
+          "tactic_label": "De-Escalated Word Replacement + Action Anchor",
+          "predict_next_move": {
+            "prompt": "Cruz just tried to put 'lying and perjuring themselves' in your mouth. How do you hold your denial without accepting his inflammatory framing?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Say 'Yes, they are lying and perjuring themselves' to sound tough.",
+                "is_actual": false,
+                "feedback": "Accepting the interrogator's extreme adjectives creates an unforced headline trap."
+              },
+              {
+                "id": "b",
+                "label": "Replace his loaded adjectives with calm precision ('That statement is incorrect.'), state what you are doing, and close with a human anchor ('I wish we had it.').",
+                "is_actual": true,
+                "feedback": "Actual move: calm word replacement holds the factual line while refusing the emotional bait."
+              },
+              {
+                "id": "c",
+                "label": "Say 'I don't comment on press reports' and refuse to reiterate your denial.",
+                "is_actual": false,
+                "feedback": "Retreating to 'no comment' undermines the crisp 'no' you just gave."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Blinken strips out every loaded adjective ('lying', 'perjuring') and replaces them with four measured words: 'That statement is incorrect.' Closing with 'I wish we had it' reframes the issue around shared intent rather than partisan combat.",
+          "two_track_note": "Two-Track Vocabulary Control: Track A holds the firm factual denial ('incorrect'); Track B refuses the loaded motive accusation ('lying/perjuring').",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-03-b07",
+          "beat_number": 7,
+          "turn_index": 201,
+          "speaker": "Mr. Blinken",
+          "speaker_role": "congress_witness",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 140473,
+          "char_end": 140570,
+          "line_start": 403,
+          "line_end": 403,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "As you have read it to me, Senator, it is not--it is not accurate. It does not reflect the facts.",
+          "word_count": 20,
+          "move_family": "uncertainty_boundary",
+          "move_label": "Honest Boundary & Qualification",
+          "canonical_job": "qualification_or_boundary",
+          "tactic_label": "Record-Scoped Calibration",
+          "predict_next_move": {
+            "prompt": "Cruz tries the exact same escalation trap a second time ('an utter and complete lie----'). How do you close the exchange with surgical discipline?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Scope your answer strictly to what was read aloud ('As you have read it to me, Senator, it is not accurate. It does not reflect the facts.').",
+                "is_actual": true,
+                "feedback": "Actual move: scoping to the text read in the room protects accuracy while standing completely firm."
+              },
+              {
+                "id": "b",
+                "label": "Lose patience and accuse the senator of misreading the newspaper.",
+                "is_actual": false,
+                "feedback": "Personal counter-attacks shift attention from the facts to a personality feud."
+              },
+              {
+                "id": "c",
+                "label": "Agree that the whole newspaper story is a lie without having read every paragraph.",
+                "is_actual": false,
+                "feedback": "Over-broad denials of unread documents create perjury and credibility traps."
+              }
+            ],
+            "actual_choice_id": "a"
+          },
+          "breakdown_why_it_worked": "Adding the six-word scope boundary 'As you have read it to me, Senator' protects Blinken against unread parts of the article while delivering an unmistakable, calm rebuttal ('It does not reflect the facts.').",
+          "two_track_note": "Precision Boundary: Track A scopes strictly to the excerpt read aloud; Track B maintains calm, non-inflammatory factual firmness.",
+          "epistemic_status": "provisional"
+        }
+      ]
+    },
+    {
+      "id": "mc-04-senate-risky-research",
+      "title": "Senate Oversight: Exhibit-Anchored Cross-Exam & Honest Scope Boundaries",
+      "subtitle": "Sen. Rand Paul vs. Dr. Carrie Wolinetz (U.S. Senate Hearing, July 11, 2024)",
+      "portal": "govinfo-congress",
+      "arena": "congressional_hearing",
+      "arena_label": "Congressional Hearing",
+      "source_id": "chrg-118shrg56403",
+      "source_title": "RISKY RESEARCH: OVERSIGHT OF U.S. TAXPAYER FUNDED HIGH RISK VIRUS RESEARCH",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg56403/html/CHRG-118shrg56403.htm",
+      "source_file": "raw-material/portals/govinfo-congress/clean/chrg-118shrg56403.txt",
+      "turns_file": "raw-material/portals/govinfo-congress/turns/chrg-118shrg56403.json",
+      "epistemic_status": "provisional",
+      "promoted_jobs": 0,
+      "primary_engine": "adversarial_interrogation",
+      "playbook_ids": [
+        "four-beat-cross-exam-ladder",
+        "congressional-witness-two-track"
+      ],
+      "archetype_ids": [
+        "record_lock_inquisitor",
+        "composed_premise_separator"
+      ],
+      "canonical_jobs": [
+        "question",
+        "qualification_or_boundary",
+        "example_or_case",
+        "answer_or_response"
+      ],
+      "executive_takeaway": "When pinned by a specific documentary exhibit, honest uncertainty calibration plus a precise organizational boundary earns the questioner's own concession.",
+      "non_fit_boundary": "Do not hide behind organizational silos when you actually owned the decision; scope boundaries only build credibility when they are factually accurate and verifiable.",
+      "beat_count": 7,
+      "beats": [
+        {
+          "beat_id": "mc-04-b01",
+          "beat_number": 1,
+          "turn_index": 128,
+          "speaker": "Senator Paul",
+          "speaker_role": "congress_questioner",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 92642,
+          "char_end": 92803,
+          "line_start": 257,
+          "line_end": 257,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "This is a very specific meeting though, it's called in this email, weekly dual use research of concern, gain of function meeting. Did you attend those routinely?",
+          "word_count": 27,
+          "move_family": "question_hook",
+          "move_label": "Direct Listener Question",
+          "canonical_job": "question",
+          "tactic_label": "Exhibit-Anchored Precision Pin",
+          "predict_next_move": {
+            "prompt": "The witness just gave a broad answer ('I participated in many groups'). As Senator Paul holding a real email, how do you narrow the frame immediately?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Ask generally whether she thinks gain-of-function research is dangerous.",
+                "is_actual": false,
+                "feedback": "Policy opinions let the witness escape documentary accountability."
+              },
+              {
+                "id": "b",
+                "label": "Anchor to the exact exhibit title ('weekly dual use research of concern, gain of function meeting') and ask a direct attendance question.",
+                "is_actual": true,
+                "feedback": "Actual move: quoting a specific document title forces the witness out of generalities into verifiable fact."
+              },
+              {
+                "id": "c",
+                "label": "Accuse her of covering up the meeting before asking if she attended.",
+                "is_actual": false,
+                "feedback": "Accusing before locking the factual baseline lets the witness pivot to indignation."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Paul counters a broad generality with a named documentary artifact ('it's called in this email, weekly dual use research of concern, gain of function meeting'). Specific exhibit language collapses vague testimony into a concrete yes/no test.",
+          "two_track_note": "Exhibit Lock: quoting exact document language prevents Track B generalization and forces a verifiable Track A response.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-04-b02",
+          "beat_number": 2,
+          "turn_index": 129,
+          "speaker": "Dr. Wolinetz",
+          "speaker_role": "congress_witness",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 92819,
+          "char_end": 92932,
+          "line_start": 259,
+          "line_end": 259,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "I don't recall a meeting called that. Although it's quite possible I was involved. That name doesn't ring a bell.",
+          "word_count": 20,
+          "move_family": "uncertainty_boundary",
+          "move_label": "Honest Boundary & Qualification",
+          "canonical_job": "qualification_or_boundary",
+          "tactic_label": "Calibrated Honest Uncertainty",
+          "predict_next_move": {
+            "prompt": "Senator Paul just read a specific meeting title from an email you don't have in front of you. How do you avoid both a perjury trap and sounding evasive?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Say 'Absolutely not, I was never in any such meeting' without seeing the email.",
+                "is_actual": false,
+                "feedback": "A blanket denial of an unseen exhibit is a classic perjury trap if your name appears on a single invite."
+              },
+              {
+                "id": "b",
+                "label": "Say 'I don't recall a meeting called that' while honestly acknowledging 'Although it's quite possible I was involved. That name doesn't ring a bell.'",
+                "is_actual": true,
+                "feedback": "Actual move: separating memory of a title from possible involvement is candid, accurate, and non-defensive."
+              },
+              {
+                "id": "c",
+                "label": "Refuse to answer until your attorney reviews the email.",
+                "is_actual": false,
+                "feedback": "Procedural stonewalling on a routine meeting title looks suspicious and escalates hostility."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Wolinetz models textbook uncertainty calibration: she states what she does not remember ('a meeting called that') without over-denying ('it's quite possible I was involved'). Candor under oath disarms gotcha framing.",
+          "two_track_note": "Calibrated Two-Track: Track A states exact memory boundary ('don't recall that name'); Track B preserves good-faith openness ('quite possible I was involved').",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-04-b03",
+          "beat_number": 3,
+          "turn_index": 130,
+          "speaker": "Senator Paul",
+          "speaker_role": "congress_questioner",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 92948,
+          "char_end": 93052,
+          "line_start": 261,
+          "line_end": 261,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "This would be a meeting to discuss things that might be gain-of-function. Did you attend those meetings?",
+          "word_count": 17,
+          "move_family": "question_hook",
+          "move_label": "Direct Listener Question",
+          "canonical_job": "question",
+          "tactic_label": "Function-Over-Label Follow-Up",
+          "predict_next_move": {
+            "prompt": "The witness said the specific meeting title doesn't ring a bell. As Senator Paul, how do you bypass the label objection and test the substance?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Strip away the title and ask about the function: 'This would be a meeting to discuss things that might be gain-of-function. Did you attend those meetings?'",
+                "is_actual": true,
+                "feedback": "Actual move: shifting from title to function prevents semantic dodging."
+              },
+              {
+                "id": "b",
+                "label": "Insist she must remember the exact acronym on the email subject line.",
+                "is_actual": false,
+                "feedback": "Arguing over whether someone remembers an email subject line wastes clock time."
+              },
+              {
+                "id": "c",
+                "label": "Drop the email line of questioning completely.",
+                "is_actual": false,
+                "feedback": "Abandoning the exhibit leaves the factual record unresolved."
+              }
+            ],
+            "actual_choice_id": "a"
+          },
+          "breakdown_why_it_worked": "Paul smoothly pivots from the meeting's title to its substantive purpose ('discuss things that might be gain-of-function'). That tests whether the witness's memory gap is merely lexical or genuinely institutional.",
+          "two_track_note": "Questioner Counter-Move: when a witness qualifies on a label (Track A), re-ask using the underlying function (Track B).",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-04-b04",
+          "beat_number": 4,
+          "turn_index": 131,
+          "speaker": "Dr. Wolinetz",
+          "speaker_role": "congress_witness",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 93068,
+          "char_end": 93200,
+          "line_start": 263,
+          "line_end": 263,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "Not if they were meetings at the level of an individual NIH institute to review research. I was not at all involved in that process.",
+          "word_count": 25,
+          "move_family": "uncertainty_boundary",
+          "move_label": "Honest Boundary & Qualification",
+          "canonical_job": "qualification_or_boundary",
+          "tactic_label": "Institutional Scope Boundary",
+          "predict_next_move": {
+            "prompt": "Paul just pivoted from the meeting name to its function ('discuss things that might be gain-of-function'). How do you give a crisp, verifiable answer?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Repeat 'I don't recall' a second time with no structural explanation.",
+                "is_actual": false,
+                "feedback": "Repeating 'I don't recall' without context sounds evasive."
+              },
+              {
+                "id": "b",
+                "label": "Give a conditional institutional boundary: 'Not if they were meetings at the level of an individual NIH institute to review research. I was not at all involved in that process.'",
+                "is_actual": true,
+                "feedback": "Actual move: a clear structural rule explains *why* you wouldn't be there and gives the senator a testable hypothesis."
+              },
+              {
+                "id": "c",
+                "label": "Lecture the senator on the statutory history of NIH grant reviews.",
+                "is_actual": false,
+                "feedback": "A long bureaucratic lecture invites a cutoff."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Wolinetz replaces vague uncertainty with a crisp, verifiable institutional boundary (office-wide policy vs. individual NIH institute review). Notice how she answers in word one ('Not if...') and ends with an unambiguous fact ('I was not at all involved in that process.').",
+          "two_track_note": "Two-Track Structural Boundary: Track A = clear conditional 'Not if...'; Track B = verifiable institutional scope ('individual NIH institute' vs. central office).",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-04-b05",
+          "beat_number": 5,
+          "turn_index": 132,
+          "speaker": "Senator Paul",
+          "speaker_role": "congress_questioner",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 93216,
+          "char_end": 93404,
+          "line_start": 265,
+          "line_end": 265,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "This is an email. It's from Theresa, I do not know how you pronounce it, Hauguel. Let's see, an Irene Lewinski, Dennis Dixon, Linda Lambert, David Spiro. Are you familiar with those names?",
+          "word_count": 33,
+          "move_family": "question_hook",
+          "move_label": "Direct Listener Question",
+          "canonical_job": "example_or_case",
+          "tactic_label": "Roster Verification Test",
+          "predict_next_move": {
+            "prompt": "The witness just offered a testable institutional hypothesis (individual NIH institute level). As Senator Paul holding the email, how do you verify it on the spot?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Dismiss her institutional distinction as bureaucratic excuses.",
+                "is_actual": false,
+                "feedback": "Dismissing a testable claim without checking the exhibit wastes your strongest tool."
+              },
+              {
+                "id": "b",
+                "label": "Ask her to name every NIH institute director from memory.",
+                "is_actual": false,
+                "feedback": "A trivia quiz distracts from the actual email in your hand."
+              },
+              {
+                "id": "c",
+                "label": "Read the exact attendee roster from the email and ask if she recognizes those names.",
+                "is_actual": true,
+                "feedback": "Actual move: testing the witness's scope boundary against real names on the exhibit immediately verifies who owned the meeting."
+              }
+            ],
+            "actual_choice_id": "c"
+          },
+          "breakdown_why_it_worked": "Paul uses the email's actual attendee list to test Wolinetz's institutional boundary in real time. Grounding cross-examination in verifiable names turns an adversarial clash into concrete fact-finding.",
+          "two_track_note": "Exhibit Verification: test the witness's Track B scope claim directly against primary-source metadata (the email's sender and recipients).",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-04-b06",
+          "beat_number": 6,
+          "turn_index": 133,
+          "speaker": "Dr. Wolinetz",
+          "speaker_role": "congress_witness",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 93420,
+          "char_end": 93519,
+          "line_start": 267,
+          "line_end": 267,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "I believe those are all employees of National Institute of Allergy and Infectious Diseases (NIAID).",
+          "word_count": 15,
+          "move_family": "compression_headline",
+          "move_label": "Headline Compression",
+          "canonical_job": "answer_or_response",
+          "tactic_label": "Crisp Fact Identification",
+          "predict_next_move": {
+            "prompt": "Paul just read five specific names from the email. You recognize their exact agency home. How should you answer?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Identify their exact institute in one clean sentence: 'I believe those are all employees of National Institute of Allergy and Infectious Diseases (NIAID).'",
+                "is_actual": true,
+                "feedback": "Actual move: a crisp, accurate identification confirms your institutional boundary without a single wasted word."
+              },
+              {
+                "id": "b",
+                "label": "Say 'I'd have to check with HR before confirming anyone's employment.'",
+                "is_actual": false,
+                "feedback": "Over-cautious hedging on names you actually know destroys the goodwill you just built."
+              },
+              {
+                "id": "c",
+                "label": "Pivot into defending NIAID's broader pandemic response.",
+                "is_actual": false,
+                "feedback": "Defending another agency's record drags you back into a fight that isn't yours."
+              }
+            ],
+            "actual_choice_id": "a"
+          },
+          "breakdown_why_it_worked": "In thirteen words, Wolinetz confirms the exact institute (NIAID) that proves her prior scope boundary. Notice the subtle epistemic discipline ('I believe') paired with decisive factual utility.",
+          "two_track_note": "Earned Credibility: when Track A facts directly confirm your Track B boundary, deliver them cleanly and stop talking.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-04-b07",
+          "beat_number": 7,
+          "turn_index": 134,
+          "speaker": "Senator Paul",
+          "speaker_role": "congress_questioner",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 93535,
+          "char_end": 93635,
+          "line_start": 269,
+          "line_end": 269,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "OK. You think this meeting may have occurred within NIAID and you might not have participated in it?",
+          "word_count": 18,
+          "move_family": "explicit_signpost",
+          "move_label": "Explicit Structural Signpost",
+          "canonical_job": "qualification_or_boundary",
+          "tactic_label": "Confirmed-Boundary Summary",
+          "predict_next_move": {
+            "prompt": "The witness just identified all five email names as NIAID employees, confirming her scope boundary. As Senator Paul, how do you close the loop cleanly on the record?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Insist she is still hiding something despite the NIAID roster.",
+                "is_actual": false,
+                "feedback": "Fighting a verified fact makes the questioner look unfair to observers."
+              },
+              {
+                "id": "b",
+                "label": "Summarize the verified boundary clearly ('OK. You think this meeting may have occurred within NIAID and you might not have participated in it?') to lock the record and pivot.",
+                "is_actual": true,
+                "feedback": "Actual move: acknowledging a verified boundary builds the questioner's fairness while preserving the NIAID lead for the next line of inquiry."
+              },
+              {
+                "id": "c",
+                "label": "End your questioning time early without summarizing.",
+                "is_actual": false,
+                "feedback": "Failing to summarize leaves the record muddy about which institute held the meeting."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Paul models disciplined cross-examination: once the exhibit confirms the witness's boundary, he summarizes it accurately on the record ('occurred within NIAID')—which both validates fairness and pins responsibility to the right agency.",
+          "two_track_note": "Resolution Payoff: honest Track A uncertainty + verifiable Track B scope boundary actually converted an adversarial interrogator into summarizing your defense for the record.",
+          "epistemic_status": "provisional"
+        }
+      ]
+    },
+    {
+      "id": "mc-05-debate-2012-obama-romney",
+      "title": "2012 Debate: Trap-Setting, Live Fact-Check & Two-Track Recovery",
+      "subtitle": "Obama vs. Romney & Candy Crowley (Hempstead Town Hall, Oct 16, 2012)",
+      "portal": "cpd-debates",
+      "arena": "formal_debate",
+      "arena_label": "Formal Debate",
+      "source_id": "cpd-2012-presidential-2",
+      "source_title": "2012 Second Presidential Debate (Obama-Romney)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/october-16-2012-the-second-obama-romney-presidential-debate/",
+      "source_file": "raw-material/portals/cpd-debates/clean/cpd-2012-presidential-2.txt",
+      "turns_file": "raw-material/portals/cpd-debates/turns/cpd-2012-presidential-2.json",
+      "epistemic_status": "provisional",
+      "promoted_jobs": 0,
+      "primary_engine": "frame_reality_control",
+      "playbook_ids": [
+        "three-step-frame-lock",
+        "congressional-witness-two-track"
+      ],
+      "archetype_ids": [
+        "contrast_pivot_debater",
+        "composed_premise_separator"
+      ],
+      "canonical_jobs": [
+        "question",
+        "transition_or_structure",
+        "persuasion_or_advocacy",
+        "correction_or_reframe",
+        "qualification_or_boundary"
+      ],
+      "executive_takeaway": "Inviting an opponent to over-commit ('Please proceed governor') only works when you hold the literal receipt—and if fact-checked live, recover immediately by separating the conceded phrase from the broader timeline.",
+      "non_fit_boundary": "Never bait an opponent with 'Please proceed' unless you are 100% certain of the verbatim record; if the receipt contradicts you, the trap reverses catastrophically.",
+      "beat_count": 7,
+      "beats": [
+        {
+          "beat_id": "mc-05-b01",
+          "beat_number": 1,
+          "turn_index": 192,
+          "speaker": "Romney",
+          "speaker_role": "debate_candidate",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 76066,
+          "char_end": 76212,
+          "line_start": 385,
+          "line_end": 385,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "You said in the Rose Garden the day after the attack, it was an act of terror. It was not a spontaneous demonstration, is that what you’re saying?",
+          "word_count": 28,
+          "move_family": "question_hook",
+          "move_label": "Direct Listener Question",
+          "canonical_job": "question",
+          "tactic_label": "Double-Barrelled Record Lock",
+          "predict_next_move": {
+            "prompt": "As Romney, Obama just claimed he called Benghazi an act of terror the next day. How do you lock him into that claim before springing your 14-day rebuttal?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Pivot immediately to domestic job numbers.",
+                "is_actual": false,
+                "feedback": "Changing subjects abandons a high-stakes credibility clash."
+              },
+              {
+                "id": "b",
+                "label": "Paraphrase his exact claim back to him—bundling 'act of terror' with 'not a spontaneous demonstration'—and ask 'is that what you're saying?'",
+                "is_actual": true,
+                "feedback": "Actual move: forcing your opponent to ratify a bundled claim sets up a dramatic contradiction—if the receipt is on your side."
+              },
+              {
+                "id": "c",
+                "label": "Ask the moderator whether she remembers what Obama said.",
+                "is_actual": false,
+                "feedback": "Deferring to the moderator surrenders prosecutorial control."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Romney tries to build a prosecutorial lock by pairing two distinct propositions (Track A: 'act of terror' in the Rose Garden; Track B: 'not a spontaneous demonstration') into one confirmation question. The risk: if Track A is false, the whole trap can snap back.",
+          "two_track_note": "Bundled-Premise Risk: Romney combines two separate tracks into one yes/no lock, giving Obama an opening to defeat him on Track A alone.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-05-b02",
+          "beat_number": 2,
+          "turn_index": 193,
+          "speaker": "Obama",
+          "speaker_role": "debate_candidate",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 76221,
+          "char_end": 76245,
+          "line_start": 387,
+          "line_end": 387,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "Please proceed governor.",
+          "word_count": 3,
+          "move_family": "compression_headline",
+          "move_label": "Headline Compression",
+          "canonical_job": "transition_or_structure",
+          "tactic_label": "Three-Word Rope-a-Dope Bait",
+          "predict_next_move": {
+            "prompt": "Romney is walking straight into a factual overreach on your Rose Garden transcript. As Obama, how do you maximize the impact?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Interrupt him right away and recite your Rose Garden speech from memory.",
+                "is_actual": false,
+                "feedback": "Interrupting too early rescues your opponent before he fully commits to the error."
+              },
+              {
+                "id": "b",
+                "label": "Step aside with three calm, lethal words: 'Please proceed governor.'",
+                "is_actual": true,
+                "feedback": "Actual move: polite silence lets an overconfident opponent commit fully on the record."
+              },
+              {
+                "id": "c",
+                "label": "Concede that your administration's messaging was confusing over the next two weeks.",
+                "is_actual": false,
+                "feedback": "Conceding Track B before winning Track A throws away your strongest moment."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Three courteous words ('Please proceed governor.') radiate total confidence and invite Romney to double down. In live debates, giving an opponent room to over-commit amplifies the payoff of a verified receipt.",
+          "two_track_note": "Strategic Restraint: when you hold an ironclad Track A receipt, don't interrupt—let the opponent lock themselves into the misstatement first.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-05-b03",
+          "beat_number": 3,
+          "turn_index": 194,
+          "speaker": "Romney",
+          "speaker_role": "debate_candidate",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 76255,
+          "char_end": 76397,
+          "line_start": 389,
+          "line_end": 389,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "I want to make sure we get that for the record because it took the president 14 days before he called the attack in Benghazi an act of terror.",
+          "word_count": 29,
+          "move_family": "explicit_signpost",
+          "move_label": "Explicit Structural Signpost",
+          "canonical_job": "persuasion_or_advocacy",
+          "tactic_label": "Over-Committed Record Claim",
+          "predict_next_move": {
+            "prompt": "Obama just smiled and said 'Please proceed governor.' As Romney, what happens if you over-commit to the literal phrase 'act of terror' instead of focusing on the 14-day video narrative?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Lock yourself in 'for the record' by asserting it took 14 days before he called it an act of terror.",
+                "is_actual": true,
+                "feedback": "Actual move: over-committing to a checkable transcript phrase hands Obama the exact target he waited for."
+              },
+              {
+                "id": "b",
+                "label": "Narrow immediately to the UN ambassador's Sunday talk-show appearances about a video.",
+                "is_actual": false,
+                "feedback": "Narrowing to the video narrative would have kept Romney on unassailable ground."
+              },
+              {
+                "id": "c",
+                "label": "Drop the Benghazi point and move to Libya policy.",
+                "is_actual": false,
+                "feedback": "Retreating mid-clash looks weak, though safer than over-claiming."
+              }
+            ],
+            "actual_choice_id": "a"
+          },
+          "breakdown_why_it_worked": "This beat is a cautionary masterclass: Romney explicitly signals 'get that for the record' right before stating a factually checkable overreach ('14 days before he called the attack in Benghazi an act of terror'). Never stake your credibility on an opponent's exact words unless you have verified the transcript.",
+          "two_track_note": "Failure Mode: conflating Track B (the 14-day video narrative) with Track A (whether the words 'act of terror' were spoken) leaves you exposed to a 3-word knockout.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-05-b04",
+          "beat_number": 4,
+          "turn_index": 195,
+          "speaker": "Obama",
+          "speaker_role": "debate_candidate",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 76406,
+          "char_end": 76425,
+          "line_start": 391,
+          "line_end": 391,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "Get the transcript.",
+          "word_count": 3,
+          "move_family": "compression_headline",
+          "move_label": "Headline Compression",
+          "canonical_job": "correction_or_reframe",
+          "tactic_label": "Three-Word Receipt Drop",
+          "predict_next_move": {
+            "prompt": "Romney just locked himself into 'it took 14 days before he called it an act of terror.' As Obama, how do you spring the trap?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Deliver a two-minute defense of your foreign policy record in Libya.",
+                "is_actual": false,
+                "feedback": "A long speech dilutes the surgical contrast of a direct factual receipt."
+              },
+              {
+                "id": "b",
+                "label": "Drop three words that appeal to an objective primary source: 'Get the transcript.'",
+                "is_actual": true,
+                "feedback": "Actual move: invoking the literal transcript turns a partisan argument into an objective verification moment."
+              },
+              {
+                "id": "c",
+                "label": "Call Romney a liar and raise your voice.",
+                "is_actual": false,
+                "feedback": "Name-calling looks partisan; pointing to the primary record looks presidential."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Three words—'Get the transcript.'—outsource the rebuttal to an indisputable primary source. The economy of language mirrors 'Please proceed governor' and invites the moderator to verify the fact live.",
+          "two_track_note": "Primary-Source Anchor: when you hold the literal Track A receipt, point directly to the record in three words and stop.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-05-b05",
+          "beat_number": 5,
+          "turn_index": 196,
+          "speaker": "Crowley",
+          "speaker_role": "debate_moderator",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 76436,
+          "char_end": 76515,
+          "line_start": 393,
+          "line_end": 393,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "It — it — it — he did in fact, sir. So let me — let me call it an act of terror",
+          "word_count": 23,
+          "move_family": "explicit_signpost",
+          "move_label": "Explicit Structural Signpost",
+          "canonical_job": "correction_or_reframe",
+          "tactic_label": "Live Moderator Record Check",
+          "predict_next_move": {
+            "prompt": "As moderator Candy Crowley holding the printed Rose Garden transcript, Obama just said 'Get the transcript.' What do you do?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Ignore the factual dispute and call on the next town-hall questioner.",
+                "is_actual": false,
+                "feedback": "Leaving a directly checkable transcript dispute hanging undermines the debate's factual floor."
+              },
+              {
+                "id": "b",
+                "label": "Confirm the literal phrase on the record immediately ('he did in fact, sir') while reading from the transcript.",
+                "is_actual": true,
+                "feedback": "Actual move: verifying the literal transcript phrase resolves Track A cleanly in real time."
+              },
+              {
+                "id": "c",
+                "label": "Ask both candidates to submit written statements after the debate.",
+                "is_actual": false,
+                "feedback": "Deferring verification misses the live accountability moment."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Crowley steps in with the printed transcript and verifies Track A ('he did in fact, sir'). Even with live-broadcast stumbles, citing the verbatim phrase immediately resolves the factual contest on the floor.",
+          "two_track_note": "Moderator Arbitration: confirms Track A (literal words spoken) directly from the primary source.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-05-b06",
+          "beat_number": 6,
+          "turn_index": 198,
+          "speaker": "Crowley",
+          "speaker_role": "debate_moderator",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 76576,
+          "char_end": 76776,
+          "line_start": 397,
+          "line_end": 397,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "He — he did call it an act of terror. It did as well take — it did as well take two weeks or so for the whole idea there being a riot out there about this tape to come out. You are correct about that.",
+          "word_count": 46,
+          "move_family": "concession_pivot",
+          "move_label": "Concession Before Pivot",
+          "canonical_job": "qualification_or_boundary",
+          "tactic_label": "Balanced Two-Track Clarification",
+          "predict_next_move": {
+            "prompt": "Obama just asked you to repeat your confirmation louder ('Can you say that a little louder, Candy?'). As moderator, how do you preserve balance while staying accurate?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Repeat only the 'act of terror' confirmation and cut Romney's mic.",
+                "is_actual": false,
+                "feedback": "Repeating only half the record makes the moderator appear partisan."
+              },
+              {
+                "id": "b",
+                "label": "Retract your transcript check to appease Romney.",
+                "is_actual": false,
+                "feedback": "Retracting a verified fact destroys moderator credibility."
+              },
+              {
+                "id": "c",
+                "label": "Re-confirm Track A ('He did call it an act of terror') AND explicitly validate Track B ('It did as well take two weeks... You are correct about that.').",
+                "is_actual": true,
+                "feedback": "Actual move: separating both tracks restores fairness without compromising factual accuracy."
+              }
+            ],
+            "actual_choice_id": "c"
+          },
+          "breakdown_why_it_worked": "Crowley executes a live Two-Track clarification: she stands by the verified quote (Track A) while immediately crediting Romney's broader two-week timeline point (Track B: 'You are correct about that.').",
+          "two_track_note": "Moderator Two-Track Balance: Track A = literal Rose Garden phrase; Track B = two-week administration messaging on the video.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-05-b07",
+          "beat_number": 7,
+          "turn_index": 199,
+          "speaker": "Romney",
+          "speaker_role": "debate_candidate",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 76786,
+          "char_end": 76905,
+          "line_start": 399,
+          "line_end": 399,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "This — the administration — the administration indicated this was a reaction to a video and was a spontaneous reaction.",
+          "word_count": 20,
+          "move_family": "contrast_reframe",
+          "move_label": "Contrast & Reframe",
+          "canonical_job": "correction_or_reframe",
+          "tactic_label": "Live Two-Track Recovery Pivot",
+          "predict_next_move": {
+            "prompt": "You just took a direct hit on Track A ('act of terror'), and the moderator just opened a narrow door on Track B. As Romney, how do you recover in one sentence?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Argue with the moderator about whether the Rose Garden transcript is authentic.",
+                "is_actual": false,
+                "feedback": "Fighting a live transcript check digs the hole deeper."
+              },
+              {
+                "id": "b",
+                "label": "Seize the Track B lane immediately—re-anchoring to the administration's 'reaction to a video and was a spontaneous reaction' framing.",
+                "is_actual": true,
+                "feedback": "Actual move: letting go of the lost Track A phrase and hammering the validated Track B substance salvages the exchange."
+              },
+              {
+                "id": "c",
+                "label": "Apologize repeatedly and abandon the Benghazi critique altogether.",
+                "is_actual": false,
+                "feedback": "Total retreat surrenders the substantive Track B point that the moderator just confirmed."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Instead of fighting the lost transcript point, Romney immediately pivots onto the validated Track B lane ('reaction to a video and was a spontaneous reaction'), prompting Crowley's two-word confirmation ('It did.') on the very next turn.",
+          "two_track_note": "Damage-Control Recovery: when you lose Track A live, stop fighting it instantly and drive your message straight through the verified Track B opening.",
+          "epistemic_status": "provisional"
+        }
+      ]
+    },
+    {
+      "id": "mc-06-debate-2020-trump-biden",
+      "title": "2020 Debate: Headline Compression, Record Follow-Up & Boundary Pivot",
+      "subtitle": "Kristen Welker, Joe Biden & Donald Trump (Nashville Debate, Oct 22, 2020)",
+      "portal": "cpd-debates",
+      "arena": "formal_debate",
+      "arena_label": "Formal Debate",
+      "source_id": "cpd-2020-presidential-2",
+      "source_title": "2020 Second Presidential Debate (Trump-Biden)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/october-22-2020-debate-transcript/",
+      "source_file": "raw-material/portals/cpd-debates/clean/cpd-2020-presidential-2.txt",
+      "turns_file": "raw-material/portals/cpd-debates/turns/cpd-2020-presidential-2.json",
+      "epistemic_status": "provisional",
+      "promoted_jobs": 0,
+      "primary_engine": "frame_reality_control",
+      "playbook_ids": [
+        "three-step-frame-lock",
+        "evasion-mirror-clock-reclaim"
+      ],
+      "archetype_ids": [
+        "executive_bottom_line_architect",
+        "contrast_pivot_debater"
+      ],
+      "canonical_jobs": [
+        "opening",
+        "question",
+        "qualification_or_boundary",
+        "example_or_case",
+        "correction_or_reframe"
+      ],
+      "executive_takeaway": "Lead high-stakes openings with a three-word number headline; under moderator timeline pressure, concede an indefensible guarantee cleanly before pivoting to execution logistics.",
+      "non_fit_boundary": "Do not open with a stark accountability indictment in collaborative stakeholder alignments where shared problem-solving matters more than electoral contrast.",
+      "beat_count": 7,
+      "beats": [
+        {
+          "beat_id": "mc-06-b01",
+          "beat_number": 1,
+          "turn_index": 3,
+          "speaker": "Biden",
+          "speaker_role": "debate_candidate",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 3884,
+          "char_end": 4178,
+          "line_start": 7,
+          "line_end": 7,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "220,000 Americans dead. If you hear nothing else I say tonight, hear this. Anyone who’s responsible for not taking control — in fact, not saying, I take no responsibility, initially — anyone who is responsible for that many deaths should not remain as President of the United States of America.",
+          "word_count": 50,
+          "move_family": "compression_headline",
+          "move_label": "Headline Compression",
+          "canonical_job": "opening",
+          "tactic_label": "Three-Word Number Hook + Attention Signpost",
+          "predict_next_move": {
+            "prompt": "As Biden opening your first 2-minute answer of the final debate on the pandemic, how do you seize the room in the first five seconds?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Open with a three-word number headline ('220,000 Americans dead.'), add an attention signpost ('If you hear nothing else...'), and state one clear accountability thesis.",
+                "is_actual": true,
+                "feedback": "Actual move: a stark three-word fact + attention cue + thesis locks the frame before any policy details begin."
+              },
+              {
+                "id": "b",
+                "label": "Start by thanking the university, the commission, and the moderator for hosting.",
+                "is_actual": false,
+                "feedback": "Throat-clearing pleasantries burn the highest-attention five seconds of the broadcast."
+              },
+              {
+                "id": "c",
+                "label": "Begin with a five-point list of federal testing procurement reforms.",
+                "is_actual": false,
+                "feedback": "Starting with administrative mechanics before establishing stakes loses audience attention."
+              }
+            ],
+            "actual_choice_id": "a"
+          },
+          "breakdown_why_it_worked": "Biden eliminates every word of throat-clearing and opens with a three-word factual headline ('220,000 Americans dead.'), immediately followed by a predictive attention anchor ('If you hear nothing else I say tonight, hear this.').",
+          "two_track_note": "Opening Frame Lock: set the single scoreboard metric first (Track A: 220,000 deaths) before laying out your forward plan (Track B).",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-06-b02",
+          "beat_number": 2,
+          "turn_index": 4,
+          "speaker": "Welker",
+          "speaker_role": "debate_moderator",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 5511,
+          "char_end": 5729,
+          "line_start": 9,
+          "line_end": 9,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "President Trump, I’d like to follow up with you and your comments. You talked about taking a therapeutic. I assume you’re referencing Regeneron. You also said a vaccine will be coming within weeks. Is that a guarantee?",
+          "word_count": 37,
+          "move_family": "question_hook",
+          "move_label": "Direct Listener Question",
+          "canonical_job": "question",
+          "tactic_label": "Claim-to-Commitment Binary Test",
+          "predict_next_move": {
+            "prompt": "As moderator Kristen Welker, President Trump just claimed a vaccine is coming 'within weeks.' How do you test whether that is an aspiration or a binding commitment?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Ask him how he feels about Biden's opening statement.",
+                "is_actual": false,
+                "feedback": "Inviting a general reaction lets him dodge the specific timeline claim he just made."
+              },
+              {
+                "id": "b",
+                "label": "Quote his exact claim ('within weeks') and test it with a four-word binary lock: 'Is that a guarantee?'",
+                "is_actual": true,
+                "feedback": "Actual move: testing a sweeping promise with a crisp binary commitment question forces immediate calibration."
+              },
+              {
+                "id": "c",
+                "label": "Move on to the next topic on economic relief.",
+                "is_actual": false,
+                "feedback": "Skipping a live follow-up leaves an unchecked timeline claim hanging."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Welker briefly anchors to Trump's own words ('within weeks') and closes with four surgical words: 'Is that a guarantee?' Short binary tests force a speaker to either over-promise or calibrate honestly.",
+          "two_track_note": "Moderator Accountability Pin: forces separation between optimistic forecast (Track B) and hard guarantee (Track A).",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-06-b03",
+          "beat_number": 3,
+          "turn_index": 5,
+          "speaker": "Trump",
+          "speaker_role": "debate_candidate",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 5738,
+          "char_end": 5936,
+          "line_start": 11,
+          "line_end": 11,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "No, it’s not a guarantee but it will be by the end of the year, but I think it has a good chance. There are two companies, I think, within a matter of weeks, and it will be distributed very quickly.",
+          "word_count": 41,
+          "move_family": "concession_pivot",
+          "move_label": "Concession Before Pivot",
+          "canonical_job": "qualification_or_boundary",
+          "tactic_label": "Concede-the-Guarantee + Optimistic Pivot",
+          "predict_next_move": {
+            "prompt": "Welker just asked 'Is that a guarantee?' on your 'within weeks' vaccine timeline. How do you avoid an indefensible over-promise while keeping forward momentum?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Say 'Yes, I guarantee a vaccine in two weeks.'",
+                "is_actual": false,
+                "feedback": "A hard guarantee on FDA clinical trials hands opponents a devastating broken promise."
+              },
+              {
+                "id": "b",
+                "label": "Refuse to answer and attack the moderator for asking.",
+                "is_actual": false,
+                "feedback": "Dodging a four-word question looks evasive when a clean calibration is available."
+              },
+              {
+                "id": "c",
+                "label": "Concede cleanly in word one ('No, it's not a guarantee'), then pivot immediately to the year-end window and two companies in the pipeline.",
+                "is_actual": true,
+                "feedback": "Actual move: conceding the untenable 'guarantee' word protects credibility while preserving the optimistic message."
+              }
+            ],
+            "actual_choice_id": "c"
+          },
+          "breakdown_why_it_worked": "Trump answers 'No, it's not a guarantee' right at the start—avoiding an unforced factual trap—and immediately pivots to concrete momentum ('by the end of the year', 'two companies', 'distributed very quickly').",
+          "two_track_note": "Two-Track Calibration: Track A concedes the hard 'guarantee' boundary in word one; Track B maintains forward confidence on pipeline speed.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-06-b04",
+          "beat_number": 4,
+          "turn_index": 7,
+          "speaker": "Trump",
+          "speaker_role": "debate_candidate",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 5987,
+          "char_end": 6218,
+          "line_start": 15,
+          "line_end": 15,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "Johnson and Johnson is doing very well. Moderna is doing very well. Pfizer is doing very well, and we have numerous others. And then we also have others that we’re working on very closely with other countries, in particular Europe.",
+          "word_count": 40,
+          "move_family": "explicit_signpost",
+          "move_label": "Explicit Structural Signpost",
+          "canonical_job": "example_or_case",
+          "tactic_label": "Triadic Concrete Proof Naming",
+          "predict_next_move": {
+            "prompt": "Welker just pressed for specifics: 'Can you tell us which companies?' How do you convert a vague claim ('two companies') into tangible credibility?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Say 'I'm not allowed to name private companies on television.'",
+                "is_actual": false,
+                "feedback": "Withholding well-known public trial leaders looks like bluffing."
+              },
+              {
+                "id": "b",
+                "label": "Name three specific, recognizable vaccine makers in rhythmic triad (Johnson & Johnson, Moderna, Pfizer) plus international partners.",
+                "is_actual": true,
+                "feedback": "Actual move: concrete proper nouns immediately ground an abstract timeline in verifiable reality."
+              },
+              {
+                "id": "c",
+                "label": "Pivot back to criticizing Biden's 2009 H1N1 response.",
+                "is_actual": false,
+                "feedback": "Dodging a simple 'which companies?' question signals you don't know the specifics."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Trump answers the specificity test directly with a rhythmic rule-of-three list (Johnson and Johnson, Moderna, Pfizer). Concrete proper nouns convert abstract reassurance into verifiable proof.",
+          "two_track_note": "Specificity Discipline: when asked for a concrete receipt on Track A, supply named examples immediately before broadening to Track B.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-06-b05",
+          "beat_number": 5,
+          "turn_index": 8,
+          "speaker": "Welker",
+          "speaker_role": "debate_moderator",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 6228,
+          "char_end": 6569,
+          "line_start": 17,
+          "line_end": 17,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "Let me follow up with you, and because this is new information — you have said a vaccine is coming soon, within weeks now. Your own officials say it could take well into 2021 at the earliest for enough Americans to get vaccinated, and even then they say the country will be wearing masks and distancing into 2022. Is your timeline realistic?",
+          "word_count": 62,
+          "move_family": "contrast_reframe",
+          "move_label": "Contrast & Reframe",
+          "canonical_job": "question",
+          "tactic_label": "Internal-Contradiction Follow-Up",
+          "predict_next_move": {
+            "prompt": "Trump just named three pharma companies and stuck to a fast timeline. As Welker, how do you test his timeline using the highest-credibility counterweight possible?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Cite his own administration's officials ('well into 2021', 'distancing into 2022') and ask: 'Is your timeline realistic?'",
+                "is_actual": true,
+                "feedback": "Actual move: contrasting a speaker against their own officials is far harder to dismiss as partisan bias."
+              },
+              {
+                "id": "b",
+                "label": "Cite a partisan opponent's press release questioning the timeline.",
+                "is_actual": false,
+                "feedback": "Citing political opponents lets the speaker dismiss the challenge as partisan."
+              },
+              {
+                "id": "c",
+                "label": "Accept the list of companies and move on without testing distribution timing.",
+                "is_actual": false,
+                "feedback": "Conflating initial approval with population-wide vaccination misses the real public-health question."
+              }
+            ],
+            "actual_choice_id": "a"
+          },
+          "breakdown_why_it_worked": "Welker executes a classic high-leverage follow-up: she contrasts Trump's claim against 'Your own officials' (2021 vaccination, 2022 masks/distancing) and closes with a four-word credibility test: 'Is your timeline realistic?'",
+          "two_track_note": "Self-Contradiction Pin: juxtaposing a speaker's Track B optimism against their own team's Track A forecast forces an explicit explanation of the gap.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-06-b06",
+          "beat_number": 6,
+          "turn_index": 9,
+          "speaker": "Trump",
+          "speaker_role": "debate_candidate",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 6578,
+          "char_end": 6780,
+          "line_start": 19,
+          "line_end": 19,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "No, I think my timeline is going to be more accurate. I don’t know that they’re counting on the military the way I do, but we have our generals lined up, one in particular, that’s the head of logistics.",
+          "word_count": 39,
+          "move_family": "contrast_reframe",
+          "move_label": "Contrast & Reframe",
+          "canonical_job": "correction_or_reframe",
+          "tactic_label": "Mechanism-Differentiation Pivot",
+          "predict_next_move": {
+            "prompt": "Welker just confronted you with your own officials' slower 2021–2022 timeline. How do you defend your faster estimate without calling your own scientists incompetent?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Say your own officials are completely wrong and should be fired.",
+                "is_actual": false,
+                "feedback": "Attacking your own public-health team undermines confidence in the vaccine rollout."
+              },
+              {
+                "id": "b",
+                "label": "Retract your timeline and admit you misspoke.",
+                "is_actual": false,
+                "feedback": "Abruptly retreating under pressure forfeits the leadership frame."
+              },
+              {
+                "id": "c",
+                "label": "Explain the gap via a different execution mechanism: 'I don't know that they're counting on the military the way I do' and point to the logistics general.",
+                "is_actual": true,
+                "feedback": "Actual move: attributing a forecast gap to a concrete operational variable (military logistics) reconciles the clash constructively."
+              }
+            ],
+            "actual_choice_id": "c"
+          },
+          "breakdown_why_it_worked": "Rather than attacking his officials personally, Trump bridges the contradiction by introducing a concrete operational differentiator—military logistics leadership. Explaining *why* two forecasts differ is far stronger than bare denial.",
+          "two_track_note": "Mechanism Reframe: Track A acknowledges the forecast divergence; Track B explains the delta via a concrete operational lever (military logistics).",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-06-b07",
+          "beat_number": 7,
+          "turn_index": 10,
+          "speaker": "Welker",
+          "speaker_role": "debate_moderator",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 6975,
+          "char_end": 7222,
+          "line_start": 21,
+          "line_end": 21,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "Vice President Biden, your reaction? Just 40% of Americans say they would definitely agree to take a coronavirus vaccine if it was approved by the government. What steps would you take to give Americans confidence in a vaccine if it were approved?",
+          "word_count": 42,
+          "move_family": "question_hook",
+          "move_label": "Direct Listener Question",
+          "canonical_job": "question",
+          "tactic_label": "Data-Anchored Action Pivot",
+          "predict_next_move": {
+            "prompt": "As Welker turning back to Biden after the vaccine-timeline clash, how do you prevent a pure repeat of attacks and force a forward-looking leadership test?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Ask Biden simply: 'Do you believe President Trump's timeline?'",
+                "is_actual": false,
+                "feedback": "A bare yes/no reaction question invites recycled attacks rather than new substance."
+              },
+              {
+                "id": "b",
+                "label": "Anchor to a concrete public-trust metric ('Just 40% of Americans...') and ask an execution question: 'What steps would you take to give Americans confidence?'",
+                "is_actual": true,
+                "feedback": "Actual move: pairing a stark public-trust statistic with a 'what steps' prompt forces constructive policy clarity."
+              },
+              {
+                "id": "c",
+                "label": "Switch completely to climate change before Biden can respond on vaccines.",
+                "is_actual": false,
+                "feedback": "Cutting off the opponent's response on a central issue feels abrupt and unbalanced."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Welker pivots seamlessly from timeline speed to public adoption using one crisp statistic ('Just 40% of Americans'). That reframes the debate from *when* a vaccine arrives to *how* a leader earns trust.",
+          "two_track_note": "Moderator Frame Shift: moves the room from Track A (delivery date) to Track B (public confidence and concrete governance steps).",
+          "epistemic_status": "provisional"
+        }
+      ]
+    },
+    {
+      "id": "mc-07-speech-jfk-rice-moon",
+      "title": "JFK at Rice University: Scale Analogy, Preemptive Reframe & Antithesis",
+      "subtitle": "President John F. Kennedy (Rice Stadium, Houston, Sept 12, 1962)",
+      "portal": "millercenter-speeches",
+      "arena": "motivational_keynote",
+      "arena_label": "Landmark Keynote",
+      "source_id": "jfk-1962-rice-moon",
+      "source_title": "September 12, 1962: Address on the Space Effort",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/september-12-1962-address-space-effort",
+      "source_file": "raw-material/portals/millercenter-speeches/clean/jfk-1962-rice-moon.txt",
+      "turns_file": "raw-material/portals/millercenter-speeches/turns/jfk-1962-rice-moon.json",
+      "epistemic_status": "provisional",
+      "promoted_jobs": 0,
+      "primary_engine": "emotional_transport_elevation",
+      "playbook_ids": [
+        "metaphor-compression-anchor",
+        "story-mirror-call-arc"
+      ],
+      "archetype_ids": [
+        "moral_elevation_orator",
+        "benign_violation_calibrator"
+      ],
+      "canonical_jobs": [
+        "humor_or_rapport",
+        "opening",
+        "definition_or_explanation",
+        "example_or_case",
+        "correction_or_reframe",
+        "persuasion_or_advocacy"
+      ],
+      "executive_takeaway": "Earn warmth with brief self-deprecating humor, compress vast scale into a human-sized analogy, preempt skeptics with local identity, and seal the mission in crisp antithesis.",
+      "non_fit_boundary": "Do not use sweeping historical-destiny elevation in routine operational status reviews or legal depositions where granular accuracy beats rhetorical lift.",
+      "beat_count": 7,
+      "beats": [
+        {
+          "beat_id": "mc-07-b01",
+          "beat_number": 1,
+          "turn_index": 1,
+          "speaker": "John F. Kennedy",
+          "speaker_role": "keynote_orator",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 222,
+          "char_end": 360,
+          "line_start": 3,
+          "line_end": 3,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "I appreciate your president having made me an honorary visiting professor, and I will assure you that my first lecture will be very brief.",
+          "word_count": 24,
+          "move_family": "humor_callback",
+          "move_label": "Shared-Reality Humor & Callback",
+          "canonical_job": "humor_or_rapport",
+          "tactic_label": "Self-Deprecating Brevity Joke",
+          "predict_next_move": {
+            "prompt": "You are JFK stepping up to speak in blistering Houston heat at a university stadium. How do you win the crowd in your very first sentence?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Open with a 25-word self-deprecating nod to the host ('honorary visiting professor... my first lecture will be very brief').",
+                "is_actual": true,
+                "feedback": "Actual move: warm, brief self-deprecation lowers status distance and earns instant goodwill."
+              },
+              {
+                "id": "b",
+                "label": "Jump straight into NASA's $5.4 billion budget appropriation.",
+                "is_actual": false,
+                "feedback": "Leading with appropriations before rapport makes a visionary speech feel like a budget hearing."
+              },
+              {
+                "id": "c",
+                "label": "Scold critics in Congress who oppose the space program.",
+                "is_actual": false,
+                "feedback": "Starting in defensive combat drains the celebratory energy of the stadium."
+              }
+            ],
+            "actual_choice_id": "a"
+          },
+          "breakdown_why_it_worked": "Kennedy uses a classic benign-violation opening: acknowledging his honorary academic title while promising brevity ('my first lecture will be very brief'). It signals respect for the audience's time and melts presidential formality in one sentence.",
+          "two_track_note": "Rapport-First Opening: earn emotional permission (Track A: warmth & brevity) before asking for generational sacrifice (Track B: the Moon mission).",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-07-b02",
+          "beat_number": 2,
+          "turn_index": 3,
+          "speaker": "John F. Kennedy",
+          "speaker_role": "keynote_orator",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 483,
+          "char_end": 813,
+          "line_start": 7,
+          "line_end": 7,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "We meet at a college noted for knowledge, in a city noted for progress, in a State noted for strength, and we stand in need of all three, for we meet in an hour of change and challenge, in a decade of hope and fear, in an age of both knowledge and ignorance. The greater our knowledge increases, the greater our ignorance unfolds.",
+          "word_count": 63,
+          "move_family": "opening_orientation",
+          "move_label": "Opening Orientation & Route",
+          "canonical_job": "opening",
+          "tactic_label": "Triadic Place-Anchor + Paradox Hook",
+          "predict_next_move": {
+            "prompt": "After the opening laugh, how do you elevate the room from a college stadium to a historic turning point?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Read a list of Texas congressional delegation members.",
+                "is_actual": false,
+                "feedback": "Routine roll-calls drop the energy you just built."
+              },
+              {
+                "id": "b",
+                "label": "Anchor to college, city, and state in rising triad, then drop a memorable paradox: 'The greater our knowledge increases, the greater our ignorance unfolds.'",
+                "is_actual": true,
+                "feedback": "Actual move: tying local pride to a timeless intellectual paradox lifts the audience into historic stakes."
+              },
+              {
+                "id": "c",
+                "label": "Tell a long personal anecdote about your childhood.",
+                "is_actual": false,
+                "feedback": "A slow personal detour delays the cosmic scale of the address."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Kennedy zooms out geometrically—college (knowledge), city (progress), state (strength)—and then pairs three balanced contrasts (change/challenge, hope/fear, knowledge/ignorance) culminating in an aphorism that sticks in memory.",
+          "two_track_note": "Elevation Bridge: connect concrete local identity (Track A: Rice/Houston/Texas) to universal human stakes (Track B: expanding knowledge vs. unfolding ignorance).",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-07-b03",
+          "beat_number": 3,
+          "turn_index": 5,
+          "speaker": "John F. Kennedy",
+          "speaker_role": "keynote_orator",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 1262,
+          "char_end": 1590,
+          "line_start": 11,
+          "line_end": 11,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "No man can fully grasp how far and how fast we have come, but condense, if you will, the 50,000 years of man's recorded history in a time span of but a half-century. Stated in these terms, we know very little about the first 40 years, except at the end of them advanced man had learned to use the skins of animals to cover them.",
+          "word_count": 65,
+          "move_family": "metaphor_analogy",
+          "move_label": "Metaphor & Analogy Anchor",
+          "canonical_job": "definition_or_explanation",
+          "tactic_label": "Scale-Compression Analogy",
+          "predict_next_move": {
+            "prompt": "You need listeners to *feel* the exponential acceleration of modern science across 50,000 years. What mental model makes an incomprehensible timescale immediately intuitive?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Cite decade-by-decade patent filings and R&D spending percentages.",
+                "is_actual": false,
+                "feedback": "Raw statistics inform the intellect but fail to create felt acceleration."
+              },
+              {
+                "id": "b",
+                "label": "Compress 50,000 years of human history into a single 50-year human lifespan.",
+                "is_actual": true,
+                "feedback": "Actual move: mapping cosmic time onto a single human lifespan makes exponential speed viscerally obvious."
+              },
+              {
+                "id": "c",
+                "label": "Assert simply that 'technology is moving faster than ever before.'",
+                "is_actual": false,
+                "feedback": "A generic cliché has zero visual stickiness."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Human brains cannot intuitively feel 50,000 years, so Kennedy compresses it into a 50-year life—where the first 40 years are spent just learning to wear animal skins. Scale compression turns abstract acceleration into a vivid mental movie.",
+          "two_track_note": "Cognitive Compression: translate incomprehensible scale (Track A: 50,000 years) into lived human intuition (Track B: a 50-year lifespan).",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-07-b04",
+          "beat_number": 4,
+          "turn_index": 6,
+          "speaker": "John F. Kennedy",
+          "speaker_role": "keynote_orator",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 1993,
+          "char_end": 2327,
+          "line_start": 13,
+          "line_end": 13,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "Newton explored the meaning of gravity. Last month electric lights and telephones and automobiles and airplanes became available. Only last week did we develop penicillin and television and nuclear power, and now if America's new spacecraft succeeds in reaching Venus, we will have literally reached the stars before midnight tonight.",
+          "word_count": 50,
+          "move_family": "metaphor_analogy",
+          "move_label": "Metaphor & Analogy Anchor",
+          "canonical_job": "example_or_case",
+          "tactic_label": "Accelerating Timeline Climax",
+          "predict_next_move": {
+            "prompt": "You've set up the 50-year compression analogy. How do you pay it off so the Moon mission feels like tonight's inevitable next step?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Accelerate the cadence—'Last month' (electricity/airplanes), 'Only last week' (penicillin/nuclear power), 'before midnight tonight' (reaching Venus).",
+                "is_actual": true,
+                "feedback": "Actual move: shrinking the time units (month -> week -> midnight tonight) creates unmistakable forward urgency."
+              },
+              {
+                "id": "b",
+                "label": "Pause the analogy and explain the physics of liquid-fuel rockets.",
+                "is_actual": false,
+                "feedback": "Breaking the analogy before its climax wastes the entire setup."
+              },
+              {
+                "id": "c",
+                "label": "Warn listeners that technology also creates dangerous weapons.",
+                "is_actual": false,
+                "feedback": "Introducing a tangent dampens the awe you just engineered."
+              }
+            ],
+            "actual_choice_id": "a"
+          },
+          "breakdown_why_it_worked": "Kennedy shrinks each time unit—last month, last week, before midnight tonight—so the sentence rhythm itself mimics exponential acceleration. By the final clause, space exploration feels not radical, but overdue.",
+          "two_track_note": "Cadence-Matches-Concept: shrinking time units (Track A: month/week/midnight) makes the strategic conclusion (Track B: space is now) feel self-evident.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-07-b05",
+          "beat_number": 5,
+          "turn_index": 8,
+          "speaker": "John F. Kennedy",
+          "speaker_role": "keynote_orator",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 2595,
+          "char_end": 2925,
+          "line_start": 17,
+          "line_end": 17,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "So it is not surprising that some would have us stay where we are a little longer to rest, to wait. But this city of Houston, this State of Texas, this country of the United States was not built by those who waited and rested and wished to look behind them. This country was conquered by those who moved forward—and so will space.",
+          "word_count": 63,
+          "move_family": "concession_pivot",
+          "move_label": "Concession Before Pivot",
+          "canonical_job": "correction_or_reframe",
+          "tactic_label": "Preemptive Skeptic Reframe",
+          "predict_next_move": {
+            "prompt": "Skeptics are already thinking: 'This is moving too fast—why not wait and save the money?' How do you disarm that objection before it hardens?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Dismiss skeptics as unpatriotic and short-sighted.",
+                "is_actual": false,
+                "feedback": "Insulting cautious taxpayers alienates the very middle you need to persuade."
+              },
+              {
+                "id": "b",
+                "label": "Validate the impulse ('it is not surprising that some would have us stay... to rest, to wait'), then contrast it with Houston, Texas, and American pioneer identity.",
+                "is_actual": true,
+                "feedback": "Actual move: steelmanning the urge to wait makes the pioneer-identity contrast land with zero defensiveness."
+              },
+              {
+                "id": "c",
+                "label": "Ignore the cost and caution objections entirely.",
+                "is_actual": false,
+                "feedback": "Unaddressed objections linger silently in the audience's mind."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Kennedy preempts caution with calm empathy ('So it is not surprising...') before anchoring the rebuttal in his listeners' deepest identity: Houston, Texas, and the United States were built by those who moved forward, not those who waited.",
+          "two_track_note": "Preemptive Two-Track: Track A validates the human instinct to pause; Track B reframes waiting as incompatible with the audience's own founding identity.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-07-b06",
+          "beat_number": 6,
+          "turn_index": 15,
+          "speaker": "John F. Kennedy",
+          "speaker_role": "keynote_orator",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 5972,
+          "char_end": 6211,
+          "line_start": 31,
+          "line_end": 31,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "We choose to go to the moon. We choose to go to the moon in this decade and do the other things, not because they are easy, but because they are hard, because that goal will serve to organize and measure the best of our energies and skills",
+          "word_count": 48,
+          "move_family": "contrast_reframe",
+          "move_label": "Contrast & Reframe",
+          "canonical_job": "persuasion_or_advocacy",
+          "tactic_label": "Iconic Antithesis Reframe",
+          "predict_next_move": {
+            "prompt": "You have just asked the skeptics' own questions ('Why climb the highest mountain? Why does Rice play Texas?'). How do you turn the Moon's *difficulty* from a liability into your strongest selling point?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Reassure the crowd that landing on the Moon will actually be easier and cheaper than critics think.",
+                "is_actual": false,
+                "feedback": "Minimizing difficulty is both unbelievable and uninspiring."
+              },
+              {
+                "id": "b",
+                "label": "Invert the objection outright with crisp antithesis: 'not because they are easy, but because they are hard'—framing difficulty itself as the organizing engine.",
+                "is_actual": true,
+                "feedback": "Actual move: flipping the biggest objection (hardness) into the core reason transforms fear into pride."
+              },
+              {
+                "id": "c",
+                "label": "Promise that NASA will cancel the program if costs rise.",
+                "is_actual": false,
+                "feedback": "Hedging at the climax collapses the entire emotional arc."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "One of the most famous reframes in rhetorical history: Kennedy takes the strongest argument against the mission (it is impossibly hard) and flips it into the mission's purpose via tight antithesis ('not because they are easy, but because they are hard').",
+          "two_track_note": "Objection Inversion: Track A embraces the critic's premise (it is hard); Track B redefines difficulty as the exact test that organizes excellence.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-07-b07",
+          "beat_number": 7,
+          "turn_index": 19,
+          "speaker": "John F. Kennedy",
+          "speaker_role": "keynote_orator",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 7637,
+          "char_end": 7888,
+          "line_start": 39,
+          "line_end": 39,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "The Mariner spacecraft now on its way to Venus is the most intricate instrument in the history of space science. The accuracy of that shot is comparable to firing a missile from Cape Canaveral and dropping it in this stadium between the 40-yard lines.",
+          "word_count": 44,
+          "move_family": "story_scene_entry",
+          "move_label": "Concrete Story Scene",
+          "canonical_job": "example_or_case",
+          "tactic_label": "Local-Stadium Precision Analogy",
+          "predict_next_move": {
+            "prompt": "After the soaring 'because they are hard' climax, how do you prove this isn't empty poetry—that American engineering is already achieving the impossible?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Cite Mariner's real-time precision and map it right onto the grass beneath their feet: firing from Cape Canaveral and dropping it 'in this stadium between the 40-yard lines.'",
+                "is_actual": true,
+                "feedback": "Actual move: translating orbital guidance accuracy into the exact stadium where listeners sit makes technical proof unforgettable."
+              },
+              {
+                "id": "b",
+                "label": "Quote the angular tolerance of Mariner's trajectory in milliradians.",
+                "is_actual": false,
+                "feedback": "Raw engineering units lose 99% of a stadium audience."
+              },
+              {
+                "id": "c",
+                "label": "Repeat 'we choose to go to the moon' three more times.",
+                "is_actual": false,
+                "feedback": "Inspiration without concrete proof leaves skeptics wondering if the plan is real."
+              }
+            ],
+            "actual_choice_id": "a"
+          },
+          "breakdown_why_it_worked": "Kennedy grounds lofty vision in immediate engineering proof (the Mariner spacecraft) and translates orbital precision into the physical space the audience is staring at ('between the 40-yard lines'). Vision + concrete local proof seals persuasion.",
+          "two_track_note": "Vision-to-Proof Anchor: pair high-altitude aspiration (Track B) with a concrete, physically visible proof point (Track A: between the 40-yard lines).",
+          "epistemic_status": "provisional"
+        }
+      ]
+    },
+    {
+      "id": "mc-08-speech-lbj-voting-rights",
+      "title": "LBJ's 'We Shall Overcome': Inclusive Identity & Anaphora Cadence",
+      "subtitle": "President Lyndon B. Johnson (Joint Session of Congress, March 15, 1965)",
+      "portal": "millercenter-speeches",
+      "arena": "motivational_keynote",
+      "arena_label": "Landmark Keynote",
+      "source_id": "lbj-1965-voting-rights",
+      "source_title": "March 15, 1965: Speech Before Congress on Voting Rights",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/march-15-1965-speech-congress-voting-rights",
+      "source_file": "raw-material/portals/millercenter-speeches/clean/lbj-1965-voting-rights.txt",
+      "turns_file": "raw-material/portals/millercenter-speeches/turns/lbj-1965-voting-rights.json",
+      "epistemic_status": "provisional",
+      "promoted_jobs": 0,
+      "primary_engine": "emotional_transport_elevation",
+      "playbook_ids": [
+        "anaphora-quiet-drop-close",
+        "story-mirror-call-arc"
+      ],
+      "archetype_ids": [
+        "moral_elevation_orator",
+        "scene_first_storyteller"
+      ],
+      "canonical_jobs": [
+        "call_to_action_or_audience_role",
+        "reflection_or_value_frame",
+        "story_or_personal_experience",
+        "callback_or_repetition",
+        "credit_or_acknowledgment",
+        "closing"
+      ],
+      "executive_takeaway": "Pair an urgent, specific call to action with an inclusive identity expansion ('Their cause must be our cause too'), earned personal vulnerability, and rhythmic anaphora.",
+      "non_fit_boundary": "Do not use high-cadence moral anaphora for minor internal policy tweaks; emotional elevation must match genuine moral stakes or it rings hollow.",
+      "beat_count": 7,
+      "beats": [
+        {
+          "beat_id": "mc-08-b01",
+          "beat_number": 1,
+          "turn_index": 42,
+          "speaker": "Lyndon B. Johnson",
+          "speaker_role": "keynote_orator",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 9234,
+          "char_end": 9541,
+          "line_start": 85,
+          "line_end": 85,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "We cannot, we must not, refuse to protect the right of every American to vote in every election that he may desire to participate in. And we ought not and we cannot and we must not wait another 8 months before we get a bill. We have already waited a hundred years and more, and the time for waiting is gone.",
+          "word_count": 61,
+          "move_family": "audience_call",
+          "move_label": "Audience Invitation & Next Step",
+          "canonical_job": "call_to_action_or_audience_role",
+          "tactic_label": "Urgency Closure Against Delay",
+          "predict_next_move": {
+            "prompt": "You are LBJ addressing Congress eight days after Bloody Sunday in Selma. Opponents want to stall the bill in committee for months. How do you close the delay exit?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Suggest Congress take whatever time it needs over the next year to study the issue.",
+                "is_actual": false,
+                "feedback": "Inviting study kills legislative urgency after a national moral shock."
+              },
+              {
+                "id": "b",
+                "label": "Contrast an 8-month procedural delay against a hundred-year wait: 'We have already waited a hundred years and more, and the time for waiting is gone.'",
+                "is_actual": true,
+                "feedback": "Actual move: juxtaposing '8 months' against 'a hundred years' exposes procedural delay as morally indefensible."
+              },
+              {
+                "id": "c",
+                "label": "Threaten to veto unrelated highway bills if Congress doesn't act.",
+                "is_actual": false,
+                "feedback": "Transactional threats shrink a historic civil-rights moment into routine horse-trading."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Johnson stacks escalating modal verbs ('we ought not and we cannot and we must not') and collapses the argument for delay with a stark time contrast: eight more months on top of a hundred years already waited.",
+          "two_track_note": "Urgency Frame: Track A names the concrete legislative deadline (no 8-month stall); Track B anchors it in a century-long moral debt.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-08-b02",
+          "beat_number": 2,
+          "turn_index": 43,
+          "speaker": "Lyndon B. Johnson",
+          "speaker_role": "keynote_orator",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 9562,
+          "char_end": 9924,
+          "line_start": 87,
+          "line_end": 87,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "So I ask you to join me in working long hours—nights and weekends, if necessary—to pass this bill. And I don't make that request lightly. For from the window where I sit with the problems of our country I recognize that outside this chamber is the outraged conscience of a nation, the grave concern of many nations, and the harsh judgment of history on our acts.",
+          "word_count": 66,
+          "move_family": "audience_call",
+          "move_label": "Audience Invitation & Next Step",
+          "canonical_job": "call_to_action_or_audience_role",
+          "tactic_label": "Concrete Ask + Expanding Witness Triad",
+          "predict_next_move": {
+            "prompt": "You've closed the excuse for delay. How do you translate moral urgency into an immediate behavioral commitment from lawmakers in the chamber?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Make a concrete shared-sacrifice ask ('join me in working long hours—nights and weekends'), then zoom out across three rings of witnesses: nation, world, and history.",
+                "is_actual": true,
+                "feedback": "Actual move: a tangible behavioral ask backed by escalating witnesses turns applause into action."
+              },
+              {
+                "id": "b",
+                "label": "Tell Congress to 'do the right thing' without specifying any schedule.",
+                "is_actual": false,
+                "feedback": "Vague exhortations are easy to applaud and easy to ignore the next morning."
+              },
+              {
+                "id": "c",
+                "label": "Read the section-by-section legal text of the Voting Rights Act.",
+                "is_actual": false,
+                "feedback": "Technical drafting details belong in committee, not at the emotional crescendo."
+              }
+            ],
+            "actual_choice_id": "a"
+          },
+          "breakdown_why_it_worked": "Johnson pairs a remarkably concrete physical ask ('nights and weekends') with a rising triad of accountability: 'the outraged conscience of a nation,' 'the grave concern of many nations,' and 'the harsh judgment of history.'",
+          "two_track_note": "Action + Horizon: Track A specifies the immediate concrete behavior (nights and weekends); Track B widens the moral horizon to history's judgment.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-08-b03",
+          "beat_number": 3,
+          "turn_index": 45,
+          "speaker": "Lyndon B. Johnson",
+          "speaker_role": "keynote_orator",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 10235,
+          "char_end": 10417,
+          "line_start": 91,
+          "line_end": 91,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "Their cause must be our cause too. Because it is not just Negroes, but really it is all of us, who must overcome the crippling legacy of bigotry and injustice. And we shall overcome.",
+          "word_count": 34,
+          "move_family": "value_elevation",
+          "move_label": "Value-Frame Elevation",
+          "canonical_job": "reflection_or_value_frame",
+          "tactic_label": "Inclusive Identity Expansion + Movement Anthem",
+          "predict_next_move": {
+            "prompt": "You just described the civil-rights movement in Selma. How do you prevent lawmakers from viewing it as 'someone else's cause' and bind the entire nation to it?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Frame the bill as a favor Congress is doing for protesters in Alabama.",
+                "is_actual": false,
+                "feedback": "Charity framing keeps an 'us vs. them' wall intact."
+              },
+              {
+                "id": "b",
+                "label": "Collapse 'their' into 'our' ('Their cause must be our cause too... really it is all of us') and adopt the movement's own anthem: 'And we shall overcome.'",
+                "is_actual": true,
+                "feedback": "Actual move: expanding the moral 'we' and speaking the movement's exact words unites the presidency with the marchers."
+              },
+              {
+                "id": "c",
+                "label": "Promise that passing this bill will immediately end all protests.",
+                "is_actual": false,
+                "feedback": "Over-promising quietude misreads the depth of the moral movement."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "In three short sentences, Johnson dissolves the boundary between 'their cause' and 'our cause,' then drops the four-word quiet bomb—'And we shall overcome.'—adopting the civil-rights movement's own refrain from the presidential rostrum.",
+          "two_track_note": "Identity Elevation: shifts listeners from Track A ('their' regional problem) to Track B ('our' shared American identity).",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-08-b04",
+          "beat_number": 4,
+          "turn_index": 46,
+          "speaker": "Lyndon B. Johnson",
+          "speaker_role": "keynote_orator",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 10438,
+          "char_end": 10616,
+          "line_start": 93,
+          "line_end": 93,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "As a man whose roots go deeply into Southern soil, I know how agonizing racial feelings are. I know how difficult it is to reshape the attitudes and the structure of our society.",
+          "word_count": 33,
+          "move_family": "story_scene_entry",
+          "move_label": "Concrete Story Scene",
+          "canonical_job": "story_or_personal_experience",
+          "tactic_label": "Earned Insider Vulnerability",
+          "predict_next_move": {
+            "prompt": "You just spoke 'And we shall overcome' to a chamber containing powerful Southern segregationists. How do you prevent them from dismissing you as a lecturing outsider?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Mock Southern senators for being on the wrong side of history.",
+                "is_actual": false,
+                "feedback": "Humiliating the audience you need to persuade hardens resistance."
+              },
+              {
+                "id": "b",
+                "label": "Claim that changing racial attitudes will be quick and painless.",
+                "is_actual": false,
+                "feedback": "Denying the difficulty sounds naive to people living inside the conflict."
+              },
+              {
+                "id": "c",
+                "label": "Anchor in your own lived roots ('As a man whose roots go deeply into Southern soil') and acknowledge openly how agonizing and difficult attitude change is.",
+                "is_actual": true,
+                "feedback": "Actual move: insider identity + honest acknowledgment of difficulty builds rare moral authority."
+              }
+            ],
+            "actual_choice_id": "c"
+          },
+          "breakdown_why_it_worked": "Johnson uses his own Texas roots as a credibility bridge ('roots go deeply into Southern soil') and validates the real emotional difficulty ('how agonizing racial feelings are'). Insider empathy makes his subsequent moral indictment unanswerable.",
+          "two_track_note": "Credibility Bridge: Track A honors lived Southern difficulty; Track B refuses to let difficulty justify continued denial of rights.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-08-b05",
+          "beat_number": 5,
+          "turn_index": 47,
+          "speaker": "Lyndon B. Johnson",
+          "speaker_role": "keynote_orator",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 10637,
+          "char_end": 10750,
+          "line_start": 95,
+          "line_end": 95,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "But a century has passed, more than a hundred years, since the Negro was freed. And he is not fully free tonight.",
+          "word_count": 22,
+          "move_family": "contrast_reframe",
+          "move_label": "Contrast & Reframe",
+          "canonical_job": "callback_or_repetition",
+          "tactic_label": "Anaphora Beat 1 + Quiet Drop",
+          "predict_next_move": {
+            "prompt": "Having acknowledged how difficult change is, how do you pivot back to an unmistakable moral verdict without shouting?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Launch a stark rhythmic contrast ('But a century has passed, more than a hundred years, since the Negro was freed.') followed by a flat, devastating quiet drop ('And he is not fully free tonight.').",
+                "is_actual": true,
+                "feedback": "Actual move: a rhythmic drumbeat paired with a quiet, plain-spoken verdict hits harder than volume."
+              },
+              {
+                "id": "b",
+                "label": "Cite a complex table of county-by-county voter registration percentages.",
+                "is_actual": false,
+                "feedback": "Switching to statistical tables breaks the emotional stillness you just created."
+              },
+              {
+                "id": "c",
+                "label": "End the speech right after acknowledging Southern difficulty.",
+                "is_actual": false,
+                "feedback": "Stopping on empathy without returning to the moral gap leaves the argument unfinished."
+              }
+            ],
+            "actual_choice_id": "a"
+          },
+          "breakdown_why_it_worked": "Johnson initiates his famous 'A century has passed' anaphora and lands each beat with a stark, plain-spoken contrast ('And he is not fully free tonight.'). The word 'tonight' pulls a 100-year history into the immediate present.",
+          "two_track_note": "Anaphora + Quiet Drop: pairs historical promise (Track A: freed a century ago) against present reality (Track B: not fully free tonight).",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-08-b06",
+          "beat_number": 6,
+          "turn_index": 48,
+          "speaker": "Lyndon B. Johnson",
+          "speaker_role": "keynote_orator",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 10771,
+          "char_end": 10954,
+          "line_start": 97,
+          "line_end": 97,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "It was more than a hundred years ago that Abraham Lincoln, a great President of another party, signed the Emancipation Proclamation, but emancipation is a proclamation and not a fact.",
+          "word_count": 30,
+          "move_family": "value_elevation",
+          "move_label": "Value-Frame Elevation",
+          "canonical_job": "credit_or_acknowledgment",
+          "tactic_label": "Bipartisan Founder Anchor + Fact Contrast",
+          "predict_next_move": {
+            "prompt": "You are a Democratic president asking a bipartisan Congress for historic legislation. How do you elevate the bill above party lines?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "Claim credit exclusively for your own party's civil-rights leadership.",
+                "is_actual": false,
+                "feedback": "Partisan credit-claiming invites immediate tribal resistance."
+              },
+              {
+                "id": "b",
+                "label": "Honor Abraham Lincoln explicitly as 'a great President of another party,' then sharpen the gap: 'emancipation is a proclamation and not a fact.'",
+                "is_actual": true,
+                "feedback": "Actual move: crediting the opposing party's greatest icon disarms partisanship while sharpening the unfinished-business contrast."
+              },
+              {
+                "id": "c",
+                "label": "Avoid mentioning history and focus solely on the 1966 midterm elections.",
+                "is_actual": false,
+                "feedback": "Electoral framing diminishes the constitutional gravity of the speech."
+              }
+            ],
+            "actual_choice_id": "b"
+          },
+          "breakdown_why_it_worked": "Praising Lincoln as 'a great President of another party' invites Republicans into co-ownership of the bill. Then the nine-word antithesis—'emancipation is a proclamation and not a fact'—crystallizes why a statute is required.",
+          "two_track_note": "Bipartisan Bridge: Track A honors cross-party heritage (Lincoln); Track B exposes the gap between paper proclamation and lived fact.",
+          "epistemic_status": "provisional"
+        },
+        {
+          "beat_id": "mc-08-b07",
+          "beat_number": 7,
+          "turn_index": 51,
+          "speaker": "Lyndon B. Johnson",
+          "speaker_role": "keynote_orator",
+          "start_seconds": null,
+          "end_seconds": null,
+          "char_start": 11199,
+          "char_end": 11438,
+          "line_start": 103,
+          "line_end": 103,
+          "verification_mode": "exact_literal",
+          "disk_verified": true,
+          "quote": "The time of justice has now come. I tell you that I believe sincerely that no force can hold it back. It is right in the eyes of man and God that it should come. And when it does, I think that day will brighten the lives of every American.",
+          "word_count": 50,
+          "move_family": "value_elevation",
+          "move_label": "Value-Frame Elevation",
+          "canonical_job": "closing",
+          "tactic_label": "Inevitable Moral Horizon Close",
+          "predict_next_move": {
+            "prompt": "After hammering 'A century has passed' three times, how do you lift the room out of indictment into shared hope and resolve?",
+            "choices": [
+              {
+                "id": "a",
+                "label": "End on a dark warning that the country is doomed to permanent division.",
+                "is_actual": false,
+                "feedback": "Closing on despair drains the resolve needed to pass hard legislation."
+              },
+              {
+                "id": "b",
+                "label": "Close with an administrative reminder about Tuesday's committee markup.",
+                "is_actual": false,
+                "feedback": "Ending a historic address on scheduling minutiae flattens the climax."
+              },
+              {
+                "id": "c",
+                "label": "Declare inevitability ('The time of justice has now come... no force can hold it back') and close on universal benefit ('brighten the lives of every American').",
+                "is_actual": true,
+                "feedback": "Actual move: pairing moral inevitability with universal benefit leaves every listener invited into the victory."
+              }
+            ],
+            "actual_choice_id": "c"
+          },
+          "breakdown_why_it_worked": "Johnson resolves the tension of the anaphora with calm moral certainty ('The time of justice has now come') and widens the payoff to 'every American.' Great closings convert moral indictment into shared liberation.",
+          "two_track_note": "Universal Resolution: lifts the audience from zero-sum conflict (Track A) to positive-sum national renewal (Track B: 'every American').",
+          "epistemic_status": "provisional"
+        }
+      ]
+    }
+  ]
+}

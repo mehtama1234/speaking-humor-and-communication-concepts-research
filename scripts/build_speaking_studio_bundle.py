@@ -705,6 +705,16 @@ def load_evidence_search_index() -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def load_masterclass_case_studies() -> dict[str, Any]:
+    path = ROOT / "analysis/masterclass-case-studies.json"
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"Missing required masterclass case studies: {path}. "
+            "Run scripts/build_masterclass_case_studies.py first."
+        )
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def main() -> int:
     approaches = parse_approaches()
     curricula = parse_curricula()
@@ -725,6 +735,7 @@ def main() -> int:
     adversarial_analysis = load_adversarial_analysis()
     speaker_archetypes = load_speaker_archetypes()
     evidence_raw = load_evidence_search_index()
+    masterclasses_raw = load_masterclass_case_studies()
 
     promo_by_job = {row["canonical_job"]: row for row in promotion_status.get("jobs", [])}
     for j in jobs:
@@ -789,6 +800,29 @@ def main() -> int:
         ex.get("epistemic_status") == "provisional" for ex in evidence_excerpts
     ), "Expected every evidence excerpt to have epistemic_status == 'provisional'"
 
+    # Validate Campaign 4 Track 1: 8 Primary-Source Masterclasses
+    mc_list = masterclasses_raw.get("masterclasses", [])
+    mc_totals = masterclasses_raw.get("totals", {})
+    assert masterclasses_raw.get("epistemic_status") == "provisional", (
+        f"Expected masterclass_case_studies epistemic_status == 'provisional', found {masterclasses_raw.get('epistemic_status')!r}"
+    )
+    assert masterclasses_raw.get("promoted_jobs") == 0, (
+        f"Expected masterclass_case_studies promoted_jobs == 0, found {masterclasses_raw.get('promoted_jobs')!r}"
+    )
+    assert len(mc_list) == 8, f"Expected 8 masterclass case studies, found {len(mc_list)}"
+    assert mc_totals.get("disk_verified_ratio") == 1.0, (
+        f"Expected masterclass disk_verified_ratio == 1.0, found {mc_totals.get('disk_verified_ratio')!r}"
+    )
+    mc_total_beats = sum(len(mc.get("beats", [])) for mc in mc_list)
+    assert mc_total_beats >= 48, f"Expected >=48 masterclass beats, found {mc_total_beats}"
+    assert mc_totals.get("disk_verified_beats") == mc_total_beats, (
+        f"Expected disk_verified_beats ({mc_totals.get('disk_verified_beats')}) == total beats ({mc_total_beats})"
+    )
+    assert all(
+        mc.get("epistemic_status") == "provisional" and mc.get("promoted_jobs") == 0
+        for mc in mc_list
+    ), "Expected every masterclass to remain provisional with promoted_jobs == 0"
+
     compact_excerpt_keys = (
         "id",
         "corpus",
@@ -824,15 +858,26 @@ def main() -> int:
         ],
     }
 
+    war_room_briefs_meta = {
+        "epistemic_status": "provisional",
+        "promoted_jobs": 0,
+        "total_jobs": 18,
+        "claim_boundary": (
+            "Provisional 1-page pre-event War-Room Brief generator (0/18 communication jobs promoted). "
+            "Synthesizes local 585-transcript arena signatures and structural playbooks for self-practice only."
+        ),
+    }
+
     bundle = {
-        "schema_version": "2.0",
+        "schema_version": "2.1",
         "product": "Speaking Practice Studio",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "epistemic_boundary": (
             "All 18 communication-job cards (0/18 promoted), 55 presentation themes/subthemes, 24 compound triads, "
             "16 rhetoric/framing/propaganda-defense moves, 12 high-stakes arena deconstructions, "
             "5 master engines / 20 subthemes / 60 micro-techniques / 15 playbooks, "
-            "8 speaker archetypes & arena signatures, personal speech diagnostics, "
+            "8 speaker archetypes & arena signatures, personal speech diagnostics, 1-page war-room briefs, "
+            f"8 primary-source masterclasses ({mc_total_beats} 100% disk-verified verbatim beats across 4 portals), "
             f"{len(evidence_excerpts)} disk-verified verbatim evidence excerpts across 18 corpora, "
             "primary-source SCOTUS, Senate, Debate & Keynote turn analyses, 15 novel multi-genre candidate themes, "
             "and 27 approaches remain provisional (0/18 promoted) until independent review, learner pilot, and blinded listener outcome gates close."
@@ -859,6 +904,10 @@ def main() -> int:
             "evidence_search_excerpts": len(evidence_excerpts),
             "evidence_search_corpora": 18,
             "evidence_verified_pct": 100.0,
+            "masterclasses": len(mc_list),
+            "masterclass_case_studies": len(mc_list),
+            "masterclass_beats": mc_total_beats,
+            "masterclass_verified_pct": 100.0,
             "novel_candidates": len(novel_candidates.get("candidates", [])),
             "promoted_jobs": promotion_status.get("summary", {}).get("promoted_jobs", 0),
             "prompt_families": len(prompt_families),
@@ -877,6 +926,8 @@ def main() -> int:
         "adversarial_analysis": adversarial_analysis,
         "speaker_archetypes": speaker_archetypes,
         "evidence_search_index": evidence_search_index,
+        "masterclass_case_studies": masterclasses_raw,
+        "war_room_briefs": war_room_briefs_meta,
         "diagnostic": {
             "rooms": DIAGNOSTIC_ROOMS,
             "frictions": DIAGNOSTIC_FRICTIONS,
@@ -916,6 +967,7 @@ def main() -> int:
         f"{bundle['counts']['master_engines']} master engines / {bundle['counts']['master_playbooks']} playbooks, "
         f"{bundle['counts']['primary_adversarial_transcripts']} primary adversarial transcripts, "
         f"{bundle['counts']['speaker_archetypes']} speaker archetypes across {bundle['counts']['archetype_arenas']} arenas, "
+        f"{bundle['counts']['masterclasses']} masterclasses ({bundle['counts']['masterclass_beats']} verified beats), "
         f"{bundle['counts']['evidence_search_excerpts']} disk-verified verbatim evidence excerpts across {bundle['counts']['evidence_search_corpora']} corpora."
     )
     return 0
