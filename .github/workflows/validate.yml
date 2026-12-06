@@ -30,7 +30,7 @@ jobs:
           python3 -c '
           import json
           d = json.load(open("site/studio-data.json"))
-          assert d.get("schema_version") == "1.9"
+          assert d.get("schema_version") == "2.0"
           assert d["counts"]["approaches"] == 27
           assert d["counts"]["curricula"] == 11
           assert d["counts"]["communication_jobs"] == 18
@@ -46,6 +46,7 @@ jobs:
           assert d["counts"]["master_playbooks"] == 15
           assert d["counts"]["primary_adversarial_transcripts"] >= 100
           assert d["counts"]["speaker_archetypes"] == 8
+          assert d["counts"]["evidence_search_excerpts"] >= 300
           assert d["counts"]["promoted_jobs"] == 0
           assert d["counts"]["novel_candidates"] == 15
           assert all(j["status"] == "provisional_not_validated" for j in d["communication_jobs"])
@@ -60,7 +61,7 @@ jobs:
           m = json.load(open("site/manifest.webmanifest"))
           assert m["name"] == "Speaking Practice Studio"
           import pathlib
-          for req in ("site/sw.js", "site/acoustic-mirror.js", "site/listener-check.html", "site/pilot-kit.html", "analysis/novel-pattern-candidates.json", "analysis/deep-cross-corpus-synthesis.json", "analysis/deep-discourse-excerpts.json", "analysis/master-speaking-architecture.json", "analysis/adversarial-turn-analysis.json", "analysis/speaker-archetypes.json"):
+          for req in ("site/sw.js", "site/acoustic-mirror.js", "site/speech-diagnostic.js", "site/listener-check.html", "site/pilot-kit.html", "analysis/novel-pattern-candidates.json", "analysis/deep-cross-corpus-synthesis.json", "analysis/deep-discourse-excerpts.json", "analysis/master-speaking-architecture.json", "analysis/adversarial-turn-analysis.json", "analysis/speaker-archetypes.json", "analysis/evidence-search-index.json"):
               assert pathlib.Path(req).is_file(), f"missing {req}"
           print("Studio bundle, promotion manifest, archetypes & PWA assets valid:", d["counts"])
           '

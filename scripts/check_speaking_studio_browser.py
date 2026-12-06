@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import functools
 import http.server
+import json
 import threading
 from pathlib import Path
 
@@ -48,6 +49,22 @@ def main() -> int:
                     assert "0/18 promoted" in page.locator("#epistemic-summary").inner_text()
 
                     if width == 390:
+                        # Campaign 3 Track 1 (390px): Speech Diagnostic Workbench + 0 overflow
+                        page.locator("#btn-diag-sample-qa").click()
+                        page.locator("#btn-run-speech-diagnostic").click()
+                        assert page.locator("#speech-diagnostic-results").is_visible()
+                        diag_txt_390 = page.locator("#diag-epistemic-banner").inner_text()
+                        assert "Provisional" in diag_txt_390 and "0/18" in diag_txt_390
+                        assert page.locator("#diag-benchmark-grid .diag-metric-tile").count() == 6
+                        assert page.locator("#diag-playbook-recs [data-diag-playbook-rec]").count() == 3
+                        overflow_diag_390 = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                        assert not overflow_diag_390, "Horizontal overflow on Speech Diagnostic Workbench at width=390"
+                        page.locator("#btn-diag-launch-drill").click()
+                        assert page.locator("#view-practice.is-active").is_visible()
+                        assert page.locator("#lab-diagnostic-drill-banner").is_visible()
+                        overflow_drill_390 = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                        assert not overflow_drill_390, "Horizontal overflow on Practice Lab diagnostic drill banner at width=390"
+
                         # Verify Archetypes subtab & signature matrix have zero horizontal overflow on mobile
                         page.locator("#tab-library").click()
                         page.locator('[data-subtab="archetypes"]').click()
@@ -55,7 +72,60 @@ def main() -> int:
                         overflow_arch_390 = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
                         assert not overflow_arch_390, "Horizontal overflow on Archetypes subtab at width=390"
 
+                        # Campaign 3 Track 2 (390px): 300+ Proof Finder + 0 overflow
+                        page.locator('[data-subtab="proofs"]').click()
+                        assert page.locator("#proof-finder-bar").is_visible()
+                        proof_cnt_390 = page.locator("#proof-finder-count").inner_text()
+                        proof_cnt_all_390 = int(proof_cnt_390.split()[0])
+                        assert "335 matching" in proof_cnt_390 or proof_cnt_all_390 >= 300
+                        assert page.locator("#library-grid [data-proof-card]").count() == 30
+                        corpus_vals_390 = page.eval_on_selector_all(
+                            "#proof-corpus-select option", "opts => opts.map(o => o.value)"
+                        )
+                        assert len(corpus_vals_390) == 19, f"Expected 19 corpus options at 390px, got {len(corpus_vals_390)}"
+                        assert "oyez-scotus" in corpus_vals_390 and "0" not in corpus_vals_390, (
+                            f"Unexpected #proof-corpus-select options at 390px: {corpus_vals_390}"
+                        )
+                        page.select_option("#proof-corpus-select", "oyez-scotus")
+                        proof_cnt_oyez_390 = int(page.locator("#proof-finder-count").inner_text().split()[0])
+                        assert 1 <= proof_cnt_oyez_390 < proof_cnt_all_390, (
+                            f"Expected filtered oyez-scotus proofs at 390px, got {proof_cnt_oyez_390}"
+                        )
+                        assert page.locator("#library-grid [data-proof-card]").count() > 0
+                        page.locator("#btn-proof-reset").click()
+                        assert int(page.locator("#proof-finder-count").inner_text().split()[0]) == proof_cnt_all_390
+                        overflow_proof_390 = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                        assert not overflow_proof_390, "Horizontal overflow on Proof Finder subtab at width=390"
+
+                        # Campaign 3 Track 3 (390px): Ledger backup controls + 0 overflow
+                        page.locator("#tab-ledger").click()
+                        assert page.locator("#btn-export-backup").is_visible()
+                        assert page.locator("#btn-copy-backup-json").is_visible()
+                        overflow_ledger_390 = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                        assert not overflow_ledger_390, "Horizontal overflow on Ledger view at width=390"
+
                     if width == 1280:
+                        # Campaign 3 Track 1 (1280px): Speech Diagnostic Workbench full flow
+                        page.locator("#btn-diag-sample-qa").click()
+                        page.locator("#btn-run-speech-diagnostic").click()
+                        assert page.locator("#speech-diagnostic-results").is_visible()
+                        diag_banner_txt = page.locator("#diag-epistemic-banner").inner_text()
+                        assert "Provisional" in diag_banner_txt and "0/18" in diag_banner_txt
+                        assert page.locator("#diag-benchmark-grid .diag-metric-tile").count() == 6
+                        assert page.locator("#diag-archetype-match").inner_text().strip() != ""
+                        assert page.locator("#diag-playbook-recs [data-diag-playbook-rec]").count() == 3
+                        assert page.locator("#diag-weakest-section").is_visible()
+                        page.locator("#btn-diag-save-snapshot").click()
+                        diag_saved_cnt = page.evaluate(
+                            "(JSON.parse(localStorage.getItem('speaking_practice_studio_state_v1'))?.speechDiagnostics || []).length"
+                        )
+                        assert diag_saved_cnt == 1, f"Expected 1 saved speech diagnostic snapshot, got {diag_saved_cnt}"
+                        page.locator("#btn-diag-launch-drill").click()
+                        assert page.locator("#view-practice.is-active").is_visible()
+                        assert page.locator("#lab-diagnostic-drill-banner").is_visible()
+                        page.locator("#btn-clear-diag-drill").click()
+                        assert not page.locator("#lab-diagnostic-drill-banner").is_visible()
+                        page.locator("#tab-diagnose").click()
                         # 1. Click through to Study Move & Evidence drawer
                         page.locator("#plan-study-move").click()
                         assert page.locator("#view-library.is-active").is_visible()
@@ -134,6 +204,44 @@ def main() -> int:
                         assert "provisional" in arch_drawer_txt
                         assert page.locator("#study-drawer .quote-box").count() >= 1
                         page.locator("#close-drawer").click()
+
+                        # Campaign 3 Track 2 (1280px): 300+ Verbatim Proof Finder
+                        page.locator('[data-subtab="proofs"]').click()
+                        assert page.locator("#proof-finder-bar").is_visible()
+                        proof_bar_txt = page.locator("#proof-finder-bar").inner_text()
+                        assert "Provisional" in proof_bar_txt and "0/18" in proof_bar_txt
+                        proof_cnt_all = int(page.locator("#proof-finder-count").inner_text().split()[0])
+                        assert proof_cnt_all >= 300, f"Expected >=300 proofs, got {proof_cnt_all}"
+                        assert page.locator("#library-grid [data-proof-card]").count() == 30
+                        assert page.locator("#btn-proof-load-more").is_visible()
+                        page.locator("#btn-proof-load-more").click()
+                        assert page.locator("#library-grid [data-proof-card]").count() == 60
+                        page.select_option("#proof-arena-select", "courtroom_cross_exam")
+                        proof_cnt_arena = int(page.locator("#proof-finder-count").inner_text().split()[0])
+                        assert 1 <= proof_cnt_arena < proof_cnt_all, (
+                            f"Expected filtered courtroom proofs < {proof_cnt_all}, got {proof_cnt_arena}"
+                        )
+                        page.fill("#library-search", "question")
+                        proof_cnt_search = int(page.locator("#proof-finder-count").inner_text().split()[0])
+                        assert proof_cnt_search <= proof_cnt_arena
+                        page.locator("#btn-proof-reset").click()
+                        proof_cnt_reset = int(page.locator("#proof-finder-count").inner_text().split()[0])
+                        assert proof_cnt_reset == proof_cnt_all
+                        corpus_vals_1280 = page.eval_on_selector_all(
+                            "#proof-corpus-select option", "opts => opts.map(o => o.value)"
+                        )
+                        assert len(corpus_vals_1280) == 19, f"Expected 19 corpus options at 1280px, got {len(corpus_vals_1280)}"
+                        assert "oyez-scotus" in corpus_vals_1280 and "0" not in corpus_vals_1280, (
+                            f"Unexpected #proof-corpus-select options at 1280px: {corpus_vals_1280}"
+                        )
+                        page.select_option("#proof-corpus-select", "oyez-scotus")
+                        proof_cnt_oyez_1280 = int(page.locator("#proof-finder-count").inner_text().split()[0])
+                        assert 1 <= proof_cnt_oyez_1280 < proof_cnt_all, (
+                            f"Expected filtered oyez-scotus proofs at 1280px, got {proof_cnt_oyez_1280}"
+                        )
+                        assert page.locator("#library-grid [data-proof-card]").count() > 0
+                        page.locator("#btn-proof-reset").click()
+                        assert int(page.locator("#proof-finder-count").inner_text().split()[0]) == proof_cnt_all
 
                         page.locator('[data-subtab="master"]').click()
                         assert page.locator("#master-engine-bar").is_visible()
@@ -325,6 +433,57 @@ def main() -> int:
                         page.locator("#tab-ledger").click()
                         assert page.locator("#ledger-list .ledger-row").count() == 3
 
+                        # Campaign 3 Track 3: Full State Backup Envelope Export & Round-Trip Restore
+                        with page.expect_download() as dl_info:
+                            page.locator("#btn-export-backup").click()
+                        dl = dl_info.value
+                        dl_path = dl.path()
+                        assert dl_path is not None, "Expected downloaded backup file path"
+                        exported_envelope = json.loads(Path(dl_path).read_text(encoding="utf-8"))
+                        assert exported_envelope.get("backup_type") == "speaking_practice_studio_full_state"
+                        assert exported_envelope.get("schema_version") == "2.0"
+                        assert exported_envelope.get("storage_key") == "speaking_practice_studio_state_v1"
+                        assert len(exported_envelope.get("state", {}).get("practiceRecords", [])) >= 2
+                        assert len(exported_envelope.get("state", {}).get("speechDiagnostics", [])) == 1
+                        assert page.locator("#backup-restore-status").is_visible()
+
+                        # Inject a custom sparring scenario + clear localStorage, then restore from backup envelope
+                        exported_envelope["state"]["customSparringScenarios"] = [
+                            {
+                                "id": "custom_restore_test",
+                                "isCustom": True,
+                                "label": "Restored Board Chair",
+                                "engine": "Engine 2 · Frame Control & Persuasion",
+                                "rounds": [
+                                    {
+                                        "trap": "Restored trap",
+                                        "prompt": "Restored prompt?",
+                                        "interruption_prompt": "Answer now.",
+                                        "target_play": "Separate premise.",
+                                        "model_response": "Two separate points.",
+                                        "trap_keywords": ["separate"],
+                                    }
+                                ],
+                            }
+                        ]
+                        restore_payload = json.dumps(exported_envelope, indent=2).encode("utf-8")
+                        page.evaluate("localStorage.removeItem('speaking_practice_studio_state_v1')")
+                        page.locator("#input-import-backup").set_input_files(
+                            {
+                                "name": "speaking-studio-backup.json",
+                                "mimeType": "application/json",
+                                "buffer": restore_payload,
+                            }
+                        )
+                        assert page.locator("#backup-restore-status").is_visible()
+                        restore_status_txt = page.locator("#backup-restore-status").inner_text()
+                        assert "Restored full Studio state" in restore_status_txt
+                        assert page.locator("#ledger-list .ledger-row").count() == 3
+                        restored_custom = page.evaluate(
+                            "(JSON.parse(localStorage.getItem('speaking_practice_studio_state_v1'))?.customSparringScenarios || []).length"
+                        )
+                        assert restored_custom == 1, f"Expected 1 restored custom sparring scenario, got {restored_custom}"
+
                         # 7. Check Validation Workbench tab renders review links, 18-job matrix, and 15 novel candidates
                         page.locator("#tab-validation").click()
                         assert page.locator("#view-validation.is-active").is_visible()
@@ -332,7 +491,7 @@ def main() -> int:
                         assert page.locator("#promotion-matrix-list .plan-item").count() == 18
                         assert page.locator("#novel-candidates-grid .item-card").count() == 15
 
-                        # 8. Check PWA manifest and service worker availability
+                        # 8. Check PWA manifest, service worker activation, and SW v11 cache name
                         manifest_ok = page.evaluate(
                             "fetch('./manifest.webmanifest').then(r => r.json()).then(m => m.name === 'Speaking Practice Studio')"
                         )
@@ -341,6 +500,8 @@ def main() -> int:
                             "'serviceWorker' in navigator ? navigator.serviceWorker.ready.then(reg => Boolean(reg.active)) : false"
                         )
                         assert sw_ok, "PWA service worker failed to activate"
+                        sw_src = (ROOT / "site/sw.js").read_text(encoding="utf-8")
+                        assert "speaking-practice-studio-v11" in sw_src, "Expected site/sw.js to contain speaking-practice-studio-v11"
 
                     # 9. Verify standalone shareable 2-minute listener check page
                     page.goto(

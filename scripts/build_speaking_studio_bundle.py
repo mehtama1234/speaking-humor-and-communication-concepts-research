@@ -695,6 +695,16 @@ def load_speaker_archetypes() -> dict[str, Any]:
     }
 
 
+def load_evidence_search_index() -> dict[str, Any]:
+    path = ROOT / "analysis/evidence-search-index.json"
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"Missing required evidence search index: {path}. "
+            "Run scripts/build_evidence_search_index.py first."
+        )
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def main() -> int:
     approaches = parse_approaches()
     curricula = parse_curricula()
@@ -714,6 +724,7 @@ def main() -> int:
     master_architecture = load_master_architecture()
     adversarial_analysis = load_adversarial_analysis()
     speaker_archetypes = load_speaker_archetypes()
+    evidence_raw = load_evidence_search_index()
 
     promo_by_job = {row["canonical_job"]: row for row in promotion_status.get("jobs", [])}
     for j in jobs:
@@ -753,17 +764,78 @@ def main() -> int:
     for j in jobs:
         assert j["status"] == "provisional_not_validated", f"Unexpected job status: {j['card_id']}"
 
+    # Validate Track 2 300+ Verbatim Evidence Search Index
+    evidence_excerpts = evidence_raw.get("excerpts", [])
+    evidence_totals = evidence_raw.get("totals", {})
+    assert evidence_raw.get("epistemic_status") == "provisional", (
+        f"Expected evidence_search_index epistemic_status == 'provisional', found {evidence_raw.get('epistemic_status')!r}"
+    )
+    assert evidence_raw.get("promoted_jobs") == 0, (
+        f"Expected evidence_search_index promoted_jobs == 0, found {evidence_raw.get('promoted_jobs')!r}"
+    )
+    assert len(evidence_excerpts) >= 300, (
+        f"Expected >=300 verbatim evidence excerpts, found {len(evidence_excerpts)}"
+    )
+    assert evidence_totals.get("corpora_covered") == 18, (
+        f"Expected 18 corpora covered in evidence index, found {evidence_totals.get('corpora_covered')!r}"
+    )
+    assert evidence_totals.get("disk_verified_count") == len(evidence_excerpts), (
+        f"Expected disk_verified_count ({evidence_totals.get('disk_verified_count')}) == len(excerpts) ({len(evidence_excerpts)})"
+    )
+    assert evidence_totals.get("disk_verified_ratio") == 1.0, (
+        f"Expected disk_verified_ratio == 1.0, found {evidence_totals.get('disk_verified_ratio')!r}"
+    )
+    assert all(
+        ex.get("epistemic_status") == "provisional" for ex in evidence_excerpts
+    ), "Expected every evidence excerpt to have epistemic_status == 'provisional'"
+
+    compact_excerpt_keys = (
+        "id",
+        "corpus",
+        "source_type",
+        "source_id",
+        "source_title",
+        "source_url",
+        "source_file",
+        "start_seconds",
+        "arena",
+        "arena_label",
+        "role",
+        "archetype_id",
+        "move_family",
+        "move_label",
+        "turning_point_tag",
+        "speaker",
+        "quote",
+        "epistemic_status",
+    )
+    evidence_search_index = {
+        "epistemic_status": evidence_raw["epistemic_status"],
+        "promoted_jobs": evidence_raw["promoted_jobs"],
+        "total_jobs": evidence_raw.get("total_jobs", 18),
+        "claim_boundary": evidence_raw.get("claim_boundary", ""),
+        "totals": evidence_totals,
+        "by_corpus": evidence_raw.get("by_corpus", {}),
+        "by_arena": evidence_raw.get("by_arena", {}),
+        "by_move_family": evidence_raw.get("by_move_family", {}),
+        "excerpts": [
+            {k: ex.get(k) for k in compact_excerpt_keys}
+            for ex in evidence_excerpts
+        ],
+    }
+
     bundle = {
-        "schema_version": "1.9",
+        "schema_version": "2.0",
         "product": "Speaking Practice Studio",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "epistemic_boundary": (
-            "All 18 communication-job cards, 55 presentation themes/subthemes, 24 compound triads, "
+            "All 18 communication-job cards (0/18 promoted), 55 presentation themes/subthemes, 24 compound triads, "
             "16 rhetoric/framing/propaganda-defense moves, 12 high-stakes arena deconstructions, "
             "5 master engines / 20 subthemes / 60 micro-techniques / 15 playbooks, "
-            "8 speaker archetypes & arena signatures, "
+            "8 speaker archetypes & arena signatures, personal speech diagnostics, "
+            f"{len(evidence_excerpts)} disk-verified verbatim evidence excerpts across 18 corpora, "
             "primary-source SCOTUS, Senate, Debate & Keynote turn analyses, 15 novel multi-genre candidate themes, "
-            "and 27 approaches remain provisional until independent review, learner pilot, and blinded listener outcome gates close."
+            "and 27 approaches remain provisional (0/18 promoted) until independent review, learner pilot, and blinded listener outcome gates close."
         ),
         "counts": {
             "approaches": len(approaches),
@@ -784,6 +856,9 @@ def main() -> int:
             "primary_adversarial_exchanges": len(adversarial_analysis.get("featured_exchanges", [])),
             "speaker_archetypes": len(speaker_archetypes["archetypes"]),
             "archetype_arenas": len(speaker_archetypes["arena_signatures"]),
+            "evidence_search_excerpts": len(evidence_excerpts),
+            "evidence_search_corpora": 18,
+            "evidence_verified_pct": 100.0,
             "novel_candidates": len(novel_candidates.get("candidates", [])),
             "promoted_jobs": promotion_status.get("summary", {}).get("promoted_jobs", 0),
             "prompt_families": len(prompt_families),
@@ -801,6 +876,7 @@ def main() -> int:
         "master_architecture": master_architecture,
         "adversarial_analysis": adversarial_analysis,
         "speaker_archetypes": speaker_archetypes,
+        "evidence_search_index": evidence_search_index,
         "diagnostic": {
             "rooms": DIAGNOSTIC_ROOMS,
             "frictions": DIAGNOSTIC_FRICTIONS,
@@ -839,7 +915,8 @@ def main() -> int:
         f"{bundle['counts']['concept_tensions']} concept tensions, "
         f"{bundle['counts']['master_engines']} master engines / {bundle['counts']['master_playbooks']} playbooks, "
         f"{bundle['counts']['primary_adversarial_transcripts']} primary adversarial transcripts, "
-        f"{bundle['counts']['speaker_archetypes']} speaker archetypes across {bundle['counts']['archetype_arenas']} arenas."
+        f"{bundle['counts']['speaker_archetypes']} speaker archetypes across {bundle['counts']['archetype_arenas']} arenas, "
+        f"{bundle['counts']['evidence_search_excerpts']} disk-verified verbatim evidence excerpts across {bundle['counts']['evidence_search_corpora']} corpora."
     )
     return 0
 
