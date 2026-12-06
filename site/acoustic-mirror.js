@@ -274,11 +274,34 @@
     };
   }
 
+  function computeFusedCadence(analysis, wordCount) {
+    if (!analysis || typeof analysis !== "object") return null;
+    const durationSec = Math.max(0.5, Number(analysis.durationSec) || 0);
+    const speechRatioPct = Math.max(0, Math.min(100, Number(analysis.speechRatioPct) || 0));
+    const activeSpeechSec = Number(Math.max(0.5, durationSec * (speechRatioPct / 100)).toFixed(2));
+    const wc = Math.max(0, Math.round(Number(wordCount) || 0));
+    const estimatedWpm = wc > 0 ? Math.round((wc / activeSpeechSec) * 60) : 0;
+    const totalWpm = wc > 0 ? Math.round((wc / durationSec) * 60) : 0;
+    let paceBand = "No words";
+    if (estimatedWpm > 0) {
+      if (estimatedWpm < 110) paceBand = "Deliberate / Slow";
+      else if (estimatedWpm <= 165) paceBand = "Controlled / Clear";
+      else paceBand = "Fast / Rushed";
+    }
+    return {
+      activeSpeechSec,
+      estimatedWpm,
+      totalWpm,
+      paceBand,
+    };
+  }
+
   window.AcousticMirror = {
     analyzeAudioBuffer,
     analyzeBlob,
     renderWaveform,
     createSampleWavBlob,
     compareTakes,
+    computeFusedCadence,
   };
 })();

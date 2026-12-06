@@ -16,13 +16,16 @@
     completedSprintActions: {},
     checkedPreflight: {},
     talkOutline: { title: "", audience: "", beats: [] },
+    customSparringScenarios: [],
   });
 
   function loadStore() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return defaultStore();
-      return { ...defaultStore(), ...JSON.parse(raw) };
+      const merged = { ...defaultStore(), ...JSON.parse(raw) };
+      if (!Array.isArray(merged.customSparringScenarios)) merged.customSparringScenarios = [];
+      return merged;
     } catch {
       return defaultStore();
     }
@@ -813,6 +816,50 @@
                           <div class="quote-meta">${esc(ex.corpus)} · ${esc(ex.file)} · ${esc(ex.start)}</div>
                         </div>`
                       )
+                      .join("")}
+                  </div>`
+                : ""
+            }
+            ${
+              Array.isArray(st.primary_source_proofs) && st.primary_source_proofs.length
+                ? `<div class="detail-section">
+                    <h4>Primary-Source Verbatim Proofs (SCOTUS &amp; Congressional Hearings · Provisional)</h4>
+                    ${st.primary_source_proofs
+                      .map((proof) => {
+                        const portalLabel =
+                          proof.portal === "oyez-scotus"
+                            ? "Oyez SCOTUS"
+                            : proof.portal === "govinfo-congress"
+                            ? "GovInfo Congress"
+                            : proof.arena || "Primary Source";
+                        const metaBits = [
+                          portalLabel,
+                          proof.question_type,
+                          proof.response_class,
+                          proof.frame_stance ? `frame: ${proof.frame_stance}` : "",
+                        ]
+                          .filter(Boolean)
+                          .join(" · ");
+                        const turnsHtml = Array.isArray(proof.turns)
+                          ? proof.turns
+                              .map(
+                                (t) =>
+                                  `<p style="margin:4px 0; font-size:0.86rem"><strong>${esc(t.speaker || "Speaker")}${
+                                    t.start_seconds != null ? ` @ ${Number(t.start_seconds).toFixed(1)}s` : ""
+                                  }:</strong> “${esc(t.text || "")}”</p>`
+                              )
+                              .join("")
+                          : proof.excerpt
+                          ? `<p class="quote-text">“${esc(proof.excerpt)}”</p>`
+                          : "";
+                        return `
+                        <div class="quote-box">
+                          <div class="quote-meta" style="margin-bottom:6px">
+                            <strong>${esc(proof.title || "Primary-Source Exchange")}</strong> · ${esc(metaBits)}
+                          </div>
+                          ${turnsHtml}
+                        </div>`;
+                      })
                       .join("")}
                   </div>`
                 : ""
@@ -2853,6 +2900,8 @@
           trap: "Compound Loaded Binary",
           prompt:
             "Yes or no: you knew about the 14% defect rate in March and deliberately kept it from the public to protect your quarterly stock price, didn't you?",
+          interruption_prompt:
+            "HOLD ON — I'm reclaiming my time! Don't filibuster—answer timing and intent in one crisp sentence!",
           target_play: "Two-Track Separation (split timing from intent; answer both crisply in <45 words).",
           model_response:
             "Senator, that blends two distinct issues: timing and intent. On timing, yes—disclosure went out 18 hours late, and that was unacceptable. On intent, no—there was zero directive to conceal it, as the March 4 engineering logs show.",
@@ -2862,6 +2911,8 @@
           trap: "Clock-Reclaim Interruption",
           prompt:
             "Reclaiming my time! Don't give me corporate talking points—just tell the American people whether you personally signed off on delaying the alert.",
+          interruption_prompt:
+            "TIME IS EXPIRING — Yes or no: did your signature appear on the delay order on March 4?",
           target_play: "Bounded Honesty + Direct 1-Sentence Record Anchor (zero defensiveness).",
           model_response:
             "No, I did not sign off on delaying it. I authorized the patch at 9:15 AM on March 4, and we have since automated public alerts so no single approval can create a bottleneck.",
@@ -2871,6 +2922,8 @@
           trap: "Final Accountability Close",
           prompt:
             "Why should this committee trust a single promise you make today when your own internal standard failed?",
+          interruption_prompt:
+            "STOP THERE — We've heard promises before! Name one verifiable external guardrail starting this week.",
           target_play: "Vulnerability-to-Standard Reset (own the miss + cite verifiable external guardrail).",
           model_response:
             "You shouldn't trust a promise—you should trust verifiable proof. Starting this week, our defect telemetry publishes to an independent third-party auditor every 72 hours, and we welcome the committee reviewing that feed directly.",
@@ -2886,6 +2939,8 @@
           trap: "Slippery-Slope Hypothetical",
           prompt:
             "Counsel, suppose we adopt your rule today. What stops any single local official from disqualifying a rival under that exact same standard next Tuesday?",
+          interruption_prompt:
+            "Counsel, pause — you're reciting background. State your exact 1-sentence limiting principle right now.",
           target_play: "State a crisp 1-sentence limiting principle immediately before elaborating.",
           model_response:
             "Your Honor, two statutory guardrails prevent that: first, our rule requires a final adjudicated record under Section 3; second, federal appellate review stays any local order automatically.",
@@ -2895,6 +2950,8 @@
           trap: "Own-Words Contradiction Lock",
           prompt:
             "On page 12 of your brief you wrote that notice is mandatory. Now you are telling this Court it is optional. Which is it?",
+          interruption_prompt:
+            "Counsel, don't hedge — reconcile page 12 with subsection (b) in under 25 words.",
           target_play: "Harmonize or Concede Cleanly Without Hedging (reconcile the scope in one sentence).",
           model_response:
             "Page 12 addresses formal enforcement actions, where notice is strictly mandatory. Today's dispute involves an emergency temporary hold, which subsection (b) explicitly exempts for 48 hours.",
@@ -2904,6 +2961,8 @@
           trap: "Final Weighing Question",
           prompt:
             "Even if your textual reading is plausible, why shouldn't the practical chaos of implementing it end the case right here?",
+          interruption_prompt:
+            "Your red light is on, Counsel — compare the practical risk on both sides in one sentence.",
           target_play: "Scoreboard Reframe (compare practical risk on *both* sides of the ledger).",
           model_response:
             "Because the alternative creates larger chaos: leaving the rule undefined invites 50 conflicting interpretations. A bright-line standard today gives every lower court one predictable test tomorrow.",
@@ -2919,6 +2978,8 @@
           trap: "False-Binary Scoreboard Hijack",
           prompt:
             "My opponent wants you to choose safety over innovation—which means surrendering technological leadership for the next decade. Why should this house vote for stagnation?",
+          interruption_prompt:
+            "Point of Information! You still haven't denied that your rules slow deployment—answer that directly!",
           target_play: "Refuse the false binary + flip the scoreboard in <= 35 words.",
           model_response:
             "That assumes safety and speed are opposites. Aviation didn't slow down because of checklists—it scaled because passengers trusted the planes. Guardrails are what unlock adoption at scale.",
@@ -2928,6 +2989,8 @@
           trap: "Cherry-Picked Anecdote",
           prompt:
             "Tell that to the three startups that shut down last year because of compliance delays—are they just collateral damage to you?",
+          interruption_prompt:
+            "Point of Order! Don't dodge the three founders—give this house the actual denominator!",
           target_play: "Honor the human case + restore the representative denominator.",
           model_response:
             "Those founders deserve faster review, and I support tiered exemptions for small teams. But three delays cannot override the 400,000 consumers harmed when unverified systems fail in production.",
@@ -2937,6 +3000,8 @@
           trap: "Closing Criterion Clash",
           prompt:
             "Give this house one single reason to reject our motion when every trend line favors deregulation.",
+          interruption_prompt:
+            "Ten seconds left! Land your sharpest antithesis without repeating your opener!",
           target_play: "Sharp Antithesis + Memorable 8-Word Blade.",
           model_response:
             "Because markets price today's quarterly upside, never tomorrow's irreversible tail risk. Smart rules don't kill innovation—they keep the game playable.",
@@ -2952,6 +3017,8 @@
           trap: "Impatient Upfront-Cost Challenge",
           prompt:
             "Skip the vision slides. You're asking for $1.2M in Q3 when we're tightening burn. Give me the bottom line in 20 seconds.",
+          interruption_prompt:
+            "Cut the preamble — what is the payback period and what do we lose if we wait until Q4?",
           target_play: "BLUF Headline First + Payback Math + Cost of Inaction.",
           model_response:
             "Bottom line: $1.2M stops $3.4M in annualized churn from checkout latency, paying back in 16 weeks. Waiting until Q4 costs us $850K in lost renewals we cannot recover.",
@@ -2961,6 +3028,8 @@
           trap: "Execution-Risk Press",
           prompt:
             "Your team missed the Q1 migration by six weeks. Why should I believe this timeline won't slip too?",
+          interruption_prompt:
+            "Wait — don't promise effort. What exact spend gate protects the board at week 4?",
           target_play: "Own Q1 plainly + cite the exact structural safeguard changed since Q1.",
           model_response:
             "Fair challenge—we underestimated legacy schema lockups in Q1. For Q3, 70% of the code is already benchmarked in staging, and we've gated spend in two milestones so you can pause at week 4 if latency doesn't drop 30%.",
@@ -2970,6 +3039,8 @@
           trap: "Scope-Cut Tradeoff",
           prompt:
             "If I only approve half the budget today, what do we cut?",
+          interruption_prompt:
+            "Be decisive — Option A or Option B at $600K, and what percentage of savings do we keep?",
           target_play: "Clean Decision-Criteria Tradeoff (Option A vs Option B, zero whining).",
           model_response:
             "At $600K we ship the checkout latency fix first—capturing 80% of the churn savings—and defer international multi-currency to Q4. I recommend approving phase one today.",
@@ -2985,6 +3056,8 @@
           trap: "Gotcha Soundbite Bait",
           prompt:
             "Former employees say your culture is toxic and leadership simply doesn't care about burnout. Do you deny that?",
+          interruption_prompt:
+            "Wait — we're live on air! Are you calling those former employees liars?",
           target_play: "Refuse the caricature calmly + separate real feedback from sweeping label.",
           model_response:
             "I take every former teammate's feedback seriously, and we've had crunch periods we shouldn't have. What I reject is the idea that we don't care—we cut on-call load by 40% over the last two quarters and published the metrics internally.",
@@ -2994,6 +3067,8 @@
           trap: "Uncomfortable Silence Press",
           prompt:
             "You still haven't answered whether you'd resign if the independent review finds policy violations.",
+          interruption_prompt:
+            "Viewers just heard a non-answer — yes or no, will you commit to publishing the findings?",
           target_play: "Hold Calm Boundary (refuse speculative hypotheticals; anchor to real accountability).",
           model_response:
             "I don't speculate on hypotheticals before seeing evidence. What I will commit to on the record is publishing the full independent findings and implementing every single remediation recommendation within 30 days.",
@@ -3003,6 +3078,8 @@
           trap: "Closing Ambush Pivot",
           prompt:
             "One last question—isn't this entire interview just PR damage control?",
+          interruption_prompt:
+            "We have 15 seconds to commercial — why should anyone watching believe you?",
           target_play: "Elephant-First Dry Reset + Concrete Proof Close.",
           model_response:
             "Fair to be skeptical—anyone in your seat should ask that. Judge us by the public scorecard we release on the first of every month, not by anything I say in a studio today.",
@@ -3016,15 +3093,477 @@
     const panel = document.getElementById("sparring-arena-panel");
     if (!panel) return;
 
-    const spState = { personaId: "congress_chair", roundIdx: 0, lastGrade: null };
+    const SpeechRecCtor = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+
+    const spState = {
+      personaId: "congress_chair",
+      roundIdx: 0,
+      lastGrade: null,
+      voiceStartMs: null,
+      voiceEndMs: null,
+      sparringAcoustic: null,
+      sparringAcousticLabel: "",
+      fuseLabAcoustic: false,
+      interruption: {
+        triggered: false,
+        triggeredAtSec: null,
+        recovered: false,
+        recoveryDelaySec: null,
+        promptText: "",
+        triggeredAtMs: null,
+      },
+    };
+
+    let recognition = null;
+    let isDictating = false;
+    let spMediaRecorder = null;
+    let spAudioChunks = [];
+    let clockInterval = null;
+    let clockStartMs = 0;
+    let recoveryInterval = null;
+
+    const personaBar = document.getElementById("sparring-persona-bar");
+    const responseInput = document.getElementById("sparring-response-input");
+    const sttStatusEl = document.getElementById("sparring-stt-status");
+    const interimEl = document.getElementById("sparring-interim-transcript");
+    const btnVoiceStart = document.getElementById("btn-sparring-voice-start");
+    const btnVoiceStop = document.getElementById("btn-sparring-voice-stop");
+    const btnAttachAcoustic = document.getElementById("btn-sparring-attach-acoustic");
+    const acousticBadge = document.getElementById("sparring-acoustic-badge");
+    const acousticBadgeText = document.getElementById("sparring-acoustic-badge-text");
+    const btnClearAcoustic = document.getElementById("btn-sparring-clear-acoustic");
+    const buzzerSelect = document.getElementById("sparring-buzzer-select");
+    const buzzerMute = document.getElementById("sparring-buzzer-mute");
+    const btnTimerStart = document.getElementById("btn-sparring-timer-start");
+    const btnTriggerInterrupt = document.getElementById("btn-sparring-trigger-interrupt");
+    const clockBar = document.getElementById("sparring-clock-bar");
+    const clockDisplay = document.getElementById("sparring-clock-display");
+    const clockProgress = document.getElementById("sparring-clock-progress");
+    const interruptAlert = document.getElementById("sparring-interruption-alert");
+    const interruptTextEl = document.getElementById("sparring-interruption-text");
+    const recoveryClockEl = document.getElementById("sparring-recovery-clock");
+    const btnRecovered = document.getElementById("btn-sparring-recovered");
+    const btnCsDelete = document.getElementById("btn-cs-delete");
+    const customForm = document.getElementById("custom-scenario-form");
+    const customDetails = document.getElementById("custom-scenario-details");
+    const csSavedList = document.getElementById("cs-saved-list");
+
+    function getAllPersonas() {
+      const merged = { ...SPARRING_PERSONAS };
+      for (const cs of store.customSparringScenarios || []) {
+        if (cs && cs.id && Array.isArray(cs.rounds) && cs.rounds.length) {
+          merged[cs.id] = cs;
+        }
+      }
+      return merged;
+    }
+
+    function getActivePersonaAndRound() {
+      const all = getAllPersonas();
+      if (!all[spState.personaId]) {
+        spState.personaId = "congress_chair";
+        spState.roundIdx = 0;
+      }
+      const p = all[spState.personaId];
+      if (spState.roundIdx >= p.rounds.length) spState.roundIdx = 0;
+      return { p, r: p.rounds[spState.roundIdx] };
+    }
+
+    function resetInterruptionState() {
+      spState.interruption = {
+        triggered: false,
+        triggeredAtSec: null,
+        recovered: false,
+        recoveryDelaySec: null,
+        promptText: "",
+        triggeredAtMs: null,
+      };
+      if (recoveryInterval) {
+        clearInterval(recoveryInterval);
+        recoveryInterval = null;
+      }
+      if (interruptAlert) interruptAlert.hidden = true;
+    }
+
+    function stopAnswerClock() {
+      if (clockInterval) {
+        clearInterval(clockInterval);
+        clockInterval = null;
+      }
+      if (btnTimerStart) btnTimerStart.textContent = "Start Answer Clock";
+    }
+
+    function formatClock(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const mm = String(Math.floor(s / 60)).padStart(2, "0");
+      const ss = String(s % 60).padStart(2, "0");
+      return `${mm}:${ss}`;
+    }
+
+    function playInterruptionBuzzer() {
+      if (buzzerMute && buzzerMute.checked) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        if (typeof ctx.resume === "function") {
+          ctx.resume().catch(() => {});
+        }
+        const now = ctx.currentTime;
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        gain.connect(ctx.destination);
+
+        const osc1 = ctx.createOscillator();
+        osc1.type = "sawtooth";
+        osc1.frequency.setValueAtTime(440, now);
+        osc1.connect(gain);
+
+        const osc2 = ctx.createOscillator();
+        osc2.type = "square";
+        osc2.frequency.setValueAtTime(554, now);
+        osc2.connect(gain);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + 0.29);
+        osc2.stop(now + 0.29);
+
+        setTimeout(() => {
+          if (ctx.state !== "closed") ctx.close().catch(() => {});
+        }, 360);
+      } catch {
+        // Headless or restricted audio contexts degrade silently
+      }
+    }
+
+    function triggerInterruption(atSec) {
+      const { r } = getActivePersonaAndRound();
+      const promptText =
+        r.interruption_prompt ||
+        "HOLD ON — I'm reclaiming my time! Answer the core question in one crisp sentence!";
+      const elapsedSec = Number((Number.isFinite(atSec) ? atSec : 0).toFixed(1));
+      spState.interruption = {
+        triggered: true,
+        triggeredAtSec: elapsedSec,
+        recovered: false,
+        recoveryDelaySec: null,
+        promptText,
+        triggeredAtMs: Date.now(),
+      };
+      playInterruptionBuzzer();
+      if (interruptTextEl) interruptTextEl.textContent = `“${promptText}”`;
+      if (interruptAlert) interruptAlert.hidden = false;
+
+      let remaining = 3;
+      if (recoveryClockEl) recoveryClockEl.textContent = `Hold ${remaining}s deliberate silence…`;
+      if (recoveryInterval) clearInterval(recoveryInterval);
+      recoveryInterval = setInterval(() => {
+        remaining -= 1;
+        if (remaining > 0) {
+          if (recoveryClockEl) recoveryClockEl.textContent = `Hold ${remaining}s deliberate silence…`;
+        } else {
+          clearInterval(recoveryInterval);
+          recoveryInterval = null;
+          if (recoveryClockEl) recoveryClockEl.textContent = "3s composure window complete — reclaim cleanly";
+        }
+      }, 1000);
+    }
+
+    function startAnswerClock() {
+      stopAnswerClock();
+      resetInterruptionState();
+      clockStartMs = Date.now();
+      if (clockBar) clockBar.hidden = false;
+      if (clockDisplay) clockDisplay.textContent = "00:00";
+      if (clockProgress) clockProgress.style.width = "0%";
+      if (btnTimerStart) btnTimerStart.textContent = "Stop Answer Clock";
+
+      const thresholdVal = buzzerSelect ? buzzerSelect.value : "20";
+      const thresholdSec = thresholdVal === "off" ? 0 : Number(thresholdVal) || 20;
+      const barTargetSec = thresholdSec > 0 ? thresholdSec : 60;
+
+      clockInterval = setInterval(() => {
+        const elapsed = (Date.now() - clockStartMs) / 1000;
+        if (clockDisplay) clockDisplay.textContent = formatClock(elapsed);
+        if (clockProgress) {
+          const pct = Math.min(100, (elapsed / barTargetSec) * 100);
+          clockProgress.style.width = `${pct.toFixed(1)}%`;
+        }
+        if (thresholdSec > 0 && elapsed >= thresholdSec && !spState.interruption.triggered) {
+          triggerInterruption(elapsed);
+        }
+      }, 200);
+    }
+
+    function updateAcousticBadge() {
+      const acoustic = spState.sparringAcoustic || (spState.fuseLabAcoustic ? latestAcoustic : null);
+      if (!acousticBadge || !acousticBadgeText) return;
+      if (!acoustic) {
+        acousticBadge.hidden = true;
+        return;
+      }
+      acousticBadge.hidden = false;
+      const label = spState.sparringAcousticLabel || "Acoustic Mirror take";
+      acousticBadgeText.textContent = `Fused audio attached (${label}): ${acoustic.durationSec.toFixed(1)}s · opening pause ${acoustic.openingPauseSec.toFixed(2)}s · ${acoustic.deliberatePauseCount} deliberate pauses · ${acoustic.dynamicRangeDb.toFixed(1)} dB`;
+    }
+
+    function updateInitialSttStatus() {
+      if (!sttStatusEl) return;
+      if (SpeechRecCtor) {
+        sttStatusEl.textContent = "Voice STT Ready (Web Speech API)";
+        sttStatusEl.className = "badge badge-sage sparring-stt-status";
+      } else {
+        sttStatusEl.textContent = "Text Fallback Active (SpeechRecognition unavailable)";
+        sttStatusEl.className = "badge badge-neutral sparring-stt-status";
+      }
+    }
+
+    function stopSparringVoice() {
+      isDictating = false;
+      spState.voiceEndMs = Date.now();
+      if (recognition) {
+        try {
+          recognition.stop();
+        } catch {
+          // Ignore already-stopped recognition
+        }
+      }
+      if (spMediaRecorder && spMediaRecorder.state !== "inactive") {
+        try {
+          spMediaRecorder.stop();
+        } catch {
+          // Ignore recorder stop errors
+        }
+      }
+      if (btnVoiceStart) btnVoiceStart.disabled = false;
+      if (btnVoiceStop) btnVoiceStop.disabled = true;
+      if (interimEl) {
+        interimEl.hidden = true;
+        interimEl.textContent = "";
+      }
+      stopAnswerClock();
+    }
+
+    function startSparringVoice() {
+      if (!SpeechRecCtor) {
+        if (sttStatusEl) {
+          sttStatusEl.textContent = "Text Fallback Active — Voice STT unavailable in this browser; type below.";
+          sttStatusEl.className = "badge badge-provisional sparring-stt-status";
+        }
+        responseInput?.focus();
+        toast("Voice STT unavailable in this browser — Text Fallback active.");
+        return;
+      }
+
+      try {
+        recognition = new SpeechRecCtor();
+        recognition.continuous = true;
+        recognition.interimResults = true;
+        recognition.lang = "en-US";
+        isDictating = true;
+        spState.voiceStartMs = Date.now();
+        spState.voiceEndMs = null;
+
+        if (btnVoiceStart) btnVoiceStart.disabled = true;
+        if (btnVoiceStop) btnVoiceStop.disabled = false;
+        if (sttStatusEl) {
+          sttStatusEl.textContent = "Listening… speak your response";
+          sttStatusEl.className = "badge badge-sage sparring-stt-status";
+        }
+
+        recognition.onresult = (event) => {
+          let finalChunk = "";
+          let interimChunk = "";
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const res = event.results[i];
+            const transcript = res[0]?.transcript || "";
+            if (res.isFinal) finalChunk += transcript;
+            else interimChunk += transcript;
+          }
+          if (finalChunk.trim() && responseInput) {
+            const prefix = responseInput.value.trim();
+            responseInput.value = prefix ? `${prefix} ${finalChunk.trim()}` : finalChunk.trim();
+          }
+          if (interimEl) {
+            if (interimChunk.trim()) {
+              interimEl.hidden = false;
+              interimEl.textContent = `Interim: ${interimChunk.trim()}`;
+            } else {
+              interimEl.hidden = true;
+              interimEl.textContent = "";
+            }
+          }
+        };
+
+        recognition.onerror = (event) => {
+          isDictating = false;
+          if (btnVoiceStart) btnVoiceStart.disabled = false;
+          if (btnVoiceStop) btnVoiceStop.disabled = true;
+          if (interimEl) {
+            interimEl.hidden = true;
+            interimEl.textContent = "";
+          }
+          const reason = event?.error || "unavailable";
+          if (sttStatusEl) {
+            sttStatusEl.textContent = `Text Fallback Active (${reason}) — type or paste below.`;
+            sttStatusEl.className = "badge badge-provisional sparring-stt-status";
+          }
+          responseInput?.focus();
+        };
+
+        recognition.onend = () => {
+          isDictating = false;
+          if (btnVoiceStart) btnVoiceStart.disabled = false;
+          if (btnVoiceStop) btnVoiceStop.disabled = true;
+          if (interimEl) {
+            interimEl.hidden = true;
+            interimEl.textContent = "";
+          }
+          if (sttStatusEl && sttStatusEl.textContent.startsWith("Listening")) {
+            sttStatusEl.textContent = "Voice capture complete — ready to grade.";
+          }
+        };
+
+        recognition.start();
+      } catch {
+        isDictating = false;
+        if (btnVoiceStart) btnVoiceStart.disabled = false;
+        if (btnVoiceStop) btnVoiceStop.disabled = true;
+        if (sttStatusEl) {
+          sttStatusEl.textContent = "Text Fallback Active — could not start Voice STT; type below.";
+          sttStatusEl.className = "badge badge-provisional sparring-stt-status";
+        }
+        responseInput?.focus();
+        return;
+      }
+
+      // Start answer clock if buzzer is enabled and clock isn't already running
+      if (buzzerSelect && buzzerSelect.value !== "off" && !clockInterval) {
+        startAnswerClock();
+      }
+
+      // Simultaneously capture local audio via MediaRecorder for Acoustic Mirror fusion
+      if (navigator.mediaDevices?.getUserMedia && typeof window.MediaRecorder !== "undefined") {
+        navigator.mediaDevices
+          .getUserMedia({ audio: true })
+          .then((stream) => {
+            if (!isDictating) {
+              stream.getTracks().forEach((t) => t.stop());
+              return;
+            }
+            spAudioChunks = [];
+            spMediaRecorder = new MediaRecorder(stream);
+            spMediaRecorder.ondataavailable = (e) => {
+              if (e.data && e.data.size > 0) spAudioChunks.push(e.data);
+            };
+            spMediaRecorder.onstop = async () => {
+              stream.getTracks().forEach((t) => t.stop());
+              if (!spAudioChunks.length || !window.AcousticMirror?.analyzeBlob) return;
+              try {
+                const blob = new Blob(spAudioChunks, { type: spMediaRecorder.mimeType || "audio/webm" });
+                const analysis = await window.AcousticMirror.analyzeBlob(blob);
+                spState.sparringAcoustic = analysis;
+                spState.sparringAcousticLabel = "Live Sparring Voice Take";
+                spState.fuseLabAcoustic = false;
+                updateAcousticBadge();
+              } catch {
+                // Local audio decode failure degrades cleanly to text-only grading
+              }
+            };
+            spMediaRecorder.start();
+          })
+          .catch(() => {
+            // Mic permission denied or absent — STT/Text Fallback continues cleanly
+          });
+      }
+    }
+
+    function renderPersonaBar() {
+      if (!personaBar) return;
+      const all = getAllPersonas();
+      personaBar.innerHTML = Object.entries(all)
+        .map(([id, p]) => {
+          const isCurrent = id === spState.personaId;
+          const prefix = p.isCustom ? "★ " : "";
+          return `<button class="btn btn-sm ${isCurrent ? "btn-dark" : ""}" data-persona="${esc(id)}" type="button">${prefix}${esc(p.label)}</button>`;
+        })
+        .join("");
+      personaBar.querySelectorAll("[data-persona]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          spState.personaId = btn.dataset.persona;
+          spState.roundIdx = 0;
+          if (responseInput) responseInput.value = "";
+          stopAnswerClock();
+          resetInterruptionState();
+          renderSparringPrompt();
+        })
+      );
+    }
+
+    function deleteCustomScenario(id) {
+      store.customSparringScenarios = (store.customSparringScenarios || []).filter((cs) => cs.id !== id);
+      if (spState.personaId === id) {
+        spState.personaId = "congress_chair";
+        spState.roundIdx = 0;
+      }
+      saveStore();
+      renderPersonaBar();
+      renderSavedCustomScenarios();
+      renderSparringPrompt();
+      toast("Deleted custom sparring scenario.");
+    }
+
+    function renderSavedCustomScenarios() {
+      if (!csSavedList) return;
+      const saved = store.customSparringScenarios || [];
+      if (!saved.length) {
+        csSavedList.innerHTML = "";
+        return;
+      }
+      csSavedList.innerHTML = `
+        <div class="sparring-cs-header">Saved Custom Scenarios (${saved.length})</div>
+        ${saved
+          .map(
+            (cs) => `
+            <div class="sparring-cs-row">
+              <div>
+                <strong>${esc(cs.label)}</strong>
+                <span style="font-size:0.8rem; color:var(--ink-muted)"> · ${esc(cs.engine)} · ${cs.rounds.length} round${cs.rounds.length === 1 ? "" : "s"}</span>
+              </div>
+              <div class="btn-row" style="margin:0">
+                <button class="btn btn-sm" data-launch-cs="${esc(cs.id)}" type="button">Launch</button>
+                <button class="btn btn-sm" data-delete-cs="${esc(cs.id)}" type="button">Delete</button>
+              </div>
+            </div>`
+          )
+          .join("")}
+      `;
+      csSavedList.querySelectorAll("[data-launch-cs]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          spState.personaId = btn.dataset.launchCs;
+          spState.roundIdx = 0;
+          if (responseInput) responseInput.value = "";
+          stopAnswerClock();
+          resetInterruptionState();
+          renderSparringPrompt();
+        })
+      );
+      csSavedList.querySelectorAll("[data-delete-cs]").forEach((btn) =>
+        btn.addEventListener("click", () => deleteCustomScenario(btn.dataset.deleteCs))
+      );
+    }
 
     function renderSparringPrompt() {
-      const p = SPARRING_PERSONAS[spState.personaId];
-      const r = p.rounds[spState.roundIdx];
+      const { p, r } = getActivePersonaAndRound();
       document.getElementById("sparring-round-badge").textContent = `Round ${spState.roundIdx + 1} of ${p.rounds.length}`;
       panel.querySelectorAll("[data-persona]").forEach((btn) => {
         btn.classList.toggle("btn-dark", btn.dataset.persona === spState.personaId);
       });
+      if (btnCsDelete) {
+        btnCsDelete.hidden = !p.isCustom;
+      }
       document.getElementById("sparring-prompt-box").innerHTML = `
         <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px">
           <span class="step-label" style="margin:0">${esc(p.label)} · ${esc(r.trap)}</span>
@@ -3035,23 +3574,24 @@
       `;
       document.getElementById("sparring-feedback").hidden = true;
       document.getElementById("sparring-model-box").hidden = true;
+      updateAcousticBadge();
     }
 
     function evaluateResponse() {
-      const text = (document.getElementById("sparring-response-input").value || "").trim();
+      const text = (responseInput?.value || "").trim();
       const fb = document.getElementById("sparring-feedback");
       if (!text) {
         toast("Draft or transcribe your response first before grading.");
         return;
       }
-      const p = SPARRING_PERSONAS[spState.personaId];
-      const r = p.rounds[spState.roundIdx];
+      const { p, r } = getActivePersonaAndRound();
       const words = text.split(/\s+/).filter(Boolean);
       const wc = words.length;
       const lower = text.toLowerCase();
 
       const fillers = (lower.match(/\b(?:um|uh|basically|sort of|kind of|honestly|to be honest|like,)\b/g) || []).length;
-      const hasTrapDefense = r.trap_keywords.some((kw) => lower.includes(kw));
+      const keywords = Array.isArray(r.trap_keywords) && r.trap_keywords.length ? r.trap_keywords : ["separate", "first", "second", "fact", "record"];
+      const hasTrapDefense = keywords.some((kw) => lower.includes(kw.toLowerCase()));
       const hasSpecificAnchor = /\b(?:\d+|march|april|q[1-4]|page|section|log|metric|audit|record|week|day|percent|%|\$)\b/i.test(text);
       const goodCompression = wc >= 15 && wc <= 65;
 
@@ -3090,7 +3630,68 @@
       ];
 
       const passed = checks.filter((c) => c.pass).length;
-      spState.lastGrade = { persona: p.label, round: spState.roundIdx + 1, passed, total: checks.length, wc };
+      const acoustic = spState.sparringAcoustic || (spState.fuseLabAcoustic ? latestAcoustic : null);
+      const cadence = acoustic && window.AcousticMirror?.computeFusedCadence
+        ? window.AcousticMirror.computeFusedCadence(acoustic, wc)
+        : null;
+
+      spState.lastGrade = {
+        persona: p.label,
+        round: spState.roundIdx + 1,
+        passed,
+        total: checks.length,
+        wc,
+        cadence,
+      };
+
+      const interruptionBadgeHtml = spState.interruption.triggered
+        ? `<div style="margin-top:8px; font-size:0.84rem">
+            <span class="badge ${spState.interruption.recovered ? "badge-sage" : "badge-provisional"}" style="margin-right:6px">
+              ${spState.interruption.recovered ? "INTERRUPTION RECOVERED" : "INTERRUPTION TRIGGERED"}
+            </span>
+            Triggered at ${spState.interruption.triggeredAtSec}s${
+              spState.interruption.recovered && spState.interruption.recoveryDelaySec != null
+                ? ` · recovered after ${spState.interruption.recoveryDelaySec}s composure pause`
+                : " · click 'Recovered' after holding 3s silence to log recovery"
+            }
+          </div>`
+        : "";
+
+      const acousticFusionHtml = acoustic
+        ? `
+          <div class="sparring-acoustic-fusion" id="sparring-acoustic-fusion">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px">
+              <strong>Fused Acoustic Mirror + Delivery Readout</strong>
+              <span class="badge badge-neutral">${esc(cadence ? cadence.paceBand : "Acoustic attached")}</span>
+            </div>
+            <div class="acoustic-metrics" style="margin-top:0">
+              <div class="acoustic-metric">
+                <div class="acoustic-metric-val">${acoustic.openingPauseSec.toFixed(2)}s</div>
+                <div class="acoustic-metric-lbl">Opening pause (${acoustic.openingPauseSec >= 0.8 ? "Composed" : "Rushed"})</div>
+              </div>
+              <div class="acoustic-metric">
+                <div class="acoustic-metric-val">${acoustic.deliberatePauseCount}</div>
+                <div class="acoustic-metric-lbl">Deliberate pauses (&ge;0.6s)</div>
+              </div>
+              <div class="acoustic-metric">
+                <div class="acoustic-metric-val">${cadence ? cadence.estimatedWpm : 0} WPM</div>
+                <div class="acoustic-metric-lbl">Estimated pace (${esc(cadence ? cadence.paceBand : "—")})</div>
+              </div>
+              <div class="acoustic-metric">
+                <div class="acoustic-metric-val">${acoustic.dynamicRangeDb.toFixed(1)} dB</div>
+                <div class="acoustic-metric-lbl">Dynamic range (${acoustic.dynamicRangeDb >= 6 ? "Varied" : "Narrow"})</div>
+              </div>
+              <div class="acoustic-metric">
+                <div class="acoustic-metric-val">${acoustic.speechRatioPct}%</div>
+                <div class="acoustic-metric-lbl">Speech ratio</div>
+              </div>
+            </div>
+            ${interruptionBadgeHtml}
+            <p style="margin:8px 0 0; font-size:0.78rem; color:var(--ink-muted)">
+              <strong>Epistemic boundary:</strong> Acoustic metrics measure timing, silence, and amplitude spread only — not charisma, confidence, or persuasion proof.
+            </p>
+          </div>`
+        : interruptionBadgeHtml;
 
       fb.hidden = false;
       fb.innerHTML = `
@@ -3108,23 +3709,73 @@
               </div>`
             )
             .join("")}
+          ${acousticFusionHtml}
         </div>
       `;
     }
 
-    panel.querySelectorAll("[data-persona]").forEach((btn) =>
-      btn.addEventListener("click", () => {
-        spState.personaId = btn.dataset.persona;
-        spState.roundIdx = 0;
-        document.getElementById("sparring-response-input").value = "";
-        renderSparringPrompt();
-      })
-    );
+    // Wire C1 controls
+    btnVoiceStart?.addEventListener("click", startSparringVoice);
+    btnVoiceStop?.addEventListener("click", stopSparringVoice);
+    btnAttachAcoustic?.addEventListener("click", async () => {
+      if (latestAcoustic) {
+        spState.sparringAcoustic = latestAcoustic;
+        spState.sparringAcousticLabel = "Latest Acoustic Mirror Take";
+        spState.fuseLabAcoustic = true;
+        updateAcousticBadge();
+        toast("Fused latest Acoustic Mirror take into Sparring Grader.");
+        return;
+      }
+      if (window.AcousticMirror?.createSampleWavBlob && window.AcousticMirror?.analyzeBlob) {
+        try {
+          const blob = window.AcousticMirror.createSampleWavBlob("after");
+          const analysis = await window.AcousticMirror.analyzeBlob(blob);
+          spState.sparringAcoustic = analysis;
+          spState.sparringAcousticLabel = "Sample Take (Paused & Varied)";
+          spState.fuseLabAcoustic = false;
+          updateAcousticBadge();
+          toast("Attached sample Acoustic Mirror take for fused grading.");
+        } catch {
+          toast("Unable to analyze sample acoustic clip in this browser.");
+        }
+      }
+    });
+    btnClearAcoustic?.addEventListener("click", () => {
+      spState.sparringAcoustic = null;
+      spState.sparringAcousticLabel = "";
+      spState.fuseLabAcoustic = false;
+      updateAcousticBadge();
+      toast("Cleared fused acoustic take.");
+    });
 
+    // Wire C2 controls
+    btnTimerStart?.addEventListener("click", () => {
+      if (clockInterval) stopAnswerClock();
+      else startAnswerClock();
+    });
+    btnTriggerInterrupt?.addEventListener("click", () => {
+      const elapsed = clockInterval ? (Date.now() - clockStartMs) / 1000 : 0;
+      triggerInterruption(elapsed);
+    });
+    btnRecovered?.addEventListener("click", () => {
+      const delay = spState.interruption.triggeredAtMs
+        ? Number(((Date.now() - spState.interruption.triggeredAtMs) / 1000).toFixed(1))
+        : 0;
+      spState.interruption.recovered = true;
+      spState.interruption.recoveryDelaySec = delay;
+      if (recoveryInterval) {
+        clearInterval(recoveryInterval);
+        recoveryInterval = null;
+      }
+      if (interruptAlert) interruptAlert.hidden = true;
+      responseInput?.focus();
+      toast(`Interruption recovery logged (${delay}s composure pause).`);
+    });
+
+    // Wire existing + standardized C3 controls
     document.getElementById("btn-sparring-grade").addEventListener("click", evaluateResponse);
     document.getElementById("btn-sparring-model").addEventListener("click", () => {
-      const p = SPARRING_PERSONAS[spState.personaId];
-      const r = p.rounds[spState.roundIdx];
+      const { p, r } = getActivePersonaAndRound();
       const box = document.getElementById("sparring-model-box");
       box.hidden = false;
       box.innerHTML = `
@@ -3135,17 +3786,27 @@
       `;
     });
     document.getElementById("btn-sparring-next").addEventListener("click", () => {
-      const p = SPARRING_PERSONAS[spState.personaId];
+      const { p } = getActivePersonaAndRound();
       spState.roundIdx = (spState.roundIdx + 1) % p.rounds.length;
-      document.getElementById("sparring-response-input").value = "";
+      if (responseInput) responseInput.value = "";
+      stopAnswerClock();
+      resetInterruptionState();
       renderSparringPrompt();
     });
     document.getElementById("btn-sparring-log").addEventListener("click", () => {
-      const p = SPARRING_PERSONAS[spState.personaId];
-      const text = (document.getElementById("sparring-response-input").value || "").trim();
+      const { p, r } = getActivePersonaAndRound();
+      const text = (responseInput?.value || "").trim();
+      const words = text.split(/\s+/).filter(Boolean);
+      const acoustic = spState.sparringAcoustic || (spState.fuseLabAcoustic ? latestAcoustic : null);
+      const cadence = acoustic && window.AcousticMirror?.computeFusedCadence
+        ? window.AcousticMirror.computeFusedCadence(acoustic, words.length)
+        : null;
       const scoreText = spState.lastGrade
-        ? `${spState.lastGrade.passed}/${spState.lastGrade.total} gates passed (${spState.lastGrade.wc}w)`
+        ? `${spState.lastGrade.passed}/${spState.lastGrade.total} gates passed (${spState.lastGrade.wc}w)${
+            cadence ? ` · ${cadence.estimatedWpm} WPM (${cadence.paceBand})` : ""
+          }`
         : "completed sparring round";
+
       store.practiceRecords.unshift({
         schema_version: "1.0",
         record_type: "practice_record",
@@ -3153,10 +3814,33 @@
         recorded_at: new Date().toISOString(),
         approach_number: 12,
         approach_title: `Sparring: ${p.label} (R${spState.roundIdx + 1})`,
+        canonical_job: "answer_or_response",
         modality: "adversarial_sparring",
-        worked: scoreText,
-        friction: text ? text.slice(0, 140) : "Spoken sparring rep",
-        next_revision: p.rounds[spState.roundIdx].target_play,
+        what_worked: scoreText,
+        what_broke_down: text ? text.slice(0, 140) : "Spoken sparring rep",
+        next_revision: r.target_play,
+        consent_scope: "local_only_not_research_evidence",
+        claim_boundary:
+          "Local self-logged adversarial sparring observation; does not validate or promote any speaking move.",
+        acoustic_observation: acoustic
+          ? {
+              duration_sec: acoustic.durationSec,
+              opening_pause_sec: acoustic.openingPauseSec,
+              deliberate_pause_count: acoustic.deliberatePauseCount,
+              speech_ratio_pct: acoustic.speechRatioPct,
+              dynamic_range_db: acoustic.dynamicRangeDb,
+              estimated_wpm: cadence ? cadence.estimatedWpm : null,
+              pace_band: cadence ? cadence.paceBand : null,
+            }
+          : null,
+        interruption_recovery: spState.interruption.triggered
+          ? {
+              triggered: true,
+              triggered_at_sec: spState.interruption.triggeredAtSec,
+              recovered: spState.interruption.recovered,
+              recovery_delay_sec: spState.interruption.recoveryDelaySec,
+            }
+          : null,
         status: "provisional_self_logged",
       });
       saveStore();
@@ -3164,6 +3848,84 @@
       toast(`Logged ${p.label} Round ${spState.roundIdx + 1} to Progress Ledger.`);
     });
 
+    // Wire C4 Custom Scenario Builder
+    btnCsDelete?.addEventListener("click", () => {
+      const { p } = getActivePersonaAndRound();
+      if (p.isCustom) deleteCustomScenario(spState.personaId);
+    });
+
+    customForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const label = (document.getElementById("cs-label")?.value || "").trim();
+      const engine = (document.getElementById("cs-engine")?.value || "Engine 3 · Adversarial Pressure & Defense").trim();
+      const trap = (document.getElementById("cs-opening-trap")?.value || "Custom Trap").trim();
+      const openingPrompt = (document.getElementById("cs-opening-prompt")?.value || "").trim();
+      const followupPrompt = (document.getElementById("cs-followup-prompt")?.value || "").trim();
+      const interruptPrompt = (document.getElementById("cs-interruption-prompt")?.value || "").trim();
+      const targetPlay = (document.getElementById("cs-target-play")?.value || "BLUF + Premise Control + Concrete Anchor").trim();
+      const rawKeywords = (document.getElementById("cs-keywords")?.value || "").trim();
+
+      if (!label || !openingPrompt) {
+        toast("Enter a scenario name and opening attack first.");
+        return;
+      }
+
+      const keywords = rawKeywords
+        .split(",")
+        .map((k) => k.trim().toLowerCase())
+        .filter(Boolean);
+      const finalKeywords = keywords.length ? keywords : ["separate", "first", "second", "record", "metric", "fact"];
+
+      const rounds = [
+        {
+          trap,
+          prompt: openingPrompt,
+          interruption_prompt:
+            interruptPrompt || "HOLD ON — Answer the core question directly in one crisp sentence!",
+          target_play: targetPlay,
+          model_response: `Custom scenario (${label}): Lead with a 1-sentence BLUF, deploy ${targetPlay}, and close on one verifiable number or milestone.`,
+          trap_keywords: finalKeywords,
+        },
+      ];
+
+      if (followupPrompt) {
+        rounds.push({
+          trap: `${trap} · Escalation`,
+          prompt: followupPrompt,
+          interruption_prompt:
+            interruptPrompt || "Time is running out — anchor your answer to a verifiable metric right now!",
+          target_play: `${targetPlay} (hold composure under follow-up press)`,
+          model_response: `Custom escalation (${label}): Re-anchor calmly without repeating the attacker's frame, then cite your concrete proof point.`,
+          trap_keywords: finalKeywords,
+        });
+      }
+
+      const newScenario = {
+        id: `custom_${Date.now()}`,
+        isCustom: true,
+        label,
+        engine,
+        rounds,
+      };
+
+      store.customSparringScenarios.push(newScenario);
+      saveStore();
+      spState.personaId = newScenario.id;
+      spState.roundIdx = 0;
+      if (responseInput) responseInput.value = "";
+      stopAnswerClock();
+      resetInterruptionState();
+      renderPersonaBar();
+      renderSavedCustomScenarios();
+      renderSparringPrompt();
+      customForm.reset();
+      if (customDetails) customDetails.open = false;
+      toast(`Saved & launched custom scenario "${label}".`);
+    });
+
+    updateInitialSttStatus();
+    renderPersonaBar();
+    renderSavedCustomScenarios();
     renderSparringPrompt();
   }
 

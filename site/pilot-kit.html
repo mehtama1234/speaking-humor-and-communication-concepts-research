@@ -48,6 +48,107 @@
         <span class="badge badge-sage">Zero Tracking · Explicit Consent</span>
       </div>
 
+      <!-- SECTION 0: TURNKEY COHORT PACKET GENERATOR -->
+      <section class="panel-card" id="cohort-packet-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap">
+          <div>
+            <p class="eyebrow" style="margin-bottom: 4px">Horizon 3 Coordinator · Turnkey Cohort Launch</p>
+            <h2 style="margin: 0">Reviewer &amp; Blinded-Listener Cohort Packet Generator</h2>
+          </div>
+          <span class="badge">Schema 1.1 · 100% Local</span>
+        </div>
+        <p style="margin: 10px 0 14px; font-size: 0.92rem; color: var(--ink-soft)">
+          Generate deterministic pseudonymous blinding IDs, balanced A/B stimulus assignments,
+          intake templates, and facilitator rubrics for any of the 18 canonical communication jobs
+          (or all 18 at once). All claims remain strictly <strong>Provisional (0/18 promoted)</strong>
+          until real consented human exports (<code>synthetic: false</code>) pass
+          <code>scripts/ingest_pilot_evidence.py</code>.
+        </p>
+
+        <div class="form-grid" id="cohort-packet-form">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px">
+            <div class="field">
+              <label for="cohort-job-select">Target Communication Job Scope</label>
+              <select class="select-input" id="cohort-job-select" style="width: 100%"></select>
+            </div>
+            <div class="field">
+              <label for="cohort-prefix">Cohort Prefix (Pseudonymous ID Root)</label>
+              <input
+                class="search-input"
+                id="cohort-prefix"
+                style="width: 100%"
+                type="text"
+                value="cohort-2026-q4"
+                placeholder="e.g., cohort-2026-q4"
+              />
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 12px">
+            <div class="field">
+              <label for="cohort-reviewers-n">Independent Reviewers (min 2)</label>
+              <input class="search-input" id="cohort-reviewers-n" style="width: 100%" type="number" min="2" max="50" value="2" />
+            </div>
+            <div class="field">
+              <label for="cohort-learners-n">Consented Learners (min 5)</label>
+              <input class="search-input" id="cohort-learners-n" style="width: 100%" type="number" min="5" max="100" value="5" />
+            </div>
+            <div class="field">
+              <label for="cohort-listeners-n">Blinded Listeners (min 10)</label>
+              <input class="search-input" id="cohort-listeners-n" style="width: 100%" type="number" min="10" max="200" value="10" />
+            </div>
+          </div>
+
+          <fieldset
+            id="cohort-protocol-checklist"
+            style="border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; margin: 0"
+          >
+            <legend style="font-size: 0.84rem; font-weight: 600; padding: 0 6px; color: var(--ink)">
+              Protocol &amp; Consent Guardrails (5-Point Checklist)
+            </legend>
+            <div style="display: grid; gap: 8px; font-size: 0.88rem; color: var(--ink-soft)">
+              <label style="display: flex; align-items: flex-start; gap: 8px">
+                <input type="checkbox" id="chk-pseudonymous" data-key="pseudonymous_ids_only" checked style="margin-top: 3px" />
+                <span>Pseudonymous IDs only (no names, emails, or PII in exported records).</span>
+              </label>
+              <label style="display: flex; align-items: flex-start; gap: 8px">
+                <input type="checkbox" id="chk-no-audio" data-key="no_raw_audio_upload" checked style="margin-top: 3px" />
+                <span>No raw audio upload (local-first scoring &amp; structured JSON/CSV exports only).</span>
+              </label>
+              <label style="display: flex; align-items: flex-start; gap: 8px">
+                <input type="checkbox" id="chk-blinding-sep" data-key="blinding_key_separated" checked style="margin-top: 3px" />
+                <span>Coordinator-only blinding key separated from listener scoring sheet before distribution.</span>
+              </label>
+              <label style="display: flex; align-items: flex-start; gap: 8px">
+                <input type="checkbox" id="chk-nonfit-req" data-key="non_fit_boundary_required" checked style="margin-top: 3px" />
+                <span>Explicit non-fit boundary check required on all reviewer and learner pilot records.</span>
+              </label>
+              <label style="display: flex; align-items: flex-start; gap: 8px">
+                <input type="checkbox" id="chk-synthetic-false" data-key="synthetic_false_verified" checked style="margin-top: 3px" />
+                <span><code>synthetic: false</code> verified for real human runs (synthetic fixtures stay <code>--dry-run</code> only).</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div
+            id="cohort-roster-summary"
+            style="background: var(--surface-tint); padding: 10px 12px; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-soft); overflow-wrap: anywhere"
+          ></div>
+
+          <div class="btn-row" style="margin-top: 2px; flex-wrap: wrap">
+            <button class="btn btn-primary" id="btn-export-cohort-json" type="button">
+              Export Cohort Packet JSON
+            </button>
+            <button class="btn" id="btn-export-cohort-csv" type="button">
+              Export Scoring Rubric CSV
+            </button>
+            <button class="btn" id="btn-export-cohort-md" type="button">
+              Export Facilitator Protocol MD
+            </button>
+          </div>
+        </div>
+      </section>
+
       <!-- FLOW A: INDEPENDENT REVIEWER -->
       <section class="panel-card" id="flow-reviewer">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap">
@@ -63,7 +164,7 @@
           graduate a job to <strong>Independently Reviewed</strong>.
         </p>
         <form class="form-grid" id="reviewer-export-form">
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px">
             <div class="field">
               <label for="rev-id">Pseudonymous Reviewer ID</label>
               <input class="search-input" id="rev-id" style="width: 100%" type="text" placeholder="e.g., rev-alex-01" required />
@@ -100,7 +201,7 @@
           actually transferred — and one situation where you recognized the move would <em>not</em> fit.
         </p>
         <form class="form-grid" id="learner-export-form">
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px">
             <div class="field">
               <label for="lrn-id">Pseudonymous Participant ID</label>
               <input class="search-input" id="lrn-id" style="width: 100%" type="text" placeholder="e.g., pilot-p01" required />
@@ -137,10 +238,14 @@
           condition the speaker used. Measures recall and clarity — never speaker charisma.
         </p>
         <form class="form-grid" id="blinded-export-form">
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px">
+            <div class="field">
+              <label for="bl-listener-id">Blinding Listener ID (Optional)</label>
+              <input class="search-input" id="bl-listener-id" style="width: 100%" type="text" placeholder="e.g., cohort-2026-q4-BLD-01" />
+            </div>
             <div class="field">
               <label for="bl-stimulus">Stimulus / Clip ID</label>
-              <input class="search-input" id="bl-stimulus" style="width: 100%" type="text" placeholder="e.g., stim-01-a" required />
+              <input class="search-input" id="bl-stimulus" style="width: 100%" type="text" placeholder="e.g., STIM-opening-X" required />
             </div>
             <div class="field">
               <label for="bl-job">Target Communication Job</label>
@@ -172,7 +277,7 @@
       <section class="panel-card" id="pilot-preview-panel" hidden>
         <p class="eyebrow">Latest Export Generated</p>
         <h3 id="pilot-preview-title">JSON Ready</h3>
-        <pre id="pilot-preview-json" style="background: var(--surface-tint); padding: 14px; border-radius: var(--radius-sm); overflow-x: auto; font-family: var(--font-mono); font-size: 0.8rem"></pre>
+        <pre id="pilot-preview-json" style="background: var(--surface-tint); padding: 14px; border-radius: var(--radius-sm); overflow-x: auto; font-family: var(--font-mono); font-size: 0.8rem; max-width: 100%"></pre>
       </section>
     </main>
 
@@ -190,6 +295,16 @@
           sel.innerHTML = optionsHtml;
         });
 
+        const cohortJobSelect = document.getElementById("cohort-job-select");
+        if (cohortJobSelect) {
+          cohortJobSelect.innerHTML =
+            `<option value="all_18">All 18 Canonical Communication Jobs (Full Cohort)</option>` +
+            optionsHtml;
+          if (jobs.length > 0) {
+            cohortJobSelect.value = jobs[0].canonical_job;
+          }
+        }
+
         function toast(msg) {
           const el = document.getElementById("status-toast");
           el.textContent = msg;
@@ -198,9 +313,8 @@
           toast._t = setTimeout(() => el.classList.remove("is-visible"), 2600);
         }
 
-        function emitExport(filename, record, title) {
-          const text = JSON.stringify(record, null, 2) + "\n";
-          const blob = new Blob([text], { type: "application/json" });
+        function emitTextExport(filename, text, mimeType, title) {
+          const blob = new Blob([text], { type: mimeType });
           const url = URL.createObjectURL(blob);
           const a = document.createElement("a");
           a.href = url;
@@ -213,6 +327,360 @@
           document.getElementById("pilot-preview-panel").hidden = false;
           toast(`Downloaded ${filename}`);
         }
+
+        function emitExport(filename, record, title) {
+          const text = JSON.stringify(record, null, 2) + "\n";
+          emitTextExport(filename, text, "application/json", title);
+        }
+
+        function deterministicHash(str) {
+          let h = 2166136261;
+          for (let i = 0; i < str.length; i += 1) {
+            h ^= str.charCodeAt(i);
+            h = Math.imul(h, 16777619);
+          }
+          return h >>> 0;
+        }
+
+        function pad2(n) {
+          return String(n).padStart(2, "0");
+        }
+
+        function sanitizePrefix(raw) {
+          const cleaned = String(raw || "")
+            .trim()
+            .replace(/[^a-zA-Z0-9_-]+/g, "-")
+            .replace(/^-+|-+$/g, "");
+          return cleaned || "cohort-2026-q4";
+        }
+
+        function clampInt(raw, minVal, maxVal, fallback) {
+          const n = Number.parseInt(String(raw), 10);
+          if (Number.isNaN(n)) return fallback;
+          return Math.min(maxVal, Math.max(minVal, n));
+        }
+
+        function csvEscape(value) {
+          const str = String(value ?? "");
+          if (/[",\r\n]/.test(str)) {
+            return `"${str.replace(/"/g, '""')}"`;
+          }
+          return str;
+        }
+
+        function readProtocolChecklist() {
+          const items = {};
+          document
+            .querySelectorAll("#cohort-protocol-checklist input[type='checkbox']")
+            .forEach((chk) => {
+              const key = chk.getAttribute("data-key") || chk.id;
+              const labelEl = chk.parentElement?.querySelector("span");
+              items[key] = {
+                label: labelEl ? labelEl.textContent.trim() : key,
+                confirmed: Boolean(chk.checked),
+              };
+            });
+          return items;
+        }
+
+        function buildCohortPacket() {
+          const scope = document.getElementById("cohort-job-select").value || "all_18";
+          const prefix = sanitizePrefix(document.getElementById("cohort-prefix").value);
+          const reviewersN = clampInt(document.getElementById("cohort-reviewers-n").value, 2, 50, 2);
+          const learnersN = clampInt(document.getElementById("cohort-learners-n").value, 5, 100, 5);
+          const listenersN = clampInt(document.getElementById("cohort-listeners-n").value, 10, 200, 10);
+
+          const selectedJobs =
+            scope === "all_18"
+              ? jobs
+              : jobs.filter((j) => j.canonical_job === scope);
+          const targetJobs = selectedJobs.length > 0 ? selectedJobs : jobs.slice(0, 1);
+
+          const reviewers = Array.from({ length: reviewersN }, (_, i) => `${prefix}-REV-${pad2(i + 1)}`);
+          const learners = Array.from({ length: learnersN }, (_, i) => `${prefix}-LRN-${pad2(i + 1)}`);
+          const listeners = Array.from({ length: listenersN }, (_, i) => `${prefix}-BLD-${pad2(i + 1)}`);
+
+          const blindingKey = [];
+          const stimulusAssignments = [];
+
+          targetJobs.forEach((job) => {
+            const jobId = job.canonical_job;
+            const stimX = `STIM-${jobId}-X`;
+            const stimY = `STIM-${jobId}-Y`;
+            const seed = deterministicHash(`${prefix}:${jobId}`);
+            const xIsIntervention = seed % 2 === 0;
+
+            blindingKey.push({
+              canonical_job: jobId,
+              label: job.label,
+              stimulus_x_code: stimX,
+              stimulus_x_condition: xIsIntervention ? "condition_a_lesson_scaffold" : "condition_b_control_baseline",
+              stimulus_y_code: stimY,
+              stimulus_y_condition: xIsIntervention ? "condition_b_control_baseline" : "condition_a_lesson_scaffold",
+              distribution_rule: "COORDINATOR_ONLY_DO_NOT_SHARE_WITH_LISTENERS",
+            });
+
+            listeners.forEach((listenerId, idx) => {
+              const firstIsX = (idx + (seed % 2)) % 2 === 0;
+              stimulusAssignments.push({
+                listener_id: listenerId,
+                canonical_job: jobId,
+                stimulus_pair: [stimX, stimY],
+                presentation_order: firstIsX ? [stimX, stimY] : [stimY, stimX],
+                primary_stimulus_code: firstIsX ? stimX : stimY,
+              });
+            });
+          });
+
+          const primaryJob = targetJobs[0]?.canonical_job || "opening";
+          const checklist = readProtocolChecklist();
+
+          return {
+            schema_version: "1.1",
+            packet_type: "horizon3_pilot_cohort_packet",
+            generated_at: new Date().toISOString(),
+            cohort_prefix: prefix,
+            target_scope: scope,
+            counts: {
+              jobs: targetJobs.length,
+              reviewers: reviewersN,
+              learners: learnersN,
+              blinded_listeners: listenersN,
+            },
+            epistemic_guardrail:
+              "All 18 canonical jobs remain strictly provisional (0/18 promoted) until real consented human exports with synthetic: false are evaluated by scripts/ingest_pilot_evidence.py.",
+            protocol_checklist: checklist,
+            target_jobs: targetJobs.map((j) => ({
+              canonical_job: j.canonical_job,
+              label: j.label,
+              communication_problem: j.communication_problem || "",
+              mechanism_hypothesis: j.mechanism_hypothesis || "",
+              repeatable_form: j.repeatable_form || "",
+              self_check: j.self_check || "",
+              non_fit: j.non_fit || "",
+              claim_boundary: j.claim_boundary || "",
+            })),
+            blinding_roster: {
+              reviewers,
+              learners,
+              blinded_listeners: listeners,
+            },
+            stimulus_assignments: stimulusAssignments,
+            coordinator_only_blinding_key: blindingKey,
+            intake_record_templates: {
+              independent_review_record: {
+                schema_version: "1.0",
+                record_type: "independent_review_record",
+                reviewer_id: reviewers[0],
+                canonical_job: primaryJob,
+                decision: "supported",
+                notes: "Replace with independent transcript verification & non-fit boundary assessment.",
+                synthetic: false,
+              },
+              learner_pilot_record: {
+                schema_version: "1.0",
+                record_type: "learner_pilot_record",
+                participant_id: learners[0],
+                canonical_job: primaryJob,
+                transfer_example: "Replace with real-room transfer adaptation in participant's own words.",
+                non_fit_identified: "Replace with explicit non-fit boundary identified by participant.",
+                consent_confirmed: true,
+                synthetic: false,
+              },
+              blinded_listener_outcome: {
+                schema_version: "1.0",
+                record_type: "blinded_listener_outcome",
+                listener_id: listeners[0],
+                stimulus_id: `STIM-${primaryJob}-X`,
+                canonical_job: primaryJob,
+                clarity_alignment: "matched",
+                main_point_recalled: "Replace with one-sentence blinded listener takeaway.",
+                consent_confirmed: true,
+                synthetic: false,
+              },
+            },
+            ingest_cli_command:
+              `python3 scripts/ingest_pilot_evidence.py ` +
+              `--reviews-dir ./intake/${prefix}/reviews ` +
+              `--practice-dir ./intake/${prefix}/learners ` +
+              `--listener-dir ./intake/${prefix}/listeners ` +
+              `--dry-run`,
+          };
+        }
+
+        function buildCohortCsv(packet) {
+          const header = [
+            "blinding_id",
+            "role",
+            "canonical_job",
+            "stimulus_code",
+            "decision_or_clarity",
+            "main_point_recalled",
+            "non_fit_note",
+            "consent_confirmed",
+          ];
+          const lines = [header.join(",")];
+
+          packet.target_jobs.forEach((job) => {
+            packet.blinding_roster.reviewers.forEach((revId) => {
+              lines.push(
+                [revId, "independent_reviewer", job.canonical_job, "", "", "", "", "true"]
+                  .map(csvEscape)
+                  .join(",")
+              );
+            });
+            packet.blinding_roster.learners.forEach((lrnId) => {
+              lines.push(
+                [lrnId, "learner_pilot", job.canonical_job, "", "", "", "", ""]
+                  .map(csvEscape)
+                  .join(",")
+              );
+            });
+          });
+
+          packet.stimulus_assignments.forEach((row) => {
+            lines.push(
+              [
+                row.listener_id,
+                "blinded_listener",
+                row.canonical_job,
+                row.primary_stimulus_code,
+                "",
+                "",
+                "",
+                "",
+              ]
+                .map(csvEscape)
+                .join(",")
+            );
+          });
+
+          return lines.join("\n") + "\n";
+        }
+
+        function buildCohortMarkdown(packet) {
+          const out = [];
+          out.push(`# Horizon 3 Pilot Cohort Protocol — ${packet.cohort_prefix}`);
+          out.push("");
+          out.push(`- **Schema Version:** ${packet.schema_version}`);
+          out.push(`- **Target Scope:** \`${packet.target_scope}\` (${packet.counts.jobs} job(s))`);
+          out.push(
+            `- **Cohort Sizes:** ${packet.counts.reviewers} independent reviewers · ` +
+              `${packet.counts.learners} consented learners · ${packet.counts.blinded_listeners} blinded listeners`
+          );
+          out.push(`- **Epistemic Guardrail:** ${packet.epistemic_guardrail}`);
+          out.push("");
+
+          out.push("## 1. Protocol & Consent Checklist");
+          Object.values(packet.protocol_checklist).forEach((item) => {
+            out.push(`- [${item.confirmed ? "x" : " "}] ${item.label}`);
+          });
+          out.push("");
+
+          out.push("## 2. Target Communication Job Definitions & Non-Fit Boundaries");
+          packet.target_jobs.forEach((j) => {
+            out.push(`### ${j.label} (\`${j.canonical_job}\`)`);
+            out.push(`- **Communication Problem:** ${j.communication_problem}`);
+            out.push(`- **Mechanism Hypothesis:** ${j.mechanism_hypothesis}`);
+            out.push(`- **Repeatable Form:** ${j.repeatable_form}`);
+            out.push(`- **Self-Check:** ${j.self_check}`);
+            out.push(`- **Non-Fit Boundary:** ${j.non_fit}`);
+            out.push(`- **Claim Boundary:** ${j.claim_boundary}`);
+            out.push("");
+          });
+
+          out.push("## 3. Pseudonymous Blinding Roster");
+          out.push(`- **Independent Reviewers:** ${packet.blinding_roster.reviewers.join(", ")}`);
+          out.push(`- **Consented Learners:** ${packet.blinding_roster.learners.join(", ")}`);
+          out.push(`- **Blinded Listeners:** ${packet.blinding_roster.blinded_listeners.join(", ")}`);
+          out.push("");
+
+          out.push("## 4. Listener-Safe Stimulus Assignment Sheet (Share With Listeners)");
+          out.push("| Listener ID | Canonical Job | Presentation Order | Primary Stimulus Code |");
+          out.push("|---|---|---|---|");
+          packet.stimulus_assignments.forEach((a) => {
+            out.push(
+              `| \`${a.listener_id}\` | \`${a.canonical_job}\` | \`${a.presentation_order.join(" -> ")}\` | \`${a.primary_stimulus_code}\` |`
+            );
+          });
+          out.push("");
+
+          out.push("## 5. Coordinator-Only Blinding Key (DO NOT SHARE WITH LISTENERS)");
+          out.push("| Canonical Job | Stimulus X | Condition X | Stimulus Y | Condition Y |");
+          out.push("|---|---|---|---|---|");
+          packet.coordinator_only_blinding_key.forEach((k) => {
+            out.push(
+              `| \`${k.canonical_job}\` | \`${k.stimulus_x_code}\` | ${k.stimulus_x_condition} | \`${k.stimulus_y_code}\` | ${k.stimulus_y_condition} |`
+            );
+          });
+          out.push("");
+
+          out.push("## 6. Intake & Dry-Run Verification Commands");
+          out.push("```bash");
+          out.push("# 1. Verify all 7 promotion gate invariants in memory (never mutates analysis/promotion-status.json)");
+          out.push("python3 scripts/ingest_pilot_evidence.py --verify-promotion-gates");
+          out.push("");
+          out.push("# 2. Dry-run cohort intake without writing production status");
+          out.push(packet.ingest_cli_command);
+          out.push("```");
+          out.push("");
+          return out.join("\n");
+        }
+
+        function updateCohortSummary() {
+          const summaryEl = document.getElementById("cohort-roster-summary");
+          if (!summaryEl) return;
+          const packet = buildCohortPacket();
+          const revRange = `${packet.blinding_roster.reviewers[0]}..${packet.blinding_roster.reviewers[packet.blinding_roster.reviewers.length - 1]}`;
+          const lrnRange = `${packet.blinding_roster.learners[0]}..${packet.blinding_roster.learners[packet.blinding_roster.learners.length - 1]}`;
+          const bldRange = `${packet.blinding_roster.blinded_listeners[0]}..${packet.blinding_roster.blinded_listeners[packet.blinding_roster.blinded_listeners.length - 1]}`;
+          summaryEl.textContent =
+            `Scope: ${packet.target_scope} (${packet.counts.jobs} job${packet.counts.jobs === 1 ? "" : "s"}) | ` +
+            `REV: ${revRange} | LRN: ${lrnRange} | BLD: ${bldRange} | ` +
+            `Assignments: ${packet.stimulus_assignments.length}`;
+        }
+
+        ["cohort-job-select", "cohort-prefix", "cohort-reviewers-n", "cohort-learners-n", "cohort-listeners-n"].forEach(
+          (id) => {
+            const el = document.getElementById(id);
+            if (el) {
+              el.addEventListener("input", updateCohortSummary);
+              el.addEventListener("change", updateCohortSummary);
+            }
+          }
+        );
+        updateCohortSummary();
+
+        document.getElementById("btn-export-cohort-json")?.addEventListener("click", () => {
+          const packet = buildCohortPacket();
+          emitExport(
+            `cohort-packet-${packet.cohort_prefix}-${packet.target_scope}.json`,
+            packet,
+            `Cohort Packet JSON (${packet.cohort_prefix} · ${packet.target_scope})`
+          );
+        });
+
+        document.getElementById("btn-export-cohort-csv")?.addEventListener("click", () => {
+          const packet = buildCohortPacket();
+          const csv = buildCohortCsv(packet);
+          emitTextExport(
+            `cohort-rubric-${packet.cohort_prefix}-${packet.target_scope}.csv`,
+            csv,
+            "text/csv;charset=utf-8",
+            `Cohort Scoring Rubric CSV (${packet.cohort_prefix} · ${packet.target_scope})`
+          );
+        });
+
+        document.getElementById("btn-export-cohort-md")?.addEventListener("click", () => {
+          const packet = buildCohortPacket();
+          const md = buildCohortMarkdown(packet);
+          emitTextExport(
+            `cohort-protocol-${packet.cohort_prefix}-${packet.target_scope}.md`,
+            md,
+            "text/markdown;charset=utf-8",
+            `Facilitator Protocol Markdown (${packet.cohort_prefix} · ${packet.target_scope})`
+          );
+        });
 
         document.getElementById("reviewer-export-form").addEventListener("submit", (e) => {
           e.preventDefault();
@@ -250,10 +718,12 @@
         document.getElementById("blinded-export-form").addEventListener("submit", (e) => {
           e.preventDefault();
           const job = document.getElementById("bl-job").value;
+          const listenerId = (document.getElementById("bl-listener-id")?.value || "").trim();
           const record = {
             schema_version: "1.0",
             record_type: "blinded_listener_outcome",
             recorded_at: new Date().toISOString(),
+            ...(listenerId ? { listener_id: listenerId } : {}),
             stimulus_id: document.getElementById("bl-stimulus").value.trim(),
             canonical_job: job,
             clarity_alignment: document.getElementById("bl-clarity").value,

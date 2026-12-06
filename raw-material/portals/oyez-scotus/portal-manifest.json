@@ -1,7 +1,7 @@
 {
   "portal": "oyez-scotus",
   "arena": "courtroom_cross_exam",
-  "generated_at": "2026-12-06T02:30:41.534350+00:00",
+  "generated_at": "2026-12-06T03:15:25.201429+00:00",
   "items": [
     {
       "id": "scotus-2023-23-719",
@@ -62,6 +62,196 @@
       "unique_speakers": 12,
       "turns_file": "turns/scotus-2022-21-476.json",
       "clean_file": "clean/scotus-2022-21-476.txt"
+    },
+    {
+      "id": "scotus-2024-23-477",
+      "title": "United States v. Skrmetti (Oral Argument - December 04, 2024)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25673",
+      "turn_count": 455,
+      "word_count": 25043,
+      "unique_speakers": 11,
+      "turns_file": "turns/scotus-2024-23-477.json",
+      "clean_file": "clean/scotus-2024-23-477.txt"
+    },
+    {
+      "id": "scotus-2024-23-852",
+      "title": "Bondi v. VanDerStok (Oral Argument - October 08, 2024)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25650",
+      "turn_count": 318,
+      "word_count": 14384,
+      "unique_speakers": 11,
+      "turns_file": "turns/scotus-2024-23-852.json",
+      "clean_file": "clean/scotus-2024-23-852.txt"
+    },
+    {
+      "id": "scotus-2024-23-753",
+      "title": "City and County of San Francisco v. Environmental Protection Agency (Oral Argument - October 16, 2024)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25662",
+      "turn_count": 469,
+      "word_count": 15814,
+      "unique_speakers": 11,
+      "turns_file": "turns/scotus-2024-23-753.json",
+      "clean_file": "clean/scotus-2024-23-753.txt"
+    },
+    {
+      "id": "scotus-2024-23-970",
+      "title": "NVIDIA Corporation v. E. Ohman J:or Fonder AB (Oral Argument - November 13, 2024)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25671",
+      "turn_count": 418,
+      "word_count": 15615,
+      "unique_speakers": 12,
+      "turns_file": "turns/scotus-2024-23-970.json",
+      "clean_file": "clean/scotus-2024-23-970.txt"
+    },
+    {
+      "id": "scotus-2024-23-980",
+      "title": "Facebook v. Amalgamated Bank (Oral Argument - November 06, 2024)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25664",
+      "turn_count": 372,
+      "word_count": 18250,
+      "unique_speakers": 12,
+      "turns_file": "turns/scotus-2024-23-980.json",
+      "clean_file": "clean/scotus-2024-23-980.txt"
+    },
+    {
+      "id": "scotus-2024-22-7466",
+      "title": "Glossip v. Oklahoma (Oral Argument - October 09, 2024)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25657",
+      "turn_count": 469,
+      "word_count": 17488,
+      "unique_speakers": 11,
+      "turns_file": "turns/scotus-2024-22-7466.json",
+      "clean_file": "clean/scotus-2024-22-7466.txt"
+    },
+    {
+      "id": "scotus-2023-22-448",
+      "title": "Consumer Financial Protection Bureau v. Community Financial Services Association of America (Oral Argument - October 03, 2023)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25479",
+      "turn_count": 408,
+      "word_count": 17064,
+      "unique_speakers": 11,
+      "turns_file": "turns/scotus-2023-22-448.json",
+      "clean_file": "clean/scotus-2023-22-448.txt"
+    },
+    {
+      "id": "scotus-2023-22-859",
+      "title": "Securities and Exchange Commission v. Jarkesy (Oral Argument - November 29, 2023)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25500",
+      "turn_count": 648,
+      "word_count": 24961,
+      "unique_speakers": 11,
+      "turns_file": "turns/scotus-2023-22-859.json",
+      "clean_file": "clean/scotus-2023-22-859.txt"
+    },
+    {
+      "id": "scotus-2023-22-915",
+      "title": "United States v. Rahimi (Oral Argument - November 07, 2023)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25493",
+      "turn_count": 301,
+      "word_count": 16942,
+      "unique_speakers": 11,
+      "turns_file": "turns/scotus-2023-22-915.json",
+      "clean_file": "clean/scotus-2023-22-915.txt"
+    },
+    {
+      "id": "scotus-2023-22-555",
+      "title": "NetChoice, LLC v. Paxton (Oral Argument - February 26, 2024)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25613",
+      "turn_count": 259,
+      "word_count": 15176,
+      "unique_speakers": 12,
+      "turns_file": "turns/scotus-2023-22-555.json",
+      "clean_file": "clean/scotus-2023-22-555.txt"
+    },
+    {
+      "id": "scotus-2023-22-611",
+      "title": "Lindke v. Freed (Oral Argument - October 31, 2023)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25487",
+      "turn_count": 287,
+      "word_count": 14295,
+      "unique_speakers": 12,
+      "turns_file": "turns/scotus-2023-22-611.json",
+      "clean_file": "clean/scotus-2023-22-611.txt"
+    },
+    {
+      "id": "scotus-2023-22-807",
+      "title": "Alexander v. South Carolina State Conference of the NAACP (Oral Argument - October 11, 2023)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25483",
+      "turn_count": 438,
+      "word_count": 19360,
+      "unique_speakers": 12,
+      "turns_file": "turns/scotus-2023-22-807.json",
+      "clean_file": "clean/scotus-2023-22-807.txt"
+    },
+    {
+      "id": "scotus-2023-22-800",
+      "title": "Moore v. United States (Oral Argument - December 05, 2023)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25502",
+      "turn_count": 503,
+      "word_count": 22968,
+      "unique_speakers": 11,
+      "turns_file": "turns/scotus-2023-22-800.json",
+      "clean_file": "clean/scotus-2023-22-800.txt"
+    },
+    {
+      "id": "scotus-2022-21-454",
+      "title": "Sackett v. Environmental Protection Agency (Oral Argument - October 03, 2022)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25446",
+      "turn_count": 493,
+      "word_count": 19654,
+      "unique_speakers": 11,
+      "turns_file": "turns/scotus-2022-21-454.json",
+      "clean_file": "clean/scotus-2022-21-454.txt"
+    },
+    {
+      "id": "scotus-2022-21-869",
+      "title": "Andy Warhol Foundation for the Visual Arts, Inc. v. Goldsmith (Oral Argument - October 12, 2022)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25448",
+      "turn_count": 391,
+      "word_count": 20583,
+      "unique_speakers": 12,
+      "turns_file": "turns/scotus-2022-21-869.json",
+      "clean_file": "clean/scotus-2022-21-869.txt"
+    },
+    {
+      "id": "scotus-2022-21-1271",
+      "title": "Moore v. Harper (Oral Argument - December 07, 2022)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25468",
+      "turn_count": 780,
+      "word_count": 30587,
+      "unique_speakers": 13,
+      "turns_file": "turns/scotus-2022-21-1271.json",
+      "clean_file": "clean/scotus-2022-21-1271.txt"
+    },
+    {
+      "id": "scotus-2022-21-468",
+      "title": "National Pork Producers Council v. Ross (Oral Argument - October 11, 2022)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25447",
+      "turn_count": 579,
+      "word_count": 23055,
+      "unique_speakers": 13,
+      "turns_file": "turns/scotus-2022-21-468.json",
+      "clean_file": "clean/scotus-2022-21-468.txt"
+    },
+    {
+      "id": "scotus-2021-19-1392",
+      "title": "Dobbs v. Jackson Women's Health Organization (Oral Argument - December 01, 2021)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25358",
+      "turn_count": 320,
+      "word_count": 19074,
+      "unique_speakers": 12,
+      "turns_file": "turns/scotus-2021-19-1392.json",
+      "clean_file": "clean/scotus-2021-19-1392.txt"
+    },
+    {
+      "id": "scotus-2021-20-843",
+      "title": "New York State Rifle & Pistol Association Inc. v. Bruen (Oral Argument - November 03, 2021)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25288",
+      "turn_count": 370,
+      "word_count": 20465,
+      "unique_speakers": 12,
+      "turns_file": "turns/scotus-2021-20-843.json",
+      "clean_file": "clean/scotus-2021-20-843.txt"
     }
   ]
 }

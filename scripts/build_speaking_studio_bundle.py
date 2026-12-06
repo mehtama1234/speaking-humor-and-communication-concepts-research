@@ -719,8 +719,11 @@ def main() -> int:
     assert len(master_architecture.get("engines", [])) == 5, "Expected 5 master speaking engines"
     assert len(master_architecture.get("subthemes", [])) == 20, "Expected 20 master subthemes"
     assert len(master_architecture.get("playbooks", [])) == 15, "Expected 15 master playbooks"
-    assert adversarial_analysis.get("totals", {}).get("primary_transcripts", 0) >= 10, "Expected >=10 primary adversarial transcripts"
-    assert len(adversarial_analysis.get("featured_exchanges", [])) >= 8, "Expected >=8 featured adversarial exchanges"
+    assert (
+        master_architecture.get("summary", {}).get("primary_source_proofs_wired", 0) == 16
+    ), "Expected 16 primary-source proofs wired in master architecture"
+    assert adversarial_analysis.get("totals", {}).get("primary_transcripts", 0) >= 50, "Expected >=50 primary adversarial transcripts"
+    assert len(adversarial_analysis.get("featured_exchanges", [])) >= 16, "Expected >=16 featured adversarial exchanges"
     assert len(prompt_families) >= 7, f"Expected >=7 prompt families, found {len(prompt_families)}"
     assert len(checklists) >= 5, f"Expected >=5 checklists, found {len(checklists)}"
     assert len(missions) >= 10, f"Expected >=10 missions, found {len(missions)}"
@@ -729,7 +732,7 @@ def main() -> int:
         assert j["status"] == "provisional_not_validated", f"Unexpected job status: {j['card_id']}"
 
     bundle = {
-        "schema_version": "1.7",
+        "schema_version": "1.8",
         "product": "Speaking Practice Studio",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "epistemic_boundary": (
@@ -753,6 +756,7 @@ def main() -> int:
             "master_subthemes": len(master_architecture.get("subthemes", [])),
             "master_micro_techniques": master_architecture.get("summary", {}).get("micro_techniques", 60),
             "master_playbooks": len(master_architecture.get("playbooks", [])),
+            "primary_source_proofs_wired": master_architecture.get("summary", {}).get("primary_source_proofs_wired", 0),
             "primary_adversarial_transcripts": adversarial_analysis.get("totals", {}).get("primary_transcripts", 0),
             "primary_adversarial_exchanges": len(adversarial_analysis.get("featured_exchanges", [])),
             "novel_candidates": len(novel_candidates.get("candidates", [])),

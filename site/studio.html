@@ -326,12 +326,66 @@
             <button class="btn btn-sm" data-persona="hostile_journalist" type="button">Hostile Journalist</button>
           </div>
           <div class="prompt-callout" id="sparring-prompt-box" style="margin-top: 0"></div>
+
+          <div class="sparring-toolbar">
+            <div class="sparring-voice-bar">
+              <button class="btn btn-sm btn-dark" id="btn-sparring-voice-start" type="button">Start Voice Answer (STT + Acoustic)</button>
+              <button class="btn btn-sm" id="btn-sparring-voice-stop" type="button" disabled>Stop Voice</button>
+              <button class="btn btn-sm" id="btn-sparring-attach-acoustic" type="button">Fuse Latest Acoustic Mirror Take</button>
+              <span class="badge badge-neutral sparring-stt-status" id="sparring-stt-status">Checking Voice STT…</span>
+            </div>
+            <div class="sparring-interim" id="sparring-interim-transcript" hidden></div>
+            <div class="sparring-acoustic-badge" id="sparring-acoustic-badge" hidden>
+              <span id="sparring-acoustic-badge-text"></span>
+              <button class="btn btn-sm" id="btn-sparring-clear-acoustic" type="button">Clear Acoustic</button>
+            </div>
+
+            <div class="sparring-buzzer-bar">
+              <label class="sparring-inline-field" for="sparring-buzzer-select">
+                <span>Interruption Buzzer:</span>
+                <select class="select-input select-input-sm" id="sparring-buzzer-select">
+                  <option value="off">Off</option>
+                  <option value="12">Aggressive (12s)</option>
+                  <option value="20" selected>Standard (20s)</option>
+                  <option value="30">Extended (30s)</option>
+                </select>
+              </label>
+              <label class="sparring-inline-check">
+                <input type="checkbox" id="sparring-buzzer-mute" />
+                <span>Mute buzzer audio</span>
+              </label>
+              <button class="btn btn-sm" id="btn-sparring-timer-start" type="button">Start Answer Clock</button>
+              <button class="btn btn-sm" id="btn-sparring-trigger-interrupt" type="button">Trigger Interruption Now</button>
+            </div>
+
+            <div class="sparring-clock-bar" id="sparring-clock-bar" hidden>
+              <div class="sparring-clock-meta">
+                <span>Answer Clock</span>
+                <strong class="sparring-clock-display" id="sparring-clock-display">00:00</strong>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="sparring-clock-progress"></div>
+              </div>
+            </div>
+
+            <div class="interruption-banner sparring-interruption-alert" id="sparring-interruption-alert" hidden>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px">
+                <span class="badge badge-warn">MID-ANSWER INTERRUPTION</span>
+                <span class="badge badge-neutral" id="sparring-recovery-clock">Hold 3s silence…</span>
+              </div>
+              <p id="sparring-interruption-text" style="margin: 0 0 10px; font-weight: 600; color: var(--ink)"></p>
+              <div class="btn-row" style="margin-top: 0">
+                <button class="btn btn-sm btn-primary" id="btn-sparring-recovered" type="button">Recovered — Resume / Grade</button>
+              </div>
+            </div>
+          </div>
+
           <div class="field" style="margin-top: 12px">
             <label for="sparring-response-input">Your Spoken / Drafted Response (aim for 20–55 crisp words)</label>
             <textarea
               class="text-area"
               id="sparring-response-input"
-              placeholder="Deliver your answer out loud first (or with Acoustic Mirror below), then type your exact opening 2–3 sentences here to grade against the 5 Engines..."
+              placeholder="Click Start Voice Answer to dictate live, or type your exact opening 2–3 sentences here to grade against the 5 Engines..."
             ></textarea>
           </div>
           <div class="btn-row" style="margin-top: 10px">
@@ -339,9 +393,58 @@
             <button class="btn" id="btn-sparring-model" type="button">Reveal Model Master Response</button>
             <button class="btn" id="btn-sparring-next" type="button">Next Round →</button>
             <button class="btn btn-sm" id="btn-sparring-log" type="button">Log Sparring Round to Ledger</button>
+            <button class="btn btn-sm" id="btn-cs-delete" type="button" hidden>Delete Custom Scenario</button>
           </div>
           <div id="sparring-feedback" hidden style="margin-top: 14px"></div>
           <div id="sparring-model-box" hidden style="margin-top: 12px"></div>
+
+          <details class="sparring-custom-details" id="custom-scenario-details">
+            <summary>Custom Scenario Builder (Create &amp; Save Your Own Adversarial Persona)</summary>
+            <form class="form-grid" id="custom-scenario-form" style="margin-top: 12px">
+              <div class="field">
+                <label for="cs-label">Persona / Scenario Name</label>
+                <input class="text-input" id="cs-label" type="text" required placeholder="e.g., Series B Lead Investor" />
+              </div>
+              <div class="field">
+                <label for="cs-engine">Primary Master Engine</label>
+                <select class="select-input" id="cs-engine">
+                  <option value="Engine 1 · Structural Architecture &amp; BLUF">Engine 1 · Structural Architecture &amp; BLUF</option>
+                  <option value="Engine 2 · Frame Control &amp; Persuasion">Engine 2 · Frame Control &amp; Persuasion</option>
+                  <option value="Engine 3 · Adversarial Pressure &amp; Defense" selected>Engine 3 · Adversarial Pressure &amp; Defense</option>
+                  <option value="Engine 4 · Prosody, Pacing &amp; Deliberate Silence">Engine 4 · Prosody, Pacing &amp; Deliberate Silence</option>
+                  <option value="Engine 5 · Composure, Warmth &amp; Calibration">Engine 5 · Composure, Warmth &amp; Calibration</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cs-opening-trap">Round 1 Trap Label</label>
+                <input class="text-input" id="cs-opening-trap" type="text" required placeholder="e.g., Burn-Rate Ambush" />
+              </div>
+              <div class="field">
+                <label for="cs-target-play">Target Playbook Move</label>
+                <input class="text-input" id="cs-target-play" type="text" required placeholder="e.g., BLUF Headline + Payback Math + Milestone Gate" />
+              </div>
+              <div class="field" style="grid-column: 1 / -1">
+                <label for="cs-opening-prompt">Round 1 Opening Attack</label>
+                <textarea class="text-area" id="cs-opening-prompt" rows="2" required placeholder="Exact hostile or high-stakes question..."></textarea>
+              </div>
+              <div class="field" style="grid-column: 1 / -1">
+                <label for="cs-followup-prompt">Round 2 Escalation / Follow-Up Trap (optional)</label>
+                <textarea class="text-area" id="cs-followup-prompt" rows="2" placeholder="Optional second-round press if you want a 2-round custom escalation..."></textarea>
+              </div>
+              <div class="field">
+                <label for="cs-interruption-prompt">Mid-Answer Interruption Line (optional)</label>
+                <input class="text-input" id="cs-interruption-prompt" type="text" placeholder="e.g., Hold on—give me the exact payback month in one sentence!" />
+              </div>
+              <div class="field">
+                <label for="cs-keywords">Trap-Defense Keywords (comma-separated)</label>
+                <input class="text-input" id="cs-keywords" type="text" placeholder="e.g., separate, milestone, payback, metric, guardrail" />
+              </div>
+              <div class="btn-row" style="grid-column: 1 / -1; margin-top: 2px">
+                <button class="btn btn-primary btn-sm" id="btn-cs-save" type="submit">Save &amp; Launch in Arena</button>
+              </div>
+            </form>
+            <div class="sparring-cs-list" id="cs-saved-list"></div>
+          </details>
         </section>
 
         <div class="two-col">

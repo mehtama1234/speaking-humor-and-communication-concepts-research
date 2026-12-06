@@ -1,15 +1,15 @@
 {
   "portal": "govinfo-congress",
   "arena": "congressional_hearing",
-  "generated_at": "2026-12-06T02:30:41.982376+00:00",
+  "generated_at": "2026-12-06T03:23:52.569449+00:00",
   "items": [
     {
       "id": "chrg-118shrg55135",
       "title": "ADMINISTRATION OF UPCOMING ELECTIONS",
       "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg55135/html/CHRG-118shrg55135.htm",
-      "turn_count": 115,
-      "word_count": 15598,
-      "unique_speakers": 55,
+      "turn_count": 114,
+      "word_count": 15690,
+      "unique_speakers": 15,
       "turns_file": "turns/chrg-118shrg55135.json",
       "clean_file": "clean/chrg-118shrg55135.txt"
     },
@@ -17,9 +17,9 @@
       "id": "chrg-118shrg55132",
       "title": "COMMODITY PROGRAMS, CREDIT, AND CROP INSURANCE--PART 1: PRODUCER PERSPECTIVES ON THE FARM SAFETY NET",
       "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg55132/html/CHRG-118shrg55132.htm",
-      "turn_count": 208,
-      "word_count": 28232,
-      "unique_speakers": 94,
+      "turn_count": 222,
+      "word_count": 28447,
+      "unique_speakers": 26,
       "turns_file": "turns/chrg-118shrg55132.json",
       "clean_file": "clean/chrg-118shrg55132.txt"
     },
@@ -27,11 +27,131 @@
       "id": "chrg-118shrg55133",
       "title": "COMMODITY PROGRAMS, CREDIT, AND CROP INSURANCE--PART 2: INDUSTRY PERSPECTIVES ON RISK MANAGEMENT AND ACCESS TO CREDIT",
       "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg55133/html/CHRG-118shrg55133.htm",
-      "turn_count": 116,
-      "word_count": 15987,
-      "unique_speakers": 50,
+      "turn_count": 119,
+      "word_count": 16084,
+      "unique_speakers": 14,
       "turns_file": "turns/chrg-118shrg55133.json",
       "clean_file": "clean/chrg-118shrg55133.txt"
+    },
+    {
+      "id": "chrg-118shrg54719",
+      "title": "THE CYBER SAFETY REVIEW BOARD: EXPECTATIONS, OUTCOMES, AND ENDURING QUESTIONS",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg54719/html/CHRG-118shrg54719.htm",
+      "turn_count": 99,
+      "word_count": 10480,
+      "unique_speakers": 8,
+      "turns_file": "turns/chrg-118shrg54719.json",
+      "clean_file": "clean/chrg-118shrg54719.txt"
+    },
+    {
+      "id": "chrg-118shrg54677",
+      "title": "THE USE OF ARTIFICIAL INTELLIGENCE AT THE LIBRARY OF CONGRESS, GOVERNMENT PUBLISHING OFFICE, AND SMITHSONIAN INSTITUTION",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg54677/html/CHRG-118shrg54677.htm",
+      "turn_count": 63,
+      "word_count": 7955,
+      "unique_speakers": 7,
+      "turns_file": "turns/chrg-118shrg54677.json",
+      "clean_file": "clean/chrg-118shrg54677.txt"
+    },
+    {
+      "id": "chrg-118shrg55395",
+      "title": "REFORMING FEDERAL RECORDS MANAGEMENT TO IMPROVE TRANSPARENCY AND ACCOUNTABILITY",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg55395/html/CHRG-118shrg55395.htm",
+      "turn_count": 66,
+      "word_count": 9328,
+      "unique_speakers": 6,
+      "turns_file": "turns/chrg-118shrg55395.json",
+      "clean_file": "clean/chrg-118shrg55395.txt"
+    },
+    {
+      "id": "chrg-118shrg56046",
+      "title": "STREAMLINING THE FEDERAL. CYBERSECURITY REGULATORY PROCESS: THE PATH TO HARMONIZATION",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg56046/html/CHRG-118shrg56046.htm",
+      "turn_count": 61,
+      "word_count": 10361,
+      "unique_speakers": 7,
+      "turns_file": "turns/chrg-118shrg56046.json",
+      "clean_file": "clean/chrg-118shrg56046.txt"
+    },
+    {
+      "id": "chrg-118shrg55278",
+      "title": "THE PRESIDENT'S FISCAL YEAR 2025 BUDGET PROPOSAL",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg55278/html/CHRG-118shrg55278.htm",
+      "turn_count": 169,
+      "word_count": 17600,
+      "unique_speakers": 17,
+      "turns_file": "turns/chrg-118shrg55278.json",
+      "clean_file": "clean/chrg-118shrg55278.txt"
+    },
+    {
+      "id": "chrg-118shrg54922",
+      "title": "THE GREAT TAX ESCAPE: CLOSING CORPORATE LOOPHOLES THAT REWARD OFFSHORING JOBS AND PROFITS",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg54922/html/CHRG-118shrg54922.htm",
+      "turn_count": 101,
+      "word_count": 14633,
+      "unique_speakers": 14,
+      "turns_file": "turns/chrg-118shrg54922.json",
+      "clean_file": "clean/chrg-118shrg54922.txt"
+    },
+    {
+      "id": "chrg-118shrg55848",
+      "title": "ADDRESSING LONG COVID: ADVANCING RESEARCH AND IMPROVING PATIENT CARE",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg55848/html/CHRG-118shrg55848.htm",
+      "turn_count": 192,
+      "word_count": 26216,
+      "unique_speakers": 18,
+      "turns_file": "turns/chrg-118shrg55848.json",
+      "clean_file": "clean/chrg-118shrg55848.txt"
+    },
+    {
+      "id": "chrg-118shrg55341",
+      "title": "MEDICARE AND MEDICARE ADVANTAGE: CHALLENGES AND OPPORTUNITIES WITH ENROLLMENT",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg55341/html/CHRG-118shrg55341.htm",
+      "turn_count": 133,
+      "word_count": 14281,
+      "unique_speakers": 6,
+      "turns_file": "turns/chrg-118shrg55341.json",
+      "clean_file": "clean/chrg-118shrg55341.txt"
+    },
+    {
+      "id": "chrg-118shrg54921",
+      "title": "INVESTING IN THE FUTURE: SAFEGUARDING MUNICIPAL BONDS FROM CLIMATE RISK",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg54921/html/CHRG-118shrg54921.htm",
+      "turn_count": 128,
+      "word_count": 12740,
+      "unique_speakers": 13,
+      "turns_file": "turns/chrg-118shrg54921.json",
+      "clean_file": "clean/chrg-118shrg54921.txt"
+    },
+    {
+      "id": "chrg-118shrg55276",
+      "title": "NO RIGHTS TO SPEAK OF: THE ECONOMIC HARMS OF RESTRICTING REPRODUCTIVE FREEDOM",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg55276/html/CHRG-118shrg55276.htm",
+      "turn_count": 163,
+      "word_count": 17047,
+      "unique_speakers": 16,
+      "turns_file": "turns/chrg-118shrg55276.json",
+      "clean_file": "clean/chrg-118shrg55276.txt"
+    },
+    {
+      "id": "chrg-118hhrg54769",
+      "title": "OVERSEEING THE DEPARTMENT OF HEALTH AND HUMAN SERVICES' COMPLIANCE WITH CONGRESS",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118hhrg54769/html/CHRG-118hhrg54769.htm",
+      "turn_count": 209,
+      "word_count": 15228,
+      "unique_speakers": 13,
+      "turns_file": "turns/chrg-118hhrg54769.json",
+      "clean_file": "clean/chrg-118hhrg54769.txt"
+    },
+    {
+      "id": "chrg-118hhrg54582",
+      "title": "THE NEXT GENERATION: EMPOWERING AMERICAN NUCLEAR ENERGY",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118hhrg54582/html/CHRG-118hhrg54582.htm",
+      "turn_count": 147,
+      "word_count": 14287,
+      "unique_speakers": 13,
+      "turns_file": "turns/chrg-118hhrg54582.json",
+      "clean_file": "clean/chrg-118hhrg54582.txt"
     }
   ]
 }

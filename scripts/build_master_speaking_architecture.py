@@ -24,12 +24,14 @@ learner pilot, and blinded listener gates close.
 from __future__ import annotations
 
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 DISCOURSE_PATH = ROOT / "analysis" / "deep-discourse-excerpts.json"
+ADVERSARIAL_PATH = ROOT / "analysis" / "adversarial-turn-analysis.json"
 OUT_JSON = ROOT / "analysis" / "master-speaking-architecture.json"
 OUT_MD = ROOT / "analysis" / "master-speaking-architecture.md"
 
@@ -1231,6 +1233,29 @@ PLAYBOOKS: list[dict[str, Any]] = [
 ]
 
 
+PRIMARY_PROOF_ENGINES: frozenset[str] = frozenset({"frame_reality_control", "adversarial_interrogation"})
+
+_PRESUPP_RE = re.compile(r"\b(?:assume|suppose|do\s+you\s+agree|would\s+you\s+agree|did\s+you|isn't\s+it|aren't\s+you|yes\s+or\s+no)\b", re.I)
+_REFRAME_CUE_RE = re.compile(
+    r"\b(?:not\s+a\s+question\s+of|rather\s+than|instead\s+of|distinction|"
+    r"two\s+(?:things|separate|different|distinct)|that's\s+not|the\s+real\s+(?:question|issue)|actually)\b",
+    re.I,
+)
+_CONCESSION_OPEN_RE = re.compile(
+    r"\b(?:yes|right|correct|that's\s+right|that's\s+correct|i\s+agree|we\s+agree|certainly|fair\s+enough)\b",
+    re.I,
+)
+_PIVOT_CONJ_RE = re.compile(r"\b(?:but|however|except|yet|though|although|still|nonetheless)\b", re.I)
+_CATEGORY_SCALE_RE = re.compile(
+    r"\b(?:constitution|constitutional|amendment|precedent|congress|statute|public|principle|standard|rule|state|states|citizens|country|nation|federal|rights)\b",
+    re.I,
+)
+_CUTOFF_OR_RECLAIM_RE = re.compile(
+    r"(?:--|—)\s*$|\b(?:reclaim(?:ing)?\s+my\s+time|let\s+me\s+finish|if\s+i\s+(?:may|could)\s+finish|as\s+i\s+was\s+saying|hold\s+on)\b",
+    re.I,
+)
+
+
 def load_discourse_excerpts() -> dict[str, dict[str, Any]]:
     if not DISCOURSE_PATH.exists():
         return {}
@@ -1238,10 +1263,196 @@ def load_discourse_excerpts() -> dict[str, dict[str, Any]]:
     return {p["id"]: p for p in data.get("patterns", [])}
 
 
+def load_adversarial_analysis() -> dict[str, Any]:
+    if not ADVERSARIAL_PATH.exists():
+        return {}
+    return json.loads(ADVERSARIAL_PATH.read_text(encoding="utf-8"))
+
+
+def _exchange_sig(ex: dict[str, Any]) -> tuple[str, int, str]:
+    turns = ex.get("turns", [])
+    first_txt = turns[0].get("text", "")[:80] if turns else ""
+    return (ex.get("source_id", ""), int(ex.get("turn_index", -1)), first_txt)
+
+
+def _score_exchange_for_subtheme(subtheme_id: str, ex: dict[str, Any]) -> float:
+    turns = ex.get("turns", [])
+    t0 = turns[0]["text"] if len(turns) > 0 else ""
+    t1 = turns[1]["text"] if len(turns) > 1 else ""
+    t2 = turns[2]["text"] if len(turns) > 2 else ""
+    first_14_t1 = " ".join(t1.split()[:14])
+    q_type = ex.get("question_type", "")
+    r_class = ex.get("response_class", "")
+    stance = ex.get("frame_stance", "unclassified")
+    overlap = ex.get("frame_lexical_overlap")
+    int_rec = bool(ex.get("interruption_recovery"))
+
+    score = 1.0
+    # Slight preference for crisp readable multi-turn exchanges
+    if len(turns) >= 2 and 12 <= len(t0.split()) <= 85 and 10 <= len(t1.split()) <= 110:
+        score += 1.0
+
+    if subtheme_id == "presupposition-engineering":
+        if q_type in ("binary_record_lock", "hypothetical_stress_test"):
+            score += 5.0
+        if _PRESUPP_RE.search(t0):
+            score += 4.0
+        if stance in ("frame_adopted", "frame_partial_negotiation"):
+            score += 1.5
+    elif subtheme_id == "scoreboard-hijacking":
+        if stance == "frame_resisted":
+            score += 5.0
+        if _REFRAME_CUE_RE.search(t1):
+            score += 5.0
+        if overlap is not None and overlap < 0.15:
+            score += 2.5
+    elif subtheme_id == "steelman-then-break":
+        if _CONCESSION_OPEN_RE.search(first_14_t1) and _PIVOT_CONJ_RE.search(t1):
+            score += 9.0
+        elif _CONCESSION_OPEN_RE.search(first_14_t1):
+            score += 4.0
+        elif _PIVOT_CONJ_RE.search(t1):
+            score += 2.0
+        if stance in ("frame_partial_negotiation", "frame_resisted"):
+            score += 1.5
+    elif subtheme_id == "category-migration":
+        if q_type == "hypothetical_stress_test":
+            score += 6.0
+        cat_hits = len(_CATEGORY_SCALE_RE.findall(t0 + " " + t1))
+        score += min(cat_hits * 1.2, 6.0)
+    elif subtheme_id == "funnel-box-in-sequence":
+        if q_type == "binary_record_lock":
+            score += 6.0
+        if len(turns) == 3:
+            score += 4.0
+        if r_class == "direct_closed_answer":
+            score += 3.5
+    elif subtheme_id == "precision-interruption-reclaim":
+        if int_rec:
+            score += 7.0
+        if q_type == "interruption_floor_reclaim":
+            score += 4.0
+        if any(_CUTOFF_OR_RECLAIM_RE.search(tr.get("text", "")) for tr in turns):
+            score += 3.0
+    elif subtheme_id == "evasion-mirror":
+        if len(turns) == 3 and "?" in t2:
+            score += 6.0
+        if r_class == "long_pivot_or_filibuster":
+            score += 5.0
+        elif stance == "frame_resisted":
+            score += 3.0
+        if len(turns) == 3:
+            score += 2.0
+    elif subtheme_id == "defensive-trap-breaking":
+        if r_class == "premise_separation_or_pushback":
+            score += 9.0
+        if _REFRAME_CUE_RE.search(t1):
+            score += 3.0
+        if q_type in ("binary_record_lock", "hypothetical_stress_test"):
+            score += 2.0
+
+    return round(score, 3)
+
+
+def _format_primary_proof(ex: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "arena": ex["arena"],
+        "portal": ex["portal"],
+        "source_id": ex["source_id"],
+        "title": ex["title"],
+        "source_url": ex["source_url"],
+        "question_type": ex["question_type"],
+        "response_class": ex["response_class"],
+        "frame_stance": ex.get("frame_stance", "unclassified"),
+        "frame_lexical_overlap": ex.get("frame_lexical_overlap"),
+        "interruption_recovery": bool(ex.get("interruption_recovery", False)),
+        "turns": ex["turns"],
+    }
+
+
+def _select_primary_proofs_for_subthemes(
+    subthemes: list[dict[str, Any]], adversarial_data: dict[str, Any]
+) -> dict[str, list[dict[str, Any]]]:
+    # Combine subtheme_exchange_pool and featured_exchanges, deduplicated
+    raw_pool = list(adversarial_data.get("subtheme_exchange_pool", [])) + list(
+        adversarial_data.get("featured_exchanges", [])
+    )
+    pool_by_arena: dict[str, list[dict[str, Any]]] = {
+        "courtroom_cross_exam": [],
+        "congressional_hearing": [],
+    }
+    seen_pool: set[tuple[str, int, str]] = set()
+    for ex in raw_pool:
+        arena = ex.get("arena")
+        if arena not in pool_by_arena:
+            continue
+        sig = _exchange_sig(ex)
+        if sig in seen_pool:
+            continue
+        seen_pool.add(sig)
+        pool_by_arena[arena].append(ex)
+
+    # Order the 8 Engine 2 & Engine 3 subthemes so rarest/most-specific patterns pick first
+    priority_order = [
+        "defensive-trap-breaking",
+        "precision-interruption-reclaim",
+        "steelman-then-break",
+        "evasion-mirror",
+        "funnel-box-in-sequence",
+        "category-migration",
+        "scoreboard-hijacking",
+        "presupposition-engineering",
+    ]
+    target_ids = {
+        st["id"] for st in subthemes if st["engine_id"] in PRIMARY_PROOF_ENGINES
+    }
+    ordered_ids = [sid for sid in priority_order if sid in target_ids] + [
+        sid for sid in sorted(target_ids) if sid not in priority_order
+    ]
+
+    used_sigs: set[tuple[str, int, str]] = set()
+    used_sources_by_arena: dict[str, dict[str, int]] = {
+        "courtroom_cross_exam": {},
+        "congressional_hearing": {},
+    }
+    result: dict[str, list[dict[str, Any]]] = {}
+
+    for sid in ordered_ids:
+        picked: list[dict[str, Any]] = []
+        for arena in ("courtroom_cross_exam", "congressional_hearing"):
+            candidates = [
+                ex for ex in pool_by_arena[arena] if _exchange_sig(ex) not in used_sigs
+            ]
+            if not candidates:
+                continue
+            # Prefer unused source_id slightly to spread proofs across distinct cases/hearings
+            candidates.sort(
+                key=lambda ex: (
+                    -_score_exchange_for_subtheme(sid, ex),
+                    used_sources_by_arena[arena].get(ex["source_id"], 0),
+                    ex["source_id"],
+                    int(ex.get("turn_index", 0)),
+                )
+            )
+            best = candidates[0]
+            sig = _exchange_sig(best)
+            used_sigs.add(sig)
+            used_sources_by_arena[arena][best["source_id"]] = (
+                used_sources_by_arena[arena].get(best["source_id"], 0) + 1
+            )
+            picked.append(_format_primary_proof(best))
+        result[sid] = picked
+
+    return result
+
+
 def build_architecture() -> dict[str, Any]:
     discourse_map = load_discourse_excerpts()
+    adversarial_data = load_adversarial_analysis()
+    adv_totals = adversarial_data.get("totals", {})
+    primary_proofs_map = _select_primary_proofs_for_subthemes(SUBTHEMES, adversarial_data)
 
-    # Attach live mined excerpts to every subtheme
+    # Attach live mined excerpts to every subtheme + primary-source SCOTUS/Senate proofs to Engines 2 & 3
     enriched_subthemes: list[dict[str, Any]] = []
     for st in SUBTHEMES:
         item = dict(st)
@@ -1252,9 +1463,12 @@ def build_architecture() -> dict[str, Any]:
             "corpora_covered": pinfo.get("corpora_covered", 0),
             "top_excerpts": pinfo.get("top_excerpts", [])[:3],
         }
+        item["primary_source_proofs"] = primary_proofs_map.get(st["id"], [])
         enriched_subthemes.append(item)
 
     total_micro = sum(len(s["micro_techniques"]) for s in enriched_subthemes)
+    total_primary_proofs = sum(len(s["primary_source_proofs"]) for s in enriched_subthemes)
+    primary_transcripts_count = adv_totals.get("primary_transcripts", 0)
     payload: dict[str, Any] = {
         "schema_version": "1.0",
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -1262,11 +1476,13 @@ def build_architecture() -> dict[str, Any]:
         "epistemic_note": (
             "Unified 5-Engine Master Speaking Architecture synthesizing cognitive mechanisms, "
             "20 repeatable subthemes, 60 atomic micro-techniques, 6-arena cross-transfer matrices, "
-            "15 multi-beat strategic playbooks, and verbatim excerpts mined from 480 local transcripts "
-            "across 14 corpora. Raw Congressional hearing, courtroom trial, and Oxford debate transcripts "
-            "are currently modeled via structured arena frameworks and proxied locally by trial-lawyer "
-            "(jefferson-fisher-wave-1) and hostile-interview (ultraspeaking-wave-1) transcripts. "
-            "All findings remain provisional until independent review, learner pilot, and blinded listener gates close."
+            "15 multi-beat strategic playbooks, verbatim excerpts mined from 480 local transcripts "
+            f"across 14 corpora, and {total_primary_proofs} primary-source verbatim exchanges wired "
+            f"directly from {primary_transcripts_count} real Oyez U.S. Supreme Court oral arguments, "
+            "GovInfo U.S. Senate oversight hearings, and Miller Center landmark speeches "
+            "(analysis/adversarial-turn-analysis.json). Formal Oxford debate remains modeled via "
+            "structured arena frameworks. All findings remain provisional until independent review, "
+            "learner pilot, and blinded listener gates close."
         ),
         "summary": {
             "engines": len(ENGINES),
@@ -1274,6 +1490,7 @@ def build_architecture() -> dict[str, Any]:
             "micro_techniques": total_micro,
             "playbooks": len(PLAYBOOKS),
             "arenas": len(ARENAS),
+            "primary_source_proofs_wired": total_primary_proofs,
         },
         "arenas": ARENAS,
         "engines": ENGINES,
@@ -1283,16 +1500,21 @@ def build_architecture() -> dict[str, Any]:
     return payload
 
 
+def _fmt_overlap(val: float | None) -> str:
+    return f"{val * 100:.1f}%" if val is not None else "n/a"
+
+
 def render_markdown(data: dict[str, Any]) -> str:
     lines: list[str] = [
         "# Unified 5-Engine Master Speaking, Interrogation & Persuasion Architecture",
         "",
         "> **Epistemic Status: `provisional`.** Built on top of the 27 concrete speaking moves in "
-        "[transcript-backed-concrete-speaking-approaches.md](transcript-backed-concrete-speaking-approaches.md) "
-        "and grounded in verbatim discourse excerpts mined from all 480 local transcripts (14 corpora). "
-        "Raw Congressional hearings, courtroom trials, and formal Oxford debates are modeled as structured "
-        "arena frameworks and proxied locally by trial-lawyer and hostile-interview transcripts until dedicated "
-        "hearing/court/debate transcript waves are ingested.",
+        "[transcript-backed-concrete-speaking-approaches.md](transcript-backed-concrete-speaking-approaches.md), "
+        "grounded in verbatim discourse excerpts mined from 480 local transcripts (14 corpora), and wired "
+        "with real primary-source verbatim exchanges from Oyez U.S. Supreme Court oral arguments and "
+        "GovInfo U.S. Senate oversight hearings (`analysis/adversarial-turn-analysis.json`) across all 8 "
+        "Engine 2 & Engine 3 subthemes. All structural claims remain provisional until independent review, "
+        "learner pilot, and blinded listener outcome gates close.",
         "",
         "## Architecture Overview",
         "",
@@ -1301,6 +1523,7 @@ def render_markdown(data: dict[str, Any]) -> str:
         f"- **Atomic Micro-Techniques:** `{data['summary']['micro_techniques']}` (3 per subtheme, with templates, delivery cues & failure modes)",
         f"- **End-to-End Strategic Playbooks:** `{data['summary']['playbooks']}` (3 per engine, each with 4 beats & a 90-second drill)",
         f"- **Cross-Arena Transfer Matrix:** `{data['summary']['arenas']}` arenas (Congressional Hearing, Courtroom Cross-Exam, Formal Debate, Motivational Keynote, Executive Q&A, Stand-up & Storytelling)",
+        f"- **Primary-Source Verbatim Proofs Wired (Engines 2 & 3):** `{data['summary']['primary_source_proofs_wired']}` distinct exchanges (1 Oyez SCOTUS + 1 GovInfo U.S. Senate per subtheme)",
         "",
     ]
 
@@ -1315,7 +1538,7 @@ def render_markdown(data: dict[str, Any]) -> str:
     for eng in data["engines"]:
         lines.extend(
             [
-                f"---",
+                "---",
                 f"## Engine {eng['number']}: {eng['name']} — *{eng['subtitle']}*",
                 "",
                 f"- **Core Psychological Mechanism:** {eng['core_mechanism']}",
@@ -1351,6 +1574,20 @@ def render_markdown(data: dict[str, Any]) -> str:
                 lines.append(
                     f"- **Verbatim Local Proof (`{ex['corpus']}` @ `{ex['start']}`):** \"{ex['excerpt']}\""
                 )
+            proofs = st.get("primary_source_proofs", [])
+            if proofs:
+                lines.append("- **Primary-Source Verbatim Proofs (SCOTUS & U.S. Senate):**")
+                for pr in proofs:
+                    arena_tag = "SCOTUS" if pr["arena"] == "courtroom_cross_exam" else "U.S. Senate"
+                    ov_str = _fmt_overlap(pr.get("frame_lexical_overlap"))
+                    rec_str = ", interruption recovery: `true`" if pr.get("interruption_recovery") else ""
+                    lines.append(
+                        f"  - **[{arena_tag} — {pr['title']}]** (`{pr['question_type']}` → `{pr['response_class']}`, "
+                        f"frame: `{pr.get('frame_stance', 'unclassified')}`, overlap: `{ov_str}`{rec_str}):"
+                    )
+                    for tr in pr["turns"]:
+                        ts = f" @ `{tr['start_seconds']}s`" if tr.get("start_seconds") is not None else ""
+                        lines.append(f"    - **{tr['speaker']}{ts}:** \"{tr['text']}\"")
             lines.append("")
 
         lines.extend(["### End-to-End Strategic Playbooks", ""])
@@ -1386,6 +1623,25 @@ def main() -> None:
     assert payload["summary"]["micro_techniques"] == 60
     assert payload["summary"]["playbooks"] == 15
 
+    # Verify all 8 Engine 2 & Engine 3 subthemes have >= 2 distinct primary-source proofs (1 SCOTUS + 1 Senate)
+    target_subthemes = [
+        st for st in payload["subthemes"] if st["engine_id"] in PRIMARY_PROOF_ENGINES
+    ]
+    assert len(target_subthemes) == 8, f"Expected 8 Engine 2 & 3 subthemes, found {len(target_subthemes)}"
+    seen_proof_sigs: set[tuple[str, str]] = set()
+    for st in target_subthemes:
+        proofs = st.get("primary_source_proofs", [])
+        assert len(proofs) >= 2, f"Subtheme {st['id']} has only {len(proofs)} primary_source_proofs"
+        arenas = {p["arena"] for p in proofs}
+        assert "courtroom_cross_exam" in arenas, f"Subtheme {st['id']} missing SCOTUS proof"
+        assert "congressional_hearing" in arenas, f"Subtheme {st['id']} missing Senate proof"
+        for p in proofs:
+            first_txt = p["turns"][0]["text"][:80] if p.get("turns") else ""
+            sig = (p["source_id"], first_txt)
+            assert sig not in seen_proof_sigs, f"Duplicate primary-source proof {sig} on {st['id']}"
+            seen_proof_sigs.add(sig)
+    assert payload["summary"]["primary_source_proofs_wired"] == len(seen_proof_sigs)
+
     OUT_JSON.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     OUT_MD.write_text(render_markdown(payload), encoding="utf-8")
     print(
@@ -1393,7 +1649,9 @@ def main() -> None:
         f"{payload['summary']['engines']} engines, "
         f"{payload['summary']['subthemes']} subthemes, "
         f"{payload['summary']['micro_techniques']} micro-techniques, "
-        f"{payload['summary']['playbooks']} playbooks -> {OUT_JSON.relative_to(ROOT)} & {OUT_MD.relative_to(ROOT)}"
+        f"{payload['summary']['playbooks']} playbooks, "
+        f"{payload['summary']['primary_source_proofs_wired']} primary-source proofs wired -> "
+        f"{OUT_JSON.relative_to(ROOT)} & {OUT_MD.relative_to(ROOT)}"
     )
 
 

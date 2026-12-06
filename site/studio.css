@@ -968,6 +968,178 @@ h3 {
   display: none;
 }
 
+/* Track C: Voice Sparring Arena UX Upgrade */
+.sparring-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.sparring-voice-bar,
+.sparring-buzzer-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.sparring-stt-status {
+  white-space: normal;
+  max-width: 100%;
+  line-height: 1.3;
+}
+
+.sparring-interim {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--ink-soft);
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  word-break: break-word;
+}
+
+.sparring-interim[hidden],
+.sparring-acoustic-badge[hidden],
+.sparring-clock-bar[hidden] {
+  display: none;
+}
+
+.sparring-acoustic-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: var(--sage);
+  background: var(--sage-soft);
+  border: 1px solid #b7dfd0;
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+
+.sparring-inline-field,
+.sparring-inline-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  max-width: 100%;
+}
+
+.select-input-sm {
+  padding: 6px 10px;
+  font-size: 0.84rem;
+  max-width: 100%;
+}
+
+.sparring-clock-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+}
+
+.sparring-clock-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.sparring-clock-display {
+  font-family: var(--font-mono);
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+.sparring-interruption-alert {
+  margin: 4px 0 0;
+  padding: 14px 16px;
+}
+
+.sparring-acoustic-fusion {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.sparring-custom-details {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.sparring-custom-details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.sparring-cs-list {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sparring-cs-header {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.sparring-cs-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+}
+
+#sparring-arena-panel .badge {
+  white-space: normal;
+  max-width: 100%;
+  line-height: 1.3;
+}
+
+#custom-scenario-form .field {
+  min-width: 0;
+}
+
+#custom-scenario-form .select-input,
+#custom-scenario-form .text-input,
+#custom-scenario-form .text-area {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
 @media (max-width: 860px) {
   .two-col {
     grid-template-columns: 1fr;
@@ -979,5 +1151,13 @@ h3 {
 
   .studio-main {
     padding: 24px 16px 56px;
+  }
+
+  .sparring-toolbar {
+    padding: 10px;
+  }
+
+  #custom-scenario-form {
+    grid-template-columns: 1fr;
   }
 }

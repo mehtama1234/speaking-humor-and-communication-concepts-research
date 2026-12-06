@@ -25,9 +25,10 @@ def main() -> int:
 
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch()
+            browser = p.chromium.launch(args=["--disable-dev-shm-usage"])
             for width in (390, 1280):
-                page = browser.new_page(viewport={"width": width, "height": 900})
+                context = browser.new_context(viewport={"width": width, "height": 900})
+                page = context.new_page()
                 page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
                 page.on("pageerror", lambda exc: page_errors.append(str(exc)))
                 page.goto(f"http://127.0.0.1:{port}/site/studio.html", wait_until="networkidle")
@@ -109,8 +110,20 @@ def main() -> int:
                     page.locator('[data-study-playbook="four-beat-cross-exam-ladder"]').click()
                     assert "step-by-step beat execution" in page.locator("#study-drawer").inner_text().lower()
                     page.locator("#close-drawer").click()
+
+                    # Track B: Verify verbatim SCOTUS + Congressional primary-source proofs in Engine 3 & Engine 2 drawers
                     page.locator('[data-study-subtheme="funnel-box-in-sequence"]').click()
-                    assert "6-arena cross-transfer matrix" in page.locator("#study-drawer").inner_text().lower()
+                    drawer_txt_e3 = page.locator("#study-drawer").inner_text()
+                    assert "6-arena cross-transfer matrix" in drawer_txt_e3.lower()
+                    assert "primary-source verbatim proofs" in drawer_txt_e3.lower()
+                    assert "Oyez SCOTUS" in drawer_txt_e3 and "GovInfo Congress" in drawer_txt_e3
+                    assert page.locator("#study-drawer .quote-box").count() >= 2
+                    page.locator("#close-drawer").click()
+
+                    page.locator('[data-study-subtheme="presupposition-engineering"]').click()
+                    drawer_txt_e2 = page.locator("#study-drawer").inner_text()
+                    assert "primary-source verbatim proofs" in drawer_txt_e2.lower()
+                    assert "Oyez SCOTUS" in drawer_txt_e2 and "GovInfo Congress" in drawer_txt_e2
                     page.locator("#close-drawer").click()
 
                     # 2c. Switch to 18 Communication Jobs tab
@@ -137,6 +150,23 @@ def main() -> int:
                     page.locator("#btn-sparring-next").click()
                     assert "Round 2 of 3" in page.locator("#sparring-round-badge").inner_text()
 
+                    # Track C1: Live STT / Text Fallback status pill (0 errors)
+                    page.locator("#btn-sparring-voice-start").click()
+                    stt_status_text = page.locator("#sparring-stt-status").inner_text()
+                    assert ("Listening" in stt_status_text) or ("Text Fallback" in stt_status_text), (
+                        f"Unexpected STT status pill text: {stt_status_text}"
+                    )
+                    if page.locator("#btn-sparring-voice-stop").is_visible() and page.locator("#btn-sparring-voice-stop").is_enabled():
+                        page.locator("#btn-sparring-voice-stop").click()
+
+                    # Track C2: Timed mid-answer interruption buzzer + deliberate-silence recovery
+                    page.check("#sparring-buzzer-mute")
+                    page.locator("#btn-sparring-trigger-interrupt").click()
+                    assert page.locator("#sparring-interruption-alert").is_visible()
+                    assert len(page.locator("#sparring-interruption-text").inner_text().strip()) > 10
+                    page.locator("#btn-sparring-recovered").click()
+                    assert not page.locator("#sparring-interruption-alert").is_visible()
+
                     page.locator("#btn-sample-before").click()
                     page.locator("#acoustic-panel").wait_for(state="visible", timeout=5000)
                     assert page.locator("#acoustic-metrics .acoustic-metric").count() == 5
@@ -150,6 +180,46 @@ def main() -> int:
                     page.locator("#btn-save-take-2").click()
                     assert page.locator("#take-compare-panel").is_visible()
                     assert "Before / After Take Comparison" in page.locator("#take-compare-panel").inner_text()
+
+                    # Track C3: Fused Acoustic Mirror + 5-Engine Grader (including logged interruption recovery)
+                    page.locator("#btn-sparring-attach-acoustic").click()
+                    page.locator("#sparring-acoustic-badge").wait_for(state="visible", timeout=5000)
+                    page.fill(
+                        "#sparring-response-input",
+                        "Chair, that combines two separate questions: root cause and remediation. On root cause, yes—the config drifted on Tuesday. On remediation, we deployed automated guardrails within four hours.",
+                    )
+                    page.locator("#btn-sparring-grade").click()
+                    assert page.locator("#sparring-acoustic-fusion").is_visible()
+                    fusion_text = page.locator("#sparring-acoustic-fusion").inner_text()
+                    assert "Fused Acoustic Mirror + Delivery Readout" in fusion_text
+                    assert "WPM" in fusion_text
+                    assert "recovered after" in fusion_text.lower()
+                    assert "Epistemic boundary:" in fusion_text
+                    page.locator("#btn-sparring-clear-acoustic").click()
+
+                    # Track C4: Custom Scenario Builder (create -> launch -> localStorage persistence -> clean delete)
+                    page.locator("#custom-scenario-details summary").click()
+                    page.fill("#cs-label", "Series B Lead Investor")
+                    page.select_option("#cs-engine", "Engine 2 · Frame Control & Persuasion")
+                    page.fill("#cs-opening-trap", "False binary on burn rate vs growth")
+                    page.fill("#cs-target-play", "Separate unit economics from R&D investment")
+                    page.fill("#cs-opening-prompt", "Your burn doubled last quarter—are you reckless with capital or hiding churn?")
+                    page.fill("#cs-followup-prompt", "Give me one concrete cohort retention number from Q3.")
+                    page.fill("#cs-interruption-prompt", "Stop—skip the vision slide and answer the burn question directly.")
+                    page.fill("#cs-keywords", "separate, cohort, retention, unit")
+                    page.locator("#btn-cs-save").click()
+                    assert "★ Series B Lead Investor" in page.locator("#sparring-persona-bar").inner_text()
+                    assert "Your burn doubled last quarter" in page.locator("#sparring-prompt-box").inner_text()
+                    custom_saved_count = page.evaluate(
+                        "(JSON.parse(localStorage.getItem('speaking_practice_studio_state_v1'))?.customSparringScenarios || []).length"
+                    )
+                    assert custom_saved_count == 1, f"Expected 1 custom scenario persisted, got {custom_saved_count}"
+                    page.locator("#btn-cs-delete").click()
+                    assert "Series B Lead Investor" not in page.locator("#sparring-persona-bar").inner_text()
+                    custom_after_delete = page.evaluate(
+                        "(JSON.parse(localStorage.getItem('speaking_practice_studio_state_v1'))?.customSparringScenarios || []).length"
+                    )
+                    assert custom_after_delete == 0, f"Expected 0 custom scenarios after delete, got {custom_after_delete}"
 
                     # Log practice record and verify acoustic_observation is attached
                     page.fill("#log-worked", "Paused 1.5 seconds before stating my recommendation.")
@@ -214,26 +284,54 @@ def main() -> int:
                     assert page.locator("#lc-output-panel").is_visible()
                     assert "Prioritize the Q3 migration" in page.locator("#lc-summary-text").inner_text()
 
-                # 10. Verify Human Pilot & Reviewer Launch Kit (site/pilot-kit.html)
+                # 10. Verify Human Pilot & Reviewer Launch Kit (site/pilot-kit.html) — Track D
                 page.goto(f"http://127.0.0.1:{port}/site/pilot-kit.html", wait_until="networkidle")
                 overflow_pk = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
                 assert not overflow_pk, f"Horizontal overflow on pilot-kit.html at width={width}"
+                assert page.locator("#cohort-packet-panel").is_visible()
+                assert page.locator("#cohort-job-select option").count() == 19  # all_18 + 18 jobs
                 assert page.locator("#rev-job option").count() == 18
+                assert page.locator("#bl-listener-id").is_visible()
                 if width == 1280:
+                    # Cohort Packet exports: JSON, CSV, Markdown
+                    page.locator("#btn-export-cohort-json").click()
+                    assert page.locator("#pilot-preview-panel").is_visible()
+                    assert "horizon3_pilot_cohort_packet" in page.locator("#pilot-preview-json").inner_text()
+
+                    page.locator("#btn-export-cohort-csv").click()
+                    assert "blinding_id,role,canonical_job" in page.locator("#pilot-preview-json").inner_text()
+
+                    page.locator("#btn-export-cohort-md").click()
+                    md_preview = page.locator("#pilot-preview-json").inner_text()
+                    assert "Target Communication Job Definitions" in md_preview
+                    assert "Coordinator-Only Blinding Key" in md_preview
+
+                    # Existing Flow A: Independent Reviewer export
                     page.fill("#rev-id", "rev-smoke-01")
                     page.fill("#rev-notes", "Examples and non-fit boundaries hold clearly.")
                     page.locator('#reviewer-export-form button[type="submit"]').click()
                     assert page.locator("#pilot-preview-panel").is_visible()
                     assert "independent_review_record" in page.locator("#pilot-preview-json").inner_text()
 
+                    # Flow C: Blinded Listener export with optional #bl-listener-id
+                    page.fill("#bl-listener-id", "cohort-2026-q4-LST-01")
+                    page.fill("#bl-stimulus", "STIM-opening-X")
+                    page.fill("#bl-recall", "Opening established one clear recommendation within ten seconds.")
+                    page.check("#bl-consent")
+                    page.locator('#blinded-export-form button[type="submit"]').click()
+                    bl_preview = page.locator("#pilot-preview-json").inner_text()
+                    assert "blinded_listener_outcome" in bl_preview
+                    assert "cohort-2026-q4-LST-01" in bl_preview
+
                 page.close()
+                context.close()
             browser.close()
     finally:
         server.shutdown()
 
     assert not console_errors, f"Console errors: {console_errors}"
     assert not page_errors, f"Page errors: {page_errors}"
-    print("PASS: Speaking Practice Studio full smoke test (390px & 1280px, Studio + Rehearsal + Rhetoric + Acoustic Mirror + PWA + Listener Check + Pilot Kit, 0 errors)")
+    print("PASS: Speaking Practice Studio full smoke test (390px & 1280px, Studio + Rehearsal + Rhetoric + Track B Proofs + Track C Voice Sparring + Acoustic Mirror + PWA + Listener Check + Track D Pilot Kit, 0 errors)")
     return 0
 
 
