@@ -99,6 +99,19 @@ def main() -> int:
                     assert page.locator("#library-grid .item-card").count() >= 10
                     assert "Warmth vs. Authority" in page.locator("#library-grid").inner_text()
 
+                    page.locator('[data-subtab="master"]').click()
+                    assert page.locator("#master-engine-bar").is_visible()
+                    assert page.locator("#master-arena-bar").is_visible()
+                    assert page.locator("#library-grid .item-card").count() == 36  # 1 overview + 15 playbooks + 20 subthemes
+                    page.locator('[data-marena="courtroom_cross_exam"]').click()
+                    assert "In Courtroom Cross-Exam:" in page.locator("#library-grid").inner_text()
+                    page.locator('[data-study-playbook="four-beat-cross-exam-ladder"]').click()
+                    assert "step-by-step beat execution" in page.locator("#study-drawer").inner_text().lower()
+                    page.locator("#close-drawer").click()
+                    page.locator('[data-study-subtheme="funnel-box-in-sequence"]').click()
+                    assert "6-arena cross-transfer matrix" in page.locator("#study-drawer").inner_text().lower()
+                    page.locator("#close-drawer").click()
+
                     # 2c. Switch to 18 Communication Jobs tab
                     page.locator('[data-subtab="jobs"]').click()
                     assert page.locator("#library-grid .item-card").count() == 18

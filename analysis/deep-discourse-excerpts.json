@@ -1,0 +1,644 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-06T01:03:28.567984+00:00",
+  "epistemic_status": "provisional",
+  "epistemic_note": "Multi-turn discourse excerpts mined automatically from 480 local transcripts across 14 corpora. Structural occurrences illustrate patterns and do not prove causal effectiveness.",
+  "corpus_stats": {
+    "corpora_scanned": 14,
+    "transcript_files_scanned": 480,
+    "discourse_windows_scanned": 109900,
+    "patterns_mined": 10
+  },
+  "patterns": [
+    {
+      "id": "antithesis_frame_flip",
+      "label": "Antithesis & Frame Flip",
+      "engine_id": "frame_reality_control",
+      "total_window_matches": 39,
+      "corpora_covered": 10,
+      "top_excerpts": [
+        {
+          "corpus": "ted-wave-2-starter",
+          "file": "ted-wave-2-starter/cues/014-YCldrsmxi_s.json",
+          "video_id": "YCldrsmxi_s",
+          "start": "00:06:14.772",
+          "end": "00:06:27.818",
+          "start_seconds": 374.8,
+          "excerpt": "Compare that to what the business model of media is for the last 10 years, which is not filling in the holes in the cheese, but instead, basically, lighting the cheese on fire, right?"
+        },
+        {
+          "corpus": "dry-bar-comedy-wave-2-starter",
+          "file": "dry-bar-comedy-wave-2-starter/cues/001-gso4P8Zi2x8.json",
+          "video_id": "gso4P8Zi2x8",
+          "start": "00:37:03.680",
+          "end": "00:37:06.000",
+          "start_seconds": 2223.7,
+          "excerpt": "wife, I don't care where we live, just wife, I don't care where we live, just no home owners. So, that's the only rule no home owners. So, that's the only rule"
+        },
+        {
+          "corpus": "think-fast-talk-smart-wave-1",
+          "file": "think-fast-talk-smart-wave-1/cues/030-wDyKw3siPII.json",
+          "video_id": "wDyKw3siPII",
+          "start": "00:15:54.670",
+          "end": "00:15:58.430",
+          "start_seconds": 954.7,
+          "excerpt": "so their attention is not just on me, it's on the activity, whatever that was. it's on the activity, whatever that was. So, that's how I recommend you start in"
+        },
+        {
+          "corpus": "think-fast-talk-smart-wave-1",
+          "file": "think-fast-talk-smart-wave-1/cues/002-LrlgUJbgryM.json",
+          "video_id": "LrlgUJbgryM",
+          "start": "00:14:28.280",
+          "end": "00:14:32.160",
+          "start_seconds": 868.3,
+          "excerpt": "sitting in front of a microphone, you're going to screw up how you sound on the going to screw up how you sound on the microphone. So, don't think, just talk."
+        },
+        {
+          "corpus": "charisma-on-command-wave-1",
+          "file": "charisma-on-command-wave-1/cues/040-_2tXNCxg8hs.json",
+          "video_id": "_2tXNCxg8hs",
+          "start": "00:01:01.680",
+          "end": "00:01:06.000",
+          "start_seconds": 61.7,
+          "excerpt": "implication is not totally clear, but it is not kind. And she will go on for the is not kind. And she will go on for the rest of this interview to ignore the"
+        },
+        {
+          "corpus": "jefferson-fisher-wave-1",
+          "file": "jefferson-fisher-wave-1/cues/001-KQBKejFMC20.json",
+          "video_id": "KQBKejFMC20",
+          "start": "00:00:00.320",
+          "end": "00:00:08.390",
+          "start_seconds": 0.3,
+          "excerpt": "The key to handling conflict is not what you say, it is what you observe. In you say, it is what you observe. In today's episode, I'm going to teach you"
+        }
+      ]
+    },
+    {
+      "id": "anaphora_escalation",
+      "label": "Anaphora Rhythmic Escalation",
+      "engine_id": "emotional_transport_elevation",
+      "total_window_matches": 555,
+      "corpora_covered": 11,
+      "top_excerpts": [
+        {
+          "corpus": "jefferson-fisher-wave-1",
+          "file": "jefferson-fisher-wave-1/cues/022-tpM9pGlwghU.json",
+          "video_id": "tpM9pGlwghU",
+          "start": "00:33:33.840",
+          "end": "00:33:38.080",
+          "start_seconds": 2013.8,
+          "excerpt": ">> The question is, do you always want to >> The question is, do you always want to win an argument? When you set out to win win an argument? When you set out to win"
+        },
+        {
+          "corpus": "dry-bar-comedy-wave-2-starter",
+          "file": "dry-bar-comedy-wave-2-starter/cues/006-yzP_ygRu4VM.json",
+          "video_id": "yzP_ygRu4VM",
+          "start": "00:47:33.720",
+          "end": "00:47:36.920",
+          "start_seconds": 2853.7,
+          "excerpt": "you. Now you're retired, trying to enjoy you. Now you're retired, trying to enjoy life. WHEN YOU GOING TO GIVE BACK TO THE life. WHEN YOU GOING TO GIVE BACK TO THE"
+        },
+        {
+          "corpus": "dry-bar-comedy-wave-2-starter",
+          "file": "dry-bar-comedy-wave-2-starter/cues/036-hQIA7TGSAes.json",
+          "video_id": "hQIA7TGSAes",
+          "start": "00:49:40.000",
+          "end": "00:49:43.080",
+          "start_seconds": 2980.0,
+          "excerpt": "song should have been over in 9 seconds. song should have been over in 9 seconds. It's an easy question. If you don't know It's an easy question. If you don't know"
+        },
+        {
+          "corpus": "jefferson-fisher-wave-1",
+          "file": "jefferson-fisher-wave-1/cues/040-Wg2d1dQgEF4.json",
+          "video_id": "Wg2d1dQgEF4",
+          "start": "01:04:32.800",
+          "end": "01:04:37.520",
+          "start_seconds": 3872.8,
+          "excerpt": "and going into attack mode. When you can and going into attack mode. When you can say, \"I need your help.\" It doesn't feel say, \"I need your help.\" It doesn't feel"
+        },
+        {
+          "corpus": "ted-wave-2-starter",
+          "file": "ted-wave-2-starter/cues/005-4qtsOh2FwIs.json",
+          "video_id": "4qtsOh2FwIs",
+          "start": "00:04:47.040",
+          "end": "00:04:51.360",
+          "start_seconds": 287.0,
+          "excerpt": "will be delivered mostly by machines. So will be delivered mostly by machines. So if you have an UTI, if you sprained your if you have an UTI, if you sprained your"
+        },
+        {
+          "corpus": "andrew-tarvin-wave-1",
+          "file": "andrew-tarvin-wave-1/cues/014-vDRpmUhB1GY.json",
+          "video_id": "vDRpmUhB1GY",
+          "start": "00:01:11.520",
+          "end": "00:01:15.760",
+          "start_seconds": 71.5,
+          "excerpt": "just a little more fun, would people be more likely to read them? If you were to more likely to read them? If you were to make your own meetings just a little bit"
+        }
+      ]
+    },
+    {
+      "id": "steelman_concession_pivot",
+      "label": "Steelman / Concession-Then-Pivot",
+      "engine_id": "frame_reality_control",
+      "total_window_matches": 36,
+      "corpora_covered": 10,
+      "top_excerpts": [
+        {
+          "corpus": "jefferson-fisher-wave-1",
+          "file": "jefferson-fisher-wave-1/cues/007-YmezpHIFmeE.json",
+          "video_id": "YmezpHIFmeE",
+          "start": "00:35:39.520",
+          "end": "00:35:43.599",
+          "start_seconds": 2139.5,
+          "excerpt": "while you're brushing your teeth. That's a good point. I'm going to say this. You a good point. I'm going to say this. You want to focus on what's the ultimate ass"
+        },
+        {
+          "corpus": "dry-bar-comedy-wave-2-starter",
+          "file": "dry-bar-comedy-wave-2-starter/cues/039-bmsA5dw9OMQ.json",
+          "video_id": "bmsA5dw9OMQ",
+          "start": "00:15:35.280",
+          "end": "00:15:39.200",
+          "start_seconds": 935.3,
+          "excerpt": "living with another woman, and I don't want another woman's dishes in my home.\" want another woman's dishes in my home.\" And I understand that point of view, but"
+        },
+        {
+          "corpus": "chad-littlefield-wave-1",
+          "file": "chad-littlefield-wave-1/cues/102-Y-WLP_NnD3I.json",
+          "video_id": "Y-WLP_NnD3I",
+          "start": "00:18:13.510",
+          "end": "00:18:17.990",
+          "start_seconds": 1093.5,
+          "excerpt": "know what? That's a good question. I'm really not sure. I'm not sure. It's not really not sure. I'm not sure. It's not that you're that you don't have your own"
+        },
+        {
+          "corpus": "jefferson-fisher-wave-1",
+          "file": "jefferson-fisher-wave-1/cues/001-KQBKejFMC20.json",
+          "video_id": "KQBKejFMC20",
+          "start": "00:57:18.240",
+          "end": "00:57:22.799",
+          "start_seconds": 3438.2,
+          "excerpt": "Y, and Z, and this is what the plan is and blah blah blah. If I can just stop and blah blah blah. If I can just stop and go, that's a great question. Let me"
+        },
+        {
+          "corpus": "think-fast-talk-smart-wave-1",
+          "file": "think-fast-talk-smart-wave-1/cues/030-wDyKw3siPII.json",
+          "video_id": "wDyKw3siPII",
+          "start": "00:01:14.520",
+          "end": "00:01:18.600",
+          "start_seconds": 74.5,
+          "excerpt": "I know you understand what I'm talking about, but I understand why it's there, about, but I understand why it's there, but it's soft language. It's an empty"
+        },
+        {
+          "corpus": "ted-wave-2-starter",
+          "file": "ted-wave-2-starter/cues/005-4qtsOh2FwIs.json",
+          "video_id": "4qtsOh2FwIs",
+          "start": "00:20:22.799",
+          "end": "00:20:25.600",
+          "start_seconds": 1222.8,
+          "excerpt": "I'll take a a slightly a different approach to that, but I I hear where approach to that, but I I hear where you're going with that. I think kind of"
+        }
+      ]
+    },
+    {
+      "id": "adversarial_trap_question",
+      "label": "Adversarial / Accountability Question Turn",
+      "engine_id": "adversarial_interrogation",
+      "total_window_matches": 1052,
+      "corpora_covered": 12,
+      "top_excerpts": [
+        {
+          "corpus": "charisma-on-command-wave-1",
+          "file": "charisma-on-command-wave-1/cues/011-Tg_yavuXU6g.json",
+          "video_id": "Tg_yavuXU6g",
+          "start": "00:04:48.400",
+          "end": "00:04:53.000",
+          "start_seconds": 288.4,
+          "excerpt": ">> I'm Mr. Kimber's advisor and accountant. >> I'm Mr. Kimber's advisor and accountant. >> AND I'M THE [&nbsp;__&nbsp;] BOSS, OKAY? I AM >> AND I'M THE [&nbsp;__&nbsp;] BOSS, OKAY? I AM"
+        },
+        {
+          "corpus": "vinh-giang-wave-1",
+          "file": "vinh-giang-wave-1/cues/015-vfu2zKpQjfE.json",
+          "video_id": "vfu2zKpQjfE",
+          "start": "00:19:38.440",
+          "end": "00:19:40.470",
+          "start_seconds": 1178.4,
+          "excerpt": ">> Yeah, and it wasn't jarring, was it? >> No, I was Can you stop trying to finish >> No, I was Can you stop trying to finish >> No, I was Can you stop trying to finish my"
+        },
+        {
+          "corpus": "chad-littlefield-wave-1",
+          "file": "chad-littlefield-wave-1/cues/102-Y-WLP_NnD3I.json",
+          "video_id": "Y-WLP_NnD3I",
+          "start": "01:24:25.520",
+          "end": "01:24:29.360",
+          "start_seconds": 5065.5,
+          "excerpt": ">> And so what do I say? I start to jump in >> And so what do I say? I start to jump in and go oh so you want me to do this? You and go oh so you want me to do this? You"
+        },
+        {
+          "corpus": "jefferson-fisher-wave-1",
+          "file": "jefferson-fisher-wave-1/cues/062-urn9Jv8bfw0.json",
+          "video_id": "urn9Jv8bfw0",
+          "start": "01:00:38.720",
+          "end": "01:00:42.640",
+          "start_seconds": 3638.7,
+          "excerpt": ">> right? Okay. So So the fact that they're >> right? Okay. So So the fact that they're backing off, you don't then proceed. You backing off, you don't then proceed. You"
+        },
+        {
+          "corpus": "think-fast-talk-smart-wave-1",
+          "file": "think-fast-talk-smart-wave-1/cues/034-R5Nj3jySF98.json",
+          "video_id": "R5Nj3jySF98",
+          "start": "00:01:01.600",
+          "end": "00:01:05.960",
+          "start_seconds": 61.6,
+          "excerpt": ">> So, shall we get started? Yeah, let's do >> So, shall we get started? Yeah, let's do it. All right. So, you're a trial lawyer it. All right. So, you're a trial lawyer"
+        },
+        {
+          "corpus": "ali-siddiq-wave-2",
+          "file": "ali-siddiq-wave-2/cues/056-aC4uuA9dleQ.json",
+          "video_id": "aC4uuA9dleQ",
+          "start": "00:04:57.919",
+          "end": "00:05:04.160",
+          "start_seconds": 297.9,
+          "excerpt": ">> you see the high school right there? >> That's a school that your daddy went to. >> That's a school that your daddy went to. He judging to my Did it always have bars"
+        }
+      ]
+    },
+    {
+      "id": "boundary_and_premise_refusal",
+      "label": "Premise Refusal & Scope Boundary",
+      "engine_id": "adversarial_interrogation",
+      "total_window_matches": 114,
+      "corpora_covered": 11,
+      "top_excerpts": [
+        {
+          "corpus": "alexander-lyon-wave-1",
+          "file": "alexander-lyon-wave-1/cues/067-qM-qKLa4lmo.json",
+          "video_id": "qM-qKLa4lmo",
+          "start": "00:04:45.014",
+          "end": "00:04:53.825",
+          "start_seconds": 285.0,
+          "excerpt": "That's when you use this option. I don't know, but here's what I do know, or here's what I can tell you. So far, that was all Slice 1, the biggest slice of the video."
+        },
+        {
+          "corpus": "jefferson-fisher-wave-1",
+          "file": "jefferson-fisher-wave-1/cues/045-cFEznRgIrho.json",
+          "video_id": "cFEznRgIrho",
+          "start": "00:44:01.880",
+          "end": "00:44:04.680",
+          "start_seconds": 2641.9,
+          "excerpt": "from your point of view. I can see that. Well, instead of just going, \"That's not Well, instead of just going, \"That's not true. That's not That's not what I said."
+        },
+        {
+          "corpus": "jefferson-fisher-wave-1",
+          "file": "jefferson-fisher-wave-1/cues/108-l-yx1ewCwkU.json",
+          "video_id": "l-yx1ewCwkU",
+          "start": "00:03:29.750",
+          "end": "00:03:35.670",
+          "start_seconds": 209.8,
+          "excerpt": "flight is something that has to happen when you come with physical contact. No, when you come with physical contact. No, that's not true. It happens every day in"
+        },
+        {
+          "corpus": "dry-bar-comedy-wave-2-starter",
+          "file": "dry-bar-comedy-wave-2-starter/cues/014-vZbVHkNMYyc.json",
+          "video_id": "vZbVHkNMYyc",
+          "start": "00:07:26.960",
+          "end": "00:07:31.640",
+          "start_seconds": 447.0,
+          "excerpt": "Ferry, which is a great answer. It's historic Staten Island Ferry, but that's historic Staten Island Ferry, but that's not what I'm looking for. Sometimes they"
+        },
+        {
+          "corpus": "toastmasters-wave-1",
+          "file": "toastmasters-wave-1/cues/128-Dmk8HmqleyY.json",
+          "video_id": "Dmk8HmqleyY",
+          "start": "00:18:01.160",
+          "end": "00:18:06.920",
+          "start_seconds": 1081.2,
+          "excerpt": "determining, are you funny, the real question is, what kind of funny are you? question is, what kind of funny are you? Are you? And there's different styles of"
+        },
+        {
+          "corpus": "vinh-giang-wave-1",
+          "file": "vinh-giang-wave-1/cues/015-vfu2zKpQjfE.json",
+          "video_id": "vfu2zKpQjfE",
+          "start": "00:18:32.280",
+          "end": "00:18:35.240",
+          "start_seconds": 1112.3,
+          "excerpt": "not That's not what I'm trying to say. Let Let me show you what I mean.\" I just Let Let me show you what I mean.\" I just did this the other day with one of my"
+        }
+      ]
+    },
+    {
+      "id": "story_scene_transport",
+      "label": "Concrete Scene-Drop & Stakes Entry",
+      "engine_id": "emotional_transport_elevation",
+      "total_window_matches": 62,
+      "corpora_covered": 11,
+      "top_excerpts": [
+        {
+          "corpus": "think-fast-talk-smart-wave-1",
+          "file": "think-fast-talk-smart-wave-1/cues/001-8w9HaJcHYD8.json",
+          "video_id": "8w9HaJcHYD8",
+          "start": "00:03:11.239",
+          "end": "00:03:16.480",
+          "start_seconds": 191.2,
+          "excerpt": "actually pick a place where you want to actually pick a place where you want to put your voice. So, imagine you're in a put your voice. So, imagine you're in a"
+        },
+        {
+          "corpus": "ali-siddiq-wave-2",
+          "file": "ali-siddiq-wave-2/cues/072-FSbY-LqefB8.json",
+          "video_id": "FSbY-LqefB8",
+          "start": "00:00:22.720",
+          "end": "00:00:28.080",
+          "start_seconds": 22.7,
+          "excerpt": "He left a long time ago. Yes, I knew I had to renew my mind because I remember had to renew my mind because I remember when when I got married, I was at my we"
+        },
+        {
+          "corpus": "ali-siddiq-wave-2",
+          "file": "ali-siddiq-wave-2/cues/078-dEEnYqD8OtQ.json",
+          "video_id": "dEEnYqD8OtQ",
+          "start": "00:00:35.719",
+          "end": "00:00:42.000",
+          "start_seconds": 35.7,
+          "excerpt": "too. She talking crazy. And I remember too. She talking crazy. And I remember the day when it hit the fan, man, I was the day when it hit the fan, man, I was"
+        },
+        {
+          "corpus": "think-fast-talk-smart-wave-1",
+          "file": "think-fast-talk-smart-wave-1/cues/022-6RF8SNfHKNo.json",
+          "video_id": "6RF8SNfHKNo",
+          "start": "00:03:37.519",
+          "end": "00:03:40.440",
+          "start_seconds": 217.5,
+          "excerpt": "ask them what they are thinking. Now, I remember when we started running these remember when we started running these experiments, that is actually have to"
+        },
+        {
+          "corpus": "vinh-giang-wave-1",
+          "file": "vinh-giang-wave-1/cues/020-GNGv9Uh9fvo.json",
+          "video_id": "GNGv9Uh9fvo",
+          "start": "00:01:09.760",
+          "end": "00:01:13.320",
+          "start_seconds": 69.8,
+          "excerpt": "20s, I did a few months of work experience at a large accounting firm. experience at a large accounting firm. And I remember walking in every single"
+        },
+        {
+          "corpus": "vinh-giang-wave-1",
+          "file": "vinh-giang-wave-1/cues/017-HYNXzKU92Qs.json",
+          "video_id": "HYNXzKU92Qs",
+          "start": "00:17:45.350",
+          "end": "00:17:48.030",
+          "start_seconds": 1065.3,
+          "excerpt": "\"Well, that's a bit weird.\" And as I sat in on the next speaker's session, I in on the next speaker's session, I remember sitting there thinking to"
+        }
+      ]
+    },
+    {
+      "id": "cognitive_compression_maxim",
+      "label": "Cognitive Compression & Sticky Maxim",
+      "engine_id": "attention_predictive_control",
+      "total_window_matches": 56,
+      "corpora_covered": 11,
+      "top_excerpts": [
+        {
+          "corpus": "alexander-lyon-wave-1",
+          "file": "alexander-lyon-wave-1/cues/090-4i7YmZ9EDIs.json",
+          "video_id": "4i7YmZ9EDIs",
+          "start": "00:45:24.630",
+          "end": "00:45:34.200",
+          "start_seconds": 2724.6,
+          "excerpt": "The bottom line is this disclosure deepens relationships and connections with others, and that's why we consider it one of the most important positive communication behaviors."
+        },
+        {
+          "corpus": "ted-wave-2-starter",
+          "file": "ted-wave-2-starter/cues/005-4qtsOh2FwIs.json",
+          "video_id": "4qtsOh2FwIs",
+          "start": "00:23:31.840",
+          "end": "00:23:35.039",
+          "start_seconds": 1411.8,
+          "excerpt": "the neurotransmitters our brain do. And the neurotransmitters our brain do. And the challenge is that we don't right now the challenge is that we don't right now"
+        },
+        {
+          "corpus": "chad-littlefield-wave-1",
+          "file": "chad-littlefield-wave-1/cues/102-Y-WLP_NnD3I.json",
+          "video_id": "Y-WLP_NnD3I",
+          "start": "01:17:25.280",
+          "end": "01:17:30.080",
+          "start_seconds": 4645.3,
+          "excerpt": "with you and I don't want to break my work because I've agreed to it. The key work because I've agreed to it. The key is for both people, you stay within that"
+        },
+        {
+          "corpus": "jefferson-fisher-wave-1",
+          "file": "jefferson-fisher-wave-1/cues/016-0nz-IriIRzE.json",
+          "video_id": "0nz-IriIRzE",
+          "start": "00:49:07.109",
+          "end": "00:49:12.309",
+          "start_seconds": 2947.1,
+          "excerpt": "You just you've maintained that you're the one in control at all times. And I'm the one in control at all times. And I'm telling you, the key is just starting"
+        },
+        {
+          "corpus": "jefferson-fisher-wave-1",
+          "file": "jefferson-fisher-wave-1/cues/040-Wg2d1dQgEF4.json",
+          "video_id": "Wg2d1dQgEF4",
+          "start": "01:00:31.190",
+          "end": "01:00:36.150",
+          "start_seconds": 3631.2,
+          "excerpt": "after discussing this.\" And the key is you then end it with \"So how about you?\" you then end it with \"So how about you?\" When you say \"How about you?\" you are"
+        },
+        {
+          "corpus": "toastmasters-wave-1",
+          "file": "toastmasters-wave-1/cues/127-RFWos52qeLA.json",
+          "video_id": "RFWos52qeLA",
+          "start": "00:59:29.840",
+          "end": "00:59:34.120",
+          "start_seconds": 3569.8,
+          "excerpt": "younger, we call this the woke Twitter younger, we call this the woke Twitter Twitter rule. And the rule is basically Twitter rule. And the rule is basically"
+        }
+      ]
+    },
+    {
+      "id": "audience_mirror_elevation",
+      "label": "Audience Mirror & Identity Elevation",
+      "engine_id": "emotional_transport_elevation",
+      "total_window_matches": 120,
+      "corpora_covered": 11,
+      "top_excerpts": [
+        {
+          "corpus": "ted-wave-2-starter",
+          "file": "ted-wave-2-starter/cues/031-HSxytYCWVow.json",
+          "video_id": "HSxytYCWVow",
+          "start": "00:05:36.033",
+          "end": "00:05:49.079",
+          "start_seconds": 336.0,
+          "excerpt": "which takes an expert human mathematician maybe up to an hour to check. And we all know the exponential trend that AI is on. So we can expect it’s not going to be one proof in an afternoon --"
+        },
+        {
+          "corpus": "ted-wave-2-starter",
+          "file": "ted-wave-2-starter/cues/014-YCldrsmxi_s.json",
+          "video_id": "YCldrsmxi_s",
+          "start": "00:01:12.069",
+          "end": "00:01:21.745",
+          "start_seconds": 72.1,
+          "excerpt": "So to review the past, let's look at what that business model was. And we all know it basically, which was: the internet was built on we took an idea, and we put it online,"
+        },
+        {
+          "corpus": "jefferson-fisher-wave-1",
+          "file": "jefferson-fisher-wave-1/cues/108-l-yx1ewCwkU.json",
+          "video_id": "l-yx1ewCwkU",
+          "start": "01:12:44.390",
+          "end": "01:12:47.910",
+          "start_seconds": 4364.4,
+          "excerpt": "to deal with a toxic person or a bully? >> When you're dealing with bullies, we all >> When you're dealing with bullies, we all know from growing up, it's these people"
+        },
+        {
+          "corpus": "charisma-on-command-wave-1",
+          "file": "charisma-on-command-wave-1/cues/031-KxiPnflbwJI.json",
+          "video_id": "KxiPnflbwJI",
+          "start": "01:49:59.800",
+          "end": "01:50:03.240",
+          "start_seconds": 6599.8,
+          "excerpt": "self-consciousness on on top of we might not want it in that particular way, but not want it in that particular way, but we all want that on some level. And it's"
+        },
+        {
+          "corpus": "think-fast-talk-smart-wave-1",
+          "file": "think-fast-talk-smart-wave-1/cues/029-6oy2JlWTdQM.json",
+          "video_id": "6oy2JlWTdQM",
+          "start": "00:05:16.150",
+          "end": "00:05:21.550",
+          "start_seconds": 316.1,
+          "excerpt": "You write that we all have accents. Why do we so easily notice accents in others do we so easily notice accents in others but not ourselves? I think the greatest"
+        },
+        {
+          "corpus": "dry-bar-comedy-wave-2-starter",
+          "file": "dry-bar-comedy-wave-2-starter/cues/018-r4cg-6qy70Q.json",
+          "video_id": "r4cg-6qy70Q",
+          "start": "00:44:56.480",
+          "end": "00:44:59.119",
+          "start_seconds": 2696.5,
+          "excerpt": "want to be happy. The one thing we have want to be happy. The one thing we have in common, we all want to be happy. And in common, we all want to be happy. And"
+        }
+      ]
+    },
+    {
+      "id": "humor_setup_laugh_turn",
+      "label": "Setup-to-Laugh / Applause Payoff Turn",
+      "engine_id": "humor_status_recovery",
+      "total_window_matches": 6724,
+      "corpora_covered": 11,
+      "top_excerpts": [
+        {
+          "corpus": "dry-bar-comedy-wave-2-starter",
+          "file": "dry-bar-comedy-wave-2-starter/cues/005-JIcmdlbGy7w.json",
+          "video_id": "JIcmdlbGy7w",
+          "start": "00:12:52.253",
+          "end": "00:12:57.600",
+          "start_seconds": 772.3,
+          "excerpt": "[laughter] the There were so many clues. [laughter] the There were so many clues. He's huge. Of course he's diabetic.\" And He's huge. Of course he's diabetic.\" And"
+        },
+        {
+          "corpus": "dry-bar-comedy-wave-2-starter",
+          "file": "dry-bar-comedy-wave-2-starter/cues/024-H644TyD_i3k.json",
+          "video_id": "H644TyD_i3k",
+          "start": "01:13:01.840",
+          "end": "01:13:05.920",
+          "start_seconds": 4381.8,
+          "excerpt": ">> YEAH, that did not happen. [laughter] >> YEAH, that did not happen. [laughter] I had to go on YouTube. I had to watch a I had to go on YouTube. I had to watch a"
+        },
+        {
+          "corpus": "think-fast-talk-smart-wave-1",
+          "file": "think-fast-talk-smart-wave-1/cues/019-63Sv85jlYWg.json",
+          "video_id": "63Sv85jlYWg",
+          "start": "00:11:04.440",
+          "end": "00:11:07.480",
+          "start_seconds": 664.4,
+          "excerpt": ">> Interesting. I'm sure they love that. >> Interesting. I'm sure they love that. >> I [laughter] think they get paid they >> I [laughter] think they get paid they"
+        },
+        {
+          "corpus": "ali-siddiq-wave-2",
+          "file": "ali-siddiq-wave-2/cues/033-I4qDOF3RbCw.json",
+          "video_id": "I4qDOF3RbCw",
+          "start": "00:53:54.720",
+          "end": "00:54:01.670",
+          "start_seconds": 3234.7,
+          "excerpt": ">> Yeah, I got a whole new attraction boy. Now, [laughter] at the end of the day, Now, [laughter] at the end of the day, at the end of the day, what I learned is"
+        },
+        {
+          "corpus": "jefferson-fisher-wave-1",
+          "file": "jefferson-fisher-wave-1/cues/030-zgK0KX1Uu0Q.json",
+          "video_id": "zgK0KX1Uu0Q",
+          "start": "00:13:43.070",
+          "end": "00:13:46.150",
+          "start_seconds": 823.1,
+          "excerpt": ">> Nobody's asking you to talk about this. >> Who is asking me about my hair? Yeah, >> Who is asking me about my hair? Yeah, yeah, yeah. [laughter] Okay, guys,"
+        },
+        {
+          "corpus": "ali-siddiq-wave-2",
+          "file": "ali-siddiq-wave-2/cues/037-ZtHDOdd5SLI.json",
+          "video_id": "ZtHDOdd5SLI",
+          "start": "00:02:00.310",
+          "end": "00:02:04.709",
+          "start_seconds": 120.3,
+          "excerpt": "I can't fight my grandma.\" [laughter] And you couldn't run in the house in my And you couldn't run in the house in my family. Ain't no running in the house."
+        }
+      ]
+    },
+    {
+      "id": "open_loop_curiosity_hook",
+      "label": "Open-Loop Anomaly & Curiosity Hook",
+      "engine_id": "attention_predictive_control",
+      "total_window_matches": 25,
+      "corpora_covered": 7,
+      "top_excerpts": [
+        {
+          "corpus": "charisma-on-command-wave-1",
+          "file": "charisma-on-command-wave-1/cues/006-CHvB1qgWAoI.json",
+          "video_id": "CHvB1qgWAoI",
+          "start": "00:04:59.560",
+          "end": "00:05:03.400",
+          "start_seconds": 299.6,
+          "excerpt": "confidence isn't I'll win, it's I will be okay. You see, most people think that be okay. You see, most people think that they need to feel confident before they"
+        },
+        {
+          "corpus": "think-fast-talk-smart-wave-1",
+          "file": "think-fast-talk-smart-wave-1/cues/006-UvgvohGpq_4.json",
+          "video_id": "UvgvohGpq_4",
+          "start": "00:05:00.000",
+          "end": "00:05:05.440",
+          "start_seconds": 300.0,
+          "excerpt": "And so why would we want to try and fix that? There's no reason to to really fix that? There's no reason to to really fix that. The goal actually is is clarity."
+        },
+        {
+          "corpus": "vinh-giang-wave-1",
+          "file": "vinh-giang-wave-1/cues/017-HYNXzKU92Qs.json",
+          "video_id": "HYNXzKU92Qs",
+          "start": "00:16:43.360",
+          "end": "00:16:48.680",
+          "start_seconds": 1003.4,
+          "excerpt": "three, beyond the moment. Most people three, beyond the moment. Most people think the work ends the second you walk think the work ends the second you walk"
+        },
+        {
+          "corpus": "vinh-giang-wave-1",
+          "file": "vinh-giang-wave-1/cues/022-YPnbERnTCkI.json",
+          "video_id": "YPnbERnTCkI",
+          "start": "00:06:30.040",
+          "end": "00:06:34.160",
+          "start_seconds": 390.0,
+          "excerpt": "think about their vocal image, which is how they sound. And here's the crazy how they sound. And here's the crazy part. You can buy your visual image. You"
+        },
+        {
+          "corpus": "dry-bar-comedy-wave-2-starter",
+          "file": "dry-bar-comedy-wave-2-starter/cues/006-yzP_ygRu4VM.json",
+          "video_id": "yzP_ygRu4VM",
+          "start": "00:01:01.600",
+          "end": "00:01:04.720",
+          "start_seconds": 61.6,
+          "excerpt": ">> here's the weird part. As soon as it >> here's the weird part. As soon as it happened, all this male pride just happened, all this male pride just"
+        },
+        {
+          "corpus": "charisma-on-command-wave-1",
+          "file": "charisma-on-command-wave-1/cues/012-v750VZ7kLbs.json",
+          "video_id": "v750VZ7kLbs",
+          "start": "00:01:00.560",
+          "end": "00:01:04.480",
+          "start_seconds": 60.6,
+          "excerpt": "the frame. Most people think that the frame. Most people think that terrible things will happen if they terrible things will happen if they"
+        }
+      ]
+    }
+  ]
+}
