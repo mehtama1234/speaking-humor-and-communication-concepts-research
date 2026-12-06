@@ -108,6 +108,65 @@
 
           <aside class="plan-box" id="diagnostic-plan" aria-live="polite"></aside>
         </div>
+
+        <section class="panel-card" id="speech-diagnostic-panel" style="margin-top: 22px">
+          <div class="diag-header-row">
+            <div>
+              <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 6px">
+                <span class="eyebrow" style="margin: 0">Personal Speech Diagnostic Workbench</span>
+                <span class="badge badge-provisional">Provisional · 100% Local · 0/18 Promoted</span>
+              </div>
+              <h3 style="margin: 0 0 4px">Analyze My Speech / Transcript</h3>
+              <p style="margin: 0; font-size: 0.9rem; color: var(--ink-soft)">
+                Paste any speech, talk draft, or Q&amp;A transcript. Scores your lexical &amp; structural markers locally against our 585-transcript arena benchmarks, matches your closest Master Speaker Archetype, ranks Top 3 Playbook rewrites, and isolates your weakest section for a live drill.
+              </p>
+            </div>
+          </div>
+
+          <div class="diag-controls-row">
+            <div class="field" style="min-width: 220px; flex: 1">
+              <label for="diag-arena-select">Target Arena Benchmark</label>
+              <select class="select-input" id="diag-arena-select" style="width: 100%">
+                <option value="auto">Auto-Detect (All 6 Arenas · 585-Transcript Median)</option>
+                <option value="executive_qa">Executive Q&amp;A &amp; Briefings</option>
+                <option value="motivational_keynote">Motivational &amp; Great Speeches</option>
+                <option value="congressional_hearing">Congressional Hearings</option>
+                <option value="courtroom_cross_exam">Courtroom Cross-Exam &amp; Oral Argument</option>
+                <option value="formal_debate">Formal Presidential &amp; Live Debates</option>
+                <option value="standup_storytelling">Stand-up &amp; Storytelling</option>
+              </select>
+            </div>
+            <div class="btn-row" style="margin-top: 0; align-items: flex-end">
+              <button class="btn btn-sm" id="btn-diag-sample-qa" type="button">Load Sample: Executive Q&amp;A</button>
+              <button class="btn btn-sm" id="btn-diag-sample-keynote" type="button">Load Sample: Keynote Draft</button>
+              <button class="btn btn-sm" id="btn-diag-clear" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top: 12px">
+            <label for="diag-transcript-input">Speech, Talk Draft, or Q&amp;A Transcript (100% client-side, never uploaded)</label>
+            <textarea
+              class="text-input"
+              id="diag-transcript-input"
+              rows="6"
+              placeholder="Paste 60–1,000 words of your speech, talk draft, or Q&amp;A transcript here (minimum 15 words)..."
+            ></textarea>
+          </div>
+
+          <div class="btn-row" style="margin-top: 12px">
+            <button class="btn btn-primary" id="btn-run-speech-diagnostic" type="button">
+              Analyze My Speech (Local)
+            </button>
+          </div>
+
+          <div id="speech-diagnostic-results" hidden style="margin-top: 18px">
+            <div class="plan-item" id="diag-epistemic-banner" style="margin-bottom: 14px"></div>
+            <div class="diag-benchmark-grid" id="diag-benchmark-grid"></div>
+            <div id="diag-archetype-match" style="margin-top: 16px"></div>
+            <div id="diag-playbook-recs" style="margin-top: 16px"></div>
+            <div id="diag-weakest-section" style="margin-top: 16px"></div>
+          </div>
+        </section>
       </section>
 
       <!-- VIEW 2: MOVES & EVIDENCE LIBRARY -->
@@ -150,6 +209,9 @@
             <button class="subtab-btn" data-subtab="archetypes" type="button">
               8 Archetypes &amp; Signatures
             </button>
+            <button class="subtab-btn" data-subtab="proofs" type="button">
+              300+ Proof Finder
+            </button>
             <button class="subtab-btn" data-subtab="jobs" type="button">
               18 Jobs
             </button>
@@ -161,7 +223,7 @@
             class="search-input"
             id="library-search"
             type="search"
-            placeholder="Search moves, 5-engine playbooks, archetypes, hearings, courts, debates, speeches, rhetoric, or jobs..."
+            placeholder="Search moves, 5-engine playbooks, archetypes, 300+ verbatim proofs, hearings, courts, debates, speeches, rhetoric, or jobs..."
             aria-label="Search library"
           />
         </div>
@@ -186,6 +248,32 @@
         </div>
 
         <div class="btn-row" id="archetype-arena-bar" hidden style="margin-top: 0; margin-bottom: 18px"></div>
+
+        <div class="panel-card" id="proof-finder-bar" hidden style="margin-bottom: 18px; padding: 14px 16px">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px">
+            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+              <span class="badge badge-provisional">Provisional · 100% Disk-Verified Verbatim · 0/18 Promoted</span>
+              <span class="badge badge-sage" id="proof-finder-count">0 matching</span>
+            </div>
+            <button class="btn btn-sm" id="btn-proof-reset" type="button">Reset Filters</button>
+          </div>
+          <div class="proof-filter-row">
+            <select class="select-input" id="proof-arena-select" aria-label="Filter proofs by arena">
+              <option value="all">All 6 Arenas</option>
+            </select>
+            <select class="select-input" id="proof-family-select" aria-label="Filter proofs by move family">
+              <option value="all">All Move Families</option>
+            </select>
+            <select class="select-input" id="proof-source-select" aria-label="Filter proofs by source type">
+              <option value="all">All Sources (18 Corpora)</option>
+              <option value="primary">Primary Portals (4)</option>
+              <option value="youtube">YouTube Corpora (14)</option>
+            </select>
+            <select class="select-input" id="proof-corpus-select" aria-label="Filter proofs by corpus">
+              <option value="all">All 18 Corpora</option>
+            </select>
+          </div>
+        </div>
 
         <div class="btn-row" id="pattern-category-bar" hidden style="margin-top: -8px; margin-bottom: 18px">
           <button class="btn btn-sm btn-dark" data-pcat="all" type="button">All (55)</button>
@@ -468,6 +556,8 @@
                 </div>
               </div>
 
+              <div class="prompt-callout" id="lab-diagnostic-drill-banner" hidden style="margin-bottom: 14px; border-left: 4px solid var(--accent)"></div>
+
               <div class="prompt-callout">
                 <span class="step-label" style="margin-bottom: 6px">Live Speaking Prompt</span>
                 <p class="prompt-text" id="lab-prompt-text"></p>
@@ -713,12 +803,16 @@
               <button class="btn btn-sm" id="btn-export-backup" type="button">
                 Export Full Backup JSON
               </button>
+              <button class="btn btn-sm" id="btn-copy-backup-json" type="button">
+                Copy Backup JSON
+              </button>
               <label class="btn btn-sm" style="cursor: pointer">
                 Import Backup
                 <input id="input-import-backup" type="file" accept=".json" hidden />
               </label>
             </div>
           </div>
+          <div id="backup-restore-status" class="plan-item" hidden style="margin-bottom: 12px"></div>
           <div id="ledger-list"></div>
         </div>
       </section>
@@ -968,6 +1062,7 @@
 
     <script src="./studio-data.js"></script>
     <script src="./acoustic-mirror.js"></script>
+    <script src="./speech-diagnostic.js"></script>
     <script src="./studio.js"></script>
   </body>
 </html>

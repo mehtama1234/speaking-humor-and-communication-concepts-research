@@ -17,15 +17,40 @@
     checkedPreflight: {},
     talkOutline: { title: "", audience: "", beats: [] },
     customSparringScenarios: [],
+    deconstructions: [],
+    speechDiagnostics: [],
   });
+
+  function isPlainObject(val) {
+    return Boolean(val) && typeof val === "object" && !Array.isArray(val);
+  }
+
+  function normalizeStore(raw) {
+    const base = defaultStore();
+    if (!isPlainObject(raw)) return base;
+    const outline = isPlainObject(raw.talkOutline) ? raw.talkOutline : {};
+    return {
+      practiceRecords: Array.isArray(raw.practiceRecords) ? raw.practiceRecords : [],
+      listenerChecks: Array.isArray(raw.listenerChecks) ? raw.listenerChecks : [],
+      completedMissions: isPlainObject(raw.completedMissions) ? { ...raw.completedMissions } : {},
+      completedSprintActions: isPlainObject(raw.completedSprintActions) ? { ...raw.completedSprintActions } : {},
+      checkedPreflight: isPlainObject(raw.checkedPreflight) ? { ...raw.checkedPreflight } : {},
+      talkOutline: {
+        title: typeof outline.title === "string" ? outline.title : "",
+        audience: typeof outline.audience === "string" ? outline.audience : "",
+        beats: Array.isArray(outline.beats) ? outline.beats : [],
+      },
+      customSparringScenarios: Array.isArray(raw.customSparringScenarios) ? raw.customSparringScenarios : [],
+      deconstructions: Array.isArray(raw.deconstructions) ? raw.deconstructions : [],
+      speechDiagnostics: Array.isArray(raw.speechDiagnostics) ? raw.speechDiagnostics : [],
+    };
+  }
 
   function loadStore() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return defaultStore();
-      const merged = { ...defaultStore(), ...JSON.parse(raw) };
-      if (!Array.isArray(merged.customSparringScenarios)) merged.customSparringScenarios = [];
-      return merged;
+      return normalizeStore(JSON.parse(raw));
     } catch {
       return defaultStore();
     }
@@ -84,10 +109,12 @@
   if (epistemicSummary) {
     const primaryCount = DATA.counts.primary_adversarial_transcripts ?? 105;
     const archetypeCount = DATA.counts.speaker_archetypes ?? 8;
+    const evidenceCount = DATA.counts.evidence_search_excerpts ?? (DATA.evidence_search_index?.excerpts?.length || 0);
     epistemicSummary.textContent =
       `${DATA.counts.approaches} moves · ${DATA.counts.presentation_patterns} themes/subthemes · ` +
       `${DATA.counts.compound_triads} sequences · ${DATA.counts.style_concepts} style concepts · ` +
       `${primaryCount} primary transcripts · ${archetypeCount} archetypes · ` +
+      `${evidenceCount} verified proofs · ` +
       `${DATA.counts.communication_jobs} jobs (${promotedJobsCount}/${totalJobsCount} promoted) · ` +
       `${DATA.counts.curricula} curricula.`;
   }
@@ -289,6 +316,7 @@
   // VIEW 2: MOVES, THEMES, SEQUENCES, STYLE CONCEPTS, JOBS & TALK ARCHITECT
   // =========================================================================
   let launchSparringPersona = null;
+  let refreshSparringUI = null;
 
   const libState = {
     subtab: "approaches",
@@ -298,6 +326,11 @@
     masterEngine: "all",
     masterArena: "congressional_hearing",
     archetypeArena: "all",
+    proofArena: "all",
+    proofFamily: "all",
+    proofSourceType: "all",
+    proofCorpus: "all",
+    proofLimit: 30,
     query: "",
   };
 
@@ -458,13 +491,156 @@
       archArenaBar.hidden = libState.subtab !== "archetypes";
       if (!archArenaBar.hidden) renderArchetypeArenaBar();
     }
+    const proofBar = document.getElementById("proof-finder-bar");
+    if (proofBar) {
+      proofBar.hidden = libState.subtab !== "proofs";
+    }
     renderLibraryGrid();
     renderTalkArchitect();
+  }
+
+  function initProofFinderControls() {
+    const idx = DATA.evidence_search_index || {};
+    const excerpts = Array.isArray(idx.excerpts) ? idx.excerpts : [];
+    const arenaSel = document.getElementById("proof-arena-select");
+    const familySel = document.getElementById("proof-family-select");
+    const sourceSel = document.getElementById("proof-source-select");
+    const corpusSel = document.getElementById("proof-corpus-select");
+    const resetBtn = document.getElementById("btn-proof-reset");
+
+    function normalizeProofCounts(raw, keyField) {
+      const counts = new Map();
+      const labels = new Map();
+      if (Array.isArray(raw)) {
+        raw.forEach((row) => {
+          if (!row || typeof row !== "object") return;
+          const key = row[keyField];
+          if (typeof key !== "string" || !key) return;
+          if (typeof row.count === "number" && Number.isFinite(row.count)) {
+            counts.set(key, row.count);
+          }
+          if (typeof row.label === "string" && row.label) {
+            labels.set(key, row.label);
+          }
+        });
+      } else if (raw && typeof raw === "object") {
+        Object.entries(raw).forEach(([key, val]) => {
+          if (!key) return;
+          if (typeof val === "number" && Number.isFinite(val)) {
+            counts.set(key, val);
+          } else if (val && typeof val === "object" && typeof val.count === "number" && Number.isFinite(val.count)) {
+            counts.set(key, val.count);
+            if (typeof val.label === "string" && val.label) {
+              labels.set(key, val.label);
+            }
+          }
+        });
+      }
+      return { counts, labels };
+    }
+
+    if (arenaSel) {
+      const { counts: arenaCounts, labels: arenaLabels } = normalizeProofCounts(idx.by_arena, "arena");
+      excerpts.forEach((ex) => {
+        if (ex.arena && !arenaLabels.has(ex.arena)) {
+          arenaLabels.set(ex.arena, ex.arena_label || ex.arena);
+        }
+      });
+      arenaCounts.forEach((_, k) => {
+        if (!arenaLabels.has(k)) {
+          arenaLabels.set(k, k);
+        }
+      });
+      const opts = Array.from(arenaLabels.entries())
+        .sort((a, b) => a[1].localeCompare(b[1]))
+        .map(([k, lbl]) => {
+          const cnt = arenaCounts.has(k) ? arenaCounts.get(k) : excerpts.filter((e) => e.arena === k).length;
+          return `<option value="${esc(k)}">${esc(lbl)} (${cnt})</option>`;
+        })
+        .join("");
+      arenaSel.innerHTML = `<option value="all">All ${arenaLabels.size || 6} Arenas (${excerpts.length})</option>${opts}`;
+      arenaSel.addEventListener("change", (e) => {
+        libState.proofArena = e.target.value;
+        libState.proofLimit = 30;
+        renderLibraryGrid();
+      });
+    }
+
+    if (familySel) {
+      const { counts: famCounts, labels: famLabels } = normalizeProofCounts(idx.by_move_family, "move_family");
+      excerpts.forEach((ex) => {
+        if (ex.move_family && !famLabels.has(ex.move_family)) {
+          famLabels.set(ex.move_family, ex.move_label || ex.move_family);
+        }
+      });
+      famCounts.forEach((_, k) => {
+        if (!famLabels.has(k)) {
+          famLabels.set(k, k);
+        }
+      });
+      const opts = Array.from(famLabels.entries())
+        .sort((a, b) => a[1].localeCompare(b[1]))
+        .map(([k, lbl]) => {
+          const cnt = famCounts.has(k) ? famCounts.get(k) : excerpts.filter((e) => e.move_family === k).length;
+          return `<option value="${esc(k)}">${esc(lbl)} (${cnt})</option>`;
+        })
+        .join("");
+      familySel.innerHTML = `<option value="all">All Move Families (${famLabels.size})</option>${opts}`;
+      familySel.addEventListener("change", (e) => {
+        libState.proofFamily = e.target.value;
+        libState.proofLimit = 30;
+        renderLibraryGrid();
+      });
+    }
+
+    if (sourceSel) {
+      sourceSel.addEventListener("change", (e) => {
+        libState.proofSourceType = e.target.value;
+        libState.proofLimit = 30;
+        renderLibraryGrid();
+      });
+    }
+
+    if (corpusSel) {
+      const { counts: corpusCounts } = normalizeProofCounts(idx.by_corpus, "corpus");
+      const corpora = Array.from(
+        new Set([...corpusCounts.keys(), ...excerpts.map((e) => e.corpus).filter(Boolean)])
+      ).sort();
+      const opts = corpora
+        .map((c) => {
+          const cnt = corpusCounts.has(c) ? corpusCounts.get(c) : excerpts.filter((e) => e.corpus === c).length;
+          return `<option value="${esc(c)}">${esc(c)} (${cnt})</option>`;
+        })
+        .join("");
+      corpusSel.innerHTML = `<option value="all">All ${corpora.length || 18} Corpora</option>${opts}`;
+      corpusSel.addEventListener("change", (e) => {
+        libState.proofCorpus = e.target.value;
+        libState.proofLimit = 30;
+        renderLibraryGrid();
+      });
+    }
+
+    resetBtn?.addEventListener("click", () => {
+      libState.proofArena = "all";
+      libState.proofFamily = "all";
+      libState.proofSourceType = "all";
+      libState.proofCorpus = "all";
+      libState.proofLimit = 30;
+      libState.query = "";
+      if (arenaSel) arenaSel.value = "all";
+      if (familySel) familySel.value = "all";
+      if (sourceSel) sourceSel.value = "all";
+      if (corpusSel) corpusSel.value = "all";
+      const searchEl = document.getElementById("library-search");
+      if (searchEl) searchEl.value = "";
+      renderLibraryGrid();
+    });
   }
 
   document.querySelectorAll(".subtab-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       libState.subtab = btn.dataset.subtab;
+      if (libState.subtab === "proofs") libState.proofLimit = 30;
       document.getElementById("study-drawer").hidden = true;
       renderLibraryControls();
     });
@@ -493,6 +669,7 @@
 
   document.getElementById("library-search").addEventListener("input", (e) => {
     libState.query = e.target.value.trim().toLowerCase();
+    libState.proofLimit = 30;
     renderLibraryGrid();
   });
 
@@ -1540,6 +1717,114 @@
           }
         })
       );
+    } else if (libState.subtab === "proofs") {
+      const idx = DATA.evidence_search_index || {};
+      const allExcerpts = Array.isArray(idx.excerpts) ? idx.excerpts : [];
+      const filtered = allExcerpts.filter((ex) => {
+        if (libState.proofArena !== "all" && ex.arena !== libState.proofArena) return false;
+        if (libState.proofFamily !== "all" && ex.move_family !== libState.proofFamily) return false;
+        if (libState.proofSourceType !== "all" && ex.source_type !== libState.proofSourceType) return false;
+        if (libState.proofCorpus !== "all" && ex.corpus !== libState.proofCorpus) return false;
+        if (q) {
+          const hay = [
+            ex.quote,
+            ex.speaker,
+            ex.corpus,
+            ex.arena_label,
+            ex.move_label,
+            ex.move_family,
+            ex.source_title,
+            ex.source_id,
+            ex.source_file,
+            ex.turning_point_tag,
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const shown = filtered.slice(0, libState.proofLimit);
+      const countEl = document.getElementById("proof-finder-count");
+      if (countEl) {
+        countEl.textContent = `${filtered.length} matching (showing ${shown.length} of ${allExcerpts.length})`;
+      }
+
+      if (shown.length === 0) {
+        grid.innerHTML = `<div class="panel-card" style="grid-column:1/-1"><p style="margin:0; color:var(--ink-muted)">No verified excerpts match the current filters. Click <strong>Reset Filters</strong> to view all ${allExcerpts.length} disk-verified excerpts.</p></div>`;
+      } else {
+        const cardsHtml = shown
+          .map((ex) => {
+            const srcBadge = ex.source_type === "primary" ? "Primary Portal" : "YouTube Corpus";
+            const srcClass = ex.source_type === "primary" ? "badge-sage" : "badge-neutral";
+            const tsLabel =
+              ex.start_seconds != null && Number.isFinite(Number(ex.start_seconds))
+                ? ` · ${Math.floor(Number(ex.start_seconds) / 60)}:${String(Math.floor(Number(ex.start_seconds) % 60)).padStart(2, "0")}`
+                : "";
+            return `
+            <article class="item-card" data-proof-card="${esc(ex.id)}">
+              <div class="item-meta" style="flex-wrap:wrap; gap:6px">
+                <span class="badge ${srcClass}">${esc(srcBadge)}</span>
+                <span class="badge badge-neutral">${esc(ex.arena_label || ex.arena)}</span>
+                <span class="badge badge-provisional">Provisional</span>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin:4px 0">
+                <span class="badge badge-sage">${esc(ex.move_label || ex.move_family)}</span>
+                ${ex.turning_point_tag ? `<span class="badge badge-neutral">${esc(String(ex.turning_point_tag).replace(/_/g, " "))}</span>` : ""}
+              </div>
+              <div class="quote-box" style="margin:6px 0">
+                <p class="quote-text" style="font-size:0.92rem">“${esc(ex.quote)}”</p>
+                <div class="quote-meta">${esc(ex.speaker || "Speaker")} · ${esc(ex.source_title || ex.source_id)}${esc(tsLabel)}</div>
+              </div>
+              <div class="proof-citation">${esc(ex.corpus)} / ${esc(ex.source_file)}</div>
+              <div class="btn-row" style="margin-top:auto">
+                <button class="btn btn-sm btn-primary" data-add-proof="${esc(ex.id)}" type="button">+ Add to Talk</button>
+                <button class="btn btn-sm" data-copy-proof="${esc(ex.id)}" type="button">Copy Quote</button>
+              </div>
+            </article>`;
+          })
+          .join("");
+
+        const remaining = filtered.length - shown.length;
+        const loadMoreHtml =
+          remaining > 0
+            ? `<div class="proof-load-more-wrap"><button class="btn" id="btn-proof-load-more" type="button">Load More Verified Proofs (${remaining} remaining)</button></div>`
+            : "";
+
+        grid.innerHTML = cardsHtml + loadMoreHtml;
+
+        const excerptById = new Map(shown.map((e) => [e.id, e]));
+        grid.querySelectorAll("[data-add-proof]").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            const ex = excerptById.get(btn.dataset.addProof);
+            if (!ex) return;
+            addTalkBeat(
+              `${ex.move_label || ex.move_family} — ${ex.speaker || ex.corpus}`,
+              `verified proof (${ex.arena_label || ex.arena})`,
+              `“${ex.quote}” [${ex.corpus} / ${ex.source_file}]`
+            );
+          })
+        );
+        grid.querySelectorAll("[data-copy-proof]").forEach((btn) =>
+          btn.addEventListener("click", async () => {
+            const ex = excerptById.get(btn.dataset.copyProof);
+            if (!ex) return;
+            const cite = `“${ex.quote}” — ${ex.speaker || "Speaker"} (${ex.source_title || ex.source_id}; ${ex.corpus} / ${ex.source_file})`;
+            try {
+              await navigator.clipboard.writeText(cite);
+              toast("Copied verbatim quote & disk citation.");
+            } catch {
+              toast("Clipboard unavailable.");
+            }
+          })
+        );
+        document.getElementById("btn-proof-load-more")?.addEventListener("click", () => {
+          libState.proofLimit += 30;
+          renderLibraryGrid();
+        });
+      }
     } else if (libState.subtab === "jobs") {
       const items = DATA.communication_jobs.filter(
         (j) =>
@@ -1597,6 +1882,69 @@
         btn.addEventListener("click", () => openCurriculumDrawer(btn.dataset.studyCurr))
       );
     }
+  }
+
+  function openMasterPlaybookDrawer(playbookId) {
+    const ma = DATA.master_architecture || {};
+    const pb = (ma.playbooks || []).find((p) => p.id === playbookId);
+    if (!pb) return;
+    const eng = (ma.engines || []).find((e) => e.id === pb.engine_id);
+    const drawer = document.getElementById("study-drawer");
+    if (!drawer) return;
+    drawer.hidden = false;
+    drawer.innerHTML = `
+      <div class="drawer-header">
+        <div>
+          <div style="display:flex; gap:8px; align-items:center; margin-bottom:6px; flex-wrap:wrap">
+            <span class="eyebrow" style="margin:0">Engine ${eng ? eng.number : ""} · ${esc(eng ? eng.name : "")}</span>
+            <span class="badge badge-provisional">End-to-End Strategic Playbook · Provisional</span>
+          </div>
+          <h2 style="margin-bottom:6px">${esc(pb.name)}</h2>
+          <p style="margin:0; color:var(--ink-soft)">${esc(pb.when_to_deploy)}</p>
+        </div>
+        <button class="btn btn-sm" id="close-drawer" type="button">Close</button>
+      </div>
+      <div class="detail-section">
+        <h4>Step-by-Step Beat Execution</h4>
+        ${(pb.beats || [])
+          .map(
+            (b) => `
+            <div class="plan-item" style="padding:10px 0">
+              <strong>${esc(b.beat_label)}</strong> — ${esc(b.action)}
+              <div class="quote-box" style="margin:6px 0">
+                <p class="quote-text" style="font-size:0.94rem">“${esc(b.example_line)}”</p>
+                <div class="quote-meta">Prosody / Delivery Cue: ${esc(b.prosody_cue)}</div>
+              </div>
+            </div>`
+          )
+          .join("")}
+      </div>
+      <div class="detail-section">
+        <h4>Live Room Signals &amp; Counter / Recovery</h4>
+        <p style="margin:0 0 8px; color:var(--ink-soft)"><strong>Live Room Signal:</strong> ${esc(pb.live_room_signals)}</p>
+        <div class="nonfit-box"><strong>Counter / Failure Guard:</strong> ${esc(pb.counter_strategy)}</div>
+      </div>
+      <div class="detail-section">
+        <h4>90-Second Spoken Drill</h4>
+        <p style="margin:0; color:var(--ink-soft)">${esc(pb.drill_90s)}</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="drawer-load-playbook" type="button">+ Load All ${(pb.beats || []).length} Beats into Talk Outline</button>
+        <button class="btn" id="drawer-drill-playbook" type="button">Launch 90s Drill in Practice Lab</button>
+      </div>
+    `;
+    document.getElementById("close-drawer")?.addEventListener("click", () => (drawer.hidden = true));
+    document.getElementById("drawer-load-playbook")?.addEventListener("click", () => {
+      (pb.beats || []).forEach((b) =>
+        addTalkBeat(`${pb.name} — ${b.beat_label}`, "playbook beat", `${b.action} | Cue: ${b.prosody_cue}`)
+      );
+    });
+    document.getElementById("drawer-drill-playbook")?.addEventListener("click", () => {
+      const firstMove = (pb.linked_moves && pb.linked_moves[0]) || 4;
+      loadLabPreset(firstMove);
+      switchView("practice");
+    });
+    drawer.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function openArchetypeDrawer(archId) {
@@ -2028,6 +2376,7 @@
   function renderLabChecklist() {
     const chk = checklistById.get(labState.checklistId) || DATA.preflight_checklists[0];
     const ul = document.getElementById("lab-checklist-items");
+    if (!ul || !chk) return;
     ul.innerHTML = chk.items
       .map((item, idx) => {
         const key = `${chk.id}:${idx}`;
@@ -2564,9 +2913,60 @@
     toast("Exported practice records JSONL.");
   });
 
+  function buildBackupEnvelope() {
+    const clean = normalizeStore(store);
+    return {
+      backup_type: "speaking_practice_studio_full_state",
+      schema_version: "2.0",
+      storage_key: STORAGE_KEY,
+      exported_at: new Date().toISOString(),
+      counts: {
+        practiceRecords: clean.practiceRecords.length,
+        listenerChecks: clean.listenerChecks.length,
+        completedMissions: Object.values(clean.completedMissions).filter(Boolean).length,
+        completedSprintActions: Object.values(clean.completedSprintActions).filter(Boolean).length,
+        checkedPreflight: Object.values(clean.checkedPreflight).filter(Boolean).length,
+        talkBeats: clean.talkOutline.beats.length,
+        customSparringScenarios: clean.customSparringScenarios.length,
+        deconstructions: clean.deconstructions.length,
+        speechDiagnostics: clean.speechDiagnostics.length,
+      },
+      state: clean,
+    };
+  }
+
+  function setBackupStatus(message, isError = false) {
+    const statusEl = document.getElementById("backup-restore-status");
+    if (!statusEl) return;
+    statusEl.hidden = false;
+    statusEl.classList.toggle("is-error", isError);
+    statusEl.classList.toggle("is-ok", !isError);
+    statusEl.textContent = message;
+  }
+
   document.getElementById("btn-export-backup").addEventListener("click", () => {
-    downloadFile("speaking-studio-backup.json", JSON.stringify(store, null, 2), "application/json");
-    toast("Exported full local backup JSON.");
+    const envelope = buildBackupEnvelope();
+    downloadFile("speaking-studio-backup.json", JSON.stringify(envelope, null, 2), "application/json");
+    const c = envelope.counts;
+    setBackupStatus(
+      `Exported full backup (schema 2.0): ${c.practiceRecords} practice, ${c.listenerChecks} listener checks, ` +
+        `${c.talkBeats} talk beats, ${c.customSparringScenarios} custom sparring, ${c.deconstructions} deconstructions, ` +
+        `${c.speechDiagnostics} diagnostics.`
+    );
+    toast("Exported full local backup JSON (schema 2.0).");
+  });
+
+  document.getElementById("btn-copy-backup-json")?.addEventListener("click", async () => {
+    const envelope = buildBackupEnvelope();
+    const jsonText = JSON.stringify(envelope, null, 2);
+    try {
+      await navigator.clipboard.writeText(jsonText);
+      setBackupStatus(`Copied full backup JSON to clipboard (${jsonText.length} chars, schema 2.0).`);
+      toast("Copied full backup JSON to clipboard.");
+    } catch {
+      setBackupStatus("Clipboard unavailable in this browser context — use Export Full Backup JSON instead.", true);
+      toast("Clipboard unavailable.");
+    }
   });
 
   document.getElementById("input-import-listener")?.addEventListener("change", async (e) => {
@@ -2594,14 +2994,65 @@
     const file = e.target.files?.[0];
     if (!file) return;
     try {
-      const parsed = JSON.parse(await file.text());
-      store = { ...defaultStore(), ...parsed };
+      let parsed;
+      try {
+        const text = await file.text();
+        parsed = JSON.parse(text);
+      } catch {
+        setBackupStatus("Restore failed: file is not valid JSON.", true);
+        toast("Invalid JSON backup file.");
+        return;
+      }
+      if (!isPlainObject(parsed)) {
+        setBackupStatus("Restore failed: backup file must contain a JSON object.", true);
+        toast("Invalid backup JSON structure.");
+        return;
+      }
+      const knownKeys = Object.keys(defaultStore());
+      let incomingState = null;
+      let sourceLabel = "legacy store";
+      if (parsed.backup_type === "speaking_practice_studio_full_state") {
+        if (!isPlainObject(parsed.state)) {
+          setBackupStatus("Restore failed: backup envelope is missing a valid 'state' object.", true);
+          toast("Invalid backup envelope.");
+          return;
+        }
+        incomingState = parsed.state;
+        sourceLabel = `schema ${parsed.schema_version || "2.0"} envelope`;
+      } else if (knownKeys.some((k) => Object.prototype.hasOwnProperty.call(parsed, k))) {
+        incomingState = parsed;
+      } else {
+        setBackupStatus(
+          "Restore failed: JSON file does not match Speaking Practice Studio backup format.",
+          true
+        );
+        toast("Unrecognized backup JSON file.");
+        return;
+      }
+
+      store = normalizeStore(incomingState);
       saveStore();
       renderLedger();
       renderAdaptiveQueue();
-      toast("Imported backup successfully.");
-    } catch {
-      toast("Invalid JSON backup file.");
+      renderTalkArchitect();
+      renderMissionsAndSprint();
+      renderSavedDeconstructions();
+      renderLabChecklist();
+      if (typeof refreshSparringUI === "function") refreshSparringUI();
+
+      const c = buildBackupEnvelope().counts;
+      setBackupStatus(
+        `Restored full Studio state from ${sourceLabel}: ${c.practiceRecords} practice, ` +
+          `${c.listenerChecks} listener checks, ${c.talkBeats} talk beats, ` +
+          `${c.customSparringScenarios} custom sparring, ${c.deconstructions} deconstructions, ` +
+          `${c.speechDiagnostics} diagnostics.`
+      );
+      toast("Restored full Studio backup successfully.");
+    } catch (err) {
+      setBackupStatus(`Restore failed while applying backup: ${err?.message || "unexpected error"}.`, true);
+      toast("Backup restore failed.");
+    } finally {
+      e.target.value = "";
     }
   });
 
@@ -4613,15 +5064,275 @@
       toast(`Loaded ${getAllPersonas()[spState.personaId]?.label || "Sparring Persona"} at Round 1.`);
     };
 
+    refreshSparringUI = () => {
+      renderPersonaBar();
+      renderSavedCustomScenarios();
+      renderSparringPrompt();
+    };
+
     updateInitialSttStatus();
     renderPersonaBar();
     renderSavedCustomScenarios();
     renderSparringPrompt();
   }
 
+  // =========================================================================
+  // TRACK 1: PERSONAL SPEECH DIAGNOSTIC WORKBENCH (100% CLIENT-SIDE)
+  // =========================================================================
+  function initSpeechDiagnosticWorkbench() {
+    const engine = window.SpeechDiagnosticEngine;
+    const panel = document.getElementById("speech-diagnostic-panel");
+    if (!panel || !engine) return;
+
+    const arenaSel = document.getElementById("diag-arena-select");
+    const inputEl = document.getElementById("diag-transcript-input");
+    const runBtn = document.getElementById("btn-run-speech-diagnostic");
+    const sampleQaBtn = document.getElementById("btn-diag-sample-qa");
+    const sampleKeynoteBtn = document.getElementById("btn-diag-sample-keynote");
+    const clearBtn = document.getElementById("btn-diag-clear");
+
+    const resultsEl = document.getElementById("speech-diagnostic-results");
+    const bannerEl = document.getElementById("diag-epistemic-banner");
+    const benchGridEl = document.getElementById("diag-benchmark-grid");
+    const archEl = document.getElementById("diag-archetype-match");
+    const pbEl = document.getElementById("diag-playbook-recs");
+    const weakEl = document.getElementById("diag-weakest-section");
+
+    let lastResult = null;
+
+    sampleQaBtn?.addEventListener("click", () => {
+      const sample = engine.SAMPLE_SPEECHES?.executive_qa;
+      if (!sample) return;
+      if (inputEl) inputEl.value = sample.text;
+      if (arenaSel) arenaSel.value = sample.arena_id || "executive_qa";
+      toast("Loaded sample: Rushed Executive Q&A.");
+    });
+
+    sampleKeynoteBtn?.addEventListener("click", () => {
+      const sample = engine.SAMPLE_SPEECHES?.motivational_keynote;
+      if (!sample) return;
+      if (inputEl) inputEl.value = sample.text;
+      if (arenaSel) arenaSel.value = sample.arena_id || "motivational_keynote";
+      toast("Loaded sample: Rambling Keynote Draft.");
+    });
+
+    clearBtn?.addEventListener("click", () => {
+      if (inputEl) inputEl.value = "";
+      if (resultsEl) resultsEl.hidden = true;
+      lastResult = null;
+    });
+
+    function renderDiagnosticResult(res) {
+      if (!resultsEl) return;
+      resultsEl.hidden = false;
+      if (!res.ok) {
+        if (bannerEl) {
+          bannerEl.innerHTML = `
+            <strong>Input needed:</strong> ${esc(res.error)}
+            <div style="margin-top:4px; font-size:0.82rem; color:var(--ink-muted)">
+              <span class="badge badge-provisional">Provisional · 0/18 Promoted</span> ${esc(res.claim_boundary)}
+            </div>`;
+        }
+        if (benchGridEl) benchGridEl.innerHTML = "";
+        if (archEl) archEl.innerHTML = "";
+        if (pbEl) pbEl.innerHTML = "";
+        if (weakEl) weakEl.innerHTML = "";
+        toast(res.error);
+        return;
+      }
+
+      lastResult = res;
+
+      if (bannerEl) {
+        bannerEl.innerHTML = `
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:6px">
+            <span class="badge badge-provisional">Provisional · ${res.promoted_jobs}/${res.total_jobs} Promoted</span>
+            <span class="badge badge-sage">${esc(res.arena.label)}</span>
+            <span class="badge badge-neutral">${res.metrics.word_count} words · ${res.metrics.sentence_count} sentences · BLUF Opening ${res.metrics.bluf_opening_score}/100</span>
+          </div>
+          <p style="margin:0; font-size:0.84rem; color:var(--ink-soft)">${esc(res.claim_boundary)}</p>
+        `;
+      }
+
+      if (benchGridEl) {
+        benchGridEl.innerHTML = (res.benchmarks || [])
+          .map((b) => {
+            const statusLabel = b.status === "strong" ? "On Target" : b.status === "watch" ? "Watch" : "Gap";
+            const badgeCls = b.status === "strong" ? "badge-sage" : b.status === "watch" ? "badge-provisional" : "badge-neutral";
+            return `
+              <div class="diag-metric-tile is-${esc(b.status)}" data-diag-metric="${esc(b.metric)}">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px">
+                  <span style="font-size:0.8rem; font-weight:600; color:var(--ink-soft)">${esc(b.label)}</span>
+                  <span class="badge ${badgeCls}">${esc(statusLabel)}</span>
+                </div>
+                <div class="diag-metric-val">${esc(b.userValue)} <span style="font-size:0.78rem; font-weight:500; color:var(--ink-muted)">${esc(b.unit)}</span></div>
+                <div style="font-size:0.78rem; color:var(--ink-muted)">585-transcript median: <strong>${esc(b.benchmarkValue)}</strong> (${esc(b.deltaText)})</div>
+              </div>`;
+          })
+          .join("");
+      }
+
+      if (archEl && res.topArchetype) {
+        const top = res.topArchetype;
+        const runner = res.runnerUpArchetype;
+        archEl.innerHTML = `
+          <div class="plan-item" style="padding:14px 16px">
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:6px">
+              <span class="eyebrow" style="margin:0">Closest Master Speaker Archetype</span>
+              <span class="badge badge-provisional">Provisional</span>
+              <span class="badge badge-sage">${top.matchScore}% structural match</span>
+              <span class="badge badge-neutral">${esc(top.arena_label || top.arena_fit)}</span>
+            </div>
+            <h4 style="margin:0 0 4px">${esc(top.name)}</h4>
+            <p style="margin:0 0 6px; font-size:0.88rem; color:var(--ink-soft)">${esc(top.matchReason)} ${esc(top.core_mechanism || "")}</p>
+            ${runner ? `<p style="margin:0 0 8px; font-size:0.82rem; color:var(--ink-muted)"><strong>Runner-up:</strong> ${esc(runner.name)} (${runner.matchScore}% match)</p>` : ""}
+            <div class="btn-row" style="margin-top:8px">
+              <button class="btn btn-sm btn-primary" data-diag-inspect-archetype="${esc(top.id)}" type="button">Inspect Archetype</button>
+              <button class="btn btn-sm" data-diag-spar-persona="${esc(top.persona_id || "board_cfo")}" type="button">Spar This Arena</button>
+            </div>
+          </div>`;
+
+        archEl.querySelector("[data-diag-inspect-archetype]")?.addEventListener("click", (ev) => {
+          const aid = ev.currentTarget.dataset.diagInspectArchetype;
+          switchView("library");
+          libState.subtab = "archetypes";
+          renderLibraryControls();
+          openArchetypeDrawer(aid);
+        });
+        archEl.querySelector("[data-diag-spar-persona]")?.addEventListener("click", (ev) => {
+          const pid = ev.currentTarget.dataset.diagSparPersona;
+          switchView("practice");
+          if (typeof launchSparringPersona === "function") {
+            launchSparringPersona(pid, true);
+          }
+        });
+      }
+
+      if (pbEl) {
+        const recs = res.topPlaybooks || [];
+        pbEl.innerHTML = `
+          <h4 style="margin:0 0 6px">Top ${recs.length} Playbook Rewrites</h4>
+          <div class="diag-playbook-grid">
+            ${recs
+              .map(
+                (item, idx) => `
+              <article class="item-card" data-diag-playbook-rec="${esc(item.playbook.id)}">
+                <div class="item-meta">
+                  <span>Rewrite #${idx + 1}</span>
+                  <span class="badge badge-provisional">Provisional</span>
+                </div>
+                <h4 style="margin:0 0 4px">${esc(item.playbook.name)}</h4>
+                <p style="margin:0 0 6px; font-size:0.86rem; color:var(--ink-soft)">${esc(item.reason)}</p>
+                <p style="margin:0 0 10px; font-size:0.8rem; color:var(--ink-muted)"><strong>Beat Sequence:</strong> ${esc(item.rewriteTemplate)}</p>
+                <div class="btn-row" style="margin-top:auto">
+                  <button class="btn btn-sm btn-primary" data-diag-inspect-playbook="${esc(item.playbook.id)}" type="button">Inspect Playbook</button>
+                  <button class="btn btn-sm" data-diag-add-playbook="${esc(item.playbook.id)}" type="button">+ Add to Talk</button>
+                </div>
+              </article>`
+              )
+              .join("")}
+          </div>`;
+
+        pbEl.querySelectorAll("[data-diag-inspect-playbook]").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            const pbid = btn.dataset.diagInspectPlaybook;
+            switchView("library");
+            libState.subtab = "master";
+            renderLibraryControls();
+            openMasterPlaybookDrawer(pbid);
+          })
+        );
+        pbEl.querySelectorAll("[data-diag-add-playbook]").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            const pbid = btn.dataset.diagAddPlaybook;
+            const pb = (DATA.master_architecture?.playbooks || []).find((p) => p.id === pbid);
+            if (!pb) return;
+            (pb.beats || []).forEach((b) =>
+              addTalkBeat(`${pb.name} — ${b.beat_label}`, "diagnostic rewrite", `${b.action} | Cue: ${b.prosody_cue}`)
+            );
+          })
+        );
+      }
+
+      if (weakEl && res.weakestSection) {
+        const w = res.weakestSection;
+        weakEl.innerHTML = `
+          <div class="diag-weakest-box">
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:6px">
+              <span class="eyebrow" style="margin:0">Highest-Friction Section for Live Drill</span>
+              <span class="badge badge-provisional">Section ${w.index} of ${w.totalSections} · ${w.wordCount} words</span>
+            </div>
+            <div class="quote-box" style="margin:8px 0">
+              <p class="quote-text" style="font-size:0.92rem">“${esc(w.excerpt)}”</p>
+            </div>
+            <div class="tag-row" style="margin-bottom:8px">
+              ${(w.issues || []).map((iss) => `<span class="badge badge-neutral">${esc(iss)}</span>`).join("")}
+            </div>
+            <p style="margin:0 0 10px; font-size:0.86rem; color:var(--ink-soft)"><strong>Drill Target:</strong> ${esc(w.drillPrompt)}</p>
+            <div class="btn-row" style="margin-top:0">
+              <button class="btn btn-primary" id="btn-diag-launch-drill" type="button">Turn Weakest Section Into Live Drill →</button>
+              <button class="btn btn-sm" id="btn-diag-save-snapshot" type="button">Save Diagnostic to Local History</button>
+            </div>
+          </div>`;
+
+        document.getElementById("btn-diag-launch-drill")?.addEventListener("click", () => {
+          loadLabPreset(w.recommendedMoveNum || 1);
+          const drillBanner = document.getElementById("lab-diagnostic-drill-banner");
+          if (drillBanner) {
+            drillBanner.hidden = false;
+            drillBanner.innerHTML = `
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px">
+                <span class="badge badge-provisional">Live Diagnostic Rewrite Drill · Provisional · 0/18 Promoted</span>
+                <button class="btn btn-sm" id="btn-clear-diag-drill" type="button">Clear Custom Drill</button>
+              </div>
+              <p style="margin:0 0 6px; font-size:0.88rem"><strong>Target Playbook:</strong> ${esc(w.targetPlaybookName)} — ${esc(w.drillPrompt)}</p>
+              <p style="margin:0; font-size:0.86rem; color:var(--ink-soft)"><strong>Weakest Section Excerpt:</strong> “${esc(w.excerpt)}”</p>
+            `;
+            document.getElementById("btn-clear-diag-drill")?.addEventListener("click", () => {
+              drillBanner.hidden = true;
+              drillBanner.innerHTML = "";
+            });
+          }
+          switchView("practice");
+          document.getElementById("lab-diagnostic-drill-banner")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          toast(`Loaded Move #${w.recommendedMoveNum || 1} drill for your weakest section.`);
+        });
+
+        document.getElementById("btn-diag-save-snapshot")?.addEventListener("click", () => {
+          if (!lastResult) return;
+          if (!Array.isArray(store.speechDiagnostics)) store.speechDiagnostics = [];
+          store.speechDiagnostics.unshift({
+            id: `diag-${Date.now()}`,
+            created_at: new Date().toISOString(),
+            arena: lastResult.arena.id,
+            word_count: lastResult.metrics.word_count,
+            bluf_opening_score: lastResult.metrics.bluf_opening_score,
+            hedge_rate_per_1k: lastResult.metrics.hedge_rate_per_1k,
+            anchor_rate_per_1k: lastResult.metrics.anchor_rate_per_1k,
+            top_archetype: lastResult.topArchetype?.id || null,
+            top_playbook: lastResult.topPlaybooks?.[0]?.playbook?.id || null,
+            epistemic_status: "provisional",
+          });
+          if (store.speechDiagnostics.length > 30) store.speechDiagnostics = store.speechDiagnostics.slice(0, 30);
+          saveStore();
+          toast("Saved speech diagnostic snapshot to local Studio history.");
+        });
+      }
+    }
+
+    runBtn?.addEventListener("click", () => {
+      const text = inputEl ? inputEl.value : "";
+      const arenaId = arenaSel ? arenaSel.value : "auto";
+      const res = engine.analyzeSpeech(text, arenaId, DATA);
+      renderDiagnosticResult(res);
+    });
+  }
+
   // Boot
   renderDiagnosticControls();
   renderDiagnosticPlan();
+  initProofFinderControls();
+  initSpeechDiagnosticWorkbench();
   renderLibraryControls();
   initPracticeLab();
   initSparringArena();
