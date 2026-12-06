@@ -1,30 +1,51 @@
 # Primary-Source Adversarial Turn & Frame-Control Analysis
 
-> **Epistemic Status: `provisional`.** Grounded in real speaker-diarized primary-source transcripts from Supreme Court oral arguments (Oyez), U.S. Senate hearings (GovInfo), and landmark historical speeches (Miller Center), cross-linked to the 27 moves in [transcript-backed-concrete-speaking-approaches.md](transcript-backed-concrete-speaking-approaches.md).
+> **Epistemic Status: `provisional`.** Grounded in real speaker-diarized primary-source transcripts from Supreme Court oral arguments (Oyez), U.S. Congressional hearings (GovInfo), Presidential & Vice Presidential formal debates (Commission on Presidential Debates), and landmark historical speeches (Miller Center), cross-linked to the 27 moves in [transcript-backed-concrete-speaking-approaches.md](transcript-backed-concrete-speaking-approaches.md).
 
 ## Primary-Source Quantitative Summary
 
-- **Primary Transcripts Analyzed:** `55` (`13,752` speaker turns, `766,833` words)
-- **Interruption / Cutoff Markers (`--`):** `3,111`
-- **Rapid-Fire Back-and-Forth Bursts (`<=25w` turns):** `4,237`
-- **Hypothetical Stress-Tests:** `257`
-- **Binary / Record-Lock Questions:** `135`
-- **Immediate Responder Classification:** `69` direct closed answers | `29` premise separations / pushbacks | `63` long pivots (`>110w`)
-- **Frame-Adoption & Resistance (`2,334` cross-speaker Q→R pairs):** `553` adopted (`23.7%`) | `1,173` resisted (`50.3%`) | `608` partial negotiation | mean lexical overlap `16.5%`
-- **Interruption-Recovery (`3,095` cross-speaker cutoff events):** `992` substantive completed recoveries (`32.0%`) | `8` explicit floor reclaims
+- **Primary Transcripts Analyzed:** `105` (`22,792` speaker turns, `1,417,501` words)
+- **Interruption / Cutoff Markers (`--`):** `3,447`
+- **Rapid-Fire Back-and-Forth Bursts (`<=25w` turns):** `6,940`
+- **Hypothetical Stress-Tests:** `316`
+- **Binary / Record-Lock Questions:** `222`
+- **Immediate Responder Classification:** `97` direct closed answers | `29` premise separations / pushbacks | `77` long pivots (`>110w`)
+- **Frame-Adoption & Resistance (`3,769` cross-speaker Q→R pairs):** `797` adopted (`21.1%`) | `2,028` resisted (`53.8%`) | `944` partial negotiation | mean lexical overlap `15.1%`
+- **Interruption-Recovery (`3,414` cross-speaker cutoff events):** `1,123` substantive completed recoveries (`32.9%`) | `14` explicit floor reclaims
 
 ## Arena-Level Discourse Summary
 
 | Arena | Transcripts | Turns | Q→R Pairs | Frame Adoption % | Frame Resistance % | Mean Overlap | Interruption Events | Recovery % |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `courtroom_cross_exam` | 25 | 11,273 | 1,849 | 25.3% | 48.8% | 17.3% | 2,978 | 31.6% |
-| `congressional_hearing` | 15 | 1,986 | 485 | 17.7% | 55.7% | 13.4% | 117 | 44.4% |
-| `motivational_keynote` | 15 | 493 | 0 | — | — | — | 0 | — |
+| `congressional_hearing` | 30 | 5,082 | 1,274 | 15.9% | 61.1% | 12.2% | 345 | 44.6% |
+| `formal_debate` | 20 | 5,237 | 646 | 19.8% | 53.7% | 14.5% | 91 | 31.9% |
+| `motivational_keynote` | 30 | 1,200 | 0 | — | — | — | 0 | — |
 
 ## Per-Transcript Adversarial Profile
 
 | Transcript | Arena | Turns | Words | Cutoffs | Hypotheticals | Binary Locks | Premise Sep. | Frame Adoption % | Frame Resistance % | Interruption Recovery % |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2020 First Presidential Debate (Trump-Biden) | `formal_debate` | 856 | 19,265 | 0 | 1 | 4 | 0 | 16.3% | 65.3% | — |
+| 2020 Vice Presidential Debate (Harris-Pence) | `formal_debate` | 244 | 15,126 | 0 | 1 | 0 | 0 | 6.1% | 48.5% | — |
+| 2020 Second Presidential Debate (Trump-Biden) | `formal_debate` | 352 | 18,196 | 55 | 2 | 1 | 0 | 12.7% | 62.0% | 41.8% |
+| 2016 First Presidential Debate (Clinton-Trump) | `formal_debate` | 308 | 16,782 | 0 | 2 | 4 | 0 | 12.9% | 77.4% | — |
+| 2016 Vice Presidential Debate (Kaine-Pence) | `formal_debate` | 500 | 17,837 | 1 | 1 | 2 | 0 | 12.8% | 59.0% | 0.0% |
+| 2016 Second Presidential Debate (Clinton-Trump T | `formal_debate` | 294 | 16,203 | 0 | 3 | 2 | 0 | 11.4% | 68.6% | — |
+| 2016 Third Presidential Debate (Clinton-Trump) | `formal_debate` | 334 | 16,587 | 0 | 0 | 0 | 0 | 21.2% | 48.5% | — |
+| 2012 First Presidential Debate (Obama-Romney) | `formal_debate` | 206 | 16,835 | 0 | 2 | 1 | 0 | 34.5% | 48.3% | — |
+| 2012 Vice Presidential Debate (Biden-Ryan) | `formal_debate` | 418 | 16,522 | 0 | 4 | 0 | 0 | 14.9% | 61.7% | — |
+| 2012 Second Presidential Debate (Obama-Romney) | `formal_debate` | 265 | 18,061 | 32 | 1 | 6 | 0 | 32.1% | 60.7% | 18.8% |
+| 2012 Third Presidential Debate (Obama-Romney) | `formal_debate` | 201 | 17,131 | 4 | 0 | 0 | 0 | 21.1% | 57.9% | 0.0% |
+| 2008 First Presidential Debate (Obama-McCain) | `formal_debate` | 378 | 32,571 | 0 | 0 | 4 | 0 | 25.0% | 40.0% | — |
+| 2008 Vice Presidential Debate (Biden-Palin) | `formal_debate` | 163 | 16,914 | 0 | 0 | 0 | 0 | 33.3% | 43.6% | — |
+| 2008 Second Presidential Debate (Obama-McCain) | `formal_debate` | 145 | 15,916 | 0 | 0 | 0 | 0 | 16.3% | 48.8% | — |
+| 2008 Third Presidential Debate (Obama-McCain) | `formal_debate` | 171 | 15,250 | 0 | 0 | 1 | 0 | 23.1% | 53.8% | — |
+| 1980 Presidential Debate (Carter-Reagan) | `formal_debate` | 126 | 15,082 | 0 | 1 | 0 | 0 | 32.3% | 22.6% | — |
+| 1980 Presidential Debate (Reagan-Anderson) | `formal_debate` | 74 | 10,083 | 0 | 1 | 0 | 0 | 15.4% | 69.2% | — |
+| 1976 Second Presidential Debate (Ford-Carter) | `formal_debate` | 89 | 13,155 | 0 | 1 | 0 | 0 | 25.0% | 33.3% | — |
+| 1960 First Presidential Debate (Kennedy-Nixon) | `formal_debate` | 64 | 10,835 | 0 | 0 | 0 | 0 | 12.5% | 43.8% | — |
+| 1960 Fourth Presidential Debate (Kennedy-Nixon) | `formal_debate` | 49 | 10,766 | 0 | 1 | 0 | 0 | 46.2% | 38.5% | — |
 | ADMINISTRATION OF UPCOMING ELECTIONS | `congressional_hearing` | 114 | 15,690 | 6 | 2 | 2 | 0 | 26.7% | 40.0% | 100.0% |
 | COMMODITY PROGRAMS, CREDIT, AND CROP INSURANCE-- | `congressional_hearing` | 222 | 28,447 | 1 | 2 | 6 | 0 | 29.8% | 40.4% | 100.0% |
 | COMMODITY PROGRAMS, CREDIT, AND CROP INSURANCE-- | `congressional_hearing` | 119 | 16,084 | 1 | 1 | 1 | 0 | 14.3% | 53.6% | 0.0% |
@@ -40,6 +61,21 @@
 | NO RIGHTS TO SPEAK OF: THE ECONOMIC HARMS OF RES | `congressional_hearing` | 163 | 17,047 | 14 | 2 | 1 | 0 | 25.0% | 57.1% | 35.7% |
 | OVERSEEING THE DEPARTMENT OF HEALTH AND HUMAN SE | `congressional_hearing` | 209 | 15,228 | 26 | 1 | 15 | 0 | 14.5% | 52.7% | 37.5% |
 | THE NEXT GENERATION: EMPOWERING AMERICAN NUCLEAR | `congressional_hearing` | 147 | 14,287 | 14 | 0 | 1 | 0 | 21.6% | 48.6% | 44.4% |
+| OPEN HEARING: WORLDWIDE THREATS ASSESSMENT 2024 | `congressional_hearing` | 164 | 17,392 | 4 | 1 | 1 | 0 | 13.5% | 57.7% | 50.0% |
+| RISKY RESEARCH: OVERSIGHT OF U.S. TAXPAYER FUNDE | `congressional_hearing` | 198 | 18,456 | 14 | 1 | 7 | 0 | 18.8% | 67.2% | 71.4% |
+| DEFENDING AMERICA FROM THE CHINESE COMMUNIST PAR | `congressional_hearing` | 455 | 35,999 | 27 | 2 | 6 | 0 | 16.5% | 65.0% | 33.3% |
+| READING THE ROOM: PREPARING WORKERS FOR AI | `congressional_hearing` | 91 | 14,389 | 5 | 1 | 1 | 0 | 4.3% | 78.3% | 100.0% |
+| THE BIDEN ADMINISTRATION'S REGULATORY AND POLICY | `congressional_hearing` | 500 | 36,293 | 41 | 6 | 6 | 0 | 13.9% | 63.5% | 48.7% |
+| [H.A.S.C. No. 118-61] TOO CRITICAL TO FAIL: GETT | `congressional_hearing` | 85 | 11,894 | 2 | 0 | 1 | 0 | 4.0% | 68.0% | 50.0% |
+| COUNTERING CHINA ON THE WORLD STAGE: EMPOWERING  | `congressional_hearing` | 372 | 22,949 | 50 | 4 | 7 | 0 | 11.4% | 70.9% | 28.9% |
+| THE CONSEQUENCES OF SOFT-ON-CRIME POLICIES | `congressional_hearing` | 131 | 12,643 | 7 | 0 | 4 | 0 | 20.0% | 57.5% | 42.9% |
+| EXAMINING CBO'S UPDATED 2024-2034 BUDGET AND ECO | `congressional_hearing` | 198 | 12,788 | 9 | 7 | 2 | 0 | 22.4% | 63.3% | 33.3% |
+| KEEPING OUR PROMISE TO OLDER ADULTS AND PEOPLE W | `congressional_hearing` | 114 | 15,618 | 17 | 6 | 3 | 0 | 8.3% | 70.8% | 69.2% |
+| AMERICAN DIPLOMACY AND GLOBAL LEADERSHIP: REVIEW | `congressional_hearing` | 256 | 26,565 | 44 | 3 | 7 | 0 | 12.3% | 64.9% | 45.2% |
+| PHA OVERSIGHT: HOW SCANDALS AND MISMANAGEMENT HA | `congressional_hearing` | 155 | 13,412 | 14 | 2 | 8 | 0 | 12.8% | 66.7% | 35.7% |
+| PROTECTING THE HOMELAND_EXAMINING TSA'S RELATION | `congressional_hearing` | 174 | 10,709 | 6 | 1 | 3 | 0 | 26.3% | 55.3% | 50.0% |
+| ELIMINATING U.S. AID TO TERRORISTS--NEW POLICIES | `congressional_hearing` | 33 | 9,587 | 0 | 1 | 1 | 0 | 9.1% | 63.6% | — |
+| HEARING ON OVERSIGHT OF TOXIC SUBSTANCES CONTROL | `congressional_hearing` | 170 | 17,784 | 4 | 1 | 2 | 0 | 12.5% | 58.3% | 50.0% |
 | September 19, 1796: Farewell Address | `motivational_keynote` | 49 | 6,063 | 0 | 0 | 0 | 0 | — | — | — |
 | November 19, 1863: Gettysburg Address | `motivational_keynote` | 3 | 264 | 0 | 0 | 0 | 0 | — | — | — |
 | March 4, 1865: Second Inaugural Address | `motivational_keynote` | 4 | 697 | 0 | 1 | 0 | 0 | — | — | — |
@@ -55,6 +91,21 @@
 | March 15, 1965: Speech Before Congress on Voting | `motivational_keynote` | 90 | 3,691 | 0 | 0 | 0 | 0 | — | — | — |
 | January 28, 1986: Address on the Space Shuttle " | `motivational_keynote` | 7 | 649 | 0 | 0 | 0 | 0 | — | — | — |
 | June 12, 1987: Address from the Brandenburg Gate | `motivational_keynote` | 26 | 2,676 | 0 | 0 | 0 | 0 | — | — | — |
+| March 4, 1861: First Inaugural Address | `motivational_keynote` | 40 | 3,621 | 0 | 1 | 0 | 0 | — | — | — |
+| April 2, 1917: Address to Congress Requesting a  | `motivational_keynote` | 31 | 3,666 | 0 | 0 | 0 | 0 | — | — | — |
+| January 8, 1918: Wilson's "Fourteen Points" | `motivational_keynote` | 24 | 2,484 | 0 | 0 | 0 | 0 | — | — | — |
+| March 12, 1933: Fireside Chat 1: On the Banking  | `motivational_keynote` | 21 | 1,793 | 0 | 0 | 0 | 0 | — | — | — |
+| December 29, 1940: Fireside Chat 16: On the "Ars | `motivational_keynote` | 80 | 4,039 | 0 | 0 | 0 | 0 | — | — | — |
+| September 23, 1952: "Checkers" Speech | `motivational_keynote` | 85 | 4,635 | 0 | 1 | 1 | 0 | — | — | — |
+| June 10, 1963: American University Commencement | `motivational_keynote` | 43 | 3,387 | 0 | 0 | 0 | 0 | — | — | — |
+| June 11, 1963: Address on Civil Rights | `motivational_keynote` | 35 | 1,973 | 0 | 0 | 0 | 0 | — | — | — |
+| May 22, 1964: Remarks at the University of Michi | `motivational_keynote` | 42 | 1,807 | 0 | 0 | 0 | 0 | — | — | — |
+| August 8, 1974: Address to the Nation Announcing | `motivational_keynote` | 35 | 1,790 | 0 | 0 | 0 | 0 | — | — | — |
+| July 15, 1979: "Crisis of Confidence" Speech | `motivational_keynote` | 74 | 3,593 | 0 | 0 | 0 | 0 | — | — | — |
+| March 8, 1983: "Evil Empire" Speech | `motivational_keynote` | 55 | 3,844 | 0 | 0 | 1 | 0 | — | — | — |
+| June 6, 1984: 40th Anniversary of D-Day | `motivational_keynote` | 27 | 1,838 | 0 | 0 | 1 | 0 | — | — | — |
+| September 20, 2001: Address on the U.S. Response | `motivational_keynote` | 56 | 2,955 | 0 | 0 | 0 | 0 | — | — | — |
+| March 7, 2015: Remarks at the 50th Anniversary o | `motivational_keynote` | 59 | 3,648 | 0 | 0 | 0 | 0 | — | — | — |
 | Trump v. Anderson (Oral Argument - February 08,  | `courtroom_cross_exam` | 689 | 23,285 | 186 | 15 | 6 | 1 | 22.4% | 49.5% | 26.3% |
 | Students for Fair Admissions v. President and Fe | `courtroom_cross_exam` | 420 | 19,201 | 113 | 10 | 2 | 0 | 30.1% | 46.6% | 31.0% |
 | Gonzalez v. Google LLC (Oral Argument - February | `courtroom_cross_exam` | 543 | 27,332 | 144 | 21 | 7 | 3 | 13.1% | 60.7% | 34.7% |
@@ -113,32 +164,64 @@
 - **Kristen Kellie Waggoner @ `711.22s`:** "Well, it would say that the Court isn't considering those facts because that's not this case that's presented to them, but, at the same time, even that website --"
 - **Samuel A. Alito, Jr. @ `719.56s`:** "Well, so what are the differences between -- what differences do you see between her hypothetical and the actual case that is before us?"
 
-## Featured Verbatim Multi-Turn Adversarial Exchanges — U.S. Senate Hearings (GovInfo)
+## Featured Verbatim Multi-Turn Adversarial Exchanges — U.S. Congressional Hearings (GovInfo)
 
-### C1. OVERSEEING THE DEPARTMENT OF HEALTH AND HUMAN SERVICES' COMPLIANCE WITH CONGRESS (`binary_record_lock` → `balanced_explanation` | frame: `frame_resisted`, overlap: `0.0%` | interruption recovery)
+### C1. PHA OVERSIGHT: HOW SCANDALS AND MISMANAGEMENT HARM RESIDENTS AND TAXPAYERS (`binary_record_lock` → `direct_closed_answer` | frame: `frame_resisted`, overlap: `0.0%`)
+- **Ms. Tlaib:** "Yes, $60 to 90 billion. Those are the amounts. Did you know that Mr. Doherty?"
+- **Mr. Doherty:** "Yes. I would imagine that it is severely underfunded, which was also what made it more frustrating for me----"
+- **Ms. Tlaib:** "Yes. Mr. Doherty [continuing]. because we had limited resources."
+
+### C2. RISKY RESEARCH: OVERSIGHT OF U.S. TAXPAYER FUNDED HIGH RISK VIRUS RESEARCH (`binary_record_lock` → `direct_closed_answer` | frame: `frame_resisted`, overlap: `0.0%` | interruption recovery)
+- **Senator Johnson:** "But when did you find out about the biodistribution of the lipid nanoparticle or when did people in the FBI-FDA, when should they known about the fact that they were bio distributing all over the body?"
+- **Dr. Redfield:** "Yes, I do not know the answer to that. I was telling you the summer of 2021 is when I probably became more aware that this----"
+
+### C3. OVERSEEING THE DEPARTMENT OF HEALTH AND HUMAN SERVICES' COMPLIANCE WITH CONGRESS (`binary_record_lock` → `balanced_explanation` | frame: `frame_resisted`, overlap: `0.0%` | interruption recovery)
 - **Mrs. Lesko:** "How come you don't know anything? Aren't you in charge of this? I mean, when the Chairman asked you questions you don't know. You just say you will take it back. You don't have a whole staff behind you that can give you the answers?"
 - **Dr. Egorin:** "Congresswoman, I am here in my role as the Assistant Secretary for Legislation to talk about the responsiveness, overall, of our----"
 - **Mrs. Lesko:** "Right, so you would think you would be prepared. I would think you would be prepared. Obviously not. When did the Department first conduct custodial interviews?"
 
-### C2. OVERSEEING THE DEPARTMENT OF HEALTH AND HUMAN SERVICES' COMPLIANCE WITH CONGRESS (`hypothetical_stress_test` → `balanced_explanation` | frame: `frame_resisted`, overlap: `0.0%`)
+### C4. OVERSEEING THE DEPARTMENT OF HEALTH AND HUMAN SERVICES' COMPLIANCE WITH CONGRESS (`hypothetical_stress_test` → `balanced_explanation` | frame: `frame_resisted`, overlap: `0.0%`)
 - **Dr. Wenstrup:** "OK. And how many have gone through review? I would imagine that would have to be something that you will get back to us on."
 - **Dr. Egorin:** "Congressman, I am here to speak about our responsiveness across the Department, consistent with my role, and----"
 - **Dr. Wenstrup:** "I am here to ask you about process and where you are in the process. If you can't answer it, that is fine. If you have to take it for the record, then please do so."
 
-### C3. THE GREAT TAX ESCAPE: CLOSING CORPORATE LOOPHOLES THAT REWARD OFFSHORING JOBS AND PROFITS (`binary_record_lock` → `balanced_explanation` | frame: `frame_resisted`, overlap: `5.6%`)
-- **Senator Braun:** "It's 25 percent where we're currently at. What do you think of it? And that's occurred through COVID, through the present administration. When you look at spending at its current levels, it's closer to 25 percent of GDP. I didn't cite that earlier, but that's probably out there. You could never raise revenues to reach "
-- **Dr. Clausing:** "I have a proposal that suggests we should aim to reduce primary deficits by about half to half the size that they are now. I do think we have a huge gap between spending and taxation, and that's a problem, and it's one that Congress should----"
-- **Senator Braun:** "And you'd have to do that on the back of spending, just from the logic that we've been throwing around here."
+### C5. COUNTERING CHINA ON THE WORLD STAGE: EMPOWERING AMERICAN BUSINESSES AND DENYING CHINESE MILITARY OUR TECHNOLOGY (`hypothetical_stress_test` → `balanced_explanation` | frame: `frame_resisted`, overlap: `9.5%`)
+- **Mr. Costa:** "And we have a supplemental--we have an alternative to the supplemental that we are trying to get heard on the House floor that would provide 4.9 billion dollars to provide deterrence and operations in the Pacific. I do not know if you've seen it. But if you're supporting the Senate bipartisan package, I would assume it"
+- **Mr. Fernandez:** "Congressman, we requested 4 billion dollars in discretionary funding for----"
+- **Mr. Costa:** "Right. Well, my---- Mr. Fernandez [continuing]. Indo-Pacific---- Mr. Costa [continuing]. Time is limited. But basically, you want additional support, right?"
 
-### C4. THE CYBER SAFETY REVIEW BOARD: EXPECTATIONS, OUTCOMES, AND ENDURING QUESTIONS (`hypothetical_stress_test` → `balanced_explanation` | frame: `frame_resisted`, overlap: `0.0%`)
-- **Senator Hawley:** "Do you want AI encouraging a teenager--what if this had been a teenager who the AI chatbot was encouraging to kill himself? Let me ask you this. Let me make it more practical. Shouldn't a parent who has a kid that has an encounter with a chatbot like this, shouldn't that parent be able to sue the AI company and hold th"
-- **Mr. Miller:** "I mean, under the current law that is probably not allowable."
-- **Senator Hawley:** "Exactly. Why should that be the case? Why should the biggest, most powerful technology companies in the history of the world, why should they be insulated from accountability when their technology is encouraging people to ruin their relationships, break up the"
+### C6. THE CONSEQUENCES OF SOFT-ON-CRIME POLICIES (`binary_record_lock` → `direct_closed_answer` | frame: `frame_adopted`, overlap: `50.0%`)
+- **Chair Jordan:** "Three whole days. Did you lose one of your businesses, one of your restaurants?"
+- **Mr. Ingram:** "We did not lose our business by the grace of God. Our businesses were all affected. We had gunshot holes in our restaurants."
+- **Chair Jordan:** "A lot of your friends and families, or people in your community did lose businesses, didn't they?"
 
-### C5. REFORMING FEDERAL RECORDS MANAGEMENT TO IMPROVE TRANSPARENCY AND ACCOUNTABILITY (`binary_record_lock` → `direct_closed_answer` | frame: `frame_adopted`, overlap: `37.5%`)
-- **Senator Johnson:** "Do you agree with my basic assessment here that the reason the administrations are getting away with this is they just learned over the decades as Congress has allowed its oversight ability to completely atrophy, that there's no penalty? There's none."
-- **Mr. Ruskin:** "Yes. I totally agree with your basic assessment that, in general, over the last, say, 55 years or so, Congress's oversight of the Federal Government has declined, and that is really tragic. In addition, the citizens' ability to do oversight of the Federal Government through the FOIA has been dramatically circumscribed "
+## Featured Verbatim Multi-Turn Adversarial Exchanges — Presidential & VP Debates (CPD)
 
-### C6. ADMINISTRATION OF UPCOMING ELECTIONS (`binary_record_lock` → `balanced_explanation` | frame: `frame_resisted`, overlap: `0.0%` | interruption recovery)
-- **Senator Ossoff:** "Secretary Allen, does it strike you as proper for the President of the United States to call a State Secretary of State and ask them to find precisely the number of votes they need to win, yes or no?"
-- **Mr. Allen:** "I can tell you that as Secretary in Alabama, I am going to follow the law that Alabama Legislatures laid out for me to follow when administering the elections."
+### D1. 2020 Second Presidential Debate (Trump-Biden) (`hypothetical_stress_test` → `direct_closed_answer` | frame: `frame_partial_negotiation`, overlap: `15.4%`)
+- **Welker:** "President Trump, I’d like to follow up with you and your comments. You talked about taking a therapeutic. I assume you’re referencing Regeneron. You also said a vaccine will be coming within weeks. Is that a guarantee?"
+- **Trump:** "No, it’s not a guarantee but it will be by the end of the year, but I think it has a good chance. There are two companies, I think, within a matter of weeks, and it will be distributed very quickly."
+- **Welker:** "Can you tell us which companies?"
+
+### D2. 2012 Second Presidential Debate (Obama-Romney) (`binary_record_lock` → `balanced_explanation` | frame: `frame_resisted`, overlap: `0.0%` | interruption recovery)
+- **Romney:** "No, no. How much did you cut licenses and permits on federal land and federal waters?"
+- **Obama:** "Governor Romney, here’s what we did. There were a whole bunch of oil companies. (CROSSTALK)"
+- **Romney:** "No, no, I had a question and the question was how much did you cut them by?"
+
+### D3. 2016 First Presidential Debate (Clinton-Trump) (`binary_record_lock` → `balanced_explanation` | frame: `frame_resisted`, overlap: `0.0%`)
+- **Holt:** "Mr. Trump, this year Secretary Clinton became the first woman nominated for president by a major party. Earlier this month, you said she doesn’t have, quote, “a presidential look.” She’s standing here right now. What did you mean by that?"
+- **Trump:** "She doesn’t have the look. She doesn’t have the stamina. I said she doesn’t have the stamina. And I don’t believe she does have the stamina. To be president of this country, you need tremendous stamina."
+- **Holt:** "The quote was, “I just don’t think she has the presidential look.”"
+
+### D4. 2020 First Presidential Debate (Trump-Biden) (`binary_record_lock` → `balanced_explanation` | frame: `frame_resisted`, overlap: `5.3%`)
+- **Wallace:** "This month, your Administration, uh, directed federal agencies to end racial sensitivity training that addresses white privilege or critical race theory. Why did you decide to do that, to end racial sensitivity training? And do you believe that there is systemic racism in this country, sir?"
+- **Trump:** "I ended it because it’s racist. I ended it because a lot of people were complaining that they were asked to do things that were absolutely insane. That it was a radical revolution that was taking place in our military, in our schools, all over the place. And you know it, and so does everybody else. And he would know it"
+- **Wallace:** "What is radical about racial sensitivity training?"
+
+### D5. 2020 First Presidential Debate (Trump-Biden) (`binary_record_lock` → `balanced_explanation` | frame: `unclassified`, overlap: `—`)
+- **Trump:** "You either do, Chris, a solicited ballot, where you’re sending it in, they’re sending it back and you’re sending. They have mailmen with lots of it. Did you see what’s going on? Take a look at West Virginia, mailman selling the ballots. They’re being sold. They’re being dumped in rivers. This is a horrible thing for ou"
+- **Biden:** "There is no–there is no evidence of that. . ."
+- **Trump:** "This is not going to end well."
+
+### D6. 2016 Second Presidential Debate (Clinton-Trump Town Hall) (`binary_record_lock` → `balanced_explanation` | frame: `unclassified`, overlap: `—`)
+- **Raddatz:** "And why did it morph into that? No, did you—no, answer the question. Do you still believe…"
+- **Trump:** "Why don’t you interrupt her? You interrupt me all the time."

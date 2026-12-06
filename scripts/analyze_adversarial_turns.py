@@ -545,7 +545,7 @@ def run_analysis() -> dict[str, Any]:
 
     # Arena-level breakdown
     arena_summary: dict[str, dict[str, Any]] = {}
-    for arena_id in ("courtroom_cross_exam", "congressional_hearing", "motivational_keynote"):
+    for arena_id in ("courtroom_cross_exam", "congressional_hearing", "formal_debate", "motivational_keynote"):
         arena_items = [r for r in item_reports if r["arena"] == arena_id]
         if arena_items:
             arena_summary[arena_id] = _aggregate_metrics(arena_items)
@@ -553,12 +553,14 @@ def run_analysis() -> dict[str, Any]:
     # Globally ranked, diversity-capped (max 2 per source_id) featured exchanges
     scotus_ex = _select_diverse(all_featured_candidates, "courtroom_cross_exam", limit=12, max_per_source=2)
     congress_ex = _select_diverse(all_featured_candidates, "congressional_hearing", limit=8, max_per_source=2)
-    featured_exchanges = scotus_ex + congress_ex
+    debate_ex = _select_diverse(all_featured_candidates, "formal_debate", limit=8, max_per_source=2)
+    featured_exchanges = scotus_ex + congress_ex + debate_ex
 
-    # Rich subtheme exchange pool across all SCOTUS & Senate transcripts (up to 60 SCOTUS + 60 Senate)
+    # Rich subtheme exchange pool across SCOTUS, Congressional & Formal Debate transcripts
     pool_scotus = _select_diverse(all_pool_candidates, "courtroom_cross_exam", limit=60, max_per_source=6)
     pool_congress = _select_diverse(all_pool_candidates, "congressional_hearing", limit=60, max_per_source=8)
-    subtheme_exchange_pool = pool_scotus + pool_congress
+    pool_debate = _select_diverse(all_pool_candidates, "formal_debate", limit=40, max_per_source=6)
+    subtheme_exchange_pool = pool_scotus + pool_congress + pool_debate
 
     internal_keys = {"top_exchanges", "_pool_exchanges", "_frame_overlap_sum"}
     transcript_metrics = [{k: v for k, v in r.items() if k not in internal_keys} for r in item_reports]
@@ -569,9 +571,10 @@ def run_analysis() -> dict[str, Any]:
         "epistemic_status": "provisional",
         "epistemic_note": (
             "Speaker-turn adversarial graph analysis across real primary-source Supreme Court "
-            "oral arguments (Oyez API), U.S. Senate hearings (GovInfo GPO), and landmark historical "
-            "speeches (Miller Center). Structural turn, Frame-Adoption, and Interruption-Recovery "
-            "metrics are provisional and do not prove causal effectiveness."
+            "oral arguments (Oyez API), U.S. Congressional hearings (GovInfo GPO), Presidential & "
+            "Vice Presidential formal debates (Commission on Presidential Debates), and landmark "
+            "historical speeches (Miller Center). Structural turn, Frame-Adoption, and "
+            "Interruption-Recovery metrics are provisional and do not prove causal effectiveness."
         ),
         "totals": totals,
         "arena_summary": arena_summary,
@@ -591,7 +594,8 @@ def render_markdown(data: dict[str, Any]) -> str:
         "# Primary-Source Adversarial Turn & Frame-Control Analysis",
         "",
         "> **Epistemic Status: `provisional`.** Grounded in real speaker-diarized primary-source "
-        "transcripts from Supreme Court oral arguments (Oyez), U.S. Senate hearings (GovInfo), and "
+        "transcripts from Supreme Court oral arguments (Oyez), U.S. Congressional hearings (GovInfo), "
+        "Presidential & Vice Presidential formal debates (Commission on Presidential Debates), and "
         "landmark historical speeches (Miller Center), cross-linked to the 27 moves in "
         "[transcript-backed-concrete-speaking-approaches.md](transcript-backed-concrete-speaking-approaches.md).",
         "",
@@ -644,6 +648,7 @@ def render_markdown(data: dict[str, Any]) -> str:
 
     scotus_featured = [e for e in data["featured_exchanges"] if e["arena"] == "courtroom_cross_exam"][:6]
     congress_featured = [e for e in data["featured_exchanges"] if e["arena"] == "congressional_hearing"][:6]
+    debate_featured = [e for e in data["featured_exchanges"] if e["arena"] == "formal_debate"][:6]
 
     lines.extend(["", "## Featured Verbatim Multi-Turn Adversarial Exchanges — U.S. Supreme Court (Oyez)", ""])
     for idx, ex in enumerate(scotus_featured, start=1):
@@ -658,7 +663,7 @@ def render_markdown(data: dict[str, Any]) -> str:
             lines.append(f"- **{tr['speaker']}{ts}:** \"{tr['text']}\"")
         lines.append("")
 
-    lines.extend(["## Featured Verbatim Multi-Turn Adversarial Exchanges — U.S. Senate Hearings (GovInfo)", ""])
+    lines.extend(["## Featured Verbatim Multi-Turn Adversarial Exchanges — U.S. Congressional Hearings (GovInfo)", ""])
     for idx, ex in enumerate(congress_featured, start=1):
         ov_str = _fmt_pct(ex.get("frame_lexical_overlap"))
         rec_tag = " | interruption recovery" if ex.get("interruption_recovery") else ""
@@ -670,6 +675,20 @@ def render_markdown(data: dict[str, Any]) -> str:
             ts = f" @ `{tr['start_seconds']}s`" if tr.get("start_seconds") is not None else ""
             lines.append(f"- **{tr['speaker']}{ts}:** \"{tr['text']}\"")
         lines.append("")
+
+    if debate_featured:
+        lines.extend(["## Featured Verbatim Multi-Turn Adversarial Exchanges — Presidential & VP Debates (CPD)", ""])
+        for idx, ex in enumerate(debate_featured, start=1):
+            ov_str = _fmt_pct(ex.get("frame_lexical_overlap"))
+            rec_tag = " | interruption recovery" if ex.get("interruption_recovery") else ""
+            lines.append(
+                f"### D{idx}. {ex['title']} (`{ex['question_type']}` → `{ex['response_class']}` | "
+                f"frame: `{ex.get('frame_stance', 'unclassified')}`, overlap: `{ov_str}`{rec_tag})"
+            )
+            for tr in ex["turns"]:
+                ts = f" @ `{tr['start_seconds']}s`" if tr.get("start_seconds") is not None else ""
+                lines.append(f"- **{tr['speaker']}{ts}:** \"{tr['text']}\"")
+            lines.append("")
 
     return "\n".join(lines).rstrip() + "\n"
 

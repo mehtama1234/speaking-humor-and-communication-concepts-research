@@ -5,6 +5,7 @@ Portals supported (official public APIs / HTML, zero CAPTCHA):
 1. Oyez Supreme Court Oral Arguments (api.oyez.org) — speaker-diarized, sub-second timestamped turns
 2. GovInfo U.S. Senate / House Hearings (www.govinfo.gov) — speaker-diarized hearing Q&A turns
 3. Miller Center Landmark Historical Speeches (millercenter.org) — structured speech paragraphs
+4. Commission on Presidential Debates (www.debates.org) — speaker-diarized Presidential & VP formal debates
 
 Outputs under raw-material/portals/<portal-slug>/:
 - turns/<id>.json     (uniform list of {turn_index, speaker, start_seconds, end_seconds, text})
@@ -62,7 +63,7 @@ GOVINFO_HEARINGS: list[str] = [
     "CHRG-118shrg55135",  # Administration of Upcoming Elections
     "CHRG-118shrg55132",  # Commodity Programs, Credit, and Crop Insurance Part 1
     "CHRG-118shrg55133",  # Commodity Programs, Credit, and Crop Insurance Part 2
-    # Expanded 12 (total 15 Congressional oversight hearings)
+    # Wave 1 Expanded 12 (total 15)
     "CHRG-118shrg54719",  # The Cyber Safety Review Board: Expectations, Outcomes, and Enduring Questions
     "CHRG-118shrg54677",  # The Use of Artificial Intelligence at the Library of Congress, GPO, and Smithsonian
     "CHRG-118shrg55395",  # Reforming Federal Records Management to Improve Transparency and Accountability
@@ -75,9 +76,26 @@ GOVINFO_HEARINGS: list[str] = [
     "CHRG-118shrg55276",  # No Rights to Speak Of: Economic Harms of Restricting Reproductive Freedom
     "CHRG-118hhrg54769",  # Overseeing the Department of Health and Human Services' Compliance with Congress
     "CHRG-118hhrg54582",  # The Next Generation: Empowering American Nuclear Energy
+    # Campaign 2 Expanded 15 (total 30 Congressional oversight hearings)
+    "CHRG-118shrg55721",  # Worldwide Threats Assessment 2024
+    "CHRG-118shrg56403",  # Risky Research: High-Risk Virus Research Oversight
+    "CHRG-118hhrg55455",  # Defending America from CCP Political Warfare, Part I
+    "CHRG-118shrg57256",  # Reading the Room: Preparing Workers for AI
+    "CHRG-118hhrg54569",  # Immigration Policy Oversight
+    "CHRG-118hhrg56071",  # Too Critical to Fail: Software Innovation
+    "CHRG-118hhrg56650",  # Countering China on the World Stage
+    "CHRG-118hhrg56839",  # Consequences of Soft-on-Crime Policies
+    "CHRG-118shrg56441",  # CBO 2024-2034 Economic Outlook
+    "CHRG-118shrg56473",  # Status of Social Security
+    "CHRG-118shrg57701",  # FY25 State Dept Budget & Diplomacy
+    "CHRG-118hhrg56520",  # PHA Oversight & Mismanagement
+    "CHRG-118hhrg59635",  # TSA & U.S. Adversaries
+    "CHRG-118hhrg62995",  # Eliminating U.S. Aid to Terrorists
+    "CHRG-118shrg57203",  # Toxic Substances Control Act Oversight
 ]
 
 MILLER_SPEECHES: list[tuple[str, str, str]] = [
+    # Original 15
     ("washington-1796-farewell", "George Washington", "https://millercenter.org/the-presidency/presidential-speeches/september-19-1796-farewell-address"),
     ("lincoln-1863-gettysburg", "Abraham Lincoln", "https://millercenter.org/the-presidency/presidential-speeches/november-19-1863-gettysburg-address"),
     ("lincoln-1865-second-inaugural", "Abraham Lincoln", "https://millercenter.org/the-presidency/presidential-speeches/march-4-1865-second-inaugural-address"),
@@ -93,7 +111,65 @@ MILLER_SPEECHES: list[tuple[str, str, str]] = [
     ("lbj-1965-voting-rights", "Lyndon B. Johnson", "https://millercenter.org/the-presidency/presidential-speeches/march-15-1965-speech-congress-voting-rights"),
     ("reagan-1986-challenger", "Ronald Reagan", "https://millercenter.org/the-presidency/presidential-speeches/january-28-1986-address-space-shuttle-challenger"),
     ("reagan-1987-brandenburg-gate", "Ronald Reagan", "https://millercenter.org/the-presidency/presidential-speeches/june-12-1987-address-brandenburg-gate-berlin-wall"),
+    # Campaign 2 Expanded 15 (total 30 landmark presidential speeches)
+    ("lincoln-1861-first-inaugural", "Abraham Lincoln", "https://millercenter.org/the-presidency/presidential-speeches/march-4-1861-first-inaugural-address"),
+    ("wilson-1917-war-message", "Woodrow Wilson", "https://millercenter.org/the-presidency/presidential-speeches/april-2-1917-address-congress-requesting-declaration-war"),
+    ("wilson-1918-fourteen-points", "Woodrow Wilson", "https://millercenter.org/the-presidency/presidential-speeches/january-8-1918-wilsons-fourteen-points"),
+    ("fdr-1933-fireside-chat-1", "Franklin D. Roosevelt", "https://millercenter.org/the-presidency/presidential-speeches/march-12-1933-fireside-chat-1-banking-crisis"),
+    ("fdr-1940-arsenal-democracy", "Franklin D. Roosevelt", "https://millercenter.org/the-presidency/presidential-speeches/december-29-1940-fireside-chat-16-arsenal-democracy"),
+    ("nixon-1952-checkers", "Richard Nixon", "https://millercenter.org/the-presidency/presidential-speeches/september-23-1952-checkers-speech"),
+    ("jfk-1963-american-university", "John F. Kennedy", "https://millercenter.org/the-presidency/presidential-speeches/june-10-1963-american-university-commencement"),
+    ("jfk-1963-civil-rights", "John F. Kennedy", "https://millercenter.org/the-presidency/presidential-speeches/june-11-1963-address-civil-rights"),
+    ("lbj-1964-great-society", "Lyndon B. Johnson", "https://millercenter.org/the-presidency/presidential-speeches/may-22-1964-remarks-university-michigan"),
+    ("nixon-1974-resignation", "Richard Nixon", "https://millercenter.org/the-presidency/presidential-speeches/august-8-1974-address-nation-announcing-decision-resign-office"),
+    ("carter-1979-crisis-confidence", "Jimmy Carter", "https://millercenter.org/the-presidency/presidential-speeches/july-15-1979-crisis-confidence-speech"),
+    ("reagan-1983-evil-empire", "Ronald Reagan", "https://millercenter.org/the-presidency/presidential-speeches/march-8-1983-evil-empire-speech"),
+    ("reagan-1984-d-day-40th", "Ronald Reagan", "https://millercenter.org/the-presidency/presidential-speeches/june-6-1984-40th-anniversary-d-day"),
+    ("bush-2001-9-11-address", "George W. Bush", "https://millercenter.org/the-presidency/presidential-speeches/september-20-2001-address-us-response-attacks-september-11"),
+    ("obama-2015-selma-50th", "Barack Obama", "https://millercenter.org/the-presidency/presidential-speeches/march-7-2015-remarks-50th-anniversary-selma-marches"),
 ]
+
+CPD_DEBATES: list[tuple[str, str, str]] = [
+    ("cpd-2020-presidential-1", "2020 First Presidential Debate (Trump-Biden)", "https://www.debates.org/voter-education/debate-transcripts/september-29-2020-debate-transcript/"),
+    ("cpd-2020-vp", "2020 Vice Presidential Debate (Harris-Pence)", "https://www.debates.org/voter-education/debate-transcripts/vice-presidential-debate-at-the-university-of-utah-in-salt-lake-city-utah/"),
+    ("cpd-2020-presidential-2", "2020 Second Presidential Debate (Trump-Biden)", "https://www.debates.org/voter-education/debate-transcripts/october-22-2020-debate-transcript/"),
+    ("cpd-2016-presidential-1", "2016 First Presidential Debate (Clinton-Trump)", "https://www.debates.org/voter-education/debate-transcripts/september-26-2016-debate-transcript/"),
+    ("cpd-2016-vp", "2016 Vice Presidential Debate (Kaine-Pence)", "https://www.debates.org/voter-education/debate-transcripts/october-4-2016-debate-transcript/"),
+    ("cpd-2016-presidential-2", "2016 Second Presidential Debate (Clinton-Trump Town Hall)", "https://www.debates.org/voter-education/debate-transcripts/october-9-2016-debate-transcript/"),
+    ("cpd-2016-presidential-3", "2016 Third Presidential Debate (Clinton-Trump)", "https://www.debates.org/voter-education/debate-transcripts/october-19-2016-debate-transcript/"),
+    ("cpd-2012-presidential-1", "2012 First Presidential Debate (Obama-Romney)", "https://www.debates.org/voter-education/debate-transcripts/october-3-2012-debate-transcript/"),
+    ("cpd-2012-vp", "2012 Vice Presidential Debate (Biden-Ryan)", "https://www.debates.org/voter-education/debate-transcripts/october-11-2012-the-biden-romney-vice-presidential-debate/"),
+    ("cpd-2012-presidential-2", "2012 Second Presidential Debate (Obama-Romney)", "https://www.debates.org/voter-education/debate-transcripts/october-16-2012-the-second-obama-romney-presidential-debate/"),
+    ("cpd-2012-presidential-3", "2012 Third Presidential Debate (Obama-Romney)", "https://www.debates.org/voter-education/debate-transcripts/october-22-2012-the-third-obama-romney-presidential-debate/"),
+    ("cpd-2008-presidential-1", "2008 First Presidential Debate (Obama-McCain)", "https://www.debates.org/voter-education/debate-transcripts/2008-debate-transcript/"),
+    ("cpd-2008-vp", "2008 Vice Presidential Debate (Biden-Palin)", "https://www.debates.org/voter-education/debate-transcripts/2008-debate-transcript-2/"),
+    ("cpd-2008-presidential-2", "2008 Second Presidential Debate (Obama-McCain)", "https://www.debates.org/voter-education/debate-transcripts/october-7-2008-debate-transcrip/"),
+    ("cpd-2008-presidential-3", "2008 Third Presidential Debate (Obama-McCain)", "https://www.debates.org/voter-education/debate-transcripts/october-15-2008-debate-transcript/"),
+    ("cpd-1980-presidential-2", "1980 Presidential Debate (Carter-Reagan)", "https://www.debates.org/voter-education/debate-transcripts/october-28-1980-debate-transcript/"),
+    ("cpd-1980-presidential-1", "1980 Presidential Debate (Reagan-Anderson)", "https://www.debates.org/voter-education/debate-transcripts/september-21-1980-debate-transcript/"),
+    ("cpd-1976-presidential-2", "1976 Second Presidential Debate (Ford-Carter)", "https://www.debates.org/voter-education/debate-transcripts/october-6-1976-debate-transcript/"),
+    ("cpd-1960-presidential-1", "1960 First Presidential Debate (Kennedy-Nixon)", "https://www.debates.org/voter-education/debate-transcripts/september-26-1960-debate-transcript/"),
+    ("cpd-1960-presidential-4", "1960 Fourth Presidential Debate (Kennedy-Nixon)", "https://www.debates.org/voter-education/debate-transcripts/october-21-1960-debate-transcript/"),
+]
+
+CPD_HEADER_KEYS = {
+    "PARTICIPANTS",
+    "MODERATOR",
+    "MODERATORS",
+    "PANELISTS",
+    "PANELIST",
+    "SPEAKERS",
+    "DATE",
+    "LOCATION",
+    "SPONSOR",
+    "HOST",
+    "VENUE",
+    "TOPIC",
+    "TOPICS",
+    "NOTE",
+    "TRANSCRIPT",
+    "ANNOUNCER",
+}
 
 
 def fetch_text(url: str, timeout: int = 20, retries: int = 3, backoff: float = 0.8) -> str:
@@ -359,14 +435,142 @@ def ingest_miller() -> dict[str, Any]:
     return manifest
 
 
+def normalize_cpd_speaker(raw_label: str) -> str:
+    label = clean_ws(raw_label)
+    # Drop trailing outlet/role descriptors after a comma (e.g. "HOWARD K. SMITH, MODERATOR" -> "HOWARD K. SMITH")
+    if "," in label:
+        head = label.split(",", 1)[0].strip()
+        if len(head) >= 3:
+            label = head
+    # Title-case cleanly while preserving common acronyms/initials
+    tokens: list[str] = []
+    for tok in label.split():
+        if tok in {"U.S.", "VP", "ABC", "NBC", "CBS", "PBS", "CNN", "FOX"}:
+            tokens.append(tok)
+        elif tok.startswith("MC") and len(tok) > 2 and tok.isalpha():
+            tokens.append("Mc" + tok[2:].capitalize())
+        elif "-" in tok:
+            tokens.append("-".join(part.capitalize() for part in tok.split("-")))
+        else:
+            tokens.append(tok.capitalize())
+    return " ".join(tokens)
+
+
+def parse_cpd_debate_turns(raw_html: str, fallback_title: str) -> tuple[str, list[dict[str, Any]]]:
+    title_m = re.search(r"<title[^>]*>(.*?)</title>", raw_html, re.S | re.I)
+    title = (
+        clean_ws(html_lib.unescape(title_m.group(1)))
+        .replace("CPD: ", "")
+        .replace(" | Commission on Presidential Debates", "")
+        if title_m
+        else fallback_title
+    )
+    if not title or title.lower() in {"debate transcript", "transcript"}:
+        title = fallback_title
+
+    content_m = re.search(r'<div[^>]+id="content-sm"[^>]*>(.*?)</div>', raw_html, re.S | re.I)
+    block = content_m.group(1) if content_m else raw_html
+    paras = re.findall(r"<p[^>]*>(.*?)</p>", block, re.S | re.I)
+
+    # Match ALLCAPS speaker prefixes (optionally preceded by bracketed markers like "[*] ")
+    speaker_re = re.compile(
+        r"^(?:\[[^\]]{1,12}\]\s*)?([A-Z][A-Z0-9 .,'&/-]{1,65}):\s*(.*)$"
+    )
+
+    turns: list[dict[str, Any]] = []
+    current_speaker: str | None = None
+    current_chunks: list[str] = []
+
+    def flush_turn() -> None:
+        nonlocal current_speaker, current_chunks
+        if current_speaker and current_chunks:
+            text = clean_ws(" ".join(current_chunks))
+            if text:
+                turns.append(
+                    {
+                        "turn_index": len(turns),
+                        "speaker": current_speaker,
+                        "start_seconds": None,
+                        "end_seconds": None,
+                        "text": text,
+                    }
+                )
+        current_chunks = []
+
+    for raw_p in paras:
+        p_text = clean_ws(html_lib.unescape(re.sub(r"<[^>]+>", " ", raw_p)))
+        if not p_text:
+            continue
+        if p_text.lower().startswith(("return to ", "back to ", "copyright ", "commission on presidential debates")):
+            continue
+        m = speaker_re.match(p_text)
+        if m:
+            raw_key = clean_ws(m.group(1))
+            rest = clean_ws(m.group(2))
+            first_word = raw_key.split()[0].rstrip(".,")
+            # Skip metadata header lines (PARTICIPANTS:, MODERATOR:, SPEAKERS:, DATE:, etc.)
+            if raw_key in CPD_HEADER_KEYS or first_word in CPD_HEADER_KEYS:
+                continue
+            # Require at least 2 letters and no lowercase characters in speaker label
+            alpha_chars = [ch for ch in raw_key if ch.isalpha()]
+            if len(alpha_chars) >= 2 and raw_key == raw_key.upper():
+                flush_turn()
+                current_speaker = normalize_cpd_speaker(raw_key)
+                if rest:
+                    current_chunks.append(rest)
+                continue
+        # Continuation paragraph for the active speaker
+        if current_speaker is not None:
+            current_chunks.append(p_text)
+
+    flush_turn()
+    return fallback_title or title, turns
+
+
+def ingest_cpd_debates() -> dict[str, Any]:
+    portal_dir = PORTALS_ROOT / "cpd-debates"
+    portal_dir.mkdir(parents=True, exist_ok=True)
+    items: list[dict[str, Any]] = []
+
+    for slug, debate_title, url in CPD_DEBATES:
+        try:
+            raw_html = fetch_text(url, timeout=25)
+            title, turns = parse_cpd_debate_turns(raw_html, debate_title)
+            if len(turns) < 20:
+                print(f"  [cpd] SKIP {slug}: only {len(turns)} turns", flush=True)
+                continue
+            meta = write_portal_item(portal_dir, slug, title, url, turns)
+            items.append(meta)
+            print(
+                f"  [cpd] {slug}: {meta['turn_count']} turns, {meta['word_count']} words ({meta['unique_speakers']} speakers)",
+                flush=True,
+            )
+            time.sleep(0.15)
+        except Exception as exc:
+            print(f"  [cpd] SKIP {slug}: {exc}", flush=True)
+
+    manifest = {
+        "portal": "cpd-debates",
+        "arena": "formal_debate",
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "items": items,
+    }
+    (portal_dir / "portal-manifest.json").write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    return manifest
+
+
 def main() -> None:
     print("Ingesting real primary-source adversarial & great-speech corpora...", flush=True)
     oyez = ingest_oyez()
     govinfo = ingest_govinfo()
     miller = ingest_miller()
-    total_items = len(oyez["items"]) + len(govinfo["items"]) + len(miller["items"])
-    total_turns = sum(i["turn_count"] for p in (oyez, govinfo, miller) for i in p["items"])
-    total_words = sum(i["word_count"] for p in (oyez, govinfo, miller) for i in p["items"])
+    cpd = ingest_cpd_debates()
+    portals = (oyez, govinfo, miller, cpd)
+    total_items = sum(len(p["items"]) for p in portals)
+    total_turns = sum(i["turn_count"] for p in portals for i in p["items"])
+    total_words = sum(i["word_count"] for p in portals for i in p["items"])
     print(
         f"Done: {total_items} primary-source transcripts, {total_turns} turns/paragraphs, {total_words:,} words.",
         flush=True,
