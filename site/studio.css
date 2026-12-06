@@ -1539,13 +1539,215 @@ h3 {
   border-left: 4px solid var(--accent);
 }
 
+/* Campaign 5: Red-Team My Talk */
+.rt-vuln-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.rt-vuln-tile {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-tint);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rt-vuln-count {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.rt-attacks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.rt-attack-card {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--surface-tint);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rt-attack-card code {
+  white-space: normal;
+  word-break: break-word;
+}
+
+.rt-track-box {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 0.85rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Campaign 5: Acoustic Mirror Arena Target Bands */
+.acoustic-band-wrap {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-tint);
+  min-width: 0;
+}
+
+.acoustic-band-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.acoustic-band-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.acoustic-band-tile {
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 0.82rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Campaign 5: 5-Engine Skill Radar & 14-Day Adaptive Mastery Plan */
+.mt-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 380px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+
+.mt-radar-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-tint);
+  min-width: 0;
+}
+
+.mt-radar-svg {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  display: block;
+}
+
+.mt-engine-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mt-engine-row {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-tint);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mt-engine-bar-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.mt-engine-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--sage);
+}
+
+.mt-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.mt-day-card {
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-tint);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mt-day-card.is-focus {
+  border-left: 4px solid var(--accent);
+}
+
+.mt-day-card.is-done {
+  opacity: 0.78;
+  border-left: 4px solid var(--sage);
+}
+
 @media (max-width: 860px) {
   .mc-choices-grid,
   .wr-controls-grid,
   .wr-beats-grid,
   .wr-traps-grid,
-  .wr-cadence-grid {
-    grid-template-columns: 1fr;
+  .wr-cadence-grid,
+  .rt-vuln-grid,
+  .rt-attacks-grid,
+  .acoustic-band-grid,
+  .mt-layout,
+  .mt-plan-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #red-team-coach-panel .badge,
+  #red-team-coach-panel .btn,
+  #acoustic-target-band-wrap .badge,
+  #mastery-tracker-panel .badge,
+  #mastery-tracker-panel .btn {
+    white-space: normal;
+    max-width: 100%;
+    text-align: left;
+  }
+
+  #acoustic-arena-select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #acoustic-target-band-wrap {
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 }
 

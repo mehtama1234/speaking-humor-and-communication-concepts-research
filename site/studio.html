@@ -246,6 +246,51 @@
             </div>
           </div>
         </section>
+
+        <section class="panel-card" id="red-team-coach-panel" style="margin-top: 22px">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px">
+            <div>
+              <p class="eyebrow" style="margin-bottom: 4px">Campaign 5 · Red-Team My Talk</p>
+              <h3 style="margin: 0">Stress-test your talk before a hostile room does</h3>
+            </div>
+            <span class="badge badge-provisional">Provisional · 100% Client-Side · 0/18 Promoted</span>
+          </div>
+          <p style="margin: 0 0 12px; font-size: 0.92rem; color: var(--ink-soft)">
+            Paste any pitch, executive update, or policy claim. Scans locally for <strong>absolutes</strong>,
+            <strong>missing denominators</strong>, and <strong>hidden premises</strong>, then generates
+            <strong>5 persona-tailored adversarial attacks + Two-Track counters</strong> you can 1-click load into Live Sparring Arena.
+          </p>
+
+          <div class="field">
+            <label for="rt-input">Your talk, pitch, or claim (100% local — never uploaded)</label>
+            <textarea
+              class="text-input"
+              id="rt-input"
+              rows="5"
+              style="width: 100%"
+              placeholder="Paste your talk or key claims here..."
+            ></textarea>
+          </div>
+
+          <div class="btn-row" style="margin-top: 10px">
+            <button class="btn btn-primary" id="btn-rt-scan" type="button">Scan &amp; Generate 5 Red-Team Attacks</button>
+            <button class="btn btn-sm" id="btn-rt-sample-pitch" type="button">Load Sample: Product Pitch</button>
+            <button class="btn btn-sm" id="btn-rt-sample-policy" type="button">Load Sample: Policy Pitch</button>
+            <button class="btn btn-sm" id="btn-rt-clear" type="button">Clear</button>
+          </div>
+
+          <div id="red-team-results" hidden style="margin-top: 16px">
+            <div class="plan-item" id="rt-epistemic-banner" style="margin-bottom: 12px"></div>
+            <div class="rt-vuln-grid" id="rt-vuln-summary"></div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin: 16px 0 10px">
+              <h4 style="margin: 0">5 Persona-Tailored Attacks + Two-Track Counters</h4>
+              <button class="btn btn-primary btn-sm" id="btn-rt-load-sparring" type="button">
+                1-Click Load All 5 Into Live Sparring Arena &rarr;
+              </button>
+            </div>
+            <div class="rt-attacks-grid" id="rt-attacks-list"></div>
+          </div>
+        </section>
       </section>
 
       <!-- VIEW 2: MOVES & EVIDENCE LIBRARY -->
@@ -729,8 +774,17 @@
                     <span><span class="legend-dot" style="background: #18181b"></span>Speech amplitude</span>
                   </div>
                   <div class="acoustic-metrics" id="acoustic-metrics"></div>
+                  <div class="acoustic-band-wrap" id="acoustic-target-band-wrap">
+                    <div class="acoustic-band-header">
+                      <label for="acoustic-arena-select" style="font-size: 0.84rem; font-weight: 600">
+                        Compare vs. Corpus Arena Target Band (Provisional · 505 Timestamped Transcripts):
+                      </label>
+                      <select class="select-input" id="acoustic-arena-select" style="max-width: 100%"></select>
+                    </div>
+                    <div id="acoustic-target-band-card"></div>
+                  </div>
                   <p style="margin: 10px 0 0; font-size: 0.78rem; color: var(--ink-muted)">
-                    <strong>Acoustic boundary:</strong> Measures silence gaps and vocal amplitude spread only — not confidence, charisma, or effectiveness.
+                    <strong>Acoustic boundary:</strong> Measures silence gaps, WPM/cadence bands, and vocal amplitude spread only — never confidence, charisma, persuasion, or effectiveness.
                   </p>
                   <div class="btn-row" style="margin-top: 12px">
                     <button class="btn btn-sm" id="btn-save-take-1" type="button">Save as Take 1 (Before)</button>
@@ -897,6 +951,33 @@
         </div>
 
         <div class="stat-strip" id="ledger-stats"></div>
+
+        <section class="panel-card" id="mastery-tracker-panel" style="margin-bottom: 22px">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px">
+            <div>
+              <p class="eyebrow" style="margin-bottom: 4px">Campaign 5 · 5-Engine Skill Radar &amp; 14-Day Mastery Plan</p>
+              <h3 style="margin: 0">Local Practice Readiness Across the 5 Master Engines</h3>
+            </div>
+            <span class="badge badge-provisional">Provisional Self-Tracking · 0/18 Promoted</span>
+          </div>
+          <p id="mt-epistemic-note" style="margin: 0 0 14px; font-size: 0.86rem; color: var(--ink-soft)">
+            Computed strictly from your browser-local Studio reps, diagnostics, red-team runs, acoustic takes, and masterclass steps (0/18 communication jobs promoted — self-practice telemetry only).
+          </p>
+
+          <div class="mt-layout">
+            <div class="mt-radar-wrap" id="mt-radar-svg-wrap"></div>
+            <div class="mt-engine-list" id="mt-engine-breakdown"></div>
+          </div>
+
+          <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border)">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap">
+              <h4 style="margin: 0">14-Day Adaptive Mastery Plan (Weighted to Lowest-Practiced Engines)</h4>
+              <span class="badge badge-sage" id="mt-plan-progress">0 / 14 days checked</span>
+            </div>
+            <p id="mt-focus-summary" style="margin: 6px 0 0; font-size: 0.85rem; color: var(--ink-muted)"></p>
+            <div class="mt-plan-grid" id="mt-plan-grid"></div>
+          </div>
+        </section>
 
         <div class="panel-card">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px">
@@ -1176,6 +1257,8 @@
     <script src="./speech-diagnostic.js"></script>
     <script src="./war-room-brief.js"></script>
     <script src="./studio-exports.js"></script>
+    <script src="./red-team-coach.js"></script>
+    <script src="./mastery-tracker.js"></script>
     <script src="./studio.js"></script>
   </body>
 </html>

@@ -96,6 +96,54 @@ def main() -> int:
                         sheet_wr_390 = page.locator("#studio-print-sheet").inner_html()
                         assert "War-Room Brief" in sheet_wr_390 and "0/18" in sheet_wr_390
 
+                        # Campaign 5 Track 1 (390px): Red-Team My Talk + 5 Attacks + 1-Click Sparring Arena Load + 0 overflow
+                        page.locator("#btn-rt-sample-pitch").click()
+                        page.locator("#btn-rt-scan").click()
+                        assert page.locator("#red-team-results").is_visible()
+                        rt_banner_390 = page.locator("#rt-epistemic-banner").inner_text()
+                        assert "Provisional" in rt_banner_390 and "0/18" in rt_banner_390
+                        assert page.locator("#rt-vuln-summary .rt-vuln-tile").count() == 3
+                        assert page.locator("#rt-attacks-list .rt-attack-card").count() == 5
+                        rt_attacks_txt_390 = page.locator("#rt-attacks-list").inner_text()
+                        assert "Track A" in rt_attacks_txt_390 and "Track B" in rt_attacks_txt_390
+                        overflow_rt_390 = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                        assert not overflow_rt_390, "Horizontal overflow on Red-Team My Talk at width=390"
+
+                        page.locator("#btn-rt-load-sparring").click()
+                        assert page.locator("#view-practice.is-active").is_visible()
+                        assert "Round 1 of 5" in page.locator("#sparring-round-badge").inner_text()
+                        overflow_rt_sp_390 = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                        assert not overflow_rt_sp_390, "Horizontal overflow on Red-Team Sparring load at width=390"
+
+                        # Campaign 5 Track 2b (390px): Acoustic Mirror Arena Target Bands + 0 overflow
+                        page.locator("#btn-sample-after").click()
+                        page.wait_for_selector("#acoustic-panel:not([hidden])", timeout=10000)
+                        assert page.locator("#acoustic-arena-select option").count() == 4
+                        band_card_390 = page.locator("#acoustic-target-band-card").inner_text()
+                        assert "Provisional" in band_card_390 and "WPM Arena IQR" in band_card_390
+                        assert "Confidence score" not in band_card_390 and "Charisma score" not in band_card_390
+                        page.select_option("#acoustic-arena-select", "standup_storytelling")
+                        assert "Stand-up & Storytelling" in page.locator("#acoustic-target-band-card").inner_text()
+                        overflow_ac_390 = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                        assert not overflow_ac_390, "Horizontal overflow on Acoustic Arena Target Bands at width=390"
+
+                        # Campaign 5 Track 3 (390px): 5-Engine SVG Skill Radar & 14-Day Mastery Plan + checkoff persistence
+                        page.locator("#tab-ledger").click()
+                        assert page.locator("#mastery-tracker-panel").is_visible()
+                        assert page.locator("#mt-radar-svg-wrap svg polygon").count() >= 2
+                        assert page.locator("#mt-engine-breakdown .mt-engine-row").count() == 5
+                        assert page.locator("#mt-plan-grid .mt-day-card").count() == 14
+                        assert "0/18" in page.locator("#mt-focus-summary").inner_text()
+                        page.locator('#mt-plan-grid input[data-mt-day="day_1"]').check()
+                        assert "1 / 14 days checked" in page.locator("#mt-plan-progress").inner_text()
+                        mt_persisted_390 = page.evaluate(
+                            "Boolean(JSON.parse(localStorage.getItem('speaking_practice_studio_state_v1'))?.masteryPlanChecks?.day_1)"
+                        )
+                        assert mt_persisted_390, "Expected masteryPlanChecks.day_1 persisted at width=390"
+                        overflow_mt_390 = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                        assert not overflow_mt_390, "Horizontal overflow on Mastery Tracker at width=390"
+
+                        page.locator("#tab-diagnose").click()
                         page.locator("#btn-diag-launch-drill").click()
                         assert page.locator("#view-practice.is-active").is_visible()
                         assert page.locator("#lab-diagnostic-drill-banner").is_visible()
@@ -543,6 +591,16 @@ def main() -> int:
                         assert custom_after_delete == 0, f"Expected 0 custom scenarios after delete, got {custom_after_delete}"
 
                         # Log practice record and verify acoustic_observation is attached
+                        # Campaign 5 Track 2b (1280px): Acoustic Mirror Arena Target Bands + 0 overflow
+                        assert page.locator("#acoustic-arena-select option").count() == 4
+                        band_card_1280 = page.locator("#acoustic-target-band-card").inner_text()
+                        assert "Provisional" in band_card_1280 and "WPM Arena IQR" in band_card_1280
+                        assert "Confidence score" not in band_card_1280 and "Charisma score" not in band_card_1280
+                        page.select_option("#acoustic-arena-select", "executive_qa")
+                        assert "Executive Q&A" in page.locator("#acoustic-target-band-card").inner_text()
+                        overflow_ac_1280 = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                        assert not overflow_ac_1280, "Horizontal overflow on Acoustic Arena Target Bands at width=1280"
+
                         page.fill("#log-worked", "Paused 1.5 seconds before stating my recommendation.")
                         page.fill("#log-friction", "Spoke slightly fast during the example.")
                         page.fill("#log-revision", "Slow down on the final sentence.")
@@ -551,6 +609,28 @@ def main() -> int:
                             "Boolean(JSON.parse(localStorage.getItem('speaking_practice_studio_state_v1')).practiceRecords[0]?.acoustic_observation)"
                         )
                         assert has_acoustic, "Expected acoustic_observation attached to practice record"
+
+                        # Campaign 5 Track 1 (1280px): Red-Team My Talk + 5 Attacks + 1-Click Sparring Arena Load
+                        page.locator("#tab-diagnose").click()
+                        page.locator("#btn-rt-sample-policy").click()
+                        page.locator("#btn-rt-scan").click()
+                        assert page.locator("#red-team-results").is_visible()
+                        rt_banner_1280 = page.locator("#rt-epistemic-banner").inner_text()
+                        assert "Provisional" in rt_banner_1280 and "0/18" in rt_banner_1280
+                        assert page.locator("#rt-vuln-summary .rt-vuln-tile").count() == 3
+                        assert page.locator("#rt-attacks-list .rt-attack-card").count() == 5
+                        rt_attacks_txt_1280 = page.locator("#rt-attacks-list").inner_text()
+                        assert "Track A" in rt_attacks_txt_1280 and "Track B" in rt_attacks_txt_1280
+                        overflow_rt_1280 = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                        assert not overflow_rt_1280, "Horizontal overflow on Red-Team My Talk at width=1280"
+
+                        page.locator("#btn-rt-load-sparring").click()
+                        assert page.locator("#view-practice.is-active").is_visible()
+                        assert "Round 1 of 5" in page.locator("#sparring-round-badge").inner_text()
+                        rt_runs_cnt = page.evaluate(
+                            "(JSON.parse(localStorage.getItem('speaking_practice_studio_state_v1'))?.redTeamRuns || []).length"
+                        )
+                        assert rt_runs_cnt >= 1, f"Expected >=1 redTeamRuns persisted, got {rt_runs_cnt}"
 
                         # 5. Check Missions & Sprint + Listener Check (partial alignment -> Adaptive Queue priority)
                         page.locator("#tab-missions").click()
@@ -571,6 +651,21 @@ def main() -> int:
                         page.locator("#tab-ledger").click()
                         assert page.locator("#ledger-list .ledger-row").count() == 3
 
+                        # Campaign 5 Track 3 (1280px): 5-Engine SVG Skill Radar & 14-Day Mastery Plan + checkoff persistence
+                        assert page.locator("#mastery-tracker-panel").is_visible()
+                        assert page.locator("#mt-radar-svg-wrap svg polygon").count() >= 2
+                        assert page.locator("#mt-engine-breakdown .mt-engine-row").count() == 5
+                        assert page.locator("#mt-plan-grid .mt-day-card").count() == 14
+                        assert "0/18" in page.locator("#mt-focus-summary").inner_text()
+                        page.locator('#mt-plan-grid input[data-mt-day="day_1"]').check()
+                        assert "1 / 14 days checked" in page.locator("#mt-plan-progress").inner_text()
+                        mt_persisted_1280 = page.evaluate(
+                            "Boolean(JSON.parse(localStorage.getItem('speaking_practice_studio_state_v1'))?.masteryPlanChecks?.day_1)"
+                        )
+                        assert mt_persisted_1280, "Expected masteryPlanChecks.day_1 persisted at width=1280"
+                        overflow_mt_1280 = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                        assert not overflow_mt_1280, "Horizontal overflow on Mastery Tracker at width=1280"
+
                         # Campaign 3 Track 3: Full State Backup Envelope Export & Round-Trip Restore
                         with page.expect_download() as dl_info:
                             page.locator("#btn-export-backup").click()
@@ -579,11 +674,13 @@ def main() -> int:
                         assert dl_path is not None, "Expected downloaded backup file path"
                         exported_envelope = json.loads(Path(dl_path).read_text(encoding="utf-8"))
                         assert exported_envelope.get("backup_type") == "speaking_practice_studio_full_state"
-                        assert exported_envelope.get("schema_version") == "2.1"
+                        assert exported_envelope.get("schema_version") == "2.2"
                         assert exported_envelope.get("storage_key") == "speaking_practice_studio_state_v1"
                         assert len(exported_envelope.get("state", {}).get("practiceRecords", [])) >= 2
                         assert len(exported_envelope.get("state", {}).get("speechDiagnostics", [])) == 1
                         assert len(exported_envelope.get("state", {}).get("warRoomBriefs", [])) == 1
+                        assert len(exported_envelope.get("state", {}).get("redTeamRuns", [])) >= 1
+                        assert exported_envelope.get("state", {}).get("masteryPlanChecks", {}).get("day_1") is True
                         assert page.locator("#backup-restore-status").is_visible()
 
                         # Inject a custom sparring scenario + clear localStorage, then restore from backup envelope
@@ -630,7 +727,7 @@ def main() -> int:
                         assert page.locator("#promotion-matrix-list .plan-item").count() == 18
                         assert page.locator("#novel-candidates-grid .item-card").count() == 15
 
-                        # 8. Check PWA manifest, service worker activation, and SW v12 cache name
+                        # 8. Check PWA manifest, service worker activation, and SW v13 cache name
                         manifest_ok = page.evaluate(
                             "fetch('./manifest.webmanifest').then(r => r.json()).then(m => m.name === 'Speaking Practice Studio')"
                         )
@@ -640,7 +737,8 @@ def main() -> int:
                         )
                         assert sw_ok, "PWA service worker failed to activate"
                         sw_src = (ROOT / "site/sw.js").read_text(encoding="utf-8")
-                        assert "speaking-practice-studio-v12" in sw_src, "Expected site/sw.js to contain speaking-practice-studio-v12"
+                        assert "speaking-practice-studio-v13" in sw_src, "Expected site/sw.js to contain speaking-practice-studio-v13"
+                        assert "./red-team-coach.js" in sw_src and "./mastery-tracker.js" in sw_src, "Expected site/sw.js to precache Campaign 5 modules"
 
                     # 9. Verify standalone shareable 2-minute listener check page
                     page.goto(

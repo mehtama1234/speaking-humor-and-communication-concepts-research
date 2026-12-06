@@ -296,12 +296,120 @@
     };
   }
 
-  window.AcousticMirror = {
+  function getArenaTargetBands(studioData) {
+    const source =
+      studioData ||
+      (typeof window !== "undefined" ? window.SPEAKING_STUDIO_DATA : null) ||
+      null;
+    const bands = source?.prosody_timing_atlas?.arena_target_bands;
+    return Array.isArray(bands) ? bands : [];
+  }
+
+  function classifyIqr(value, p25, p75) {
+    if (value == null || !Number.isFinite(value) || p25 == null || p75 == null) {
+      return "Not measured";
+    }
+    if (value < p25) return "Below arena IQR";
+    if (value > p75) return "Above arena IQR";
+    return "Within arena IQR";
+  }
+
+  function classifyRange(value, minVal, maxVal) {
+    if (value == null || !Number.isFinite(value) || minVal == null || maxVal == null) {
+      return "Not measured";
+    }
+    if (value < minVal) return "Below guidance";
+    if (value > maxVal) return "Above guidance";
+    return "Within guidance";
+  }
+
+  function evaluateAgainstArenaBand(analysis, wordCount, arenaBand) {
+    if (!analysis || typeof analysis !== "object" || !arenaBand || typeof arenaBand !== "object") {
+      return null;
+    }
+    const cadence = computeFusedCadence(analysis, wordCount);
+    const durationSec = Math.max(0.5, Number(analysis.durationSec) || 0);
+    const deliberateCount = Math.max(0, Number(analysis.deliberatePauseCount) || 0);
+    const pausesPerMin = Number(((deliberateCount / durationSec) * 60).toFixed(2));
+
+    const wpmBand = arenaBand.wpm_band || null;
+    const hasWpm = Boolean(cadence && cadence.estimatedWpm > 0 && wpmBand);
+    const wpmStatus = hasWpm
+      ? classifyIqr(cadence.estimatedWpm, wpmBand.p25, wpmBand.p75)
+      : "Not measured";
+
+    const pauseBand = arenaBand.pause_rate_per_min_band || null;
+    const pauseStatus = pauseBand
+      ? classifyIqr(pausesPerMin, pauseBand.p25, pauseBand.p75)
+      : "Not measured";
+
+    const openGuide = arenaBand.opening_pause_guidance_sec || null;
+    const openStatus = openGuide
+      ? classifyRange(Number(analysis.openingPauseSec), openGuide.min, openGuide.max)
+      : "Not measured";
+
+    const dynGuide = arenaBand.dynamic_range_guidance_db || null;
+    const dynStatus = dynGuide
+      ? classifyRange(Number(analysis.dynamicRangeDb), dynGuide.min, dynGuide.max)
+      : "Not measured";
+
+    return {
+      arena_id: arenaBand.arena_id || "unknown",
+      arena_label: arenaBand.label || arenaBand.arena_id || "Arena",
+      source_summary: arenaBand.source_summary || "",
+      epistemic_status: "provisional",
+      promoted_jobs: 0,
+      wpm: {
+        measured: hasWpm ? cadence.estimatedWpm : null,
+        total_wpm: hasWpm ? cadence.totalWpm : null,
+        iqr_p25: wpmBand ? wpmBand.p25 : null,
+        iqr_p50: wpmBand ? wpmBand.p50 : null,
+        iqr_p75: wpmBand ? wpmBand.p75 : null,
+        status: wpmStatus,
+      },
+      pause_rate: {
+        measured_per_min: pausesPerMin,
+        iqr_p25: pauseBand ? pauseBand.p25 : null,
+        iqr_p50: pauseBand ? pauseBand.p50 : null,
+        iqr_p75: pauseBand ? pauseBand.p75 : null,
+        status: pauseStatus,
+        note: pauseBand
+          ? "Measured deliberate pauses (>=0.6s) per minute compared to corpus IQR."
+          : "Oyez SCOTUS turns are contiguous (0.000s inter-speaker gaps); pause rate is not measured for this arena.",
+      },
+      turn_duration_band: arenaBand.turn_duration_sec_band || null,
+      opening_pause: {
+        measured_sec: Number(analysis.openingPauseSec) || 0,
+        min_sec: openGuide ? openGuide.min : null,
+        max_sec: openGuide ? openGuide.max : null,
+        status: openStatus,
+      },
+      dynamic_range: {
+        measured_db: Number(analysis.dynamicRangeDb) || 0,
+        min_db: dynGuide ? dynGuide.min : null,
+        max_db: dynGuide ? dynGuide.max : null,
+        status: dynStatus,
+      },
+      claimBoundary:
+        "Provisional descriptive comparison against local corpus IQR bands (0/18 jobs promoted). Measures silence gaps, WPM/cadence, and amplitude spread only — never confidence, charisma, persuasion, or authority.",
+    };
+  }
+
+  const api = {
     analyzeAudioBuffer,
     analyzeBlob,
     renderWaveform,
     createSampleWavBlob,
     compareTakes,
     computeFusedCadence,
+    getArenaTargetBands,
+    evaluateAgainstArenaBand,
   };
+
+  if (typeof window !== "undefined") {
+    window.AcousticMirror = api;
+  }
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = api;
+  }
 })();

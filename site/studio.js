@@ -20,7 +20,9 @@
     deconstructions: [],
     speechDiagnostics: [],
     warRoomBriefs: [],
+    redTeamRuns: [],
     masterclassProgress: {},
+    masteryPlanChecks: {},
   });
 
   function isPlainObject(val) {
@@ -46,7 +48,9 @@
       deconstructions: Array.isArray(raw.deconstructions) ? raw.deconstructions : [],
       speechDiagnostics: Array.isArray(raw.speechDiagnostics) ? raw.speechDiagnostics : [],
       warRoomBriefs: Array.isArray(raw.warRoomBriefs) ? raw.warRoomBriefs : [],
+      redTeamRuns: Array.isArray(raw.redTeamRuns) ? raw.redTeamRuns : [],
       masterclassProgress: isPlainObject(raw.masterclassProgress) ? { ...raw.masterclassProgress } : {},
+      masteryPlanChecks: isPlainObject(raw.masteryPlanChecks) ? { ...raw.masteryPlanChecks } : {},
     };
   }
 
@@ -2793,6 +2797,100 @@
     if (statusEl) {
       statusEl.textContent = `${label} analyzed locally (${analysis.durationSec.toFixed(1)}s, ${analysis.deliberatePauseCount} deliberate pauses).`;
     }
+    renderAcousticArenaBand(analysis);
+  }
+
+  function getSelectedArenaBand() {
+    const bands = window.AcousticMirror?.getArenaTargetBands
+      ? window.AcousticMirror.getArenaTargetBands(DATA)
+      : [];
+    if (!bands.length) return null;
+    const sel = document.getElementById("acoustic-arena-select");
+    const chosenId = sel?.value || bands[0].arena_id;
+    return bands.find((b) => b.arena_id === chosenId) || bands[0];
+  }
+
+  function renderAcousticArenaBand(analysis) {
+    const card = document.getElementById("acoustic-target-band-card");
+    const sel = document.getElementById("acoustic-arena-select");
+    if (!card || !window.AcousticMirror?.getArenaTargetBands) return;
+    const bands = window.AcousticMirror.getArenaTargetBands(DATA);
+    if (!bands.length) {
+      card.innerHTML = `<p style="margin:0; font-size:0.82rem; color:var(--ink-muted)">No corpus arena target bands loaded.</p>`;
+      return;
+    }
+    if (sel && sel.options.length === 0) {
+      sel.innerHTML = bands
+        .map((b) => `<option value="${esc(b.arena_id)}">${esc(b.label)} (${b.transcript_count} transcripts)</option>`)
+        .join("");
+    }
+    const band = getSelectedArenaBand();
+    if (!band) return;
+    const activeAnalysis = analysis || latestAcoustic;
+    const promptWordCount = (document.getElementById("log-worked")?.value || "")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean).length;
+    const evalRes = activeAnalysis
+      ? window.AcousticMirror.evaluateAgainstArenaBand(activeAnalysis, promptWordCount, band)
+      : null;
+
+    const wpmBandText = band.wpm_band
+      ? `${band.wpm_band.p25}–${band.wpm_band.p75} WPM (median ${band.wpm_band.p50})`
+      : "Not measured";
+    const pauseBandText = band.pause_rate_per_min_band
+      ? `${band.pause_rate_per_min_band.p25}–${band.pause_rate_per_min_band.p75} /min (median ${band.pause_rate_per_min_band.p50})`
+      : "Not measured (contiguous Oyez turns)";
+    const turnBandText = band.turn_duration_sec_band
+      ? `${band.turn_duration_sec_band.p25}–${band.turn_duration_sec_band.p75}s (median ${band.turn_duration_sec_band.p50}s)`
+      : null;
+
+    card.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px; font-size:0.82rem">
+        <span><strong>${esc(band.label)}</strong> · ${esc(band.source_summary)}</span>
+        <span class="badge badge-provisional">Provisional · 0/18 Promoted</span>
+      </div>
+      <div class="acoustic-band-grid">
+        <div class="acoustic-band-tile">
+          <div style="font-weight:600; color:var(--ink)">WPM Arena IQR</div>
+          <div>${esc(wpmBandText)}</div>
+          <div style="margin-top:4px; color:var(--ink-muted)">Status: <strong>${esc(evalRes ? evalRes.wpm.status : "Not measured")}</strong></div>
+        </div>
+        <div class="acoustic-band-tile">
+          <div style="font-weight:600; color:var(--ink)">Deliberate Pause Rate IQR</div>
+          <div>${esc(pauseBandText)}</div>
+          <div style="margin-top:4px; color:var(--ink-muted)">${
+            evalRes
+              ? `Take: ${evalRes.pause_rate.measured_per_min}/min · <strong>${esc(evalRes.pause_rate.status)}</strong>`
+              : "Status: <strong>Not measured</strong>"
+          }</div>
+        </div>
+        <div class="acoustic-band-tile">
+          <div style="font-weight:600; color:var(--ink)">Opening Pause Guidance</div>
+          <div>${band.opening_pause_guidance_sec ? `${band.opening_pause_guidance_sec.min}–${band.opening_pause_guidance_sec.max}s` : "—"}</div>
+          <div style="margin-top:4px; color:var(--ink-muted)">${
+            evalRes
+              ? `Take: ${evalRes.opening_pause.measured_sec.toFixed(2)}s · <strong>${esc(evalRes.opening_pause.status)}</strong>`
+              : "Status: <strong>Not measured</strong>"
+          }</div>
+        </div>
+        <div class="acoustic-band-tile">
+          <div style="font-weight:600; color:var(--ink)">${turnBandText ? "Turn Duration IQR" : "Dynamic Range Guidance"}</div>
+          <div>${
+            turnBandText
+              ? esc(turnBandText)
+              : band.dynamic_range_guidance_db
+                ? `${band.dynamic_range_guidance_db.min}–${band.dynamic_range_guidance_db.max} dB`
+                : "—"
+          }</div>
+          <div style="margin-top:4px; color:var(--ink-muted)">${
+            evalRes
+              ? `Spread: ${evalRes.dynamic_range.measured_db.toFixed(1)} dB · <strong>${esc(evalRes.dynamic_range.status)}</strong>`
+              : "Status: <strong>Not measured</strong>"
+          }</div>
+        </div>
+      </div>
+    `;
   }
 
   function renderTakeComparison() {
@@ -2859,6 +2957,15 @@
     const statusEl = document.getElementById("rec-status");
     const audioEl = document.getElementById("audio-playback");
     const canvas = document.getElementById("acoustic-canvas");
+
+    const arenaSelect = document.getElementById("acoustic-arena-select");
+    if (arenaSelect && window.AcousticMirror?.getArenaTargetBands) {
+      const bands = window.AcousticMirror.getArenaTargetBands(DATA);
+      arenaSelect.innerHTML = bands
+        .map((b) => `<option value="${esc(b.arena_id)}">${esc(b.label)} (${b.transcript_count} transcripts)</option>`)
+        .join("");
+      arenaSelect.addEventListener("change", () => renderAcousticArenaBand(latestAcoustic));
+    }
 
     audioEl?.addEventListener("timeupdate", () => {
       if (latestAcoustic && audioEl.duration > 0) {
@@ -3153,6 +3260,7 @@
 
     if (!combined.length) {
       listEl.innerHTML = `<p style="color:var(--ink-muted); margin:8px 0">No local practice or listener records yet. Complete a rep in the Practice Lab or log a 2-minute listener check.</p>`;
+      renderMasteryTracker();
       return;
     }
 
@@ -3181,6 +3289,7 @@
           </div>`;
       })
       .join("");
+    renderMasteryTracker();
   }
 
   function downloadFile(filename, content, mime) {
@@ -3203,7 +3312,7 @@
     const clean = normalizeStore(store);
     return {
       backup_type: "speaking_practice_studio_full_state",
-      schema_version: "2.1",
+      schema_version: "2.2",
       storage_key: STORAGE_KEY,
       exported_at: new Date().toISOString(),
       counts: {
@@ -3217,7 +3326,9 @@
         deconstructions: clean.deconstructions.length,
         speechDiagnostics: clean.speechDiagnostics.length,
         warRoomBriefs: clean.warRoomBriefs.length,
+        redTeamRuns: clean.redTeamRuns.length,
         masterclassProgress: Object.keys(clean.masterclassProgress).length,
+        masteryPlanChecks: Object.values(clean.masteryPlanChecks).filter(Boolean).length,
       },
       state: clean,
     };
@@ -3237,11 +3348,11 @@
     downloadFile("speaking-studio-backup.json", JSON.stringify(envelope, null, 2), "application/json");
     const c = envelope.counts;
     setBackupStatus(
-      `Exported full backup (schema 2.1): ${c.practiceRecords} practice, ${c.listenerChecks} listener checks, ` +
+      `Exported full backup (schema 2.2): ${c.practiceRecords} practice, ${c.listenerChecks} listener checks, ` +
         `${c.talkBeats} talk beats, ${c.customSparringScenarios} custom sparring, ${c.deconstructions} deconstructions, ` +
-        `${c.speechDiagnostics} diagnostics, ${c.warRoomBriefs} war-room briefs.`
+        `${c.speechDiagnostics} diagnostics, ${c.warRoomBriefs} war-room briefs, ${c.redTeamRuns} red-team runs.`
     );
-    toast("Exported full local backup JSON (schema 2.1).");
+    toast("Exported full local backup JSON (schema 2.2).");
   });
 
   document.getElementById("btn-copy-backup-json")?.addEventListener("click", async () => {
@@ -3249,7 +3360,7 @@
     const jsonText = JSON.stringify(envelope, null, 2);
     try {
       await navigator.clipboard.writeText(jsonText);
-      setBackupStatus(`Copied full backup JSON to clipboard (${jsonText.length} chars, schema 2.1).`);
+      setBackupStatus(`Copied full backup JSON to clipboard (${jsonText.length} chars, schema 2.2).`);
       toast("Copied full backup JSON to clipboard.");
     } catch {
       setBackupStatus("Clipboard unavailable in this browser context — use Export Full Backup JSON instead.", true);
@@ -5087,6 +5198,20 @@
           </div>`
         : "";
 
+      const sparringBands = window.AcousticMirror?.getArenaTargetBands
+        ? window.AcousticMirror.getArenaTargetBands(DATA)
+        : [];
+      const personaArenaId =
+        spState.personaId === "scotus_counsel"
+          ? "courtroom_cross_exam"
+          : getSelectedArenaBand()?.arena_id || "executive_qa";
+      const matchedBand =
+        sparringBands.find((b) => b.arena_id === personaArenaId) || sparringBands[0] || null;
+      const arenaEval =
+        acoustic && matchedBand && window.AcousticMirror?.evaluateAgainstArenaBand
+          ? window.AcousticMirror.evaluateAgainstArenaBand(acoustic, wc, matchedBand)
+          : null;
+
       const acousticFusionHtml = acoustic
         ? `
           <div class="sparring-acoustic-fusion" id="sparring-acoustic-fusion">
@@ -5116,6 +5241,19 @@
                 <div class="acoustic-metric-lbl">Speech ratio</div>
               </div>
             </div>
+            ${
+              arenaEval
+                ? `<div style="margin-top:8px; font-size:0.82rem; color:var(--ink-soft)">
+                    <strong>Arena IQR (${esc(arenaEval.arena_label)}, provisional):</strong>
+                    WPM target ${arenaEval.wpm.iqr_p25 ?? "—"}–${arenaEval.wpm.iqr_p75 ?? "—"} (${esc(arenaEval.wpm.status)})
+                    · Pause rate ${
+                      arenaEval.pause_rate.iqr_p25 != null
+                        ? `${arenaEval.pause_rate.iqr_p25}–${arenaEval.pause_rate.iqr_p75}/min (${esc(arenaEval.pause_rate.status)})`
+                        : "Not measured (contiguous Oyez turns)"
+                    }
+                  </div>`
+                : ""
+            }
             ${interruptionBadgeHtml}
             <p style="margin:8px 0 0; font-size:0.78rem; color:var(--ink-muted)">
               <strong>Epistemic boundary:</strong> Acoustic metrics measure timing, silence, and amplitude spread only — not charisma, confidence, or persuasion proof.
@@ -5840,6 +5978,234 @@
     });
   }
 
+  // =========================================================================
+  // CAMPAIGN 5 TRACK 1: RED-TEAM MY TALK (100% CLIENT-SIDE)
+  // =========================================================================
+  function initRedTeamCoach() {
+    const coach = window.RedTeamCoach;
+    if (!coach) return;
+
+    const inputEl = document.getElementById("rt-input");
+    const resultsEl = document.getElementById("red-team-results");
+    const bannerEl = document.getElementById("rt-epistemic-banner");
+    const vulnEl = document.getElementById("rt-vuln-summary");
+    const attacksEl = document.getElementById("rt-attacks-list");
+    let lastResult = null;
+
+    function runScan() {
+      const text = (inputEl?.value || "").trim();
+      if (!text) {
+        toast("Paste a talk, pitch, or claim first (or load a sample).");
+        return;
+      }
+      const res = coach.generateRedTeam(text, { title: text.slice(0, 40) }, DATA);
+      lastResult = res;
+
+      if (resultsEl) resultsEl.hidden = false;
+      if (bannerEl) {
+        bannerEl.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px">
+            <strong>Red-Team Scan Complete (${res.word_count} words · ${res.counts.total_flags} flags detected)</strong>
+            <span class="badge badge-provisional">Provisional · 0/18 Jobs Promoted</span>
+          </div>
+          <p style="margin:0; font-size:0.84rem; color:var(--ink-soft)">${esc(res.claim_boundary)}</p>
+        `;
+      }
+
+      if (vulnEl) {
+        const categories = [
+          {
+            key: "absolutes",
+            label: "Absolutes / Overclaims",
+            items: res.vulnerabilities.absolutes,
+            hint: "Universal quantifiers vulnerable to a single counterexample.",
+          },
+          {
+            key: "missing_denominators",
+            label: "Missing Denominators",
+            items: res.vulnerabilities.missing_denominators,
+            hint: "Bare percentages, multipliers, or comparisons without baseline/n-size.",
+          },
+          {
+            key: "hidden_premises",
+            label: "Hidden Premises",
+            items: res.vulnerabilities.hidden_premises,
+            hint: "Causal leaps, false binaries, or smuggled assumptions.",
+          },
+        ];
+        vulnEl.innerHTML = categories
+          .map((cat) => {
+            const sampleTerms = cat.items
+              .slice(0, 3)
+              .map((it) => `“${esc(it.phrase)}”`)
+              .join(", ");
+            return `
+              <div class="rt-vuln-tile" data-vuln-kind="${esc(cat.key)}">
+                <div class="rt-vuln-count">${cat.items.length}</div>
+                <div style="font-weight:600; font-size:0.88rem; margin-top:2px">${esc(cat.label)}</div>
+                <div style="font-size:0.78rem; color:var(--ink-muted); margin-top:4px">${
+                  sampleTerms ? `Flagged: ${sampleTerms}` : esc(cat.hint)
+                }</div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      if (attacksEl) {
+        attacksEl.innerHTML = res.attacks
+          .map(
+            (atk, idx) => `
+              <article class="rt-attack-card" data-persona="${esc(atk.persona_id)}">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap">
+                  <strong>Round ${idx + 1} · ${esc(atk.persona_label)}</strong>
+                  <span class="badge badge-provisional">${esc(atk.vulnerability_label)} · Provisional</span>
+                </div>
+                <div style="font-size:0.82rem; color:var(--ink-muted)">
+                  Target phrase: <code>${esc(atk.flagged_phrase)}</code>
+                </div>
+                <p style="margin:0; font-size:0.9rem"><strong>Attack:</strong> ${esc(atk.attack_prompt)}</p>
+                <div class="rt-track-box">
+                  <strong>${esc(atk.track_a_label)}:</strong> ${esc(atk.track_a_counter)}
+                </div>
+                <div class="rt-track-box">
+                  <strong>${esc(atk.track_b_label)}:</strong> ${esc(atk.track_b_counter)}
+                </div>
+              </article>
+            `
+          )
+          .join("");
+      }
+
+      store.redTeamRuns.unshift({
+        id: `rt_run_${Date.now()}`,
+        recorded_at: res.generated_at,
+        word_count: res.word_count,
+        counts: res.counts,
+        epistemic_status: "provisional",
+      });
+      if (store.redTeamRuns.length > 20) store.redTeamRuns.length = 20;
+      saveStore();
+      renderMasteryTracker();
+      toast(`Generated 5 red-team attacks (${res.counts.total_flags} vulnerabilities flagged).`);
+    }
+
+    document.getElementById("btn-rt-sample-pitch")?.addEventListener("click", () => {
+      if (inputEl) inputEl.value = coach.SAMPLE_TALKS.product_launch.text;
+      toast("Loaded sample product launch pitch.");
+    });
+
+    document.getElementById("btn-rt-sample-policy")?.addEventListener("click", () => {
+      if (inputEl) inputEl.value = coach.SAMPLE_TALKS.policy_pitch.text;
+      toast("Loaded sample executive policy pitch.");
+    });
+
+    document.getElementById("btn-rt-clear")?.addEventListener("click", () => {
+      if (inputEl) inputEl.value = "";
+      if (resultsEl) resultsEl.hidden = true;
+      lastResult = null;
+    });
+
+    document.getElementById("btn-rt-scan")?.addEventListener("click", runScan);
+
+    document.getElementById("btn-rt-load-sparring")?.addEventListener("click", () => {
+      if (!lastResult) {
+        toast("Run a Red-Team scan first.");
+        return;
+      }
+      const scenario = coach.buildSparringScenario(lastResult);
+      if (!scenario) return;
+      store.customSparringScenarios.push(scenario);
+      saveStore();
+      switchView("practice");
+      if (typeof refreshSparringUI === "function") refreshSparringUI();
+      if (typeof launchSparringPersona === "function") launchSparringPersona(scenario.id, true);
+      renderMasteryTracker();
+    });
+  }
+
+  // =========================================================================
+  // CAMPAIGN 5 TRACK 3: 5-ENGINE SKILL RADAR & 14-DAY ADAPTIVE MASTERY PLAN
+  // =========================================================================
+  function renderMasteryTracker() {
+    const tracker = window.MasteryTracker;
+    const svgWrap = document.getElementById("mt-radar-svg-wrap");
+    const breakdownEl = document.getElementById("mt-engine-breakdown");
+    const planGridEl = document.getElementById("mt-plan-grid");
+    const progressEl = document.getElementById("mt-plan-progress");
+    const focusEl = document.getElementById("mt-focus-summary");
+    if (!tracker || !svgWrap || !breakdownEl || !planGridEl) return;
+
+    const profile = tracker.computeMasteryProfile(store, DATA);
+    const plan = tracker.build14DayPlan(profile, store, DATA);
+
+    svgWrap.innerHTML = tracker.renderRadarSvg(profile);
+
+    breakdownEl.innerHTML = profile.engines
+      .map(
+        (eng) => `
+          <div class="mt-engine-row" data-engine-id="${esc(eng.id)}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap">
+              <strong style="font-size:0.9rem">${esc(eng.label)}</strong>
+              <span class="badge ${eng.score >= 35 ? "badge-sage" : "badge-neutral"}">${eng.score}/100 · ${esc(eng.band)}</span>
+            </div>
+            <div class="mt-engine-bar-track">
+              <div class="mt-engine-bar-fill" style="width:${eng.score}%"></div>
+            </div>
+            <div style="font-size:0.78rem; color:var(--ink-muted); margin-top:4px">
+              ${eng.totalSignals} local signal(s) · Next drill: ${esc(eng.actionHint)}
+            </div>
+          </div>
+        `
+      )
+      .join("");
+
+    if (progressEl) {
+      progressEl.textContent = `${plan.completed_days} / ${plan.total_days} days checked`;
+    }
+    if (focusEl) {
+      focusEl.textContent = `Adaptive priority (lowest local readiness): ${plan.focus_engines.join(" + ")} · Overall local readiness: ${profile.overall_readiness}/100 (provisional, 0/18 jobs promoted).`;
+    }
+
+    planGridEl.innerHTML = plan.days
+      .map(
+        (d) => `
+          <div class="mt-day-card ${d.priority === "focus" ? "is-focus" : ""} ${d.checked ? "is-done" : ""}" data-day-id="${esc(d.id)}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px">
+              <label style="display:flex; align-items:center; gap:6px; font-weight:600; font-size:0.86rem; cursor:pointer">
+                <input type="checkbox" data-mt-day="${esc(d.id)}" ${d.checked ? "checked" : ""} />
+                <span>Day ${d.day} · ${esc(d.engine_short)}</span>
+              </label>
+              <span class="badge ${d.priority === "focus" ? "badge-provisional" : "badge-neutral"}">${d.duration_min}m</span>
+            </div>
+            <div style="font-weight:600; font-size:0.86rem">${esc(d.title)}</div>
+            <p style="margin:0; font-size:0.8rem; color:var(--ink-soft)">${esc(d.description)}</p>
+            <div style="margin-top:auto; padding-top:4px">
+              <button class="btn btn-sm" type="button" data-mt-tab="${esc(d.studio_tab)}">Open ${esc(d.action_type)} &rarr;</button>
+            </div>
+          </div>
+        `
+      )
+      .join("");
+
+    planGridEl.querySelectorAll("input[data-mt-day]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        const dayId = cb.getAttribute("data-mt-day");
+        if (!dayId) return;
+        store.masteryPlanChecks[dayId] = Boolean(cb.checked);
+        saveStore();
+        renderMasteryTracker();
+      });
+    });
+
+    planGridEl.querySelectorAll("button[data-mt-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.getAttribute("data-mt-tab");
+        if (tab) switchView(tab);
+      });
+    });
+  }
+
   // Boot
   renderDiagnosticControls();
   renderDiagnosticPlan();
@@ -5847,6 +6213,7 @@
   initMasterclassControls();
   initSpeechDiagnosticWorkbench();
   initWarRoomBriefGenerator();
+  initRedTeamCoach();
   renderLibraryControls();
   initPracticeLab();
   initSparringArena();
