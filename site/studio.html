@@ -306,6 +306,44 @@
           <div class="adaptive-grid" id="adaptive-queue-list"></div>
         </section>
 
+        <section class="panel-card" id="sparring-arena-panel" style="margin-bottom: 22px">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+            <div>
+              <p class="eyebrow" style="margin-bottom: 4px">Horizon 2 · Live Adversarial Sparring Arena</p>
+              <h3 style="margin: 0">Spar Against 5 High-Stakes Personas (3-Round Escalation)</h3>
+            </div>
+            <span class="badge badge-provisional" id="sparring-round-badge">Round 1 of 3</span>
+          </div>
+          <p style="margin: 8px 0 12px; font-size: 0.88rem; color: var(--ink-soft)">
+            Practice breaking compound traps, surviving timed interruptions, and holding frame control.
+            Graded 100% locally against the 5 Master Engines (Premise-Trap Defense, BLUF Compression, Hedge Discipline &amp; Record Anchoring).
+          </p>
+          <div class="btn-row" id="sparring-persona-bar" style="margin-top: 0; margin-bottom: 14px">
+            <button class="btn btn-sm btn-dark" data-persona="congress_chair" type="button">Congressional Chair</button>
+            <button class="btn btn-sm" data-persona="scotus_counsel" type="button">SCOTUS / Cross-Exam</button>
+            <button class="btn btn-sm" data-persona="oxford_debate" type="button">Oxford Debate Crossfire</button>
+            <button class="btn btn-sm" data-persona="board_cfo" type="button">Skeptical Board CFO</button>
+            <button class="btn btn-sm" data-persona="hostile_journalist" type="button">Hostile Journalist</button>
+          </div>
+          <div class="prompt-callout" id="sparring-prompt-box" style="margin-top: 0"></div>
+          <div class="field" style="margin-top: 12px">
+            <label for="sparring-response-input">Your Spoken / Drafted Response (aim for 20–55 crisp words)</label>
+            <textarea
+              class="text-area"
+              id="sparring-response-input"
+              placeholder="Deliver your answer out loud first (or with Acoustic Mirror below), then type your exact opening 2–3 sentences here to grade against the 5 Engines..."
+            ></textarea>
+          </div>
+          <div class="btn-row" style="margin-top: 10px">
+            <button class="btn btn-primary" id="btn-sparring-grade" type="button">Evaluate Against 5 Engines</button>
+            <button class="btn" id="btn-sparring-model" type="button">Reveal Model Master Response</button>
+            <button class="btn" id="btn-sparring-next" type="button">Next Round →</button>
+            <button class="btn btn-sm" id="btn-sparring-log" type="button">Log Sparring Round to Ledger</button>
+          </div>
+          <div id="sparring-feedback" hidden style="margin-top: 14px"></div>
+          <div id="sparring-model-box" hidden style="margin-top: 12px"></div>
+        </section>
+
         <div class="two-col">
           <div>
             <div class="panel-card">

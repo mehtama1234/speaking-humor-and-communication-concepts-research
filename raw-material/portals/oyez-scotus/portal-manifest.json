@@ -1,0 +1,67 @@
+{
+  "portal": "oyez-scotus",
+  "arena": "courtroom_cross_exam",
+  "generated_at": "2026-12-06T02:30:41.534350+00:00",
+  "items": [
+    {
+      "id": "scotus-2023-23-719",
+      "title": "Trump v. Anderson (Oral Argument - February 08, 2024)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25586",
+      "turn_count": 689,
+      "word_count": 23285,
+      "unique_speakers": 12,
+      "turns_file": "turns/scotus-2023-23-719.json",
+      "clean_file": "clean/scotus-2023-23-719.txt"
+    },
+    {
+      "id": "scotus-2022-20-1199",
+      "title": "Students for Fair Admissions v. President and Fellows of Harvard College (Oral Argument - October 31, 2022)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25450",
+      "turn_count": 420,
+      "word_count": 19201,
+      "unique_speakers": 11,
+      "turns_file": "turns/scotus-2022-20-1199.json",
+      "clean_file": "clean/scotus-2022-20-1199.txt"
+    },
+    {
+      "id": "scotus-2022-21-1333",
+      "title": "Gonzalez v. Google LLC (Oral Argument - February 21, 2023)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25504",
+      "turn_count": 543,
+      "word_count": 27332,
+      "unique_speakers": 12,
+      "turns_file": "turns/scotus-2022-21-1333.json",
+      "clean_file": "clean/scotus-2022-21-1333.txt"
+    },
+    {
+      "id": "scotus-2023-22-277",
+      "title": "Moody v. NetChoice, LLC (Oral Argument - February 26, 2024)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25612",
+      "turn_count": 499,
+      "word_count": 25766,
+      "unique_speakers": 12,
+      "turns_file": "turns/scotus-2023-22-277.json",
+      "clean_file": "clean/scotus-2023-22-277.txt"
+    },
+    {
+      "id": "scotus-2023-22-451",
+      "title": "Loper Bright Enterprises v. Raimondo (Oral Argument - January 17, 2024)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25560",
+      "turn_count": 210,
+      "word_count": 14681,
+      "unique_speakers": 10,
+      "turns_file": "turns/scotus-2023-22-451.json",
+      "clean_file": "clean/scotus-2023-22-451.txt"
+    },
+    {
+      "id": "scotus-2022-21-476",
+      "title": "303 Creative LLC v. Elenis (Oral Argument - December 05, 2022)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25462",
+      "turn_count": 634,
+      "word_count": 25068,
+      "unique_speakers": 12,
+      "turns_file": "turns/scotus-2022-21-476.json",
+      "clean_file": "clean/scotus-2022-21-476.txt"
+    }
+  ]
+}
