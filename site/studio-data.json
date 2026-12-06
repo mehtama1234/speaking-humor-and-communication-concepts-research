@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.4",
+  "schema_version": "1.5",
   "product": "Speaking Practice Studio",
-  "generated_at": "2026-12-05",
+  "generated_at": "2026-12-06",
   "epistemic_boundary": "All 18 communication-job cards, 55 presentation themes/subthemes, 24 compound triads, 16 rhetoric/framing/propaganda-defense moves, 12 high-stakes arena deconstructions, 15 novel multi-genre candidate themes, and 27 approaches remain provisional until independent review, learner pilot, and blinded listener outcome gates close.",
   "counts": {
     "approaches": 27,
@@ -12,6 +12,7 @@
     "style_concepts": 23,
     "rhetoric_cards": 16,
     "arena_deconstructions": 12,
+    "concept_tensions": 8,
     "novel_candidates": 15,
     "promoted_jobs": 0,
     "prompt_families": 7,
@@ -1617,6 +1618,647 @@
         "non_fit_warning": "Make sure your antithesis is fair — if it caricatures the other side unfairly, skeptical rooms will reject it.",
         "transfer_drill": "Draft and speak aloud a 20-second antithesis closing for a real proposal you care about.",
         "primary_sources_to_study": "Oxford Union closing speeches; Miller Center presidential debates."
+      }
+    ]
+  },
+  "deep_synthesis": {
+    "schema_version": "1.0",
+    "generated_at": "2026-12-06",
+    "status": "provisional_cross_corpus_structural_analysis",
+    "claim_boundary": "Deterministic structural, transition, and cue-timing analysis across local transcripts. Surface patterns and cadence proxies inform hypothesis generation and practice design — they are not effectiveness or causal proof.",
+    "totals": {
+      "corpora_analyzed": 14,
+      "transcripts_analyzed": 480,
+      "total_words": 1068436,
+      "total_cues_analyzed": 283670,
+      "median_wpm": 158.5,
+      "pauses_ge_600ms": 2083,
+      "pauses_ge_1200ms": 823,
+      "compression_spikes": 4335,
+      "pause_before_turn_pct": 1.3
+    },
+    "move_universality": [
+      {
+        "move_id": "uncertainty_boundary",
+        "label": "Honest Boundary & Qualification",
+        "corpora_count": 14,
+        "corpora_pct": 100.0,
+        "transcript_count": 197,
+        "transcript_pct": 41.0,
+        "classification": "universal_invariant"
+      },
+      {
+        "move_id": "metaphor_analogy",
+        "label": "Metaphor & Analogy Anchor",
+        "corpora_count": 14,
+        "corpora_pct": 100.0,
+        "transcript_count": 78,
+        "transcript_pct": 16.2,
+        "classification": "universal_invariant"
+      },
+      {
+        "move_id": "question_hook",
+        "label": "Direct Listener Question",
+        "corpora_count": 13,
+        "corpora_pct": 92.9,
+        "transcript_count": 110,
+        "transcript_pct": 22.9,
+        "classification": "universal_invariant"
+      },
+      {
+        "move_id": "contrast_reframe",
+        "label": "Contrast & Reframe",
+        "corpora_count": 13,
+        "corpora_pct": 92.9,
+        "transcript_count": 100,
+        "transcript_pct": 20.8,
+        "classification": "universal_invariant"
+      },
+      {
+        "move_id": "concession_pivot",
+        "label": "Concession Before Pivot",
+        "corpora_count": 13,
+        "corpora_pct": 92.9,
+        "transcript_count": 99,
+        "transcript_pct": 20.6,
+        "classification": "universal_invariant"
+      },
+      {
+        "move_id": "audience_call",
+        "label": "Audience Invitation & Next Step",
+        "corpora_count": 13,
+        "corpora_pct": 92.9,
+        "transcript_count": 87,
+        "transcript_pct": 18.1,
+        "classification": "universal_invariant"
+      },
+      {
+        "move_id": "value_elevation",
+        "label": "Value-Frame Elevation",
+        "corpora_count": 13,
+        "corpora_pct": 92.9,
+        "transcript_count": 35,
+        "transcript_pct": 7.3,
+        "classification": "universal_invariant"
+      },
+      {
+        "move_id": "explicit_signpost",
+        "label": "Explicit Structural Signpost",
+        "corpora_count": 12,
+        "corpora_pct": 85.7,
+        "transcript_count": 148,
+        "transcript_pct": 30.8,
+        "classification": "universal_invariant"
+      },
+      {
+        "move_id": "story_scene_entry",
+        "label": "Concrete Story Scene",
+        "corpora_count": 12,
+        "corpora_pct": 85.7,
+        "transcript_count": 95,
+        "transcript_pct": 19.8,
+        "classification": "universal_invariant"
+      },
+      {
+        "move_id": "opening_orientation",
+        "label": "Opening Orientation & Route",
+        "corpora_count": 12,
+        "corpora_pct": 85.7,
+        "transcript_count": 50,
+        "transcript_pct": 10.4,
+        "classification": "universal_invariant"
+      },
+      {
+        "move_id": "compression_headline",
+        "label": "Headline Compression",
+        "corpora_count": 6,
+        "corpora_pct": 42.9,
+        "transcript_count": 22,
+        "transcript_pct": 4.6,
+        "classification": "genre_selective"
+      },
+      {
+        "move_id": "humor_callback",
+        "label": "Shared-Reality Humor & Callback",
+        "corpora_count": 5,
+        "corpora_pct": 35.7,
+        "transcript_count": 10,
+        "transcript_pct": 2.1,
+        "classification": "genre_selective"
+      }
+    ],
+    "top_move_bigrams": [
+      {
+        "chain": [
+          "Explicit Structural Signpost",
+          "Honest Boundary & Qualification"
+        ],
+        "move_ids": [
+          "explicit_signpost",
+          "uncertainty_boundary"
+        ],
+        "transcript_count": 47,
+        "corpora_count": 12
+      },
+      {
+        "chain": [
+          "Honest Boundary & Qualification",
+          "Explicit Structural Signpost"
+        ],
+        "move_ids": [
+          "uncertainty_boundary",
+          "explicit_signpost"
+        ],
+        "transcript_count": 46,
+        "corpora_count": 12
+      },
+      {
+        "chain": [
+          "Concrete Story Scene",
+          "Honest Boundary & Qualification"
+        ],
+        "move_ids": [
+          "story_scene_entry",
+          "uncertainty_boundary"
+        ],
+        "transcript_count": 37,
+        "corpora_count": 8
+      },
+      {
+        "chain": [
+          "Explicit Structural Signpost",
+          "Contrast & Reframe"
+        ],
+        "move_ids": [
+          "explicit_signpost",
+          "contrast_reframe"
+        ],
+        "transcript_count": 34,
+        "corpora_count": 8
+      },
+      {
+        "chain": [
+          "Contrast & Reframe",
+          "Explicit Structural Signpost"
+        ],
+        "move_ids": [
+          "contrast_reframe",
+          "explicit_signpost"
+        ],
+        "transcript_count": 33,
+        "corpora_count": 8
+      },
+      {
+        "chain": [
+          "Honest Boundary & Qualification",
+          "Concession Before Pivot"
+        ],
+        "move_ids": [
+          "uncertainty_boundary",
+          "concession_pivot"
+        ],
+        "transcript_count": 29,
+        "corpora_count": 12
+      },
+      {
+        "chain": [
+          "Direct Listener Question",
+          "Honest Boundary & Qualification"
+        ],
+        "move_ids": [
+          "question_hook",
+          "uncertainty_boundary"
+        ],
+        "transcript_count": 28,
+        "corpora_count": 10
+      },
+      {
+        "chain": [
+          "Honest Boundary & Qualification",
+          "Concrete Story Scene"
+        ],
+        "move_ids": [
+          "uncertainty_boundary",
+          "story_scene_entry"
+        ],
+        "transcript_count": 26,
+        "corpora_count": 6
+      },
+      {
+        "chain": [
+          "Honest Boundary & Qualification",
+          "Direct Listener Question"
+        ],
+        "move_ids": [
+          "uncertainty_boundary",
+          "question_hook"
+        ],
+        "transcript_count": 25,
+        "corpora_count": 8
+      },
+      {
+        "chain": [
+          "Direct Listener Question",
+          "Explicit Structural Signpost"
+        ],
+        "move_ids": [
+          "question_hook",
+          "explicit_signpost"
+        ],
+        "transcript_count": 25,
+        "corpora_count": 7
+      },
+      {
+        "chain": [
+          "Audience Invitation & Next Step",
+          "Explicit Structural Signpost"
+        ],
+        "move_ids": [
+          "audience_call",
+          "explicit_signpost"
+        ],
+        "transcript_count": 23,
+        "corpora_count": 8
+      },
+      {
+        "chain": [
+          "Contrast & Reframe",
+          "Direct Listener Question"
+        ],
+        "move_ids": [
+          "contrast_reframe",
+          "question_hook"
+        ],
+        "transcript_count": 23,
+        "corpora_count": 9
+      }
+    ],
+    "top_move_trigrams": [
+      {
+        "chain": [
+          "Honest Boundary & Qualification",
+          "Explicit Structural Signpost",
+          "Contrast & Reframe"
+        ],
+        "move_ids": [
+          "uncertainty_boundary",
+          "explicit_signpost",
+          "contrast_reframe"
+        ],
+        "transcript_count": 9,
+        "corpora_count": 4
+      },
+      {
+        "chain": [
+          "Honest Boundary & Qualification",
+          "Explicit Structural Signpost",
+          "Concrete Story Scene"
+        ],
+        "move_ids": [
+          "uncertainty_boundary",
+          "explicit_signpost",
+          "story_scene_entry"
+        ],
+        "transcript_count": 8,
+        "corpora_count": 4
+      },
+      {
+        "chain": [
+          "Concrete Story Scene",
+          "Honest Boundary & Qualification",
+          "Direct Listener Question"
+        ],
+        "move_ids": [
+          "story_scene_entry",
+          "uncertainty_boundary",
+          "question_hook"
+        ],
+        "transcript_count": 8,
+        "corpora_count": 3
+      },
+      {
+        "chain": [
+          "Explicit Structural Signpost",
+          "Honest Boundary & Qualification",
+          "Metaphor & Analogy Anchor"
+        ],
+        "move_ids": [
+          "explicit_signpost",
+          "uncertainty_boundary",
+          "metaphor_analogy"
+        ],
+        "transcript_count": 8,
+        "corpora_count": 6
+      },
+      {
+        "chain": [
+          "Honest Boundary & Qualification",
+          "Concession Before Pivot",
+          "Metaphor & Analogy Anchor"
+        ],
+        "move_ids": [
+          "uncertainty_boundary",
+          "concession_pivot",
+          "metaphor_analogy"
+        ],
+        "transcript_count": 7,
+        "corpora_count": 5
+      },
+      {
+        "chain": [
+          "Contrast & Reframe",
+          "Explicit Structural Signpost",
+          "Value-Frame Elevation"
+        ],
+        "move_ids": [
+          "contrast_reframe",
+          "explicit_signpost",
+          "value_elevation"
+        ],
+        "transcript_count": 7,
+        "corpora_count": 3
+      },
+      {
+        "chain": [
+          "Explicit Structural Signpost",
+          "Concrete Story Scene",
+          "Honest Boundary & Qualification"
+        ],
+        "move_ids": [
+          "explicit_signpost",
+          "story_scene_entry",
+          "uncertainty_boundary"
+        ],
+        "transcript_count": 7,
+        "corpora_count": 4
+      },
+      {
+        "chain": [
+          "Explicit Structural Signpost",
+          "Honest Boundary & Qualification",
+          "Concession Before Pivot"
+        ],
+        "move_ids": [
+          "explicit_signpost",
+          "uncertainty_boundary",
+          "concession_pivot"
+        ],
+        "transcript_count": 7,
+        "corpora_count": 5
+      },
+      {
+        "chain": [
+          "Audience Invitation & Next Step",
+          "Explicit Structural Signpost",
+          "Honest Boundary & Qualification"
+        ],
+        "move_ids": [
+          "audience_call",
+          "explicit_signpost",
+          "uncertainty_boundary"
+        ],
+        "transcript_count": 7,
+        "corpora_count": 4
+      },
+      {
+        "chain": [
+          "Direct Listener Question",
+          "Contrast & Reframe",
+          "Explicit Structural Signpost"
+        ],
+        "move_ids": [
+          "question_hook",
+          "contrast_reframe",
+          "explicit_signpost"
+        ],
+        "transcript_count": 7,
+        "corpora_count": 4
+      }
+    ],
+    "corpus_cadence_profiles": [
+      {
+        "corpus": "alexander-lyon-wave-1",
+        "transcripts": 23,
+        "words": 47737,
+        "median_wpm": 178.3,
+        "pauses_ge_600ms": 57,
+        "pauses_ge_1200ms": 28,
+        "compression_spikes": 167
+      },
+      {
+        "corpus": "ali-siddiq-wave-2",
+        "transcripts": 202,
+        "words": 148482,
+        "median_wpm": 127.1,
+        "pauses_ge_600ms": 38,
+        "pauses_ge_1200ms": 33,
+        "compression_spikes": 289
+      },
+      {
+        "corpus": "andrew-tarvin-wave-1",
+        "transcripts": 20,
+        "words": 49287,
+        "median_wpm": 190.4,
+        "pauses_ge_600ms": 1,
+        "pauses_ge_1200ms": 1,
+        "compression_spikes": 12
+      },
+      {
+        "corpus": "chad-littlefield-wave-1",
+        "transcripts": 32,
+        "words": 68674,
+        "median_wpm": 178.9,
+        "pauses_ge_600ms": 251,
+        "pauses_ge_1200ms": 80,
+        "compression_spikes": 279
+      },
+      {
+        "corpus": "charisma-on-command-wave-1",
+        "transcripts": 16,
+        "words": 55388,
+        "median_wpm": 209.9,
+        "pauses_ge_600ms": 2,
+        "pauses_ge_1200ms": 2,
+        "compression_spikes": 269
+      },
+      {
+        "corpus": "dry-bar-comedy-wave-2-starter",
+        "transcripts": 37,
+        "words": 178691,
+        "median_wpm": 161.8,
+        "pauses_ge_600ms": 35,
+        "pauses_ge_1200ms": 22,
+        "compression_spikes": 743
+      },
+      {
+        "corpus": "jefferson-fisher-wave-1",
+        "transcripts": 20,
+        "words": 197547,
+        "median_wpm": 186.6,
+        "pauses_ge_600ms": 5,
+        "pauses_ge_1200ms": 3,
+        "compression_spikes": 1156
+      },
+      {
+        "corpus": "matthew-dicks-wave-1",
+        "transcripts": 14,
+        "words": 17101,
+        "median_wpm": 183.1,
+        "pauses_ge_600ms": 266,
+        "pauses_ge_1200ms": 83,
+        "compression_spikes": 82
+      },
+      {
+        "corpus": "stand-up-studios-wave-3-starter",
+        "transcripts": 1,
+        "words": 334,
+        "median_wpm": 128.2,
+        "pauses_ge_600ms": 0,
+        "pauses_ge_1200ms": 0,
+        "compression_spikes": 0
+      },
+      {
+        "corpus": "ted-wave-2-starter",
+        "transcripts": 38,
+        "words": 81429,
+        "median_wpm": 151.5,
+        "pauses_ge_600ms": 1142,
+        "pauses_ge_1200ms": 476,
+        "compression_spikes": 375
+      },
+      {
+        "corpus": "think-fast-talk-smart-wave-1",
+        "transcripts": 17,
+        "words": 72944,
+        "median_wpm": 181.9,
+        "pauses_ge_600ms": 2,
+        "pauses_ge_1200ms": 2,
+        "compression_spikes": 346
+      },
+      {
+        "corpus": "toastmasters-wave-1",
+        "transcripts": 20,
+        "words": 61723,
+        "median_wpm": 141.6,
+        "pauses_ge_600ms": 272,
+        "pauses_ge_1200ms": 88,
+        "compression_spikes": 206
+      },
+      {
+        "corpus": "ultraspeaking-wave-1",
+        "transcripts": 20,
+        "words": 28777,
+        "median_wpm": 181.7,
+        "pauses_ge_600ms": 11,
+        "pauses_ge_1200ms": 5,
+        "compression_spikes": 82
+      },
+      {
+        "corpus": "vinh-giang-wave-1",
+        "transcripts": 20,
+        "words": 60322,
+        "median_wpm": 201.0,
+        "pauses_ge_600ms": 1,
+        "pauses_ge_1200ms": 0,
+        "compression_spikes": 329
+      }
+    ],
+    "concept_tensions": [
+      {
+        "id": "warmth-vs-authority",
+        "tension": "Warmth vs. Authority",
+        "left_pole": "High warmth, conversational ease, vulnerability",
+        "right_pole": "Crisp authority, firm boundaries, unhurried stillness",
+        "decision_rule": "Lead with warmth for the first 15 seconds to lower threat, then switch to calm authority (slower pace + downward inflection) when stating the recommendation.",
+        "linked_moves": [
+          12,
+          16,
+          20
+        ]
+      },
+      {
+        "id": "bluf-vs-story-first",
+        "tension": "Bottom-Line-Up-Front (BLUF) vs. Story-First Opening",
+        "left_pole": "State the headline & decision in sentence one",
+        "right_pole": "Drop into a concrete 20-second scene before the lesson",
+        "decision_rule": "Use BLUF when the room is time-starved, technical, or already convinced the problem matters; use Story-First when the room is cold or skeptical that the problem is real.",
+        "linked_moves": [
+          4,
+          6,
+          18
+        ]
+      },
+      {
+        "id": "compression-vs-detail",
+        "tension": "Compression vs. Vivid Specificity",
+        "left_pole": "Short, high-altitude executive summary",
+        "right_pole": "Concrete numbers, names, and lived examples",
+        "decision_rule": "Compress the *structure* (1 headline + 2–3 beats), keep the *examples* vivid and specific. Never trade away concrete facts for vague abstractions.",
+        "linked_moves": [
+          6,
+          14,
+          18
+        ]
+      },
+      {
+        "id": "concession-vs-firm-line",
+        "tension": "Strategic Concession vs. Holding a Hard Line",
+        "left_pole": "Grant the opponent's strongest point first",
+        "right_pole": "Refuse a loaded or hostile premise directly",
+        "decision_rule": "Grant genuine tradeoffs in good-faith debates (Steelman → Pivot); refuse false premises cleanly in hostile Q&As (Two-Track Separation).",
+        "linked_moves": [
+          13,
+          19,
+          25
+        ]
+      },
+      {
+        "id": "route-vs-improvisation",
+        "tension": "Prepared Route vs. Live Improvisation",
+        "left_pole": "Clear 3–5 beat outline with planned close",
+        "right_pole": "Reacting live to the room's energy & interruptions",
+        "decision_rule": "Lock your route (3–5 talking-point beats + closing line), never a word-for-word script. That frees you to improvise phrasing and handle interruptions without losing the destination.",
+        "linked_moves": [
+          1,
+          15,
+          27
+        ]
+      },
+      {
+        "id": "humor-vs-high-stakes",
+        "tension": "Shared Humor vs. Serious Stakes",
+        "left_pole": "Playful observation, self-deprecation, timing",
+        "right_pole": "Gravity, steadiness, zero flippancy",
+        "decision_rule": "Use light shared-reality humor only to release tension or build rapport, never to dodge accountability or minimize someone else's risk.",
+        "linked_moves": [
+          9,
+          11,
+          17
+        ]
+      },
+      {
+        "id": "pace-vs-intelligibility",
+        "tension": "Conversational Energy vs. Multilingual Intelligibility",
+        "left_pole": "Fast, animated conversational momentum",
+        "right_pole": "Unhurried pace, clear word boundaries, explicit signposts",
+        "decision_rule": "When speaking across accents or in complex rooms, slow down 15%, signpost transitions ('First… Second…'), and let pauses carry emphasis instead of rushing.",
+        "linked_moves": [
+          2,
+          21,
+          23
+        ]
+      },
+      {
+        "id": "presuasion-vs-direct-ask",
+        "tension": "Pre-Suasion Framing vs. Direct Recommendation",
+        "left_pole": "Orient attention to the stakes before asking",
+        "right_pole": "Make the explicit ask immediately",
+        "decision_rule": "Use a 15-second orientation frame when the audience hasn't felt the cost of inaction; jump straight to the ask when the room already owns the problem.",
+        "linked_moves": [
+          4,
+          7,
+          22
+        ]
       }
     ]
   },

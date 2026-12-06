@@ -95,6 +95,10 @@ def main() -> int:
                     page.locator('#clip-deconstruct-form button[type="submit"]').click()
                     assert page.locator("#saved-deconstructions-list .plan-item").count() == 1
 
+                    page.locator('[data-subtab="synthesis"]').click()
+                    assert page.locator("#library-grid .item-card").count() >= 10
+                    assert "Warmth vs. Authority" in page.locator("#library-grid").inner_text()
+
                     # 2c. Switch to 18 Communication Jobs tab
                     page.locator('[data-subtab="jobs"]').click()
                     assert page.locator("#library-grid .item-card").count() == 18
