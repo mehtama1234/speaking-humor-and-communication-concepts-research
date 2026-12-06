@@ -517,8 +517,8 @@ def validate() -> list[str]:
         errors.append(f"missing studio data bundle: {STUDIO_DATA_PATH}")
     else:
         studio_data = load(STUDIO_DATA_PATH)
-        if studio_data.get("schema_version") != "2.1":
-            errors.append(f"studio-data.json expected schema_version '2.1', found {studio_data.get('schema_version')!r}")
+        if studio_data.get("schema_version") != "2.2":
+            errors.append(f"studio-data.json expected schema_version '2.2', found {studio_data.get('schema_version')!r}")
         counts = studio_data.get("counts", {})
         if (counts.get("primary_adversarial_transcripts") or 0) < 100:
             errors.append(
@@ -534,6 +534,10 @@ def validate() -> list[str]:
             errors.append(
                 f"studio-data.json expected masterclasses == 8 and masterclass_case_studies == 8, found {counts.get('masterclasses')!r}/{counts.get('masterclass_case_studies')!r}"
             )
+        if counts.get("prosody_timestamped_transcripts") != 505 or counts.get("prosody_arena_bands") != 4:
+            errors.append(
+                f"studio-data.json expected prosody_timestamped_transcripts == 505 and prosody_arena_bands == 4, found {counts.get('prosody_timestamped_transcripts')!r}/{counts.get('prosody_arena_bands')!r}"
+            )
         if counts.get("promoted_jobs") != 0:
             errors.append(f"studio-data.json expected promoted_jobs == 0, found {counts.get('promoted_jobs')}")
         ev_idx = studio_data.get("evidence_search_index", {})
@@ -544,9 +548,20 @@ def validate() -> list[str]:
             errors.append("studio-data.json masterclass_case_studies must be provisional with promoted_jobs == 0")
         if len(mc_bundle.get("masterclasses", [])) != 8:
             errors.append(f"studio-data.json masterclass_case_studies expected 8 items, found {len(mc_bundle.get('masterclasses', []))}")
+        prosody_bundle = studio_data.get("prosody_timing_atlas", {})
+        if prosody_bundle.get("epistemic_status") != "provisional" or prosody_bundle.get("promoted_jobs") != 0:
+            errors.append("studio-data.json prosody_timing_atlas must be provisional with promoted_jobs == 0")
+        if len(prosody_bundle.get("arena_target_bands", [])) != 4:
+            errors.append(f"studio-data.json prosody_timing_atlas expected 4 arena_target_bands, found {len(prosody_bundle.get('arena_target_bands', []))}")
         wr_meta = studio_data.get("war_room_briefs", {})
         if wr_meta.get("epistemic_status") != "provisional" or wr_meta.get("promoted_jobs") != 0:
             errors.append("studio-data.json war_room_briefs must be provisional with promoted_jobs == 0")
+        rt_meta = studio_data.get("red_team_coach", {})
+        if rt_meta.get("epistemic_status") != "provisional" or rt_meta.get("promoted_jobs") != 0:
+            errors.append("studio-data.json red_team_coach must be provisional with promoted_jobs == 0")
+        mt_meta = studio_data.get("mastery_tracker", {})
+        if mt_meta.get("epistemic_status") != "provisional" or mt_meta.get("promoted_jobs") != 0:
+            errors.append("studio-data.json mastery_tracker must be provisional with promoted_jobs == 0")
         studio_jobs = studio_data.get("communication_jobs", [])
         studio_job_ids = {j.get("canonical_job") for j in studio_jobs if j.get("canonical_job")}
         if len(studio_job_ids) != 18:
@@ -569,13 +584,32 @@ def validate() -> list[str]:
         if len(mc_doc.get("masterclasses", [])) != 8:
             errors.append(f"masterclass-case-studies.json expected 8 masterclasses, found {len(mc_doc.get('masterclasses', []))}")
 
+    prosody_path = ROOT / "analysis/prosody-timing-atlas.json"
+    if not prosody_path.is_file():
+        errors.append(f"missing prosody timing atlas artifact: {prosody_path}")
+    else:
+        prosody_doc = load(prosody_path)
+        if prosody_doc.get("epistemic_status") != "provisional" or prosody_doc.get("promoted_jobs") != 0:
+            errors.append("prosody-timing-atlas.json must be provisional with promoted_jobs == 0")
+        if prosody_doc.get("totals", {}).get("timestamped_transcripts") != 505:
+            errors.append(
+                f"prosody-timing-atlas.json expected 505 timestamped_transcripts, found {prosody_doc.get('totals', {}).get('timestamped_transcripts')!r}"
+            )
+        if len(prosody_doc.get("arena_target_bands", [])) != 4:
+            errors.append(
+                f"prosody-timing-atlas.json expected 4 arena_target_bands, found {len(prosody_doc.get('arena_target_bands', []))}"
+            )
+
     sw_path = ROOT / "site/sw.js"
     if not sw_path.is_file():
         errors.append(f"missing service worker: {sw_path}")
     else:
         sw_text = sw_path.read_text(encoding="utf-8")
-        if "speaking-practice-studio-v12" not in sw_text:
-            errors.append("site/sw.js must define speaking-practice-studio-v12")
+        if "speaking-practice-studio-v13" not in sw_text:
+            errors.append("site/sw.js must define speaking-practice-studio-v13")
+        for asset in ("./red-team-coach.js", "./mastery-tracker.js"):
+            if asset not in sw_text:
+                errors.append(f"site/sw.js must precache {asset}")
 
     if not SPEAKER_ARCHETYPES_PATH.is_file():
         errors.append(f"missing speaker archetypes artifact: {SPEAKER_ARCHETYPES_PATH}")

@@ -715,6 +715,36 @@ def load_masterclass_case_studies() -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def load_prosody_timing_atlas() -> dict[str, Any]:
+    path = ROOT / "analysis/prosody-timing-atlas.json"
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"Missing required prosody timing atlas: {path}. "
+            "Run scripts/build_prosody_timing_atlas.py first."
+        )
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+FORBIDDEN_PROSODY_KEYS = {
+    "confidence_score",
+    "charisma_score",
+    "persuasion_score",
+    "authority_score",
+    "warmth_score",
+}
+
+
+def assert_no_forbidden_keys(obj: Any, forbidden: set[str], path: str = "root") -> None:
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k in forbidden:
+                raise AssertionError(f"Forbidden pseudo-acoustic key {k!r} found at {path}")
+            assert_no_forbidden_keys(v, forbidden, f"{path}.{k}")
+    elif isinstance(obj, list):
+        for idx, item in enumerate(obj):
+            assert_no_forbidden_keys(item, forbidden, f"{path}[{idx}]")
+
+
 def main() -> int:
     approaches = parse_approaches()
     curricula = parse_curricula()
@@ -736,6 +766,7 @@ def main() -> int:
     speaker_archetypes = load_speaker_archetypes()
     evidence_raw = load_evidence_search_index()
     masterclasses_raw = load_masterclass_case_studies()
+    prosody_raw = load_prosody_timing_atlas()
 
     promo_by_job = {row["canonical_job"]: row for row in promotion_status.get("jobs", [])}
     for j in jobs:
@@ -823,6 +854,26 @@ def main() -> int:
         for mc in mc_list
     ), "Expected every masterclass to remain provisional with promoted_jobs == 0"
 
+    # Validate Campaign 5 Track 2: Prosody & Turn-Timing Atlas (505 timestamped transcripts, 4 arenas)
+    prosody_totals = prosody_raw.get("totals", {})
+    prosody_bands = prosody_raw.get("arena_target_bands", [])
+    assert prosody_raw.get("epistemic_status") == "provisional", (
+        f"Expected prosody_timing_atlas epistemic_status == 'provisional', found {prosody_raw.get('epistemic_status')!r}"
+    )
+    assert type(prosody_raw.get("promoted_jobs")) is int and prosody_raw.get("promoted_jobs") == 0, (
+        f"Expected prosody_timing_atlas promoted_jobs == 0 (int), found {prosody_raw.get('promoted_jobs')!r}"
+    )
+    assert prosody_totals.get("timestamped_transcripts") == 505, (
+        f"Expected prosody timestamped_transcripts == 505, found {prosody_totals.get('timestamped_transcripts')!r}"
+    )
+    assert len(prosody_bands) == 4, (
+        f"Expected 4 prosody arena_target_bands, found {len(prosody_bands)}"
+    )
+    assert all(
+        b.get("epistemic_status") == "provisional" for b in prosody_bands
+    ), "Expected every prosody arena target band to have epistemic_status == 'provisional'"
+    assert_no_forbidden_keys(prosody_raw, FORBIDDEN_PROSODY_KEYS, "prosody_timing_atlas")
+
     compact_excerpt_keys = (
         "id",
         "corpus",
@@ -868,8 +919,32 @@ def main() -> int:
         ),
     }
 
+    red_team_coach_meta = {
+        "epistemic_status": "provisional",
+        "promoted_jobs": 0,
+        "total_jobs": 18,
+        "personas": 5,
+        "vulnerability_categories": ["absolutes", "missing_denominators", "hidden_premises"],
+        "claim_boundary": (
+            "Provisional 100% client-side Red-Team My Talk scanner (0/18 communication jobs promoted). "
+            "Flags absolutes, missing denominators, and hidden premises to generate 5-persona Two-Track sparring drills only."
+        ),
+    }
+
+    mastery_tracker_meta = {
+        "epistemic_status": "provisional",
+        "promoted_jobs": 0,
+        "total_jobs": 18,
+        "engines": 5,
+        "plan_days": 14,
+        "claim_boundary": (
+            "Provisional local 5-Engine Skill Radar & 14-Day Adaptive Mastery Plan (0/18 communication jobs promoted). "
+            "Computes self-practice readiness strictly from browser-local Studio logs — never validated effectiveness proof."
+        ),
+    }
+
     bundle = {
-        "schema_version": "2.1",
+        "schema_version": "2.2",
         "product": "Speaking Practice Studio",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "epistemic_boundary": (
@@ -877,6 +952,8 @@ def main() -> int:
             "16 rhetoric/framing/propaganda-defense moves, 12 high-stakes arena deconstructions, "
             "5 master engines / 20 subthemes / 60 micro-techniques / 15 playbooks, "
             "8 speaker archetypes & arena signatures, personal speech diagnostics, 1-page war-room briefs, "
+            "Red-Team My Talk adversarial drills, 505-transcript Prosody & Turn-Timing Arena IQR bands, "
+            "5-Engine Skill Radar & 14-Day Mastery Plan self-tracking, "
             f"8 primary-source masterclasses ({mc_total_beats} 100% disk-verified verbatim beats across 4 portals), "
             f"{len(evidence_excerpts)} disk-verified verbatim evidence excerpts across 18 corpora, "
             "primary-source SCOTUS, Senate, Debate & Keynote turn analyses, 15 novel multi-genre candidate themes, "
@@ -908,6 +985,9 @@ def main() -> int:
             "masterclass_case_studies": len(mc_list),
             "masterclass_beats": mc_total_beats,
             "masterclass_verified_pct": 100.0,
+            "prosody_timestamped_transcripts": prosody_totals.get("timestamped_transcripts", 505),
+            "prosody_arena_bands": len(prosody_bands),
+            "prosody_pause_events": prosody_totals.get("total_pause_events", 0),
             "novel_candidates": len(novel_candidates.get("candidates", [])),
             "promoted_jobs": promotion_status.get("summary", {}).get("promoted_jobs", 0),
             "prompt_families": len(prompt_families),
@@ -927,7 +1007,10 @@ def main() -> int:
         "speaker_archetypes": speaker_archetypes,
         "evidence_search_index": evidence_search_index,
         "masterclass_case_studies": masterclasses_raw,
+        "prosody_timing_atlas": prosody_raw,
         "war_room_briefs": war_room_briefs_meta,
+        "red_team_coach": red_team_coach_meta,
+        "mastery_tracker": mastery_tracker_meta,
         "diagnostic": {
             "rooms": DIAGNOSTIC_ROOMS,
             "frictions": DIAGNOSTIC_FRICTIONS,
