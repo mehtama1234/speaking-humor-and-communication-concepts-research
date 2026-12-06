@@ -69,13 +69,32 @@
   const familyById = new Map(DATA.prompt_families.map((f) => [f.id, f]));
   const checklistById = new Map(DATA.preflight_checklists.map((c) => [c.id, c]));
 
-  // Epistemic header summary
+  // Epistemic header summary & dynamic View 6 promotion stat binding
+  const promoSummary = (DATA.promotion_status && DATA.promotion_status.summary) || {};
+  const promotedJobsCount =
+    typeof promoSummary.promoted_jobs === "number"
+      ? promoSummary.promoted_jobs
+      : (DATA.counts.promoted_jobs ?? 0);
+  const totalJobsCount =
+    typeof promoSummary.total_jobs === "number"
+      ? promoSummary.total_jobs
+      : (DATA.counts.communication_jobs ?? 18);
+
   const epistemicSummary = document.getElementById("epistemic-summary");
   if (epistemicSummary) {
+    const primaryCount = DATA.counts.primary_adversarial_transcripts ?? 105;
+    const archetypeCount = DATA.counts.speaker_archetypes ?? 8;
     epistemicSummary.textContent =
       `${DATA.counts.approaches} moves · ${DATA.counts.presentation_patterns} themes/subthemes · ` +
       `${DATA.counts.compound_triads} sequences · ${DATA.counts.style_concepts} style concepts · ` +
-      `${DATA.counts.communication_jobs} jobs · ${DATA.counts.curricula} curricula.`;
+      `${primaryCount} primary transcripts · ${archetypeCount} archetypes · ` +
+      `${DATA.counts.communication_jobs} jobs (${promotedJobsCount}/${totalJobsCount} promoted) · ` +
+      `${DATA.counts.curricula} curricula.`;
+  }
+
+  const validationPromotedStat = document.getElementById("validation-promoted-stat");
+  if (validationPromotedStat) {
+    validationPromotedStat.textContent = `${promotedJobsCount} / ${totalJobsCount}`;
   }
 
   // =========================================================================

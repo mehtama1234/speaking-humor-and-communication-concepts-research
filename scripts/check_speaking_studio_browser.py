@@ -44,6 +44,8 @@ def main() -> int:
                     # Diagnose view renders 11 rooms and a matched plan
                     assert page.locator("#room-options .choice-btn").count() == 11
                     assert page.locator("#plan-launch-lab").is_visible()
+                    assert page.locator('.studio-header a[href="./pilot-kit.html"]').is_visible()
+                    assert "0/18 promoted" in page.locator("#epistemic-summary").inner_text()
 
                     if width == 390:
                         # Verify Archetypes subtab & signature matrix have zero horizontal overflow on mobile
@@ -364,6 +366,7 @@ def main() -> int:
                     overflow_pk = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
                     assert not overflow_pk, f"Horizontal overflow on pilot-kit.html at width={width}"
                     assert page.locator("#cohort-packet-panel").is_visible()
+                    assert page.locator('.studio-header a[href="./index.html"]').is_visible()
                     assert page.locator("#cohort-job-select option").count() == 19  # all_18 + 18 jobs
                     assert page.locator("#rev-job option").count() == 18
                     assert page.locator("#bl-listener-id").is_visible()
@@ -397,6 +400,19 @@ def main() -> int:
                         bl_preview = page.locator("#pilot-preview-json").inner_text()
                         assert "blinded_listener_outcome" in bl_preview
                         assert "cohort-2026-q4-LST-01" in bl_preview
+
+                    # 11. Verify Atlas Landing & Onboarding Funnel (site/index.html) at both 390px & 1280px
+                    page.goto(f"http://127.0.0.1:{port}/site/index.html", wait_until="domcontentloaded")
+                    page.wait_for_selector("#atlas-epistemic-strip", timeout=10000)
+                    overflow_idx = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                    assert not overflow_idx, f"Horizontal overflow on index.html at width={width}"
+                    epistemic_txt = page.locator("#atlas-epistemic-strip").inner_text()
+                    assert "Provisional" in epistemic_txt and "0/18" in epistemic_txt
+                    assert page.locator('.topnav a[href="./studio.html"]').is_visible()
+                    assert page.locator('.topnav a[href="./pilot-kit.html"]').is_visible()
+                    assert page.locator('.hero-actions a[href="./studio.html"]').is_visible()
+                    assert page.locator('.hero-actions a[href="./pilot-kit.html"]').is_visible()
+                    assert page.locator("#onboarding-funnel").is_visible()
                 finally:
                     page.close()
                     context.close()
@@ -406,7 +422,7 @@ def main() -> int:
 
     assert not console_errors, f"Console errors: {console_errors}"
     assert not page_errors, f"Page errors: {page_errors}"
-    print("PASS: Speaking Practice Studio full smoke test (390px & 1280px, Studio + Rehearsal + Rhetoric + Track B Proofs + Track C Voice Sparring + Adaptive Gauntlet & Delta Replay + Archetype Explorer + Acoustic Mirror + PWA + Listener Check + Track D Pilot Kit, 0 errors)")
+    print("PASS: Speaking Practice Studio full smoke test (390px & 1280px, Index + Onboarding Funnel + Studio + Rehearsal + Rhetoric + Track B Proofs + Track C Voice Sparring + Adaptive Gauntlet & Delta Replay + Archetype Explorer + Acoustic Mirror + PWA + Listener Check + Track D Pilot Kit, 0 errors)")
     return 0
 
 

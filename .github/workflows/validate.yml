@@ -24,11 +24,13 @@ jobs:
         run: |
           python3 scripts/audit_speaking_release.py
           git diff --exit-code analysis/speaking-release-technical-audit.json
-      - name: Verify Speaking Studio data bundle
+      - name: Verify Speaking Studio data bundle & promotion gates
         run: |
+          python3 scripts/ingest_pilot_evidence.py --verify-promotion-gates
           python3 -c '
           import json
           d = json.load(open("site/studio-data.json"))
+          assert d.get("schema_version") == "1.9"
           assert d["counts"]["approaches"] == 27
           assert d["counts"]["curricula"] == 11
           assert d["counts"]["communication_jobs"] == 18
@@ -42,15 +44,23 @@ jobs:
           assert d["counts"]["master_subthemes"] == 20
           assert d["counts"]["master_micro_techniques"] == 60
           assert d["counts"]["master_playbooks"] == 15
-          assert d["counts"]["primary_adversarial_transcripts"] >= 10
+          assert d["counts"]["primary_adversarial_transcripts"] >= 100
+          assert d["counts"]["speaker_archetypes"] == 8
+          assert d["counts"]["promoted_jobs"] == 0
           assert d["counts"]["novel_candidates"] == 15
           assert all(j["status"] == "provisional_not_validated" for j in d["communication_jobs"])
           promo = json.load(open("analysis/promotion-status.json"))
           assert promo["summary"]["total_jobs"] == 18
+          assert promo["summary"]["promoted_jobs"] == 0
+          arch = json.load(open("analysis/speaker-archetypes.json"))
+          assert arch["epistemic_status"] == "provisional"
+          assert arch["promoted_jobs"] == 0
+          assert len(arch["archetypes"]) == 8
+          assert all(a["status"] == "provisional" for a in arch["archetypes"])
           m = json.load(open("site/manifest.webmanifest"))
           assert m["name"] == "Speaking Practice Studio"
           import pathlib
-          for req in ("site/sw.js", "site/acoustic-mirror.js", "site/listener-check.html", "site/pilot-kit.html", "analysis/novel-pattern-candidates.json", "analysis/deep-cross-corpus-synthesis.json", "analysis/deep-discourse-excerpts.json", "analysis/master-speaking-architecture.json", "analysis/adversarial-turn-analysis.json"):
+          for req in ("site/sw.js", "site/acoustic-mirror.js", "site/listener-check.html", "site/pilot-kit.html", "analysis/novel-pattern-candidates.json", "analysis/deep-cross-corpus-synthesis.json", "analysis/deep-discourse-excerpts.json", "analysis/master-speaking-architecture.json", "analysis/adversarial-turn-analysis.json", "analysis/speaker-archetypes.json"):
               assert pathlib.Path(req).is_file(), f"missing {req}"
-          print("Studio bundle, promotion manifest & PWA assets valid:", d["counts"])
+          print("Studio bundle, promotion manifest, archetypes & PWA assets valid:", d["counts"])
           '
