@@ -659,6 +659,13 @@ def load_arena_pack() -> dict[str, Any]:
     return {"status": "provisional_deconstruction_framework", "arenas": [], "deconstructions": []}
 
 
+def load_deep_synthesis() -> dict[str, Any]:
+    path = ROOT / "analysis/deep-cross-corpus-synthesis.json"
+    if path.is_file():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return {"status": "provisional_cross_corpus_structural_analysis", "totals": {}, "concept_tensions": []}
+
+
 def main() -> int:
     approaches = parse_approaches()
     curricula = parse_curricula()
@@ -674,6 +681,7 @@ def main() -> int:
     novel_candidates = load_novel_candidates()
     rhetoric_pack = load_rhetoric_pack()
     arena_pack = load_arena_pack()
+    deep_synthesis = load_deep_synthesis()
 
     promo_by_job = {row["canonical_job"]: row for row in promotion_status.get("jobs", [])}
     for j in jobs:
@@ -691,6 +699,7 @@ def main() -> int:
     assert len(novel_candidates.get("candidates", [])) == 15, "Expected 15 novel pattern candidates"
     assert len(rhetoric_pack.get("cards", [])) == 16, "Expected 16 rhetoric/framing/propaganda defense cards"
     assert len(arena_pack.get("deconstructions", [])) == 12, "Expected 12 high-stakes arena deconstructions"
+    assert len(deep_synthesis.get("concept_tensions", [])) == 8, "Expected 8 concept tension rules"
     assert len(prompt_families) >= 7, f"Expected >=7 prompt families, found {len(prompt_families)}"
     assert len(checklists) >= 5, f"Expected >=5 checklists, found {len(checklists)}"
     assert len(missions) >= 10, f"Expected >=10 missions, found {len(missions)}"
@@ -699,7 +708,7 @@ def main() -> int:
         assert j["status"] == "provisional_not_validated", f"Unexpected job status: {j['card_id']}"
 
     bundle = {
-        "schema_version": "1.4",
+        "schema_version": "1.5",
         "product": "Speaking Practice Studio",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "epistemic_boundary": (
@@ -717,6 +726,7 @@ def main() -> int:
             "style_concepts": len(style_concepts),
             "rhetoric_cards": len(rhetoric_pack.get("cards", [])),
             "arena_deconstructions": len(arena_pack.get("deconstructions", [])),
+            "concept_tensions": len(deep_synthesis.get("concept_tensions", [])),
             "novel_candidates": len(novel_candidates.get("candidates", [])),
             "promoted_jobs": promotion_status.get("summary", {}).get("promoted_jobs", 0),
             "prompt_families": len(prompt_families),
@@ -730,6 +740,7 @@ def main() -> int:
         "novel_pattern_candidates": novel_candidates,
         "rhetoric_persuasion_pack": rhetoric_pack,
         "arena_deconstruction_pack": arena_pack,
+        "deep_synthesis": deep_synthesis,
         "diagnostic": {
             "rooms": DIAGNOSTIC_ROOMS,
             "frictions": DIAGNOSTIC_FRICTIONS,
@@ -765,7 +776,7 @@ def main() -> int:
         f"{bundle['counts']['style_concepts']} style concepts, "
         f"{bundle['counts']['rhetoric_cards']} rhetoric/framing cards, "
         f"{bundle['counts']['arena_deconstructions']} arena deconstructions, "
-        f"{bundle['counts']['novel_candidates']} novel candidates."
+        f"{bundle['counts']['concept_tensions']} concept tensions."
     )
     return 0
 

@@ -846,6 +846,93 @@
           if (card) addTalkBeat(card.title, card.arena.replace(/_/g, " "), card.reusable_skeleton);
         })
       );
+    } else if (libState.subtab === "synthesis") {
+      const syn = DATA.deep_synthesis;
+      const t = syn?.totals || {};
+      const tensions = (syn?.concept_tensions || []).filter(
+        (ct) =>
+          !q ||
+          ct.tension.toLowerCase().includes(q) ||
+          ct.decision_rule.toLowerCase().includes(q)
+      );
+      const chains = (syn?.top_move_trigrams || []).slice(0, 6);
+      const univ = (syn?.move_universality || []).slice(0, 6);
+
+      grid.innerHTML = `
+        <article class="item-card" style="grid-column: 1 / -1">
+          <div class="item-meta">
+            <span>Cross-Corpus Quantitative Summary</span>
+            <span class="badge badge-provisional">${t.corpora_analyzed || 14} corpora · ${t.transcripts_analyzed || 480} transcripts</span>
+          </div>
+          <h3 style="margin:0">${(t.total_words || 0).toLocaleString()} Words &amp; ${(t.total_cues_analyzed || 0).toLocaleString()} Cues Analyzed</h3>
+          <div class="acoustic-metrics" style="margin-top:4px">
+            <div class="acoustic-metric"><div class="acoustic-metric-val">${t.median_wpm ?? "—"} WPM</div><div class="acoustic-metric-lbl">Median speaking rate</div></div>
+            <div class="acoustic-metric"><div class="acoustic-metric-val">${(t.compression_spikes || 0).toLocaleString()}</div><div class="acoustic-metric-lbl">Setup→Punchline spikes</div></div>
+            <div class="acoustic-metric"><div class="acoustic-metric-val">${(t.pauses_ge_600ms || 0).toLocaleString()}</div><div class="acoustic-metric-lbl">Cue pauses &ge;0.6s</div></div>
+            <div class="acoustic-metric"><div class="acoustic-metric-val">${(t.pauses_ge_1200ms || 0).toLocaleString()}</div><div class="acoustic-metric-lbl">Deep pauses &ge;1.2s</div></div>
+          </div>
+        </article>
+
+        <article class="item-card" style="grid-column: 1 / -1">
+          <div class="item-meta">
+            <span>Universal Invariants (Cross-Corpus)</span>
+            <span class="badge badge-sage">Top 6 Structural Families</span>
+          </div>
+          <div class="tag-row">
+            ${univ
+              .map(
+                (m) =>
+                  `<span class="tag">${esc(m.label)}: ${m.corpora_count}/${t.corpora_analyzed} corpora (${m.transcript_count} files)</span>`
+              )
+              .join("")}
+          </div>
+        </article>
+
+        ${chains
+          .map(
+            (tri, idx) => `
+            <article class="item-card">
+              <div class="item-meta">
+                <span>Recurring 3-Move Chain</span>
+                <span class="badge badge-neutral">${tri.corpora_count} corpora · ${tri.transcript_count} files</span>
+              </div>
+              <h3 style="margin:0; font-size:1rem">${esc(tri.chain.join(" → "))}</h3>
+              <div class="btn-row" style="margin-top:auto">
+                <button class="btn btn-sm btn-primary" data-add-chain="${idx}" type="button">+ Add Chain to Talk</button>
+              </div>
+            </article>`
+          )
+          .join("")}
+
+        ${tensions
+          .map(
+            (ct) => `
+            <article class="item-card">
+              <div class="item-meta">
+                <span>Concept-Tension Decision Rule</span>
+                <span class="badge badge-sage">Tradeoff</span>
+              </div>
+              <h3 style="margin:0">${esc(ct.tension)}</h3>
+              <p style="font-size:0.86rem"><strong>Decision rule:</strong> ${esc(ct.decision_rule)}</p>
+              <div class="btn-row" style="margin-top:auto">
+                ${(ct.linked_moves || [])
+                  .map((num) => `<button class="btn btn-sm" data-jump-move-syn="${num}" type="button">Move #${num}</button>`)
+                  .join("")}
+              </div>
+            </article>`
+          )
+          .join("")}
+      `;
+
+      grid.querySelectorAll("[data-add-chain]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const tri = chains[Number(btn.dataset.addChain)];
+          if (tri) addTalkBeat(tri.chain.join(" → "), "3-move chain", `Observed across ${tri.corpora_count} corpora (${tri.transcript_count} transcripts).`);
+        })
+      );
+      grid.querySelectorAll("[data-jump-move-syn]").forEach((btn) =>
+        btn.addEventListener("click", () => openMoveDrawer(Number(btn.dataset.jumpMoveSyn)))
+      );
     } else if (libState.subtab === "jobs") {
       const items = DATA.communication_jobs.filter(
         (j) =>
