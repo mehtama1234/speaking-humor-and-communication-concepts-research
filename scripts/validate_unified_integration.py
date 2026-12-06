@@ -517,8 +517,8 @@ def validate() -> list[str]:
         errors.append(f"missing studio data bundle: {STUDIO_DATA_PATH}")
     else:
         studio_data = load(STUDIO_DATA_PATH)
-        if studio_data.get("schema_version") != "2.0":
-            errors.append(f"studio-data.json expected schema_version '2.0', found {studio_data.get('schema_version')!r}")
+        if studio_data.get("schema_version") != "2.1":
+            errors.append(f"studio-data.json expected schema_version '2.1', found {studio_data.get('schema_version')!r}")
         counts = studio_data.get("counts", {})
         if (counts.get("primary_adversarial_transcripts") or 0) < 100:
             errors.append(
@@ -530,17 +530,52 @@ def validate() -> list[str]:
             errors.append(
                 f"studio-data.json expected evidence_search_excerpts >= 300, found {counts.get('evidence_search_excerpts')}"
             )
+        if counts.get("masterclasses") != 8 or counts.get("masterclass_case_studies") != 8:
+            errors.append(
+                f"studio-data.json expected masterclasses == 8 and masterclass_case_studies == 8, found {counts.get('masterclasses')!r}/{counts.get('masterclass_case_studies')!r}"
+            )
         if counts.get("promoted_jobs") != 0:
             errors.append(f"studio-data.json expected promoted_jobs == 0, found {counts.get('promoted_jobs')}")
         ev_idx = studio_data.get("evidence_search_index", {})
         if ev_idx.get("epistemic_status") != "provisional" or ev_idx.get("promoted_jobs") != 0:
             errors.append("studio-data.json evidence_search_index must be provisional with promoted_jobs == 0")
+        mc_bundle = studio_data.get("masterclass_case_studies", {})
+        if mc_bundle.get("epistemic_status") != "provisional" or mc_bundle.get("promoted_jobs") != 0:
+            errors.append("studio-data.json masterclass_case_studies must be provisional with promoted_jobs == 0")
+        if len(mc_bundle.get("masterclasses", [])) != 8:
+            errors.append(f"studio-data.json masterclass_case_studies expected 8 items, found {len(mc_bundle.get('masterclasses', []))}")
+        wr_meta = studio_data.get("war_room_briefs", {})
+        if wr_meta.get("epistemic_status") != "provisional" or wr_meta.get("promoted_jobs") != 0:
+            errors.append("studio-data.json war_room_briefs must be provisional with promoted_jobs == 0")
         studio_jobs = studio_data.get("communication_jobs", [])
         studio_job_ids = {j.get("canonical_job") for j in studio_jobs if j.get("canonical_job")}
         if len(studio_job_ids) != 18:
             errors.append(f"studio-data.json expected 18 unique canonical_job IDs, found {len(studio_job_ids)}")
         if any(j.get("status") != "provisional_not_validated" for j in studio_jobs):
             errors.append("studio-data.json must keep all 18 communication_jobs at status == 'provisional_not_validated'")
+
+    masterclass_path = ROOT / "analysis/masterclass-case-studies.json"
+    if not masterclass_path.is_file():
+        errors.append(f"missing masterclass case studies artifact: {masterclass_path}")
+    else:
+        mc_doc = load(masterclass_path)
+        if mc_doc.get("epistemic_status") != "provisional" or mc_doc.get("promoted_jobs") != 0:
+            errors.append("masterclass-case-studies.json must be provisional with promoted_jobs == 0")
+        mc_totals = mc_doc.get("totals", {})
+        if mc_totals.get("disk_verified_ratio") != 1.0:
+            errors.append(
+                f"masterclass-case-studies.json expected disk_verified_ratio == 1.0, found {mc_totals.get('disk_verified_ratio')!r}"
+            )
+        if len(mc_doc.get("masterclasses", [])) != 8:
+            errors.append(f"masterclass-case-studies.json expected 8 masterclasses, found {len(mc_doc.get('masterclasses', []))}")
+
+    sw_path = ROOT / "site/sw.js"
+    if not sw_path.is_file():
+        errors.append(f"missing service worker: {sw_path}")
+    else:
+        sw_text = sw_path.read_text(encoding="utf-8")
+        if "speaking-practice-studio-v12" not in sw_text:
+            errors.append("site/sw.js must define speaking-practice-studio-v12")
 
     if not SPEAKER_ARCHETYPES_PATH.is_file():
         errors.append(f"missing speaker archetypes artifact: {SPEAKER_ARCHETYPES_PATH}")

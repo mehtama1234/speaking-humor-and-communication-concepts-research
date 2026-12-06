@@ -19,6 +19,8 @@
     customSparringScenarios: [],
     deconstructions: [],
     speechDiagnostics: [],
+    warRoomBriefs: [],
+    masterclassProgress: {},
   });
 
   function isPlainObject(val) {
@@ -43,6 +45,8 @@
       customSparringScenarios: Array.isArray(raw.customSparringScenarios) ? raw.customSparringScenarios : [],
       deconstructions: Array.isArray(raw.deconstructions) ? raw.deconstructions : [],
       speechDiagnostics: Array.isArray(raw.speechDiagnostics) ? raw.speechDiagnostics : [],
+      warRoomBriefs: Array.isArray(raw.warRoomBriefs) ? raw.warRoomBriefs : [],
+      masterclassProgress: isPlainObject(raw.masterclassProgress) ? { ...raw.masterclassProgress } : {},
     };
   }
 
@@ -109,12 +113,13 @@
   if (epistemicSummary) {
     const primaryCount = DATA.counts.primary_adversarial_transcripts ?? 105;
     const archetypeCount = DATA.counts.speaker_archetypes ?? 8;
+    const masterclassCount = DATA.counts.masterclasses ?? (DATA.masterclass_case_studies?.masterclasses?.length || 8);
     const evidenceCount = DATA.counts.evidence_search_excerpts ?? (DATA.evidence_search_index?.excerpts?.length || 0);
     epistemicSummary.textContent =
       `${DATA.counts.approaches} moves · ${DATA.counts.presentation_patterns} themes/subthemes · ` +
       `${DATA.counts.compound_triads} sequences · ${DATA.counts.style_concepts} style concepts · ` +
       `${primaryCount} primary transcripts · ${archetypeCount} archetypes · ` +
-      `${evidenceCount} verified proofs · ` +
+      `${masterclassCount} masterclasses · ${evidenceCount} verified proofs · ` +
       `${DATA.counts.communication_jobs} jobs (${promotedJobsCount}/${totalJobsCount} promoted) · ` +
       `${DATA.counts.curricula} curricula.`;
   }
@@ -331,6 +336,10 @@
     proofSourceType: "all",
     proofCorpus: "all",
     proofLimit: 30,
+    masterclassArena: "all",
+    activeMasterclassId: null,
+    mcBeatIdx: 0,
+    mcPredictions: {},
     query: "",
   };
 
@@ -449,6 +458,205 @@
     );
   }
 
+  function getMasterclassesList() {
+    return Array.isArray(DATA.masterclass_case_studies?.masterclasses)
+      ? DATA.masterclass_case_studies.masterclasses
+      : [];
+  }
+
+  function persistMasterclassProgress(mc) {
+    if (!mc) return;
+    if (!isPlainObject(store.masterclassProgress)) store.masterclassProgress = {};
+    const beats = Array.isArray(mc.beats) ? mc.beats : [];
+    let answered = 0;
+    let correct = 0;
+    beats.forEach((_, idx) => {
+      const rec = libState.mcPredictions[`${mc.id}:${idx}`];
+      if (rec && rec.revealed) {
+        answered += 1;
+        if (rec.correct) correct += 1;
+      }
+    });
+    store.masterclassProgress[mc.id] = {
+      answered,
+      correct,
+      total: beats.length,
+      lastBeatIdx: libState.mcBeatIdx,
+      updatedAt: new Date().toISOString(),
+    };
+    saveStore();
+  }
+
+  function renderMasterclassViewer() {
+    const panel = document.getElementById("masterclass-viewer-panel");
+    const stage = document.getElementById("mc-stage");
+    const titleEl = document.getElementById("mc-active-title");
+    const metaEl = document.getElementById("mc-active-meta");
+    const progBadge = document.getElementById("mc-progress-badge");
+    const scoreBadge = document.getElementById("mc-score-badge");
+    const progFill = document.getElementById("mc-progress-fill");
+    if (!panel || !stage) return;
+
+    const allMcs = getMasterclassesList();
+    if (!allMcs.length) {
+      stage.innerHTML = `<p style="margin:0; color:var(--ink-muted)">No masterclasses loaded.</p>`;
+      return;
+    }
+
+    let mc = allMcs.find((m) => m.id === libState.activeMasterclassId) || allMcs[0];
+    libState.activeMasterclassId = mc.id;
+    const beats = Array.isArray(mc.beats) ? mc.beats : [];
+    if (!beats.length) return;
+    if (libState.mcBeatIdx < 0) libState.mcBeatIdx = 0;
+    if (libState.mcBeatIdx >= beats.length) libState.mcBeatIdx = beats.length - 1;
+
+    const beat = beats[libState.mcBeatIdx];
+    const predKey = `${mc.id}:${libState.mcBeatIdx}`;
+    const predState = libState.mcPredictions[predKey] || null;
+
+    let answeredCount = 0;
+    let correctCount = 0;
+    beats.forEach((_, idx) => {
+      const r = libState.mcPredictions[`${mc.id}:${idx}`];
+      if (r && r.revealed) {
+        answeredCount += 1;
+        if (r.correct) correctCount += 1;
+      }
+    });
+
+    if (titleEl) titleEl.textContent = mc.title;
+    if (metaEl) {
+      metaEl.textContent = `${mc.subtitle || mc.source_title || ""} · ${mc.portal} · ${mc.source_file}`;
+    }
+    if (progBadge) progBadge.textContent = `Beat ${libState.mcBeatIdx + 1} of ${beats.length}`;
+    if (scoreBadge) scoreBadge.textContent = `Score: ${correctCount} / ${answeredCount}`;
+    if (progFill) progFill.style.width = `${Math.round(((libState.mcBeatIdx + 1) / beats.length) * 100)}%`;
+
+    const pnm = beat.predict_next_move || {};
+    const choices = Array.isArray(pnm.choices) ? pnm.choices : [];
+    const actualChoiceId = pnm.actual_choice_id || (choices.find((c) => c.is_actual) || {}).id;
+    const chosenChoice = predState ? choices.find((c) => c.id === predState.chosenId) : null;
+
+    const choicesHtml = choices
+      .map((c) => {
+        let extraCls = "";
+        if (predState && predState.revealed) {
+          if (c.is_actual || c.id === actualChoiceId) extraCls = "is-correct";
+          else if (predState.chosenId === c.id) extraCls = "is-wrong";
+        }
+        return `
+          <button
+            class="choice-btn mc-choice-btn ${extraCls}"
+            data-mc-choice="${esc(c.id)}"
+            type="button"
+            ${predState && predState.revealed ? "disabled" : ""}
+          >
+            <strong>${esc(String(c.id || "").toUpperCase())}.</strong> ${esc(c.label)}
+          </button>`;
+      })
+      .join("");
+
+    const revealHtml =
+      predState && predState.revealed
+        ? `
+        <div class="mc-reveal-box" id="mc-reveal-box">
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px">
+            <span class="badge ${predState.correct ? "badge-sage" : "badge-provisional"}" id="mc-verdict-badge">
+              ${predState.skipped ? "Revealed Actual Move" : predState.correct ? "Correct Prediction" : "Actual Move Revealed"}
+            </span>
+            <span class="badge badge-neutral" id="mc-tactic-badge">${esc(beat.tactic_label || beat.move_label)}</span>
+            <span class="badge badge-sage">${esc(beat.verification_mode || "exact_literal")} · Disk-Verified</span>
+          </div>
+          ${chosenChoice && chosenChoice.feedback ? `<p style="margin:0 0 8px; font-size:0.88rem"><strong>Feedback:</strong> ${esc(chosenChoice.feedback)}</p>` : ""}
+          <div class="quote-box" style="margin:8px 0">
+            <p class="quote-text" id="mc-verbatim-quote" style="font-size:0.93rem">“${esc(beat.quote)}”</p>
+            <p class="quote-cite" style="margin-top:6px">— ${esc(beat.speaker)} (${esc(beat.speaker_role || "Speaker")}, Turn #${esc(beat.turn_index)})</p>
+          </div>
+          <p id="mc-tactical-rationale" style="margin:8px 0 6px; font-size:0.88rem"><strong>Why it worked:</strong> ${esc(beat.breakdown_why_it_worked)}</p>
+          ${beat.two_track_note ? `<p style="margin:0 0 8px; font-size:0.85rem; color:var(--ink-soft)"><strong>Two-Track Note:</strong> ${esc(beat.two_track_note)}</p>` : ""}
+          <div class="proof-citation">
+            Provenance: ${esc(mc.source_file)} (lines ${esc(beat.line_start)}–${esc(beat.line_end)}, chars ${esc(beat.char_start)}–${esc(beat.char_end)}, ${esc(beat.verification_mode || "exact_literal")})
+          </div>
+        </div>`
+        : "";
+
+    stage.innerHTML = `
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px">
+        <span class="badge badge-neutral">${esc(mc.arena_label || mc.arena)}</span>
+        <span class="badge badge-neutral">Speaker: ${esc(beat.speaker)}</span>
+        <span class="badge badge-neutral">Job: ${esc(beat.canonical_job)}</span>
+      </div>
+      <p style="margin:0 0 8px; font-size:0.94rem; font-weight:600" id="mc-predict-prompt">${esc(pnm.prompt || "Predict the speaker's next move:")}</p>
+      <div class="mc-choices-grid" id="mc-choices-grid">${choicesHtml}</div>
+      ${revealHtml}
+      <div class="btn-row" style="margin-top:14px">
+        <button class="btn btn-sm" id="btn-mc-prev" type="button" ${libState.mcBeatIdx === 0 ? "disabled" : ""}>← Previous Beat</button>
+        <button class="btn btn-sm btn-primary" id="btn-mc-next" type="button" ${libState.mcBeatIdx >= beats.length - 1 ? "disabled" : ""}>Next Beat →</button>
+        <button class="btn btn-sm" id="btn-mc-reveal" type="button" ${predState && predState.revealed ? "disabled" : ""}>Reveal Verbatim Move</button>
+        <button class="btn btn-sm" id="btn-mc-reset" type="button">Reset Case Study</button>
+      </div>
+    `;
+
+    stage.querySelectorAll("[data-mc-choice]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const chosenId = btn.dataset.mcChoice;
+        const picked = choices.find((c) => c.id === chosenId);
+        const isCorrect = Boolean(picked && (picked.is_actual || picked.id === actualChoiceId));
+        libState.mcPredictions[predKey] = {
+          chosenId,
+          correct: isCorrect,
+          revealed: true,
+          skipped: false,
+        };
+        persistMasterclassProgress(mc);
+        renderMasterclassViewer();
+      })
+    );
+
+    document.getElementById("btn-mc-prev")?.addEventListener("click", () => {
+      if (libState.mcBeatIdx > 0) {
+        libState.mcBeatIdx -= 1;
+        renderMasterclassViewer();
+      }
+    });
+    document.getElementById("btn-mc-next")?.addEventListener("click", () => {
+      if (libState.mcBeatIdx < beats.length - 1) {
+        libState.mcBeatIdx += 1;
+        renderMasterclassViewer();
+      }
+    });
+    document.getElementById("btn-mc-reveal")?.addEventListener("click", () => {
+      libState.mcPredictions[predKey] = {
+        chosenId: actualChoiceId,
+        correct: false,
+        revealed: true,
+        skipped: true,
+      };
+      persistMasterclassProgress(mc);
+      renderMasterclassViewer();
+    });
+    document.getElementById("btn-mc-reset")?.addEventListener("click", () => {
+      beats.forEach((_, idx) => {
+        delete libState.mcPredictions[`${mc.id}:${idx}`];
+      });
+      libState.mcBeatIdx = 0;
+      persistMasterclassProgress(mc);
+      renderMasterclassViewer();
+      toast(`Reset "${mc.title}" to Beat 1.`);
+    });
+  }
+
+  function initMasterclassControls() {
+    const bar = document.getElementById("masterclass-arena-bar");
+    if (!bar) return;
+    bar.querySelectorAll("[data-mc-arena]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        libState.masterclassArena = btn.dataset.mcArena;
+        renderLibraryControls();
+      })
+    );
+  }
+
   function renderLibraryControls() {
     document.querySelectorAll(".subtab-btn").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.subtab === libState.subtab);
@@ -494,6 +702,24 @@
     const proofBar = document.getElementById("proof-finder-bar");
     if (proofBar) {
       proofBar.hidden = libState.subtab !== "proofs";
+    }
+    const mcArenaBar = document.getElementById("masterclass-arena-bar");
+    if (mcArenaBar) {
+      mcArenaBar.hidden = libState.subtab !== "masterclasses";
+      mcArenaBar.querySelectorAll("[data-mc-arena]").forEach((btn) => {
+        btn.classList.toggle("btn-dark", btn.dataset.mcArena === libState.masterclassArena);
+      });
+    }
+    const mcViewerPanel = document.getElementById("masterclass-viewer-panel");
+    if (mcViewerPanel) {
+      mcViewerPanel.hidden = libState.subtab !== "masterclasses";
+      if (!mcViewerPanel.hidden) {
+        if (!libState.activeMasterclassId) {
+          const first = getMasterclassesList()[0];
+          if (first) libState.activeMasterclassId = first.id;
+        }
+        renderMasterclassViewer();
+      }
     }
     renderLibraryGrid();
     renderTalkArchitect();
@@ -1825,6 +2051,66 @@
           renderLibraryGrid();
         });
       }
+    } else if (libState.subtab === "masterclasses") {
+      const allMcs = getMasterclassesList();
+      const filtered = allMcs.filter((mc) => {
+        if (libState.masterclassArena !== "all" && mc.arena !== libState.masterclassArena) return false;
+        if (q) {
+          const hay = [
+            mc.title,
+            mc.subtitle,
+            mc.arena_label,
+            mc.portal,
+            mc.source_title,
+            mc.executive_takeaway,
+            ...(mc.beats || []).map((b) => `${b.speaker} ${b.tactic_label} ${b.quote}`),
+          ]
+            .join(" ")
+            .toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="panel-card" style="grid-column:1/-1"><p style="margin:0; color:var(--ink-muted)">No masterclasses match the current arena filter or search query.</p></div>`;
+      } else {
+        grid.innerHTML = filtered
+          .map((mc) => {
+            const prog = (store.masterclassProgress && store.masterclassProgress[mc.id]) || null;
+            const isActive = mc.id === libState.activeMasterclassId;
+            return `
+            <article class="item-card" data-masterclass-card="${esc(mc.id)}" ${isActive ? 'style="border-color: var(--sage)"' : ""}>
+              <div class="item-meta">
+                <span>${esc(mc.arena_label || mc.arena)}</span>
+                <span class="badge badge-sage">${esc(mc.beat_count || (mc.beats || []).length)} Beats · 100% Verbatim</span>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px">
+                <span class="badge badge-provisional">Provisional · 0/18 Promoted</span>
+                ${prog && prog.answered ? `<span class="badge badge-neutral">Score: ${prog.correct}/${prog.answered}</span>` : ""}
+              </div>
+              <h3 style="margin:0">${esc(mc.title)}</h3>
+              <p style="margin:0; font-size:0.84rem; color:var(--ink-muted)">${esc(mc.subtitle || mc.source_title)}</p>
+              <p style="font-size:0.86rem">${esc(mc.executive_takeaway)}</p>
+              <div class="proof-citation">${esc(mc.portal)} / ${esc(mc.source_file)}</div>
+              <div class="btn-row" style="margin-top:auto">
+                <button class="btn btn-sm btn-primary" data-launch-masterclass="${esc(mc.id)}" type="button">
+                  ${isActive ? "Active in Viewer" : "Step Through Beats →"}
+                </button>
+              </div>
+            </article>`;
+          })
+          .join("");
+
+        grid.querySelectorAll("[data-launch-masterclass]").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            libState.activeMasterclassId = btn.dataset.launchMasterclass;
+            libState.mcBeatIdx = 0;
+            renderMasterclassViewer();
+            renderLibraryGrid();
+            document.getElementById("masterclass-viewer-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          })
+        );
+      }
     } else if (libState.subtab === "jobs") {
       const items = DATA.communication_jobs.filter(
         (j) =>
@@ -2917,7 +3203,7 @@
     const clean = normalizeStore(store);
     return {
       backup_type: "speaking_practice_studio_full_state",
-      schema_version: "2.0",
+      schema_version: "2.1",
       storage_key: STORAGE_KEY,
       exported_at: new Date().toISOString(),
       counts: {
@@ -2930,6 +3216,8 @@
         customSparringScenarios: clean.customSparringScenarios.length,
         deconstructions: clean.deconstructions.length,
         speechDiagnostics: clean.speechDiagnostics.length,
+        warRoomBriefs: clean.warRoomBriefs.length,
+        masterclassProgress: Object.keys(clean.masterclassProgress).length,
       },
       state: clean,
     };
@@ -2949,11 +3237,11 @@
     downloadFile("speaking-studio-backup.json", JSON.stringify(envelope, null, 2), "application/json");
     const c = envelope.counts;
     setBackupStatus(
-      `Exported full backup (schema 2.0): ${c.practiceRecords} practice, ${c.listenerChecks} listener checks, ` +
+      `Exported full backup (schema 2.1): ${c.practiceRecords} practice, ${c.listenerChecks} listener checks, ` +
         `${c.talkBeats} talk beats, ${c.customSparringScenarios} custom sparring, ${c.deconstructions} deconstructions, ` +
-        `${c.speechDiagnostics} diagnostics.`
+        `${c.speechDiagnostics} diagnostics, ${c.warRoomBriefs} war-room briefs.`
     );
-    toast("Exported full local backup JSON (schema 2.0).");
+    toast("Exported full local backup JSON (schema 2.1).");
   });
 
   document.getElementById("btn-copy-backup-json")?.addEventListener("click", async () => {
@@ -2961,7 +3249,7 @@
     const jsonText = JSON.stringify(envelope, null, 2);
     try {
       await navigator.clipboard.writeText(jsonText);
-      setBackupStatus(`Copied full backup JSON to clipboard (${jsonText.length} chars, schema 2.0).`);
+      setBackupStatus(`Copied full backup JSON to clipboard (${jsonText.length} chars, schema 2.1).`);
       toast("Copied full backup JSON to clipboard.");
     } catch {
       setBackupStatus("Clipboard unavailable in this browser context — use Export Full Backup JSON instead.", true);
@@ -4604,13 +4892,47 @@
           </div>
 
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:8px">
-            <button class="btn btn-sm btn-primary" id="btn-sparring-restart" type="button">Restart ${p.rounds.length}-Round Gauntlet</button>
+            <div class="btn-row" style="margin-top:0">
+              <button class="btn btn-sm btn-primary" id="btn-sparring-restart" type="button">Restart ${p.rounds.length}-Round Gauntlet</button>
+              <button class="btn btn-sm" id="btn-sparring-export-md" type="button">Download Replay .md</button>
+              <button class="btn btn-sm" id="btn-sparring-copy-md" type="button">Copy Markdown</button>
+              <button class="btn btn-sm" id="btn-sparring-print" type="button">Print / PDF</button>
+            </div>
             <span style="font-size:0.78rem; color:var(--ink-muted)">
               <strong>Provisional epistemic boundary:</strong> Local deterministic self-practice delta only; 0/18 communication jobs promoted until real human pilot gates close.
             </span>
           </div>
         </div>
       `;
+
+      const replayPayload = {
+        persona: p,
+        r1,
+        rLast,
+        lastRoundNum,
+        gateDelta,
+        wcDelta,
+        fillerDelta,
+      };
+
+      document.getElementById("btn-sparring-export-md")?.addEventListener("click", () => {
+        const exp = window.StudioExportEngine;
+        if (!exp) return;
+        const md = exp.formatSparringReplayMarkdown(replayPayload);
+        exp.downloadMarkdown(`sparring-replay-${p.id || "gauntlet"}.md`, md);
+        toast("Downloaded Sparring Replay Markdown (.md).");
+      });
+      document.getElementById("btn-sparring-copy-md")?.addEventListener("click", async () => {
+        const exp = window.StudioExportEngine;
+        if (!exp) return;
+        const ok = await exp.copyMarkdown(exp.formatSparringReplayMarkdown(replayPayload));
+        toast(ok ? "Copied Sparring Replay Markdown." : "Clipboard unavailable.");
+      });
+      document.getElementById("btn-sparring-print")?.addEventListener("click", () => {
+        const exp = window.StudioExportEngine;
+        if (!exp) return;
+        exp.printReport(exp.formatSparringReplayPrintHtml(replayPayload));
+      });
 
       document.getElementById("btn-sparring-restart")?.addEventListener("click", () => {
         resetGauntletState();
@@ -5272,8 +5594,30 @@
             <div class="btn-row" style="margin-top:0">
               <button class="btn btn-primary" id="btn-diag-launch-drill" type="button">Turn Weakest Section Into Live Drill →</button>
               <button class="btn btn-sm" id="btn-diag-save-snapshot" type="button">Save Diagnostic to Local History</button>
+              <button class="btn btn-sm" id="btn-diag-export-md" type="button">Download .md</button>
+              <button class="btn btn-sm" id="btn-diag-copy-md" type="button">Copy Markdown</button>
+              <button class="btn btn-sm" id="btn-diag-print" type="button">Print / PDF</button>
             </div>
           </div>`;
+
+        document.getElementById("btn-diag-export-md")?.addEventListener("click", () => {
+          const exp = window.StudioExportEngine;
+          if (!exp || !lastResult) return;
+          const md = exp.formatSpeechDiagnosticMarkdown(lastResult);
+          exp.downloadMarkdown(`speech-diagnostic-${lastResult.arena?.id || "report"}.md`, md);
+          toast("Downloaded Speech Diagnostic Markdown (.md).");
+        });
+        document.getElementById("btn-diag-copy-md")?.addEventListener("click", async () => {
+          const exp = window.StudioExportEngine;
+          if (!exp || !lastResult) return;
+          const ok = await exp.copyMarkdown(exp.formatSpeechDiagnosticMarkdown(lastResult));
+          toast(ok ? "Copied Speech Diagnostic Markdown." : "Clipboard unavailable.");
+        });
+        document.getElementById("btn-diag-print")?.addEventListener("click", () => {
+          const exp = window.StudioExportEngine;
+          if (!exp || !lastResult) return;
+          exp.printReport(exp.formatSpeechDiagnosticPrintHtml(lastResult));
+        });
 
         document.getElementById("btn-diag-launch-drill")?.addEventListener("click", () => {
           loadLabPreset(w.recommendedMoveNum || 1);
@@ -5328,11 +5672,181 @@
     });
   }
 
+  function initWarRoomBriefGenerator() {
+    const engine = window.WarRoomBriefEngine;
+    if (!engine) return;
+    const eventSel = document.getElementById("wr-event-type");
+    const jobSel = document.getElementById("wr-job-select");
+    const audienceInput = document.getElementById("wr-audience-input");
+    const topicInput = document.getElementById("wr-topic-input");
+    const outputEl = document.getElementById("war-room-brief-output");
+    const bannerEl = document.getElementById("wr-brief-banner");
+    const beatsEl = document.getElementById("wr-opening-beats");
+    const trapsEl = document.getElementById("wr-traps-list");
+    const cadenceEl = document.getElementById("wr-cadence-grid");
+    const nonfitEl = document.getElementById("wr-nonfit-box");
+    if (!eventSel || !jobSel || !outputEl) return;
+
+    // Populate 18 provisional communication jobs
+    jobSel.innerHTML = (DATA.communication_jobs || [])
+      .map((j) => `<option value="${esc(j.canonical_job)}">${esc(j.label)} (Provisional)</option>`)
+      .join("");
+
+    let lastBrief = null;
+
+    function loadSample(sampleKey) {
+      const sample = engine.SAMPLE_BRIEFS && engine.SAMPLE_BRIEFS[sampleKey];
+      if (!sample) return;
+      eventSel.value = sample.eventType;
+      if (jobSel.querySelector(`option[value="${sample.canonicalJob}"]`)) {
+        jobSel.value = sample.canonicalJob;
+      }
+      if (audienceInput) audienceInput.value = sample.audience;
+      if (topicInput) topicInput.value = sample.topicStakes;
+      toast(`Loaded sample: ${sample.label}`);
+    }
+
+    function renderBrief(brief) {
+      if (!brief) return;
+      lastBrief = brief;
+      outputEl.hidden = false;
+
+      if (bannerEl) {
+        bannerEl.innerHTML = `
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:6px">
+            <span class="badge badge-provisional">Provisional · 0/18 Promoted</span>
+            <span class="badge badge-sage">${esc(brief.event_label)}</span>
+            <span class="badge badge-neutral">Job: ${esc(brief.job_label)}</span>
+          </div>
+          <p style="margin:0 0 4px; font-size:0.9rem"><strong>Audience:</strong> ${esc(brief.audience)}</p>
+          <p style="margin:0 0 4px; font-size:0.9rem"><strong>Topic &amp; Stakes:</strong> ${esc(brief.topic_stakes)}</p>
+          <p style="margin:0; font-size:0.8rem; color:var(--ink-muted)">${esc(brief.claim_boundary)}</p>
+        `;
+      }
+
+      if (beatsEl) {
+        beatsEl.innerHTML = (brief.opening_beats || [])
+          .map(
+            (b) => `
+            <div class="wr-beat-card" data-wr-beat="${esc(b.beat_number)}">
+              <div style="font-size:0.78rem; font-weight:700; text-transform:uppercase; color:var(--sage); margin-bottom:4px">
+                Beat ${esc(b.beat_number)} · ${esc(b.beat_name)}
+              </div>
+              <p style="margin:0 0 6px; font-size:0.86rem">${esc(b.script_cue)}</p>
+              <p style="margin:0; font-size:0.8rem; color:var(--ink-muted)"><strong>Delivery:</strong> ${esc(b.delivery_cue)}</p>
+            </div>`
+          )
+          .join("");
+      }
+
+      if (trapsEl) {
+        trapsEl.innerHTML = (brief.expected_traps || [])
+          .map(
+            (t) => `
+            <div class="wr-trap-card" data-wr-trap="${esc(t.trap_number)}">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:6px">
+                <strong style="font-size:0.88rem">Trap ${esc(t.trap_number)}: ${esc(t.trap_name)}</strong>
+                <span class="badge badge-neutral">Move #${esc(t.linked_approach_num)}</span>
+              </div>
+              <p style="margin:0 0 6px; font-size:0.82rem; color:var(--ink-muted)"><strong>Pattern:</strong> ${esc(t.attacker_pattern)}</p>
+              <p style="margin:0 0 4px; font-size:0.84rem"><strong>${esc(t.track_a_label)}:</strong> ${esc(t.track_a_script)}</p>
+              <p style="margin:0; font-size:0.84rem"><strong>${esc(t.track_b_label)}:</strong> ${esc(t.track_b_script)}</p>
+            </div>`
+          )
+          .join("");
+      }
+
+      if (cadenceEl) {
+        const c = brief.cadence_guidance || {};
+        const tiles = [
+          { label: "Target WPM Band", value: c.wpm_band },
+          { label: "Opening Pause", value: c.opening_pause },
+          { label: "Deliberate Pause Cadence", value: c.pause_cadence },
+          { label: "Arena Sentence & Anchor Target", value: `${c.sentence_target} · ${c.anchor_target}` },
+        ];
+        cadenceEl.innerHTML = tiles
+          .map(
+            (tile) => `
+            <div class="wr-cadence-tile">
+              <div style="font-size:0.76rem; font-weight:700; text-transform:uppercase; color:var(--ink-muted); margin-bottom:4px">${esc(tile.label)}</div>
+              <div style="font-size:0.85rem; font-weight:600">${esc(tile.value || "—")}</div>
+            </div>`
+          )
+          .join("");
+      }
+
+      if (nonfitEl) {
+        nonfitEl.innerHTML = `<p style="margin:0; font-size:0.84rem; color:var(--ink-soft)"><strong>Non-Fit Warning:</strong> ${esc(brief.non_fit_warning)}</p>`;
+      }
+    }
+
+    document.getElementById("btn-wr-sample")?.addEventListener("click", () => loadSample("board_qa"));
+    document.getElementById("btn-wr-sample-hearing")?.addEventListener("click", () => loadSample("oversight_hearing"));
+    document.getElementById("btn-wr-clear")?.addEventListener("click", () => {
+      if (audienceInput) audienceInput.value = "";
+      if (topicInput) topicInput.value = "";
+      outputEl.hidden = true;
+      lastBrief = null;
+    });
+    document.getElementById("btn-wr-generate")?.addEventListener("click", () => {
+      const brief = engine.generateBrief(
+        {
+          eventType: eventSel.value,
+          canonicalJob: jobSel.value,
+          audience: audienceInput ? audienceInput.value : "",
+          topicStakes: topicInput ? topicInput.value : "",
+        },
+        DATA
+      );
+      renderBrief(brief);
+      toast(`Generated 1-Page War-Room Brief (${brief.event_label}).`);
+    });
+
+    document.getElementById("btn-wr-save")?.addEventListener("click", () => {
+      if (!lastBrief) return;
+      if (!Array.isArray(store.warRoomBriefs)) store.warRoomBriefs = [];
+      store.warRoomBriefs.unshift(lastBrief);
+      if (store.warRoomBriefs.length > 20) store.warRoomBriefs = store.warRoomBriefs.slice(0, 20);
+      saveStore();
+      toast("Saved 1-Page War-Room Brief to local Studio history.");
+    });
+
+    document.getElementById("btn-wr-add-to-talk")?.addEventListener("click", () => {
+      if (!lastBrief) return;
+      (lastBrief.opening_beats || []).forEach((b) => {
+        addTalkBeat(`War-Room Beat ${b.beat_number}: ${b.beat_name}`, lastBrief.event_label, `${b.script_cue} | ${b.delivery_cue}`);
+      });
+    });
+
+    document.getElementById("btn-wr-export-md")?.addEventListener("click", () => {
+      const exp = window.StudioExportEngine;
+      if (!exp || !lastBrief) return;
+      const md = exp.formatWarRoomBriefMarkdown(lastBrief);
+      exp.downloadMarkdown(`war-room-brief-${lastBrief.event_type || "prep"}.md`, md);
+      toast("Downloaded War-Room Brief Markdown (.md).");
+    });
+
+    document.getElementById("btn-wr-copy-md")?.addEventListener("click", async () => {
+      const exp = window.StudioExportEngine;
+      if (!exp || !lastBrief) return;
+      const ok = await exp.copyMarkdown(exp.formatWarRoomBriefMarkdown(lastBrief));
+      toast(ok ? "Copied War-Room Brief Markdown." : "Clipboard unavailable.");
+    });
+
+    document.getElementById("btn-wr-print")?.addEventListener("click", () => {
+      const exp = window.StudioExportEngine;
+      if (!exp || !lastBrief) return;
+      exp.printReport(exp.formatWarRoomBriefPrintHtml(lastBrief));
+    });
+  }
+
   // Boot
   renderDiagnosticControls();
   renderDiagnosticPlan();
   initProofFinderControls();
+  initMasterclassControls();
   initSpeechDiagnosticWorkbench();
+  initWarRoomBriefGenerator();
   renderLibraryControls();
   initPracticeLab();
   initSparringArena();

@@ -1,4 +1,4 @@
-const CACHE_NAME = "speaking-practice-studio-v11";
+const CACHE_NAME = "speaking-practice-studio-v12";
 const PRECACHE_URLS = [
   "./index.html",
   "./studio.html",
@@ -7,6 +7,8 @@ const PRECACHE_URLS = [
   "./studio-data.js",
   "./acoustic-mirror.js",
   "./speech-diagnostic.js",
+  "./war-room-brief.js",
+  "./studio-exports.js",
   "./listener-check.html",
   "./pilot-kit.html",
   "./manifest.webmanifest",

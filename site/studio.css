@@ -1426,7 +1426,235 @@ h3 {
 
   .diag-benchmark-grid,
   .diag-playbook-grid,
-  .proof-filter-row {
+  .proof-filter-row,
+  .mc-choices-grid,
+  .wr-controls-grid,
+  .wr-beats-grid,
+  .wr-traps-grid,
+  .wr-cadence-grid {
     grid-template-columns: 1fr;
   }
 }
+
+/* Campaign 4: Masterclass Step-Through Viewer, War-Room Brief Generator & Print Sheet */
+#masterclass-viewer-panel,
+#war-room-brief-panel,
+[data-masterclass-card],
+.wr-beat-card,
+.wr-trap-card,
+.wr-cadence-tile {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+#masterclass-viewer-panel .badge,
+#war-room-brief-panel .badge,
+[data-masterclass-card] .badge {
+  white-space: normal;
+  max-width: 100%;
+  line-height: 1.3;
+}
+
+.mc-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mc-choices-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.mc-choice-btn {
+  text-align: left;
+  white-space: normal;
+  line-height: 1.4;
+  padding: 12px 14px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.mc-choice-btn.is-correct {
+  border-color: var(--sage);
+  background: rgba(45, 106, 79, 0.12);
+  color: var(--ink);
+}
+
+.mc-choice-btn.is-wrong {
+  border-color: #b91c1c;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.mc-reveal-box {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--sage);
+  border-radius: var(--radius-sm);
+  background: var(--surface-tint);
+}
+
+.wr-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.wr-beats-grid,
+.wr-traps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.wr-cadence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.wr-beat-card,
+.wr-trap-card,
+.wr-cadence-tile {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-tint);
+}
+
+.wr-beat-card {
+  border-left: 4px solid var(--sage);
+}
+
+.wr-trap-card {
+  border-left: 4px solid var(--accent);
+}
+
+@media (max-width: 860px) {
+  .mc-choices-grid,
+  .wr-controls-grid,
+  .wr-beats-grid,
+  .wr-traps-grid,
+  .wr-cadence-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.studio-print-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 0.55in;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 10.5pt;
+    line-height: 1.4;
+  }
+
+  .studio-header,
+  .studio-main,
+  .studio-footer,
+  .rehearse-overlay,
+  .status-toast,
+  .skip-link {
+    display: none !important;
+  }
+
+  .studio-print-sheet {
+    display: block !important;
+    width: 100%;
+    max-width: none;
+  }
+
+  .print-doc h1 {
+    font-size: 16pt;
+    margin: 6px 0 4px;
+  }
+
+  .print-doc h2 {
+    font-size: 12pt;
+    margin: 12px 0 6px;
+    border-bottom: 1px solid #bbb;
+    padding-bottom: 2px;
+  }
+
+  .print-doc h3 {
+    font-size: 10.5pt;
+    margin: 6px 0 4px;
+  }
+
+  .print-badge {
+    display: inline-block;
+    border: 1px solid #333;
+    padding: 2px 6px;
+    font-size: 8.5pt;
+    font-weight: 700;
+  }
+
+  .print-meta,
+  .print-boundary {
+    font-size: 9pt;
+    margin: 4px 0;
+  }
+
+  .print-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .print-subcard,
+  .print-card,
+  .print-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-subcard {
+    border: 1px solid #ccc;
+    padding: 8px;
+  }
+
+  .print-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+  }
+
+  .print-table th,
+  .print-table td {
+    border: 1px solid #bbb;
+    padding: 4px 6px;
+    text-align: left;
+  }
+
+  .print-quote {
+    border-left: 3px solid #555;
+    margin: 6px 0;
+    padding-left: 10px;
+    font-style: italic;
+  }
+
+  .print-footer {
+    margin-top: 14px;
+    padding-top: 6px;
+    border-top: 1px solid #ccc;
+    font-size: 8.5pt;
+    color: #444;
+  }
+}
+
