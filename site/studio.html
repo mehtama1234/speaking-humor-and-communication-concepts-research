@@ -28,6 +28,7 @@
           <a class="brand-title" href="./studio.html">Speaking Practice Studio</a>
           <a class="brand-back" href="./index.html">Atlas</a>
           <a class="brand-back" href="./pilot-kit.html">Pilot Kit</a>
+          <a class="brand-back" href="./workbook.html">Workbook</a>
           <a class="brand-back" href="./speaking-practice.html">Full Book</a>
         </div>
         <nav class="studio-tabs" aria-label="Studio workspace views">
@@ -243,6 +244,7 @@
               <button class="btn btn-sm" id="btn-wr-print" type="button">Print / PDF</button>
               <button class="btn btn-sm" id="btn-wr-save" type="button">Save Brief Locally</button>
               <button class="btn btn-sm" id="btn-wr-add-to-talk" type="button">+ Add Beats to Talk Outline</button>
+              <button class="btn btn-sm" id="btn-wr-launch-teleprompter" type="button">Launch in Teleprompter</button>
             </div>
           </div>
         </section>
@@ -509,6 +511,7 @@
             </div>
             <div class="btn-row" style="margin-top: 0">
               <button class="btn btn-sm btn-primary" id="btn-rehearse-talk" type="button">Rehearse This Talk</button>
+              <button class="btn btn-sm" id="btn-talk-launch-teleprompter" type="button">Launch in Teleprompter</button>
               <button class="btn btn-sm" id="btn-starter-update" type="button">Starter: 3-Min Update</button>
               <button class="btn btn-sm" id="btn-starter-keynote" type="button">Starter: 5-Min Talk</button>
               <button class="btn btn-sm" id="btn-copy-talk-md" type="button">Copy Markdown</button>
@@ -526,6 +529,7 @@
             </div>
           </div>
           <div id="talk-beats-list" style="margin-top: 12px"></div>
+          <div id="talk-next-beat-recommender" class="nb-recommender-box" style="margin-top: 14px"></div>
         </section>
 
         <article class="study-drawer" id="study-drawer" hidden></article>
@@ -695,6 +699,8 @@
             <div class="sparring-cs-list" id="cs-saved-list"></div>
           </details>
         </section>
+
+        <section class="panel-card" id="teleprompter-coach-panel" style="margin-bottom: 22px"></section>
 
         <div class="two-col">
           <div>
@@ -1259,6 +1265,7 @@
     <script src="./studio-exports.js"></script>
     <script src="./red-team-coach.js"></script>
     <script src="./mastery-tracker.js"></script>
+    <script src="./teleprompter-coach.js"></script>
     <script src="./studio.js"></script>
   </body>
 </html>

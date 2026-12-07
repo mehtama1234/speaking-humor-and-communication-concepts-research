@@ -9,7 +9,7 @@ import json
 import threading
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error as PlaywrightError, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -27,15 +27,52 @@ def main() -> int:
     try:
         with sync_playwright() as p:
             for width in (390, 1280):
-                browser = p.chromium.launch(
-                    args=["--disable-dev-shm-usage", "--no-sandbox", "--disable-gpu"]
-                )
+                launch_args = [
+                    "--disable-dev-shm-usage",
+                    "--no-sandbox",
+                    "--disable-gpu",
+                    "--disable-seccomp-filter-sandbox",
+                    "--disable-site-isolation-trials",
+                    "--disable-background-timer-throttling",
+                    "--disable-renderer-backgrounding",
+                    "--js-flags=--jitless",
+                ]
+                browser = p.chromium.launch(args=launch_args)
                 context = browser.new_context(viewport={"width": width, "height": 900})
-                page = context.new_page()
+                page = None
+
+                def open_page(url: str):
+                    nonlocal page
+                    last_exc: Exception | None = None
+                    for _attempt in range(4):
+                        prev_page = page
+                        new_page = context.new_page()
+                        new_page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
+                        new_page.on("pageerror", lambda exc: page_errors.append(str(exc)))
+                        if prev_page is not None and not prev_page.is_closed():
+                            try:
+                                prev_page.close()
+                            except PlaywrightError:
+                                pass
+                        page = new_page
+                        try:
+                            page.goto(url, wait_until="load")
+                            return page
+                        except PlaywrightError as exc:
+                            msg = str(exc)
+                            if (
+                                "Page crashed" in msg
+                                or "Target page, context or browser has been closed" in msg
+                                or "net::ERR_ABORTED" in msg
+                            ):
+                                last_exc = exc
+                                continue
+                            raise
+                    assert last_exc is not None
+                    raise last_exc
+
                 try:
-                    page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
-                    page.on("pageerror", lambda exc: page_errors.append(str(exc)))
-                    page.goto(f"http://127.0.0.1:{port}/site/studio.html", wait_until="domcontentloaded")
+                    open_page(f"http://127.0.0.1:{port}/site/studio.html")
                     page.wait_for_selector("#room-options .choice-btn", timeout=15000)
                     page.evaluate("window.__printCalls = 0; window.print = () => { window.__printCalls += 1; };")
 
@@ -225,6 +262,31 @@ def main() -> int:
                         overflow_proof_390 = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
                         assert not overflow_proof_390, "Horizontal overflow on Proof Finder subtab at width=390"
 
+                        # Campaign 6 Track 2 (390px): Next-Beat Recommender + 0 overflow
+                        assert page.locator("#talk-next-beat-recommender").is_visible()
+                        assert page.locator("#talk-next-beat-recommender .nb-rec-card").count() >= 3
+                        prev_beats_390 = int(page.locator("#talk-beat-count").inner_text())
+                        page.locator("#talk-next-beat-recommender [data-nb-add-move]").first.click()
+                        assert int(page.locator("#talk-beat-count").inner_text()) == prev_beats_390 + 1
+                        overflow_nb_390 = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                        assert not overflow_nb_390, "Horizontal overflow on Next-Beat Recommender at width=390"
+
+                        # Campaign 6 Track 1 (390px): Live Teleprompter & Stage Coach + 0 overflow
+                        page.locator("#btn-talk-launch-teleprompter").click()
+                        assert page.locator("#view-practice.is-active").is_visible()
+                        assert page.locator("#teleprompter-coach-panel").is_visible()
+                        assert page.locator("#tp-viewport").is_visible()
+                        page.locator("#tp-btn-sample").click()
+                        assert page.locator("#tp-script-display .tp-cue-pause").count() >= 1
+                        assert page.locator("#tp-script-display .tp-cue-volume").count() >= 1
+                        page.select_option("#tp-arena-select", "courtroom_cross_exam")
+                        assert "186 WPM" in page.locator("#tp-wpm-readout").inner_text()
+                        page.locator("#tp-btn-mirror").click()
+                        assert page.locator("#tp-viewport").evaluate("el => el.classList.contains('tp-mirrored')")
+                        page.locator("#tp-btn-mirror").click()
+                        overflow_tp_390 = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                        assert not overflow_tp_390, "Horizontal overflow on Teleprompter Coach at width=390"
+
                         # Campaign 3 Track 3 (390px): Ledger backup controls + 0 overflow
                         page.locator("#tab-ledger").click()
                         assert page.locator("#btn-export-backup").is_visible()
@@ -318,6 +380,47 @@ def main() -> int:
                         page.locator("#btn-save-talk-rehearsal").click()
                         page.locator("#btn-rehearse-done-close").click()
                         assert not page.locator("#rehearse-overlay").is_visible()
+
+                        # Campaign 6 Track 2 (1280px): Interactive Next-Beat Recommender in Talk Architect
+                        assert page.locator("#talk-next-beat-recommender").is_visible()
+                        nb_txt_1280 = page.locator("#talk-next-beat-recommender").inner_text()
+                        assert "Provisional" in nb_txt_1280 and "0/18" in nb_txt_1280
+                        assert page.locator("#talk-next-beat-recommender .nb-rec-card").count() >= 3
+                        assert page.locator("#talk-next-beat-recommender .nb-example-box").count() >= 1
+                        prev_beats_1280 = int(page.locator("#talk-beat-count").inner_text())
+                        page.locator("#talk-next-beat-recommender [data-nb-add-move]").first.click()
+                        assert int(page.locator("#talk-beat-count").inner_text()) == prev_beats_1280 + 1
+                        overflow_nb_1280 = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                        assert not overflow_nb_1280, "Horizontal overflow on Next-Beat Recommender at width=1280"
+
+                        # Campaign 6 Track 1 (1280px): Live Teleprompter & Stage Coach (Talk Outline, War-Room Brief, Pasted Text, WPM, Cues, Mirror, Keyboard)
+                        page.locator("#btn-talk-launch-teleprompter").click()
+                        assert page.locator("#view-practice.is-active").is_visible()
+                        assert page.locator("#teleprompter-coach-panel").is_visible()
+                        assert page.locator("#tp-viewport").is_visible()
+                        assert page.locator("#tp-script-display .tp-cue-pause").count() >= 1
+                        page.locator("#tp-src-brief").click()
+                        assert page.locator("#tp-script-display .tp-cue-volume").count() >= 1
+                        page.locator("#tp-src-paste").click()
+                        page.fill("#tp-script-input", "Opening headline [PAUSE] lower voice [DROP VOLUME] steady finish.")
+                        assert page.locator("#tp-script-display .tp-cue-pause").count() >= 1
+                        assert page.locator("#tp-script-display .tp-cue-volume").count() >= 1
+                        page.select_option("#tp-arena-select", "standup_storytelling")
+                        assert "135 WPM" in page.locator("#tp-wpm-readout").inner_text()
+                        assert "Provisional" in page.locator("#tp-iqr-pill").inner_text()
+                        # Keyboard safety: 'm' inside textarea must NOT toggle mirror mode
+                        page.locator("#tp-script-input").focus()
+                        page.keyboard.press("m")
+                        assert not page.locator("#tp-viewport").evaluate("el => el.classList.contains('tp-mirrored')")
+                        # Clicking Mirror button + 'm' when viewport focused toggles tp-mirrored
+                        page.locator("#tp-btn-mirror").click()
+                        assert page.locator("#tp-viewport").evaluate("el => el.classList.contains('tp-mirrored')")
+                        page.locator("#tp-viewport").focus()
+                        page.keyboard.press("m")
+                        assert not page.locator("#tp-viewport").evaluate("el => el.classList.contains('tp-mirrored')")
+                        overflow_tp_1280 = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                        assert not overflow_tp_1280, "Horizontal overflow on Teleprompter Coach at width=1280"
+                        page.locator("#tab-library").click()
 
                         # 2b. Switch to 24 Compound Sequences, 23 Style Concepts, and 16 Rhetoric & Framing
                         page.locator('[data-subtab="triads"]').click()
@@ -674,7 +777,7 @@ def main() -> int:
                         assert dl_path is not None, "Expected downloaded backup file path"
                         exported_envelope = json.loads(Path(dl_path).read_text(encoding="utf-8"))
                         assert exported_envelope.get("backup_type") == "speaking_practice_studio_full_state"
-                        assert exported_envelope.get("schema_version") == "2.2"
+                        assert exported_envelope.get("schema_version") == "2.3"
                         assert exported_envelope.get("storage_key") == "speaking_practice_studio_state_v1"
                         assert len(exported_envelope.get("state", {}).get("practiceRecords", [])) >= 2
                         assert len(exported_envelope.get("state", {}).get("speechDiagnostics", [])) == 1
@@ -727,7 +830,7 @@ def main() -> int:
                         assert page.locator("#promotion-matrix-list .plan-item").count() == 18
                         assert page.locator("#novel-candidates-grid .item-card").count() == 15
 
-                        # 8. Check PWA manifest, service worker activation, and SW v13 cache name
+                        # 8. Check PWA manifest, service worker activation, and SW v14 cache name
                         manifest_ok = page.evaluate(
                             "fetch('./manifest.webmanifest').then(r => r.json()).then(m => m.name === 'Speaking Practice Studio')"
                         )
@@ -737,13 +840,13 @@ def main() -> int:
                         )
                         assert sw_ok, "PWA service worker failed to activate"
                         sw_src = (ROOT / "site/sw.js").read_text(encoding="utf-8")
-                        assert "speaking-practice-studio-v13" in sw_src, "Expected site/sw.js to contain speaking-practice-studio-v13"
+                        assert "speaking-practice-studio-v14" in sw_src, "Expected site/sw.js to contain speaking-practice-studio-v14"
                         assert "./red-team-coach.js" in sw_src and "./mastery-tracker.js" in sw_src, "Expected site/sw.js to precache Campaign 5 modules"
+                        assert "./teleprompter-coach.js" in sw_src and "./workbook.html" in sw_src, "Expected site/sw.js to precache Campaign 6 assets"
 
                     # 9. Verify standalone shareable 2-minute listener check page
-                    page.goto(
-                        f"http://127.0.0.1:{port}/site/listener-check.html?move=3&job=answer_or_response&room=Meetings&speaker=Alex",
-                        wait_until="domcontentloaded",
+                    open_page(
+                        f"http://127.0.0.1:{port}/site/listener-check.html?move=3&job=answer_or_response&room=Meetings&speaker=Alex"
                     )
                     page.wait_for_selector("#context-text", timeout=10000)
                     overflow_lc = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
@@ -759,7 +862,7 @@ def main() -> int:
                         assert "Prioritize the Q3 migration" in page.locator("#lc-summary-text").inner_text()
 
                     # 10. Verify Human Pilot & Reviewer Launch Kit (site/pilot-kit.html) — Track D
-                    page.goto(f"http://127.0.0.1:{port}/site/pilot-kit.html", wait_until="domcontentloaded")
+                    open_page(f"http://127.0.0.1:{port}/site/pilot-kit.html")
                     page.wait_for_selector("#cohort-packet-panel", timeout=10000)
                     overflow_pk = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
                     assert not overflow_pk, f"Horizontal overflow on pilot-kit.html at width={width}"
@@ -799,8 +902,36 @@ def main() -> int:
                         assert "blinded_listener_outcome" in bl_preview
                         assert "cohort-2026-q4-LST-01" in bl_preview
 
+                    # 10b. Verify Standalone Offline Field Workbook (site/workbook.html) at BOTH 390px & 1280px
+                    open_page(f"http://127.0.0.1:{port}/site/workbook.html")
+                    page.wait_for_selector("#wb-flashcard-stage", timeout=10000)
+                    overflow_wb = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                    assert not overflow_wb, f"Horizontal overflow on workbook.html at width={width}"
+                    wb_epistemic = page.locator("#wb-epistemic-banner").inner_text()
+                    assert "Provisional" in wb_epistemic and "0/18" in wb_epistemic
+                    assert page.locator("main.workbook-main").is_visible()
+                    assert page.locator('.studio-header a[href="./studio.html"]').first.is_visible()
+                    assert page.locator('.studio-header a[href="./index.html"]').first.is_visible()
+                    assert page.locator("#wb-prosody-grid [data-wb-arena]").count() == 4
+                    assert page.locator("#wb-engines-grid [data-wb-engine]").count() == 5
+                    assert page.locator("#wb-playbooks-grid [data-wb-playbook]").count() == 15
+                    assert page.locator("#wb-transitions-tbody tr").count() >= 6
+                    assert page.locator("#wb-moves-grid [data-wb-move]").count() == 27
+                    assert not page.locator("#wb-flashcard-stage").evaluate("el => el.classList.contains('is-flipped')")
+                    page.locator("#btn-wb-flip").click()
+                    assert page.locator("#wb-flashcard-stage").evaluate("el => el.classList.contains('is-flipped')")
+                    assert "Counter-Move" in page.locator("#wb-fc-body").inner_text()
+                    page.locator("#btn-wb-got-it").click()
+                    wb_mastery_saved = page.evaluate(
+                        "Object.values(JSON.parse(localStorage.getItem('speaking_workbook_flashcards_v1') || '{}')).includes('got_it')"
+                    )
+                    assert wb_mastery_saved, f"Expected workbook flashcard mastery persisted at width={width}"
+                    assert "1 /" in page.locator("#wb-mastery-summary").inner_text()
+                    wb_html_src = (ROOT / "site/workbook.html").read_text(encoding="utf-8")
+                    assert "@media print" in wb_html_src and ".workbook-main" in wb_html_src
+
                     # 11. Verify Atlas Landing & Onboarding Funnel (site/index.html) at both 390px & 1280px
-                    page.goto(f"http://127.0.0.1:{port}/site/index.html", wait_until="domcontentloaded")
+                    open_page(f"http://127.0.0.1:{port}/site/index.html")
                     page.wait_for_selector("#atlas-epistemic-strip", timeout=10000)
                     overflow_idx = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
                     assert not overflow_idx, f"Horizontal overflow on index.html at width={width}"
@@ -808,11 +939,14 @@ def main() -> int:
                     assert "Provisional" in epistemic_txt and "0/18" in epistemic_txt
                     assert page.locator('.topnav a[href="./studio.html"]').is_visible()
                     assert page.locator('.topnav a[href="./pilot-kit.html"]').is_visible()
+                    assert page.locator('.topnav a[href="./workbook.html"]').is_visible()
                     assert page.locator('.hero-actions a[href="./studio.html"]').is_visible()
                     assert page.locator('.hero-actions a[href="./pilot-kit.html"]').is_visible()
+                    assert page.locator('.hero-actions a[href="./workbook.html"]').is_visible()
                     assert page.locator("#onboarding-funnel").is_visible()
                 finally:
-                    page.close()
+                    if page is not None and not page.is_closed():
+                        page.close()
                     context.close()
                     browser.close()
     finally:
@@ -820,7 +954,7 @@ def main() -> int:
 
     assert not console_errors, f"Console errors: {console_errors}"
     assert not page_errors, f"Page errors: {page_errors}"
-    print("PASS: Speaking Practice Studio full smoke test (390px & 1280px, Index + Onboarding Funnel + Studio + Rehearsal + Rhetoric + Track B Proofs + Track C Voice Sparring + Adaptive Gauntlet & Delta Replay + Archetype Explorer + Acoustic Mirror + PWA + Listener Check + Track D Pilot Kit, 0 errors)")
+    print("PASS: Speaking Practice Studio full smoke test (390px & 1280px, Index + Onboarding Funnel + Studio Schema 2.3 + Teleprompter Coach + Next-Beat Recommender + Offline Field Workbook + Rehearsal + Rhetoric + Track B Proofs + Track C Voice Sparring + Adaptive Gauntlet & Delta Replay + Archetype Explorer + Acoustic Mirror + PWA SW v14 + Listener Check + Track D Pilot Kit, 0 errors)")
     return 0
 
 
