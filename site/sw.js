@@ -1,4 +1,4 @@
-const CACHE_NAME = "speaking-practice-studio-v13";
+const CACHE_NAME = "speaking-practice-studio-v14";
 const PRECACHE_URLS = [
   "./index.html",
   "./studio.html",
@@ -11,6 +11,8 @@ const PRECACHE_URLS = [
   "./studio-exports.js",
   "./red-team-coach.js",
   "./mastery-tracker.js",
+  "./teleprompter-coach.js",
+  "./workbook.html",
   "./listener-check.html",
   "./pilot-kit.html",
   "./manifest.webmanifest",
@@ -36,18 +38,26 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  if (!event.request.url.startsWith(self.location.origin)) return;
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const networkFetch = fetch(event.request)
         .then((resp) => {
-          if (resp && resp.ok && event.request.url.startsWith(self.location.origin)) {
+          if (resp && resp.ok) {
             const copy = resp.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+            caches
+              .open(CACHE_NAME)
+              .then((cache) => cache.put(event.request, copy))
+              .catch(() => {});
           }
           return resp;
         })
-        .catch(() => cached);
-      return cached || networkFetch;
+        .catch(() => cached || Response.error());
+      if (cached) {
+        event.waitUntil(networkFetch);
+        return cached;
+      }
+      return networkFetch;
     })
   );
 });
