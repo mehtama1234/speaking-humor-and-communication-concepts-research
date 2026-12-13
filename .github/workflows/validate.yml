@@ -30,7 +30,7 @@ jobs:
           python3 -c '
           import json
           d = json.load(open("site/studio-data.json"))
-          assert d.get("schema_version") == "2.0"
+          assert d.get("schema_version") == "2.3"
           assert d["counts"]["approaches"] == 27
           assert d["counts"]["curricula"] == 11
           assert d["counts"]["communication_jobs"] == 18

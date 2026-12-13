@@ -6470,6 +6470,172 @@
     });
   }
 
+  // =========================================================================
+  // CAMPAIGN 7 TRACK 3: URL & HASH DEEP-LINK ROUTER
+  // =========================================================================
+  const VALID_STUDIO_VIEWS = new Set([
+    "diagnose",
+    "library",
+    "practice",
+    "missions",
+    "ledger",
+    "validation",
+  ]);
+  const VALID_LIBRARY_SUBTABS = new Set([
+    "approaches",
+    "master",
+    "patterns",
+    "triads",
+    "concepts",
+    "rhetoric",
+    "arenas",
+    "synthesis",
+    "archetypes",
+    "proofs",
+    "masterclasses",
+    "jobs",
+    "curricula",
+  ]);
+  const DIAGNOSE_PANEL_IDS = {
+    "red-team": "red-team-coach-panel",
+    diagnostic: "speech-diagnostic-panel",
+    "war-room": "war-room-brief-panel",
+  };
+
+  function parseDeepLinkParams() {
+    const searchParams = new URLSearchParams(window.location.search || "");
+    if ([...searchParams.keys()].length > 0) {
+      return searchParams;
+    }
+    const rawHash = (window.location.hash || "").replace(/^#/, "");
+    if (!rawHash) return null;
+    const queryPart = rawHash.includes("?")
+      ? rawHash.slice(rawHash.indexOf("?") + 1)
+      : rawHash;
+    if (!/(?:^|&)(?:view|subtab|panel|playbook|mc)=/.test(queryPart)) {
+      return null;
+    }
+    const hashParams = new URLSearchParams(queryPart);
+    return [...hashParams.keys()].length > 0 ? hashParams : null;
+  }
+
+  function scrollPanelIntoView(elementId) {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+    requestAnimationFrame(() => {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  function applyDeepLinkFromUrl() {
+    const params = parseDeepLinkParams();
+    if (!params) return;
+
+    const rawView = (params.get("view") || "").trim().toLowerCase();
+    const rawSubtab = (params.get("subtab") || "").trim().toLowerCase();
+    const rawPanel = (params.get("panel") || "").trim().toLowerCase();
+    const rawEngine = (params.get("engine") || "").trim();
+    const rawPlaybook = (params.get("playbook") || "").trim();
+    const rawMc = (params.get("mc") || "").trim();
+    const rawArena = (params.get("arena") || "").trim();
+    const rawFamily = (params.get("family") || "").trim();
+    const rawQuery = params.get("q");
+    const rawPersona = (params.get("persona") || "").trim();
+    const rawPreset = (params.get("preset") || "").trim();
+
+    let targetView = VALID_STUDIO_VIEWS.has(rawView) ? rawView : "";
+    if (!targetView) {
+      if (rawSubtab || rawPlaybook || rawMc) {
+        targetView = "library";
+      } else if (rawPanel && DIAGNOSE_PANEL_IDS[rawPanel]) {
+        targetView = "diagnose";
+      } else if (rawPanel === "sparring" || rawPanel === "teleprompter") {
+        targetView = "practice";
+      }
+    }
+    if (!targetView) return;
+
+    switchView(targetView);
+
+    if (targetView === "diagnose") {
+      const panelId = DIAGNOSE_PANEL_IDS[rawPanel];
+      if (panelId) scrollPanelIntoView(panelId);
+      return;
+    }
+
+    if (targetView === "library") {
+      if (VALID_LIBRARY_SUBTABS.has(rawSubtab)) {
+        libState.subtab = rawSubtab;
+      }
+
+      const playbooks = (DATA.master_architecture && DATA.master_architecture.playbooks) || [];
+      const validPlaybook = rawPlaybook && playbooks.some((p) => p.id === rawPlaybook);
+      if (validPlaybook && !VALID_LIBRARY_SUBTABS.has(rawSubtab)) {
+        libState.subtab = "master";
+      }
+
+      const masterclasses =
+        (DATA.masterclass_case_studies && DATA.masterclass_case_studies.masterclasses) || [];
+      const validMc = rawMc && masterclasses.some((m) => m.id === rawMc);
+      if (validMc) {
+        libState.subtab = "masterclasses";
+        libState.activeMasterclassId = rawMc;
+        libState.mcBeatIdx = 0;
+      }
+
+      if (rawEngine) {
+        libState.masterEngine = rawEngine;
+      }
+      if (rawArena) {
+        if (libState.subtab === "proofs") {
+          libState.proofArena = rawArena;
+          const arenaSel = document.getElementById("proof-arena-select");
+          if (arenaSel) arenaSel.value = rawArena;
+        } else {
+          libState.masterArena = rawArena;
+        }
+      }
+      if (rawFamily) {
+        libState.proofFamily = rawFamily;
+        const familySel = document.getElementById("proof-family-select");
+        if (familySel) familySel.value = rawFamily;
+      }
+      if (rawQuery !== null) {
+        const trimmed = rawQuery.trim();
+        libState.query = trimmed.toLowerCase();
+        const searchInput = document.getElementById("library-search");
+        if (searchInput) searchInput.value = trimmed;
+      }
+
+      renderLibraryControls();
+
+      if (validPlaybook) {
+        openMasterPlaybookDrawer(rawPlaybook);
+      }
+      return;
+    }
+
+    if (targetView === "practice") {
+      if (rawPanel === "sparring") {
+        const persona = rawPersona || "congress_chair";
+        if (typeof launchSparringPersona === "function") {
+          launchSparringPersona(persona, true);
+        } else {
+          scrollPanelIntoView("sparring-arena-panel");
+        }
+      } else if (rawPanel === "teleprompter") {
+        if (
+          rawPreset &&
+          teleprompterController &&
+          typeof teleprompterController.selectArenaPreset === "function"
+        ) {
+          teleprompterController.selectArenaPreset(rawPreset);
+        }
+        scrollPanelIntoView("teleprompter-coach-panel");
+      }
+    }
+  }
+
   // Boot
   renderDiagnosticControls();
   renderDiagnosticPlan();
@@ -6488,5 +6654,8 @@
   renderAdaptiveQueue();
   renderValidationWorkbench();
   renderLedger();
+  applyDeepLinkFromUrl();
+  window.addEventListener("hashchange", applyDeepLinkFromUrl);
+  window.addEventListener("popstate", applyDeepLinkFromUrl);
   registerServiceWorker();
 })();

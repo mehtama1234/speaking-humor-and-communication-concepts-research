@@ -43,10 +43,10 @@ jobs:
           assert not missing, f"Missing required static Studio files: {missing}"
 
           data = json.loads(Path("site/studio-data.json").read_text(encoding="utf-8"))
-          assert data.get("schema_version") == "2.0", f"Expected schema_version 2.0, got {data.get('schema_version')}"
+          assert data.get("schema_version") == "2.3", f"Expected schema_version 2.3, got {data.get('schema_version')}"
           promoted = data.get("counts", {}).get("promoted_jobs")
           assert promoted == 0, f"Expected counts.promoted_jobs == 0, got {promoted}"
-          print("Static Studio bundle verified: schema_version=2.0, promoted_jobs=0")
+          print("Static Studio bundle verified: schema_version=2.3, promoted_jobs=0")
           PY
       - name: Ensure .nojekyll
         run: touch site/.nojekyll

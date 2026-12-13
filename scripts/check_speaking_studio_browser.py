@@ -830,7 +830,7 @@ def main() -> int:
                         assert page.locator("#promotion-matrix-list .plan-item").count() == 18
                         assert page.locator("#novel-candidates-grid .item-card").count() == 15
 
-                        # 8. Check PWA manifest, service worker activation, and SW v14 cache name
+                        # 8. Check PWA manifest, service worker activation, and SW v15 cache name
                         manifest_ok = page.evaluate(
                             "fetch('./manifest.webmanifest').then(r => r.json()).then(m => m.name === 'Speaking Practice Studio')"
                         )
@@ -840,7 +840,7 @@ def main() -> int:
                         )
                         assert sw_ok, "PWA service worker failed to activate"
                         sw_src = (ROOT / "site/sw.js").read_text(encoding="utf-8")
-                        assert "speaking-practice-studio-v14" in sw_src, "Expected site/sw.js to contain speaking-practice-studio-v14"
+                        assert "speaking-practice-studio-v15" in sw_src, "Expected site/sw.js to contain speaking-practice-studio-v15"
                         assert "./red-team-coach.js" in sw_src and "./mastery-tracker.js" in sw_src, "Expected site/sw.js to precache Campaign 5 modules"
                         assert "./teleprompter-coach.js" in sw_src and "./workbook.html" in sw_src, "Expected site/sw.js to precache Campaign 6 assets"
 
@@ -910,8 +910,10 @@ def main() -> int:
                     wb_epistemic = page.locator("#wb-epistemic-banner").inner_text()
                     assert "Provisional" in wb_epistemic and "0/18" in wb_epistemic
                     assert page.locator("main.workbook-main").is_visible()
-                    assert page.locator('.studio-header a[href="./studio.html"]').first.is_visible()
-                    assert page.locator('.studio-header a[href="./index.html"]').first.is_visible()
+                    for nav_href in ("./index.html", "./studio.html", "./workbook.html", "./pilot-kit.html", "./speaking-practice.html"):
+                        assert page.locator(f'.studio-header a[href="{nav_href}"]').first.is_visible(), (
+                            f"Missing unified nav link {nav_href} on workbook.html at width={width}"
+                        )
                     assert page.locator("#wb-prosody-grid [data-wb-arena]").count() == 4
                     assert page.locator("#wb-engines-grid [data-wb-engine]").count() == 5
                     assert page.locator("#wb-playbooks-grid [data-wb-playbook]").count() == 15
@@ -937,6 +939,9 @@ def main() -> int:
                     assert not overflow_idx, f"Horizontal overflow on index.html at width={width}"
                     epistemic_txt = page.locator("#atlas-epistemic-strip").inner_text()
                     assert "Provisional" in epistemic_txt and "0/18" in epistemic_txt
+                    idx_body_lower = page.evaluate("document.body.innerText.toLowerCase()")
+                    assert "campaign 2" not in idx_body_lower, f"Stale 'Campaign 2' text found on index.html at width={width}"
+                    assert "ten complementary" not in idx_body_lower, f"Stale 'ten complementary' text found on index.html at width={width}"
                     assert page.locator('.topnav a[href="./studio.html"]').is_visible()
                     assert page.locator('.topnav a[href="./pilot-kit.html"]').is_visible()
                     assert page.locator('.topnav a[href="./workbook.html"]').is_visible()
@@ -944,6 +949,184 @@ def main() -> int:
                     assert page.locator('.hero-actions a[href="./pilot-kit.html"]').is_visible()
                     assert page.locator('.hero-actions a[href="./workbook.html"]').is_visible()
                     assert page.locator("#onboarding-funnel").is_visible()
+                    ql_cards = page.locator("#quick-launch-showcase a.ql-card")
+                    assert ql_cards.count() == 8, f"Expected 8 Quick-Launch cards on index.html, got {ql_cards.count()}"
+                    expected_ql_hrefs = [
+                        "./studio.html?view=library&subtab=master",
+                        "./studio.html?view=library&subtab=masterclasses",
+                        "./studio.html?view=library&subtab=proofs",
+                        "./studio.html?view=diagnose&panel=red-team",
+                        "./studio.html?view=practice&panel=sparring&persona=congress_chair",
+                        "./studio.html?view=practice&panel=teleprompter&preset=executive_qa",
+                        "./workbook.html",
+                        "./pilot-kit.html",
+                    ]
+                    actual_ql_hrefs = [ql_cards.nth(i).get_attribute("href") for i in range(8)]
+                    assert actual_ql_hrefs == expected_ql_hrefs, (
+                        f"Quick-Launch href mismatch on index.html: {actual_ql_hrefs} != {expected_ql_hrefs}"
+                    )
+                    idx_svg_box = page.locator("#five-engine-os-svg").bounding_box()
+                    assert idx_svg_box and idx_svg_box["width"] > 0 and idx_svg_box["height"] > 0, (
+                        f"Expected non-zero bounding box for #five-engine-os-svg at width={width}, got {idx_svg_box}"
+                    )
+
+                    # 12. Verify Studio Deep-Link Query Parameters at both 390px & 1280px
+                    deep_link_cases = [
+                        (
+                            "?view=library&subtab=master",
+                            lambda p: (
+                                p.locator("#view-library.is-active").is_visible()
+                                and p.locator('[data-subtab="master"].is-active').is_visible()
+                            ),
+                        ),
+                        (
+                            "?view=library&subtab=master&playbook=bluf-zoom-sandwich",
+                            lambda p: (
+                                p.locator("#view-library.is-active").is_visible()
+                                and p.locator("#study-drawer").is_visible()
+                                and "bluf" in p.locator("#study-drawer").inner_text().lower()
+                            ),
+                        ),
+                        (
+                            "?view=library&subtab=masterclasses&mc=mc-03-senate-blinken-fy25",
+                            lambda p: (
+                                p.locator("#view-library.is-active").is_visible()
+                                and p.locator("#masterclass-viewer-panel").is_visible()
+                                and "blinken" in p.locator("#masterclass-viewer-panel").inner_text().lower()
+                            ),
+                        ),
+                        (
+                            "?view=library&subtab=proofs",
+                            lambda p: (
+                                p.locator("#view-library.is-active").is_visible()
+                                and p.locator('[data-subtab="proofs"].is-active').is_visible()
+                                and p.locator("#proof-arena-select").is_visible()
+                            ),
+                        ),
+                        (
+                            "?view=diagnose&panel=red-team",
+                            lambda p: (
+                                p.locator("#view-diagnose.is-active").is_visible()
+                                and p.locator("#red-team-coach-panel").is_visible()
+                            ),
+                        ),
+                        (
+                            "?view=practice&panel=sparring&persona=congress_chair",
+                            lambda p: (
+                                p.locator("#view-practice.is-active").is_visible()
+                                and p.locator("#sparring-arena-panel").is_visible()
+                                and p.locator('#sparring-persona-bar [data-persona="congress_chair"].btn-dark').is_visible()
+                            ),
+                        ),
+                        (
+                            "?view=practice&panel=teleprompter&preset=executive_qa",
+                            lambda p: (
+                                p.locator("#view-practice.is-active").is_visible()
+                                and p.locator("#teleprompter-coach-panel").is_visible()
+                                and p.locator("#tp-arena-select").input_value() == "executive_qa"
+                            ),
+                        ),
+                    ]
+                    for query_str, check_fn in deep_link_cases:
+                        open_page(f"http://127.0.0.1:{port}/site/studio.html{query_str}")
+                        page.wait_for_selector("#epistemic-summary", timeout=10000)
+                        overflow_dl = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                        assert not overflow_dl, f"Horizontal overflow on studio.html{query_str} at width={width}"
+                        assert check_fn(page), f"Studio deep-link check failed for {query_str} at width={width}"
+
+                    # 13. Verify Curriculum & Units 1–6 (site/curriculum.html & site/unit-1..6.html) at both 390px & 1280px
+                    unit_studio_links = {
+                        "unit-1.html": [
+                            "./studio.html?view=library&subtab=master&playbook=bluf-zoom-sandwich",
+                            "./studio.html?view=library&subtab=masterclasses&mc=mc-06-debate-2020-trump-biden",
+                            "./studio.html?view=practice&panel=sparring&persona=board_cfo",
+                            "./studio.html?view=practice&panel=teleprompter&preset=executive_qa",
+                        ],
+                        "unit-2.html": [
+                            "./studio.html?view=library&subtab=master&playbook=congressional-witness-two-track",
+                            "./studio.html?view=library&subtab=masterclasses&mc=mc-03-senate-blinken-fy25",
+                            "./studio.html?view=practice&panel=sparring&persona=congress_chair",
+                            "./studio.html?view=practice&panel=teleprompter&preset=courtroom_cross_exam",
+                        ],
+                        "unit-3.html": [
+                            "./studio.html?view=library&subtab=master&playbook=anaphora-quiet-drop-close",
+                            "./studio.html?view=library&subtab=masterclasses&mc=mc-08-speech-lbj-voting-rights",
+                            "./studio.html?view=practice&panel=sparring&persona=oxford_debate",
+                            "./studio.html?view=practice&panel=teleprompter&preset=motivational_keynote",
+                        ],
+                        "unit-4.html": [
+                            "./studio.html?view=library&subtab=master&playbook=tension-release-ladder",
+                            "./studio.html?view=library&subtab=masterclasses&mc=mc-07-speech-jfk-rice-moon",
+                            "./studio.html?view=practice&panel=sparring&persona=scotus_counsel",
+                            "./studio.html?view=practice&panel=teleprompter&preset=motivational_keynote",
+                        ],
+                        "unit-5.html": [
+                            "./studio.html?view=library&subtab=master&playbook=elephant-first-hostile-reset",
+                            "./studio.html?view=library&subtab=masterclasses&mc=mc-05-debate-2012-obama-romney",
+                            "./studio.html?view=practice&panel=sparring&persona=hostile_journalist",
+                            "./studio.html?view=practice&panel=teleprompter&preset=standup_storytelling",
+                        ],
+                        "unit-6.html": [
+                            "./studio.html?view=library&subtab=master&playbook=story-mirror-call-arc",
+                            "./studio.html?view=library&subtab=masterclasses&mc=mc-07-speech-jfk-rice-moon",
+                            "./studio.html?view=practice&panel=sparring&persona=oxford_debate",
+                            "./studio.html?view=practice&panel=teleprompter&preset=standup_storytelling",
+                        ],
+                    }
+                    for course_page in ("curriculum.html", "unit-1.html", "unit-2.html", "unit-3.html", "unit-4.html", "unit-5.html", "unit-6.html"):
+                        open_page(f"http://127.0.0.1:{port}/site/{course_page}")
+                        page.wait_for_selector(".c7-unit-deep-dive", timeout=10000)
+                        overflow_course = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                        assert not overflow_course, f"Horizontal overflow on {course_page} at width={width}"
+                        for nav_href in ("./index.html", "./studio.html", "./workbook.html", "./pilot-kit.html", "./speaking-practice.html"):
+                            assert page.locator(f'.c7-topnav a[href="{nav_href}"]').first.is_visible(), (
+                                f"Missing unified nav link {nav_href} on {course_page} at width={width}"
+                            )
+                        assert page.locator(".c7-unit-deep-dive").is_visible(), (
+                            f"Deep Why section not visible on {course_page} at width={width}"
+                        )
+                        assert page.locator(".c7-why-step").count() == 5, (
+                            f"Expected 5 Deep Why steps on {course_page} at width={width}"
+                        )
+                        course_svg_box = page.locator(".c7-diagram-frame svg").first.bounding_box()
+                        assert course_svg_box and course_svg_box["width"] > 0 and course_svg_box["height"] > 0, (
+                            f"Expected non-zero SVG bounding box on {course_page} at width={width}, got {course_svg_box}"
+                        )
+                        if course_page in unit_studio_links:
+                            root_children = page.evaluate("(document.getElementById('root')?.children || []).length")
+                            assert root_children >= 1, (
+                                f"Expected #root React app mounted on {course_page} at width={width}, got {root_children} children"
+                            )
+                            action_links = page.locator('.c7-practice-strip a[href^="./studio.html?"]')
+                            assert action_links.count() == 4, (
+                                f"Expected 4 'Practice This Unit Live' links on {course_page} at width={width}, got {action_links.count()}"
+                            )
+                            actual_unit_hrefs = [action_links.nth(i).get_attribute("href") for i in range(4)]
+                            assert actual_unit_hrefs == unit_studio_links[course_page], (
+                                f"Studio deep-link mismatch on {course_page}: {actual_unit_hrefs} != {unit_studio_links[course_page]}"
+                            )
+
+                    # 14. Verify Readable Course Book (site/speaking-practice.html) at both 390px & 1280px
+                    open_page(f"http://127.0.0.1:{port}/site/speaking-practice.html")
+                    page.wait_for_selector(".jump-index", timeout=10000)
+                    overflow_sp = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                    assert not overflow_sp, f"Horizontal overflow on speaking-practice.html at width={width}"
+                    for nav_href in ("./index.html", "./studio.html", "./workbook.html", "./pilot-kit.html", "./speaking-practice.html"):
+                        assert page.locator(f'nav.top a[href="{nav_href}"]').first.is_visible(), (
+                            f"Missing unified nav link {nav_href} on speaking-practice.html at width={width}"
+                        )
+                    assert page.locator(".jump-index").is_visible(), f".jump-index not visible at width={width}"
+                    jump_box = page.locator(".jump-index").bounding_box()
+                    assert jump_box and jump_box["height"] < 64, (
+                        f"Expected collapsed .jump-index height < 64px at width={width}, got {jump_box}"
+                    )
+                    drill_strips = page.locator(".drill-in-studio")
+                    assert drill_strips.count() == 27, (
+                        f"Expected 27 .drill-in-studio strips on speaking-practice.html, got {drill_strips.count()}"
+                    )
+                    assert page.locator('.drill-in-studio a[href^="./studio.html?"]').count() >= 27, (
+                        f"Expected Studio deep links inside .drill-in-studio at width={width}"
+                    )
                 finally:
                     if page is not None and not page.is_closed():
                         page.close()
@@ -954,7 +1137,7 @@ def main() -> int:
 
     assert not console_errors, f"Console errors: {console_errors}"
     assert not page_errors, f"Page errors: {page_errors}"
-    print("PASS: Speaking Practice Studio full smoke test (390px & 1280px, Index + Onboarding Funnel + Studio Schema 2.3 + Teleprompter Coach + Next-Beat Recommender + Offline Field Workbook + Rehearsal + Rhetoric + Track B Proofs + Track C Voice Sparring + Adaptive Gauntlet & Delta Replay + Archetype Explorer + Acoustic Mirror + PWA SW v14 + Listener Check + Track D Pilot Kit, 0 errors)")
+    print("PASS: Speaking Practice Studio full smoke test (390px & 1280px, Index + 8 Quick-Launch + 5-Engine SVG + Studio Schema 2.3 + 7 Deep-Link Routes + Teleprompter Coach + Next-Beat Recommender + Offline Field Workbook + Curriculum & Units 1-6 Deep-Why/SVGs + Readable Course Book + Rehearsal + Rhetoric + Track B Proofs + Track C Voice Sparring + Adaptive Gauntlet & Delta Replay + Archetype Explorer + Acoustic Mirror + PWA SW v15 + Listener Check + Track D Pilot Kit, 0 errors)")
     return 0
 
 

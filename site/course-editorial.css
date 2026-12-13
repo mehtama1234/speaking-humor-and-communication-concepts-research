@@ -1,0 +1,572 @@
+/* Campaign 7 — Dedicated Editorial Stylesheet for curriculum.html & unit-1..6.html
+   Scoped strictly to .c7-* classes so site/styles.css and site/sd-kit/site.css remain untouched. */
+
+:root {
+  --c7-paper: #f6efe2;
+  --c7-card: #fffaf1;
+  --c7-card-alt: #f9f2e6;
+  --c7-ink: #1a1b1e;
+  --c7-muted: #505861;
+  --c7-line: rgba(26, 27, 30, 0.14);
+  --c7-line-strong: rgba(26, 27, 30, 0.24);
+  --c7-terracotta: #c8502b;
+  --c7-terracotta-soft: rgba(200, 80, 43, 0.11);
+  --c7-teal: #24635f;
+  --c7-teal-soft: rgba(36, 99, 95, 0.11);
+  --c7-gold: #a47620;
+  --c7-gold-soft: rgba(164, 118, 32, 0.12);
+  --c7-deep: #15252e;
+  --c7-shadow: 0 14px 34px rgba(22, 28, 33, 0.09);
+  --c7-font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --c7-font-sans: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --c7-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Unified Top Navigation Bar */
+.c7-topnav {
+  box-sizing: border-box;
+  width: min(1160px, calc(100% - 24px));
+  margin: 14px auto 0;
+  padding: 12px 18px;
+  border: 1px solid var(--c7-line);
+  border-radius: 16px;
+  background: rgba(255, 250, 241, 0.96);
+  color: var(--c7-ink);
+  box-shadow: var(--c7-shadow);
+  font-family: var(--c7-font-sans);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+
+.c7-topnav *,
+.c7-unit-deep-dive *,
+.c7-unit-bar * {
+  box-sizing: border-box;
+}
+
+.c7-topnav__brand {
+  color: var(--c7-ink);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.c7-topnav__brand:hover {
+  color: var(--c7-terracotta);
+}
+
+.c7-topnav__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+
+.c7-topnav__links a {
+  color: var(--c7-muted);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 5px 8px;
+  border-radius: 8px;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.c7-topnav__links a:hover,
+.c7-topnav__links a:focus-visible {
+  color: var(--c7-ink);
+  background: var(--c7-terracotta-soft);
+  outline: none;
+}
+
+.c7-topnav__links a[aria-current="page"] {
+  color: var(--c7-terracotta);
+  background: var(--c7-terracotta-soft);
+}
+
+/* Compact 6-Unit Jump Bar */
+.c7-unit-bar {
+  box-sizing: border-box;
+  width: min(1160px, calc(100% - 24px));
+  margin: 10px auto 0;
+  padding: 8px 14px;
+  border: 1px solid var(--c7-line);
+  border-radius: 12px;
+  background: var(--c7-card-alt);
+  color: var(--c7-ink);
+  font-family: var(--c7-font-sans);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.c7-unit-bar__label {
+  font-family: var(--c7-font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--c7-muted);
+  margin-right: 4px;
+}
+
+.c7-unit-bar a {
+  color: var(--c7-ink);
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--c7-line);
+  background: var(--c7-card);
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.c7-unit-bar a:hover,
+.c7-unit-bar a:focus-visible {
+  border-color: var(--c7-terracotta);
+  color: var(--c7-terracotta);
+  outline: none;
+}
+
+.c7-unit-bar a[aria-current="page"] {
+  background: var(--c7-deep);
+  border-color: var(--c7-deep);
+  color: #fffaf1;
+}
+
+/* Main Editorial Deep-Dive Wrapper (placed outside #root on unit pages, inside main on curriculum.html) */
+.c7-unit-deep-dive {
+  box-sizing: border-box;
+  width: min(1160px, calc(100% - 24px));
+  margin: 16px auto 24px;
+  padding: 28px;
+  border: 1px solid var(--c7-line);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at top right, rgba(36, 99, 95, 0.08), transparent 34%),
+    radial-gradient(circle at bottom left, rgba(200, 80, 43, 0.07), transparent 36%),
+    var(--c7-card);
+  color: var(--c7-ink);
+  box-shadow: var(--c7-shadow);
+  font-family: var(--c7-font-sans);
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+.c7-unit-deep-dive--embedded {
+  width: 100%;
+  margin: 0 0 28px;
+}
+
+.c7-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.c7-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--c7-font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--c7-terracotta-soft);
+  color: var(--c7-terracotta);
+}
+
+.c7-pill--teal {
+  background: var(--c7-teal-soft);
+  color: var(--c7-teal);
+}
+
+.c7-pill--gold {
+  background: var(--c7-gold-soft);
+  color: #7c5812;
+}
+
+.c7-heading {
+  margin: 0 0 10px;
+  font-family: var(--c7-font-display);
+  font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--c7-ink);
+}
+
+.c7-lead {
+  margin: 0 0 22px;
+  max-width: 74ch;
+  font-size: 1.04rem;
+  color: var(--c7-muted);
+}
+
+/* Two-Column Editorial Split: Deep Why Chain + Custom Inline SVG Diagram */
+.c7-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.c7-panel {
+  background: var(--c7-card-alt);
+  border: 1px solid var(--c7-line);
+  border-radius: 18px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.c7-panel__title {
+  margin: 0 0 6px;
+  font-family: var(--c7-font-display);
+  font-size: 1.28rem;
+  line-height: 1.25;
+  color: var(--c7-ink);
+}
+
+.c7-panel__sub {
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+  color: var(--c7-muted);
+}
+
+/* 5-Layer Deep "Why?" Chain */
+.c7-why-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.c7-why-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--c7-card);
+  border: 1px solid var(--c7-line);
+}
+
+.c7-why-step--root {
+  border-color: rgba(36, 99, 95, 0.35);
+  background: linear-gradient(135deg, rgba(36, 99, 95, 0.08), var(--c7-card));
+}
+
+.c7-why-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 58px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-family: var(--c7-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--c7-terracotta-soft);
+  color: var(--c7-terracotta);
+  margin-top: 2px;
+}
+
+.c7-why-step--root .c7-why-badge {
+  background: var(--c7-teal);
+  color: #fffaf1;
+}
+
+.c7-why-q {
+  margin: 0 0 4px;
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--c7-ink);
+}
+
+.c7-why-a {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--c7-muted);
+}
+
+/* Responsive Inline SVG Diagram Card */
+.c7-diagram-card {
+  margin: 0;
+  background: var(--c7-card);
+  border: 1px solid var(--c7-line);
+  border-radius: 18px;
+  padding: 16px;
+  min-width: 0;
+}
+
+.c7-diagram-card__eyebrow {
+  margin: 0 0 6px;
+  font-family: var(--c7-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c7-teal);
+}
+
+.c7-diagram-card__title {
+  margin: 0 0 12px;
+  font-family: var(--c7-font-display);
+  font-size: 1.2rem;
+  line-height: 1.25;
+  color: var(--c7-ink);
+}
+
+.c7-diagram-frame {
+  width: 100%;
+  border-radius: 12px;
+  background: #fbf6ec;
+  border: 1px solid var(--c7-line);
+  padding: 8px;
+  overflow: hidden;
+}
+
+.c7-diagram-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+.c7-diagram-card figcaption {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  color: var(--c7-muted);
+}
+
+/* Epistemic & Acoustic Boundary Strip */
+.c7-guardrail {
+  margin-top: 18px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border-left: 4px solid var(--c7-gold);
+  background: var(--c7-gold-soft);
+  color: var(--c7-ink);
+  font-size: 0.88rem;
+}
+
+.c7-guardrail strong {
+  color: #6d4d0e;
+}
+
+/* "Practice This Unit Live" Action Strip */
+.c7-practice-strip {
+  margin-top: 22px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--c7-deep);
+  color: #f8f2e8;
+}
+
+.c7-practice-strip__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+}
+
+.c7-practice-strip__title {
+  margin: 0;
+  font-family: var(--c7-font-display);
+  font-size: 1.24rem;
+  color: #fffaf1;
+}
+
+.c7-practice-strip__note {
+  margin: 0;
+  font-size: 0.88rem;
+  color: rgba(248, 242, 232, 0.8);
+}
+
+.c7-action-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.c7-action-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  background: rgba(255, 250, 241, 0.08);
+  border: 1px solid rgba(255, 250, 241, 0.2);
+  color: #fffaf1;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+.c7-action-btn:hover,
+.c7-action-btn:focus-visible {
+  background: rgba(200, 80, 43, 0.28);
+  border-color: #f0b885;
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.c7-action-btn__kicker {
+  font-family: var(--c7-font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #f0b885;
+}
+
+.c7-action-btn__label {
+  font-weight: 700;
+  font-size: 0.94rem;
+  line-height: 1.25;
+  color: #fffaf1;
+}
+
+.c7-action-btn__meta {
+  font-size: 0.82rem;
+  color: rgba(248, 242, 232, 0.78);
+}
+
+/* 6-Unit Course Cards (used on curriculum.html) */
+.c7-unit-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.c7-unit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--c7-line);
+  background: var(--c7-card);
+  color: var(--c7-ink);
+  text-decoration: none;
+  transition: border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+}
+
+.c7-unit-card:hover,
+.c7-unit-card:focus-visible {
+  border-color: var(--c7-terracotta);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(22, 28, 33, 0.08);
+  outline: none;
+}
+
+.c7-unit-card__num {
+  font-family: var(--c7-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--c7-terracotta);
+}
+
+.c7-unit-card__title {
+  margin: 0;
+  font-family: var(--c7-font-display);
+  font-size: 1.12rem;
+  line-height: 1.25;
+  color: var(--c7-ink);
+}
+
+.c7-unit-card__desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--c7-muted);
+}
+
+/* Subtle cue separating Campaign 7 Deep-Dive from #root interactive board */
+.c7-workbench-cue {
+  box-sizing: border-box;
+  width: min(1160px, calc(100% - 24px));
+  margin: 0 auto 12px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--c7-card-alt);
+  border: 1px dashed var(--c7-line-strong);
+  color: var(--c7-muted);
+  font-family: var(--c7-font-sans);
+  font-size: 0.88rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.c7-workbench-cue strong {
+  color: var(--c7-ink);
+}
+
+/* Responsive Breakpoints (0px horizontal overflow at 390px and 1280px) */
+@media (max-width: 960px) {
+  .c7-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .c7-action-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .c7-unit-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .c7-topnav {
+    width: calc(100% - 16px);
+    padding: 10px 12px;
+  }
+  .c7-unit-bar,
+  .c7-unit-deep-dive,
+  .c7-workbench-cue {
+    width: calc(100% - 16px);
+  }
+  .c7-unit-deep-dive {
+    padding: 16px;
+    border-radius: 18px;
+  }
+  .c7-unit-deep-dive--embedded {
+    width: 100%;
+    padding: 16px;
+  }
+  .c7-panel,
+  .c7-diagram-card,
+  .c7-practice-strip {
+    padding: 14px;
+  }
+  .c7-action-grid,
+  .c7-unit-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .c7-why-step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .c7-why-badge {
+    width: fit-content;
+  }
+}

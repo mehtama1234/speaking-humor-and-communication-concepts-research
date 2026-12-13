@@ -6,7 +6,7 @@
     <title>Speaking, Humor, and Communication Concepts Research</title>
     <meta
       name="description"
-      content="Transcript-backed overview of speaking, humor, storytelling, and communication concepts across ten complementary source corpora."
+      content="Plain-language speaking research and practice workspace built from 585 transcripts across 18 corpora: 105 primary SCOTUS, Congress, debate, and speech transcripts plus 480 YouTube sessions, 5 Master Engines, 15 Playbooks, 8 Masterclasses, and 335 verified proofs."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,18 +18,25 @@
   </head>
   <body>
     <div class="page-shell">
-      <nav class="topnav">
-        <a class="brand" href="./index.html">Speaking Research Atlas</a>
-        <div class="navlinks">
-          <a href="./studio.html"><strong>Practice Studio</strong></a>
-          <a href="./pilot-kit.html"><strong>Pilot Kit</strong></a>
-          <a href="./workbook.html"><strong>Workbook</strong></a>
+      <nav class="topnav topnav--editorial" aria-label="Primary navigation">
+        <div class="topnav-row">
+          <a class="brand" href="./index.html">Speaking Research Atlas</a>
+          <div class="navlinks navlinks--flagship">
+            <a href="./index.html" aria-current="page">Atlas</a>
+            <a class="nav-cta" href="./studio.html"><strong>Practice Studio</strong></a>
+            <a href="./workbook.html"><strong>Workbook</strong></a>
+            <a href="./pilot-kit.html"><strong>Pilot Kit</strong></a>
+            <a href="./speaking-practice.html">Full Book</a>
+            <a href="./curriculum.html">Curriculum</a>
+          </div>
+        </div>
+        <div class="topnav-atlas-bar" aria-label="Atlas sections">
+          <span class="topnav-atlas-label">Atlas Index</span>
           <a href="./sources.html">Sources</a>
           <a href="./matrix.html">Matrix</a>
           <a href="./roadmap.html">Roadmap</a>
           <a href="./contrasts.html">Contrasts</a>
           <a href="./practice.html">Practice</a>
-          <a href="./curriculum.html">Curriculum</a>
           <a href="./corpora.html">Corpora</a>
           <a href="./concepts.html">Concepts</a>
           <a href="./drills.html">Drills</a>
@@ -39,107 +46,397 @@
           <a href="./sessions.html">Sessions</a>
         </div>
       </nav>
-      <div
-        id="atlas-epistemic-strip"
-        role="note"
-        style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; padding: 12px 16px; border: 1px solid rgba(180, 83, 9, 0.3); border-radius: 14px; background: rgba(255, 247, 237, 0.94); font-size: 0.9rem; line-height: 1.45;"
-      >
+
+      <div id="atlas-epistemic-strip" class="epistemic-strip" role="note">
         <span>
           <strong>Provisional Research &amp; Practice System</strong> ·
           <strong>0/18 communication jobs promoted</strong> until real human pilot gates close.
         </span>
-        <span style="font-size: 0.82rem; font-weight: 700; color: #9a3412;">Local-First · Fail-Closed Gates</span>
+        <span class="epistemic-badge">Local-First · Fail-Closed Gates · Zero Fake Trait Scores</span>
       </div>
+
       <header class="hero">
         <div class="hero-copy">
-          <p class="eyebrow">Campaign 2 Research Atlas · Provisional</p>
-          <h1>Speaking Better Is More Trainable Than It Looks.</h1>
+          <p class="eyebrow">Speaking Research Atlas · 585 Verified Transcripts · Provisional</p>
+          <h1>Clear Speaking Is Built From Real Moves, Not Luck.</h1>
           <p class="hero-text">
-            This workspace turns transcript-backed source material into a concept
-            system for confidence, clarity, live response, humor, structure, and
-            audience connection.
+            Study what strong speakers actually do when a room gets skeptical,
+            impatient, or loud. This workspace turns 585 transcripts across 18
+            corpora into 5 Master Engines, 15 Playbooks, 8 beat-by-beat
+            Masterclasses, and 335 verbatim-verified proofs you can practice
+            out loud in your browser.
           </p>
           <div
             id="onboarding-funnel"
+            class="onboarding-funnel"
             aria-label="Three-step onboarding path"
-            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 18px; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255, 255, 255, 0.78);"
           >
-            <div style="min-width: 0;">
-              <div style="font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal);">1. Atlas Overview</div>
-              <div style="font-size: 0.88rem; color: var(--muted); margin-top: 2px;">Start here (<a href="./index.html" style="color: var(--ink); font-weight: 600;">index.html</a>) to map corpora, concepts, and routes.</div>
+            <div class="onboarding-step">
+              <div class="onboarding-step__kicker">1. Atlas &amp; Course Units</div>
+              <div class="onboarding-step__text">
+                Start here (<a href="./index.html">index.html</a>) or open the 6
+                plain-language units in <a href="./curriculum.html">curriculum.html</a>.
+              </div>
             </div>
-            <div style="min-width: 0;">
-              <div style="font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent);">2. Interactive Practice Studio</div>
-              <div style="font-size: 0.88rem; color: var(--muted); margin-top: 2px;">Diagnose, drill, and spar in <a href="./studio.html" style="color: var(--accent); font-weight: 700;">studio.html</a>.</div>
+            <div class="onboarding-step">
+              <div class="onboarding-step__kicker onboarding-step__kicker--accent">2. Practice Studio</div>
+              <div class="onboarding-step__text">
+                Red-team a draft, spar aloud, or run the teleprompter in
+                <a class="link-accent" href="./studio.html">studio.html</a>.
+              </div>
             </div>
-            <div style="min-width: 0;">
-              <div style="font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal);">3. Human Pilot &amp; Cohort Kit</div>
-              <div style="font-size: 0.88rem; color: var(--muted); margin-top: 2px;">Run consented review &amp; blinded checks in <a href="./pilot-kit.html" style="color: var(--teal); font-weight: 700;">pilot-kit.html</a>.</div>
+            <div class="onboarding-step">
+              <div class="onboarding-step__kicker">3. Human Pilot &amp; Field Kit</div>
+              <div class="onboarding-step__text">
+                Test with real listeners in
+                <a class="link-teal" href="./pilot-kit.html">pilot-kit.html</a>
+                or drill offline with <a class="link-teal" href="./workbook.html">workbook.html</a>.
+              </div>
             </div>
           </div>
           <div class="hero-actions">
             <a class="hero-action hero-action--primary" href="./studio.html">Open Practice Studio</a>
-            <a class="hero-action" href="./pilot-kit.html">Human Pilot &amp; Cohort Kit</a>
             <a class="hero-action" href="./workbook.html">Offline Field Workbook</a>
+            <a class="hero-action" href="./pilot-kit.html">Human Pilot Kit</a>
+            <a class="hero-action" href="./speaking-practice.html">Read the Full Book</a>
+            <a class="hero-action" href="./curriculum.html">6-Unit Course</a>
             <a class="hero-action" href="./practice.html">Practice Atlas</a>
-            <a class="hero-action" href="./curriculum.html">Browse Routes</a>
-            <a class="hero-action" href="./speaking-practice.html">Read the Detailed Guide</a>
-            <a class="hero-action" href="./detail.html?type=curriculum&amp;slug=real-world-speaking-application-examples">Borrow Real-World Examples</a>
             <a class="hero-action" href="./sources.html">Inspect Sources</a>
-            <a class="hero-action" href="./integration.html">See the Unified System</a>
+            <a class="hero-action" href="./integration.html">Unified System</a>
           </div>
-          <div class="hero-metrics">
+          <div class="hero-metrics hero-metrics--grid">
             <div>
               <span class="metric-value">585</span>
-              <span class="metric-label">transcripts (105 primary adversarial &amp; landmark + 480 YouTube)</span>
+              <span class="metric-label">transcripts across 18 corpora (105 primary + 480 YouTube)</span>
             </div>
             <div>
-              <span class="metric-value">8</span>
-              <span class="metric-label">provisional speaker archetypes</span>
+              <span class="metric-value">5 · 15 · 8</span>
+              <span class="metric-label">Master Engines, Playbooks &amp; Masterclasses</span>
+            </div>
+            <div>
+              <span class="metric-value">335</span>
+              <span class="metric-label">verbatim-verified transcript proofs (100%)</span>
             </div>
             <div>
               <span class="metric-value">0/18</span>
-              <span class="metric-label">communication jobs promoted</span>
+              <span class="metric-label">jobs promoted (provisional guardrail)</span>
             </div>
           </div>
         </div>
         <aside class="hero-panel">
-            <h2>What this package already contains</h2>
-          <ul class="stack-list">
-            <li>Transcript corpora for ten complementary speaking sources</li>
-            <li>Session inventories, briefs, and theme maps</li>
-            <li>Drill candidates pulled from the source material</li>
-            <li>Cross-corpus concept pages that merge repeated ideas</li>
-            <li>First-session quickstarts for cold-start learners</li>
-            <li>Practice operating-system guidance for choosing the right layer by moment</li>
-            <li>Practice-stack bundles for choosing the right set of files by situation</li>
-            <li>Context-based routes for meetings, interviews, and social speaking</li>
-            <li>Focused action guides for week-by-week skill improvement</li>
-            <li>Diagnosis guides for choosing the right practice path</li>
-            <li>Daily session templates for turning one route into one real practice block</li>
-            <li>Listener feedback templates for sharper outside observations</li>
-            <li>Month-one plans for sequencing the first four weeks</li>
-            <li>Pre-flight checklists for meetings, interviews, talks, and social moments</li>
-            <li>Progress scorecards for before-and-after speaking reviews</li>
-            <li>Reusable prompt banks for baseline and retest samples</li>
-            <li>Stalled-progress guides for debugging flat practice cycles</li>
-            <li>Time-budget guides for realistic daily practice</li>
-            <li>Weekly review templates for post-practice adjustment</li>
-            <li>Seven-day practice sprints for specific speaking problems</li>
-            <li>Focused curricula for both business communication and social speaking</li>
-            <li>Presentation-focused curriculum for talks, demos, and formal openings</li>
-            <li>Interview-focused curriculum for hard questions and answer credibility</li>
-            <li>Skeptical-room curriculum for objections, negotiation, and persuasion under friction</li>
-            <li>Storytelling curriculum for scene specificity, memorability, and stronger openings</li>
-            <li>Clarity curriculum for anti-rambling, cleaner explanations, and point-first speech</li>
-            <li>Multilingual curriculum for accent pressure, intelligibility, and non-erasure</li>
-            <li>Delivery curriculum for musicality, emphasis, pacing, and easier-to-listen-to speech</li>
-            <li>Confidence curriculum for visible composure, pause tolerance, and recovery under attention</li>
+          <p class="hero-panel__kicker">Verified Corpus Breakdown</p>
+          <h2>Built from real rooms, not generic tips</h2>
+          <p class="hero-panel__summary">
+            Every move and example traces back to recorded transcripts—paired
+            with local rehearsal tools that never invent fake charisma or
+            confidence scores.
+          </p>
+          <ul class="hero-panel__stats">
+            <li>
+              <strong>105 Primary High-Stakes Transcripts:</strong> 25 SCOTUS
+              oral arguments, 30 Congressional hearings, 20 formal debates, and
+              30 landmark speeches.
+            </li>
+            <li>
+              <strong>480 YouTube Speaking Sessions:</strong> practical coaching,
+              storytelling, workplace clarity, humor, and vocal delivery across
+              14 curated channels.
+            </li>
+            <li>
+              <strong>5 Master Engines &amp; 15 Playbooks:</strong> step-by-step
+              spoken moves matched to attention, framing, cross-examination,
+              story, and room recovery.
+            </li>
+            <li>
+              <strong>8 Masterclasses &amp; 335 Proofs:</strong> 100%
+              verbatim-verified quotes showing the exact turn where a speaker
+              held or lost the room.
+            </li>
           </ul>
+          <div class="hero-panel__units">
+            <span class="hero-panel__units-label">6 Plain-Language Course Units</span>
+            <div class="hero-panel__unit-links">
+              <a href="./unit-1.html">Unit 1</a>
+              <a href="./unit-2.html">Unit 2</a>
+              <a href="./unit-3.html">Unit 3</a>
+              <a href="./unit-4.html">Unit 4</a>
+              <a href="./unit-5.html">Unit 5</a>
+              <a href="./unit-6.html">Unit 6</a>
+            </div>
+          </div>
         </aside>
       </header>
 
       <main>
+        <section id="quick-launch-showcase" class="section">
+          <div class="section-heading">
+            <p class="eyebrow">Quick-Launch Showcase</p>
+            <h2>Jump Straight Into the Tool You Need Right Now</h2>
+            <p>
+              Every card below opens the exact Studio view, drill panel, or
+              standalone field tool—no digging through menus first.
+            </p>
+          </div>
+          <div class="quick-launch-grid">
+            <a class="ql-card" href="./studio.html?view=library&amp;subtab=master">
+              <div>
+                <span class="ql-card__tag">Library · 5 Engines</span>
+                <h3>5-Engine Playbooks</h3>
+                <p>Browse all 15 step-by-step playbooks across attention, framing, cross-exam, story, and humor.</p>
+              </div>
+              <span class="ql-card__cta">Open Playbooks &rarr;</span>
+            </a>
+            <a class="ql-card" href="./studio.html?view=library&amp;subtab=masterclasses">
+              <div>
+                <span class="ql-card__tag">Case Studies · 8 Rooms</span>
+                <h3>8 Masterclasses</h3>
+                <p>Walk beat-by-beat through 100% verbatim-verified SCOTUS, Senate, debate, and keynote turns.</p>
+              </div>
+              <span class="ql-card__cta">Open Masterclasses &rarr;</span>
+            </a>
+            <a class="ql-card" href="./studio.html?view=library&amp;subtab=proofs">
+              <div>
+                <span class="ql-card__tag">Evidence · 335 Quotes</span>
+                <h3>335-Excerpt Proof Finder</h3>
+                <p>Search and filter verbatim transcript evidence by arena, move family, and primary corpus.</p>
+              </div>
+              <span class="ql-card__cta">Search Proofs &rarr;</span>
+            </a>
+            <a class="ql-card" href="./studio.html?view=diagnose&amp;panel=red-team">
+              <div>
+                <span class="ql-card__tag ql-card__tag--accent">Diagnose · Prep</span>
+                <h3>Red-Team My Talk</h3>
+                <p>Paste a draft or outline to find weak claims, buried points, and likely follow-up traps before you speak.</p>
+              </div>
+              <span class="ql-card__cta">Red-Team Draft &rarr;</span>
+            </a>
+            <a class="ql-card" href="./studio.html?view=practice&amp;panel=sparring&amp;persona=congress_chair">
+              <div>
+                <span class="ql-card__tag ql-card__tag--accent">Practice · Live Voice</span>
+                <h3>Live Voice Sparring</h3>
+                <p>Answer hostile follow-ups out loud against a Congressional Chair, CFO, Counsel, or Journalist.</p>
+              </div>
+              <span class="ql-card__cta">Start Sparring &rarr;</span>
+            </a>
+            <a class="ql-card" href="./studio.html?view=practice&amp;panel=teleprompter&amp;preset=executive_qa">
+              <div>
+                <span class="ql-card__tag ql-card__tag--accent">Practice · Delivery</span>
+                <h3>Live Teleprompter</h3>
+                <p>Rehearse pacing, pauses, and clean transitions with arena WPM presets right on screen.</p>
+              </div>
+              <span class="ql-card__cta">Launch Teleprompter &rarr;</span>
+            </a>
+            <a class="ql-card" href="./workbook.html">
+              <div>
+                <span class="ql-card__tag ql-card__tag--gold">Standalone · Offline</span>
+                <h3>Offline Field Workbook</h3>
+                <p>Use 31 flip flashcards and printable pre-flight sheets anywhere—even with zero internet.</p>
+              </div>
+              <span class="ql-card__cta">Open Workbook &rarr;</span>
+            </a>
+            <a class="ql-card" href="./pilot-kit.html">
+              <div>
+                <span class="ql-card__tag ql-card__tag--gold">Validation · 0/18</span>
+                <h3>Human Pilot Kit</h3>
+                <p>Run consented listener checks and blinded reviews required before any job moves past provisional.</p>
+              </div>
+              <span class="ql-card__cta">Open Pilot Kit &rarr;</span>
+            </a>
+          </div>
+        </section>
+
+        <section id="five-engine-os-diagram" class="section">
+          <div class="section-heading">
+            <p class="eyebrow">System Architecture</p>
+            <h2>The 5-Engine Speaking Operating System</h2>
+            <p>
+              How 585 real transcripts turn into five repeatable speaking
+              engines, live practice tools, and a strict 0/18 human pilot
+              guardrail.
+            </p>
+          </div>
+          <div class="os-diagram-card">
+            <svg
+              id="five-engine-os-svg"
+              class="os-diagram-svg"
+              viewBox="0 0 1120 520"
+              width="100%"
+              role="img"
+              aria-labelledby="five-engine-svg-title five-engine-svg-desc"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <title id="five-engine-svg-title">5-Engine Speaking Operating System Diagram</title>
+              <desc id="five-engine-svg-desc">
+                Flow diagram showing 585 verified transcripts across 18 corpora feeding into 5 Master Engines (Attention and Predictive Control, Frame and Reality Control, Adversarial Pressure and Interrogation, Emotional Transport and Moral Elevation, and Humor, Status and Room Recovery), which power 15 Playbooks, 8 Masterclasses, and live practice tools gated by a Provisional 0/18 Human Pilot Guardrail.
+              </desc>
+              <defs>
+                <marker id="os-arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f6f6b" />
+                </marker>
+                <marker id="os-arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#d45a35" />
+                </marker>
+                <marker id="os-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#9a3412" />
+                </marker>
+              </defs>
+
+              <!-- Canvas backdrop -->
+              <rect x="2" y="2" width="1116" height="516" rx="22" fill="#fffaf2" stroke="#182129" stroke-opacity="0.12" stroke-width="1.5" />
+
+              <!-- Column 1: 585 Verified Transcripts -->
+              <rect x="24" y="26" width="266" height="468" rx="18" fill="#122129" />
+              <text x="44" y="58" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" letter-spacing="1.8" fill="#f0b885">INPUT · EVIDENCE BASE</text>
+              <text x="44" y="88" font-family="Fraunces, Georgia, serif" font-size="22" font-weight="700" fill="#fffaf4">585 Verified</text>
+              <text x="44" y="114" font-family="Fraunces, Georgia, serif" font-size="22" font-weight="700" fill="#fffaf4">Transcripts</text>
+              <text x="44" y="138" font-family="Space Grotesk, sans-serif" font-size="12.5" fill="#d9d2c7">18 corpora · 100% verbatim-checked</text>
+
+              <rect x="42" y="160" width="230" height="82" rx="12" fill="#1b323d" stroke="#f0b885" stroke-opacity="0.32" />
+              <text x="56" y="184" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#fffaf4">105 Primary High-Stakes</text>
+              <text x="56" y="205" font-family="Space Grotesk, sans-serif" font-size="12" fill="#d9d2c7">25 SCOTUS · 30 Congress</text>
+              <text x="56" y="225" font-family="Space Grotesk, sans-serif" font-size="12" fill="#d9d2c7">20 Debates · 30 Speeches</text>
+
+              <rect x="42" y="256" width="230" height="66" rx="12" fill="#1b323d" stroke="#ffffff" stroke-opacity="0.16" />
+              <text x="56" y="280" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#fffaf4">480 YouTube Sessions</text>
+              <text x="56" y="301" font-family="Space Grotesk, sans-serif" font-size="12" fill="#d9d2c7">14 speaking &amp; humor channels</text>
+
+              <rect x="42" y="336" width="230" height="66" rx="12" fill="#1b323d" stroke="#ffffff" stroke-opacity="0.16" />
+              <text x="56" y="360" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#fffaf4">335 Verbatim Proofs</text>
+              <text x="56" y="381" font-family="Space Grotesk, sans-serif" font-size="12" fill="#d9d2c7">130 primary + 205 coaching</text>
+
+              <rect x="42" y="416" width="230" height="58" rx="12" fill="#1b323d" stroke="#ffffff" stroke-opacity="0.16" />
+              <text x="56" y="440" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#fffaf4">27 Concrete Moves</text>
+              <text x="56" y="459" font-family="Space Grotesk, sans-serif" font-size="12" fill="#d9d2c7">11 paths · 6 course units</text>
+
+              <!-- Flow Connectors: Col 1 -> Col 2 -->
+              <path d="M 290 260 C 312 260, 304 94, 330 94" fill="none" stroke="#2f6f6b" stroke-width="2" marker-end="url(#os-arrow-teal)" />
+              <path d="M 290 260 C 312 260, 304 182, 330 182" fill="none" stroke="#2f6f6b" stroke-width="2" marker-end="url(#os-arrow-teal)" />
+              <path d="M 290 260 L 330 270" fill="none" stroke="#2f6f6b" stroke-width="2" marker-end="url(#os-arrow-teal)" />
+              <path d="M 290 260 C 312 260, 304 358, 330 358" fill="none" stroke="#2f6f6b" stroke-width="2" marker-end="url(#os-arrow-teal)" />
+              <path d="M 290 260 C 312 260, 304 446, 330 446" fill="none" stroke="#2f6f6b" stroke-width="2" marker-end="url(#os-arrow-teal)" />
+
+              <!-- Column 2: 5 Master Engines -->
+              <text x="336" y="42" font-family="Space Grotesk, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.6" fill="#2f6f6b">CORE MECHANISM · 5 MASTER ENGINES</text>
+
+              <!-- Engine 1 -->
+              <rect x="336" y="56" width="434" height="74" rx="14" fill="#ffffff" stroke="#182129" stroke-opacity="0.14" stroke-width="1.2" />
+              <rect x="336" y="56" width="8" height="74" rx="4" fill="#d45a35" />
+              <text x="360" y="84" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#1a1b1e">1. Attention &amp; Predictive Control</text>
+              <text x="360" y="108" font-family="Space Grotesk, sans-serif" font-size="12.5" fill="#59616a">Point-first openings, open loops, and clear contrast</text>
+
+              <!-- Engine 2 -->
+              <rect x="336" y="144" width="434" height="74" rx="14" fill="#ffffff" stroke="#182129" stroke-opacity="0.14" stroke-width="1.2" />
+              <rect x="336" y="144" width="8" height="74" rx="4" fill="#2f6f6b" />
+              <text x="360" y="172" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#1a1b1e">2. Frame &amp; Reality Control</text>
+              <text x="360" y="196" font-family="Space Grotesk, sans-serif" font-size="12.5" fill="#59616a">Set the scoreboard, name definitions, and pre-answer traps</text>
+
+              <!-- Engine 3 -->
+              <rect x="336" y="232" width="434" height="74" rx="14" fill="#ffffff" stroke="#182129" stroke-opacity="0.14" stroke-width="1.2" />
+              <rect x="336" y="232" width="8" height="74" rx="4" fill="#b68a2f" />
+              <text x="360" y="260" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#1a1b1e">3. Adversarial Pressure &amp; Interrogation</text>
+              <text x="360" y="284" font-family="Space Grotesk, sans-serif" font-size="12.5" fill="#59616a">Two-track answers, pause control, and cross-exam recovery</text>
+
+              <!-- Engine 4 -->
+              <rect x="336" y="320" width="434" height="74" rx="14" fill="#ffffff" stroke="#182129" stroke-opacity="0.14" stroke-width="1.2" />
+              <rect x="336" y="320" width="8" height="74" rx="4" fill="#1e4d5c" />
+              <text x="360" y="348" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#1a1b1e">4. Emotional Transport &amp; Moral Elevation</text>
+              <text x="360" y="372" font-family="Space Grotesk, sans-serif" font-size="12.5" fill="#59616a">Scene entry, shared identity, rhythmic cadence, and close</text>
+
+              <!-- Engine 5 -->
+              <rect x="336" y="408" width="434" height="74" rx="14" fill="#ffffff" stroke="#182129" stroke-opacity="0.14" stroke-width="1.2" />
+              <rect x="336" y="408" width="8" height="74" rx="4" fill="#9a3412" />
+              <text x="360" y="436" font-family="Fraunces, Georgia, serif" font-size="16" font-weight="700" fill="#1a1b1e">5. Humor, Status &amp; Room Recovery</text>
+              <text x="360" y="460" font-family="Space Grotesk, sans-serif" font-size="12.5" fill="#59616a">Benign violation, late turn timing, and calm room resets</text>
+
+              <!-- Flow Connectors: Col 2 -> Col 3 -->
+              <path d="M 770 94 C 794 94, 792 172, 816 172" fill="none" stroke="#d45a35" stroke-width="2" marker-end="url(#os-arrow-accent)" />
+              <path d="M 770 182 L 816 182" fill="none" stroke="#d45a35" stroke-width="2" marker-end="url(#os-arrow-accent)" />
+              <path d="M 770 270 C 794 270, 792 192, 816 192" fill="none" stroke="#d45a35" stroke-width="2" marker-end="url(#os-arrow-accent)" />
+              <path d="M 770 358 C 794 358, 792 204, 816 204" fill="none" stroke="#d45a35" stroke-width="2" marker-end="url(#os-arrow-accent)" />
+              <path d="M 770 446 C 794 446, 792 216, 816 216" fill="none" stroke="#d45a35" stroke-width="2" marker-end="url(#os-arrow-accent)" />
+
+              <!-- Column 3 Top: 15 Playbooks & Live Practice -->
+              <rect x="822" y="56" width="274" height="222" rx="16" fill="#ffffff" stroke="#2f6f6b" stroke-opacity="0.45" stroke-width="1.5" />
+              <text x="842" y="84" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#2f6f6b">OUTPUT · LIVE PRACTICE</text>
+              <text x="842" y="112" font-family="Fraunces, Georgia, serif" font-size="19" font-weight="700" fill="#1a1b1e">15 Playbooks &amp;</text>
+              <text x="842" y="136" font-family="Fraunces, Georgia, serif" font-size="19" font-weight="700" fill="#1a1b1e">Live Practice Tools</text>
+              <text x="842" y="166" font-family="Space Grotesk, sans-serif" font-size="12.5" fill="#59616a">• 8 beat-by-beat Masterclasses</text>
+              <text x="842" y="190" font-family="Space Grotesk, sans-serif" font-size="12.5" fill="#59616a">• Red-Team Talk &amp; War-Room Brief</text>
+              <text x="842" y="214" font-family="Space Grotesk, sans-serif" font-size="12.5" fill="#59616a">• Live Voice Sparring (5 Personas)</text>
+              <text x="842" y="238" font-family="Space Grotesk, sans-serif" font-size="12.5" fill="#59616a">• Live Teleprompter &amp; WPM Coach</text>
+              <text x="842" y="262" font-family="Space Grotesk, sans-serif" font-size="12.5" fill="#59616a">• Offline Field Workbook (31 Cards)</text>
+
+              <!-- Vertical Gate Arrow -->
+              <path d="M 959 278 L 959 316" fill="none" stroke="#9a3412" stroke-width="2.2" marker-end="url(#os-arrow-amber)" />
+              <text x="971" y="303" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="#9a3412">Blinded Listener Gate</text>
+
+              <!-- Column 3 Bottom: Provisional 0/18 Human Pilot Guardrail -->
+              <rect x="822" y="322" width="274" height="160" rx="16" fill="#fff7ed" stroke="#b45309" stroke-opacity="0.6" stroke-width="1.6" />
+              <text x="842" y="350" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#9a3412">GUARDRAIL · FAIL-CLOSED</text>
+              <text x="842" y="378" font-family="Fraunces, Georgia, serif" font-size="19" font-weight="700" fill="#1a1b1e">Provisional 0/18</text>
+              <text x="842" y="400" font-family="Fraunces, Georgia, serif" font-size="19" font-weight="700" fill="#1a1b1e">Human Pilot Gate</text>
+              <text x="842" y="428" font-family="Space Grotesk, sans-serif" font-size="12" fill="#59616a">Zero canonical jobs promoted yet.</text>
+              <text x="842" y="448" font-family="Space Grotesk, sans-serif" font-size="12" fill="#59616a">Local-only timing &amp; pause cues—no</text>
+              <text x="842" y="466" font-family="Space Grotesk, sans-serif" font-size="12" fill="#59616a">fake charisma or confidence scores.</text>
+            </svg>
+            <p class="os-diagram-caption">
+              Every move starts from recorded speech (585 transcripts across 18
+              corpora), maps to one of 5 Master Engines, drills inside Practice
+              Studio or the Offline Workbook, and stays strictly
+              <strong>Provisional (0/18 promoted)</strong> until real human
+              pilot cohorts verify it.
+            </p>
+          </div>
+        </section>
+
+        <section id="guided-course-units" class="section section--stripe">
+          <div class="section-heading">
+            <p class="eyebrow">Guided Course · Plain-Language “Why?” Chains</p>
+            <h2>Six Core Units + The Complete Course Book</h2>
+            <p>
+              Each unit explains the root cause behind one speaking skill in
+              plain everyday language, pairs it with a custom diagram, and links
+              straight into a live Studio drill.
+            </p>
+            <p class="section-cta">
+              <a href="./curriculum.html">Open Curriculum Overview</a> ·
+              <a href="./speaking-practice.html">Read the Full 27-Chapter Book</a>
+            </p>
+          </div>
+          <div class="unit-strip-grid">
+            <a class="unit-pill-card" href="./unit-1.html">
+              <span class="unit-pill-card__num">Unit 1 · Clarity</span>
+              <h3>Say the point first</h3>
+              <p>Why listeners drop out during long preambles—and how to land the headline before the context.</p>
+            </a>
+            <a class="unit-pill-card" href="./unit-2.html">
+              <span class="unit-pill-card__num">Unit 2 · Pressure</span>
+              <h3>Stay steady under pressure</h3>
+              <p>Why a calm pause buys credibility instead of looking weak, and how to rehearse the opening.</p>
+            </a>
+            <a class="unit-pill-card" href="./unit-3.html">
+              <span class="unit-pill-card__num">Unit 3 · Delivery</span>
+              <h3>Let the voice carry meaning</h3>
+              <p>How pace shifts, emphasis, and one clean pause make the main point audible without shouting.</p>
+            </a>
+            <a class="unit-pill-card" href="./unit-4.html">
+              <span class="unit-pill-card__num">Unit 4 · Formal Talks</span>
+              <h3>Open and hold a formal talk</h3>
+              <p>Why memorizing ideas beats memorizing words, and how to set direction in the first five seconds.</p>
+            </a>
+            <a class="unit-pill-card" href="./unit-5.html">
+              <span class="unit-pill-card__num">Unit 5 · Connection &amp; Humor</span>
+              <h3>Connect first, then be light</h3>
+              <p>Why humor works as shared relief rather than performance, and where to place the turn and beat.</p>
+            </a>
+            <a class="unit-pill-card" href="./unit-6.html">
+              <span class="unit-pill-card__num">Unit 6 · Storytelling</span>
+              <h3>Put the listener in the scene</h3>
+              <p>Why entering a concrete moment first holds attention far better than explaining the lesson upfront.</p>
+            </a>
+          </div>
+        </section>
+
         <section class="section section--split">
           <div class="panel">
             <p class="eyebrow">Fast Decisions</p>
@@ -393,7 +690,7 @@
             <p class="eyebrow">Urgency</p>
             <h2>Have A Real Event This Week?</h2>
             <p>
-              Optimize for execution quality. Practice the opening, the hardest
+              Focus on live execution. Practice the opening, the hardest
               question, and the first high-pressure minute instead of reading
               more theory.
             </p>
@@ -521,12 +818,14 @@
 
         <section class="section">
           <div class="section-heading">
-            <p class="eyebrow">Source Backbone</p>
-            <h2>Ten Complementary Source Families</h2>
+            <p class="eyebrow">Source Backbone · 18 Corpora</p>
+            <h2>585 Transcripts Across Primary &amp; Coaching Corpora</h2>
             <p>
-              The unified atlas combines live-expression coaching, workplace
-              communication mechanics, storytelling, hard-conversation advice,
-              speech exemplars, humor, and social-charisma analysis.
+              The research base pairs 105 primary high-stakes transcripts (25
+              SCOTUS oral arguments, 30 Congressional hearings, 20 formal
+              debates, and 30 landmark speeches) with 480 YouTube sessions
+              covering clarity, storytelling, humor, vocal delivery, and room
+              recovery.
             </p>
           </div>
           <div id="corpus-grid" class="card-grid card-grid--three"></div>
@@ -599,7 +898,7 @@
             <h2>Best Videos To Watch First</h2>
             <p>
               These are the strongest current entry points if a learner wants
-              the highest-leverage sessions before exploring the full corpora.
+              the most useful starter sessions before exploring all 18 corpora.
             </p>
           </div>
           <div id="session-grid" class="card-grid card-grid--two"></div>
@@ -610,21 +909,21 @@
             <p class="eyebrow">Current Thesis</p>
             <h2>The same five ideas keep reappearing.</h2>
             <ul class="stack-list stack-list--tight">
-              <li>Confidence shows up first as visible behavior.</li>
-              <li>Pressure speaking improves through pause and recovery.</li>
-              <li>Clarity beats polish theater.</li>
-              <li>Audience-first communication outperforms self-display.</li>
-              <li>Structure reduces panic and improves retention.</li>
+              <li>Composure shows up first as visible behavior, not inner feeling.</li>
+              <li>Pressure speaking improves through pause and clean recovery.</li>
+              <li>Plain clarity beats polish theater.</li>
+              <li>Audience-first speaking beats self-display.</li>
+              <li>Simple structure lowers panic and helps listeners remember.</li>
             </ul>
           </article>
           <article class="panel">
-            <p class="eyebrow">Next Build Step</p>
-            <h2>What would make this feel like a complete course folder?</h2>
+            <p class="eyebrow">Provisional Guardrail · 0/18 Promoted</p>
+            <h2>What still has to pass real human testing?</h2>
             <ul class="stack-list stack-list--tight">
-              <li>Second-wave concept pages from the backlog</li>
-              <li>Pathway expansion with more drills and session picks</li>
-              <li>HTML pages for source maps and concept clusters</li>
-              <li>Navigation that lets readers move from source to concept to practice</li>
+              <li>0 of 18 canonical communication jobs are promoted until consented human pilot cohorts pass blinded listener checks.</li>
+              <li>All browser audio tools report local timing, pause, and pace cues only—never fake charisma, confidence, or persuasion scores.</li>
+              <li>All 335 proof excerpts and 8 Masterclasses remain 100% verbatim-verified against source transcripts.</li>
+              <li><a class="inline-link-strong" href="./pilot-kit.html">Open the Human Pilot Kit</a> to run or inspect the fail-closed promotion gates.</li>
             </ul>
           </article>
         </section>
