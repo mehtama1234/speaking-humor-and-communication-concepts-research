@@ -1,4 +1,4 @@
-const CACHE_NAME = "speaking-practice-studio-v14";
+const CACHE_NAME = "speaking-practice-studio-v15";
 const PRECACHE_URLS = [
   "./index.html",
   "./studio.html",
@@ -40,7 +40,7 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   if (!event.request.url.startsWith(self.location.origin)) return;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    caches.match(event.request, { ignoreSearch: true }).then((cached) => {
       const networkFetch = fetch(event.request)
         .then((resp) => {
           if (resp && resp.ok) {

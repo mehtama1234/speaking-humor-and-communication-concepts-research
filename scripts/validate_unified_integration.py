@@ -647,8 +647,8 @@ def validate() -> list[str]:
         errors.append(f"missing service worker: {sw_path}")
     else:
         sw_text = sw_path.read_text(encoding="utf-8")
-        if "speaking-practice-studio-v14" not in sw_text:
-            errors.append("site/sw.js must define speaking-practice-studio-v14")
+        if "speaking-practice-studio-v15" not in sw_text:
+            errors.append("site/sw.js must define speaking-practice-studio-v15")
         for asset in ("./red-team-coach.js", "./mastery-tracker.js", "./teleprompter-coach.js", "./workbook.html"):
             if asset not in sw_text:
                 errors.append(f"site/sw.js must precache {asset}")
