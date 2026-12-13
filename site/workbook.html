@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Offline Field Workbook &amp; Active-Recall Flashcards — Speaking Practice Studio</title>
+    <meta
+      name="description"
+      content="100% offline Pocket Field Manual (27 moves, 4 Prosody WPM IQR bands, 5 Engines / 15 Playbooks, Top Cross-Arena Move Transitions) and Trap-to-Counter Active-Recall Flashcards with print-ready layout."
+    />
+    <link rel="icon" type="image/svg+xml" href="./icons/studio-icon.svg" />
+    <link rel="stylesheet" href="./studio.css" />
+    <style>
+      .workbook-main {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 22px 18px 64px;
+        box-sizing: border-box;
+      }
+
+      .workbook-main .badge {
+        white-space: normal;
+        max-width: 100%;
+      }
+
+      .workbook-main .field {
+        min-width: 0;
+      }
+
+      .workbook-main select,
+      .workbook-main input {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+
+      .wb-section {
+        margin-top: 24px;
+      }
+
+      .wb-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 12px;
+      }
+
+      .wb-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+      }
+
+      .wb-card {
+        border: 1px solid var(--line, rgba(28, 25, 23, 0.14));
+        border-radius: 14px;
+        padding: 14px;
+        background: var(--surface, #ffffff);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .wb-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        border: 1px solid var(--line, rgba(28, 25, 23, 0.14));
+        border-radius: 12px;
+        background: var(--surface, #ffffff);
+      }
+
+      .wb-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.86rem;
+      }
+
+      .wb-table th,
+      .wb-table td {
+        padding: 9px 11px;
+        border-bottom: 1px solid var(--line, rgba(28, 25, 23, 0.12));
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .wb-table th {
+        background: var(--surface-alt, #faf7f2);
+        font-weight: 700;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--ink-muted, #57534e);
+      }
+
+      .wb-flashcard-stage {
+        border: 2px solid var(--accent, #b45309);
+        border-radius: 16px;
+        padding: 20px;
+        background: linear-gradient(180deg, #fffdf9 0%, #faf5ec 100%);
+        cursor: pointer;
+        min-height: 210px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        overflow-wrap: anywhere;
+      }
+
+      .wb-flashcard-stage.is-flipped {
+        border-color: var(--sage, #0f766e);
+        background: linear-gradient(180deg, #f4fbf9 0%, #ebf7f4 100%);
+      }
+
+      .wb-flashcard-stage:focus {
+        outline: 2px solid var(--accent, #b45309);
+        outline-offset: 2px;
+      }
+
+      .wb-fc-controls {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .wb-mastery-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        background: rgba(15, 118, 110, 0.1);
+        color: #0f766e;
+      }
+
+      .wb-print-only {
+        display: none;
+      }
+
+      @media (max-width: 560px) {
+        .workbook-main {
+          padding: 14px 12px 48px;
+        }
+
+        .wb-grid-2,
+        .wb-grid-3,
+        .wb-fc-controls {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      @media print {
+        @page {
+          margin: 0.5in;
+        }
+
+        body {
+          background: #ffffff !important;
+          color: #000000 !important;
+          font-size: 9.5pt;
+          line-height: 1.38;
+        }
+
+        .studio-header,
+        .studio-footer,
+        .skip-link,
+        .wb-no-print,
+        #wb-flashcards-interactive {
+          display: none !important;
+        }
+
+        .workbook-main {
+          display: block !important;
+          max-width: none !important;
+          width: 100% !important;
+          padding: 0 !important;
+          margin: 0 !important;
+        }
+
+        .wb-print-only {
+          display: block !important;
+        }
+
+        .panel-card,
+        .wb-card,
+        .wb-table tr {
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+
+        .panel-card {
+          border: 1px solid #bbb !important;
+          box-shadow: none !important;
+          padding: 10px !important;
+          margin-bottom: 12px !important;
+        }
+
+        .wb-card {
+          border: 1px solid #ccc !important;
+          padding: 8px !important;
+        }
+
+        .wb-grid-2,
+        .wb-grid-3 {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px;
+        }
+
+        .wb-table th,
+        .wb-table td {
+          border: 1px solid #bbb;
+          padding: 4px 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#workbook-main">Skip to workbook</a>
+
+    <header class="studio-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <a class="brand-title" href="./workbook.html">Offline Field Workbook</a>
+          <a class="brand-back" href="./studio.html">Practice Studio</a>
+          <a class="brand-back" href="./index.html">Atlas</a>
+          <a class="brand-back" href="./pilot-kit.html">Pilot Kit</a>
+        </div>
+        <div class="btn-row wb-no-print" style="margin-top: 0">
+          <button class="btn btn-sm btn-primary" id="btn-wb-print" type="button">
+            Print Pocket Field Manual
+          </button>
+          <a class="btn btn-sm" href="./studio.html">Open Practice Studio</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="workbook-main" id="workbook-main">
+      <div class="section-head">
+        <p class="eyebrow">Campaign 6 · Standalone Offline Study &amp; Print Companion</p>
+        <h1>Pocket Field Manual &amp; Trap-to-Counter Active-Recall Flashcards</h1>
+        <p class="lead">
+          100% offline, zero external dependencies, backed by <code>studio-data.js</code>.
+          Review the 27 concrete moves, 4 Prosody Atlas WPM IQR bands, 5 Engines / 15 Playbooks,
+          and Top Cross-Arena Move Transitions — or drill Trap-to-Counter flashcards locally.
+        </p>
+      </div>
+
+      <div class="epistemic-strip" id="wb-epistemic-banner">
+        <span>
+          <strong>Provisional Field Workbook</strong> ·
+          <strong>0/18 communication jobs promoted</strong> until independent review, learner pilot,
+          and blinded listener outcome gates close.
+        </span>
+        <span class="badge badge-provisional" id="wb-schema-badge">Provisional · 0/18 Promoted</span>
+      </div>
+
+      <!-- SECTION 1: TRAP-TO-COUNTER ACTIVE-RECALL FLASHCARDS -->
+      <section class="panel-card wb-section" id="wb-flashcards-section" aria-labelledby="wb-fc-heading">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px">
+          <div>
+            <p class="eyebrow" style="margin-bottom: 4px">Section 1 · Active-Recall Flashcards</p>
+            <h2 id="wb-fc-heading" style="margin: 0">Trap-to-Counter Flashcards</h2>
+          </div>
+          <span class="wb-mastery-pill" id="wb-mastery-summary">0 / 0 Got It · Local Only</span>
+        </div>
+
+        <div id="wb-flashcards-interactive">
+          <div class="wb-fc-controls">
+            <div class="field" style="margin: 0">
+              <label for="wb-fc-category">Category / Deck Filter</label>
+              <select class="select-input" id="wb-fc-category" style="width: 100%"></select>
+            </div>
+            <div class="field" style="margin: 0">
+              <label for="wb-fc-arena">Arena Filter</label>
+              <select class="select-input" id="wb-fc-arena" style="width: 100%"></select>
+            </div>
+            <div class="field" style="margin: 0">
+              <label for="wb-fc-status-filter">Mastery Filter</label>
+              <select class="select-input" id="wb-fc-status-filter" style="width: 100%">
+                <option value="all">All Cards</option>
+                <option value="unseen_or_review">Needs Review / Unseen</option>
+                <option value="got_it">Marked “Got It”</option>
+              </select>
+            </div>
+          </div>
+
+          <div
+            id="wb-flashcard-stage"
+            class="wb-flashcard-stage"
+            tabindex="0"
+            role="button"
+            aria-pressed="false"
+            aria-label="Active-recall flashcard. Click or press Space to flip."
+          >
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap">
+              <span class="badge badge-neutral" id="wb-fc-counter">Card 1 of 1</span>
+              <span class="badge badge-provisional" id="wb-fc-side-badge">FRONT · TRAP / SCENARIO · Provisional (0/18)</span>
+            </div>
+            <div id="wb-fc-body"></div>
+            <div style="font-size: 0.78rem; color: var(--ink-muted)">
+              Click card or press <kbd>Space</kbd> to flip · <kbd>&larr;</kbd> / <kbd>&rarr;</kbd> for Prev / Next.
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top: 12px; align-items: center">
+            <button class="btn btn-sm" id="btn-wb-prev" type="button">&larr; Prev</button>
+            <button class="btn btn-sm btn-primary" id="btn-wb-flip" type="button">Flip Card</button>
+            <button class="btn btn-sm" id="btn-wb-next" type="button">Next &rarr;</button>
+            <button class="btn btn-sm" id="btn-wb-got-it" type="button">Got It ✓</button>
+            <button class="btn btn-sm" id="btn-wb-review-again" type="button">Review Again ↺</button>
+            <button class="btn btn-sm" id="btn-wb-reset-mastery" type="button" style="margin-left: auto">Reset Local Mastery</button>
+          </div>
+        </div>
+
+        <p class="wb-print-only" style="font-size: 8.5pt; color: #444; margin: 6px 0 0">
+          Interactive flashcard controls are hidden in print mode. See the Pocket Field Manual sections below for printable reference tables.
+        </p>
+      </section>
+
+      <!-- SECTION 2: POCKET FIELD MANUAL — PROSODY ATLAS WPM BANDS -->
+      <section class="panel-card wb-section" id="wb-prosody-section" aria-labelledby="wb-prosody-heading">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 10px">
+          <div>
+            <p class="eyebrow" style="margin-bottom: 4px">Section 2A · Pocket Field Manual</p>
+            <h2 id="wb-prosody-heading" style="margin: 0">Prosody Atlas Arena WPM IQR Bands (4 Arenas)</h2>
+          </div>
+          <span class="badge badge-provisional">Provisional · Pacing Only · 0/18 Promoted</span>
+        </div>
+        <p style="margin: 0 0 12px; font-size: 0.86rem; color: var(--ink-soft)">
+          Empirical interquartile WPM pacing bands from 505 timestamped local transcripts (25 Oyez SCOTUS + 480 YouTube).
+          Measures cadence and silence only — never fake confidence or charisma scores.
+        </p>
+        <div class="wb-grid-2" id="wb-prosody-grid"></div>
+      </section>
+
+      <!-- SECTION 2B: 5 ENGINES & 15 PLAYBOOKS -->
+      <section class="panel-card wb-section" id="wb-engines-section" aria-labelledby="wb-engines-heading">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 10px">
+          <div>
+            <p class="eyebrow" style="margin-bottom: 4px">Section 2B · Pocket Field Manual</p>
+            <h2 id="wb-engines-heading" style="margin: 0">5 Master Engines &amp; 15 Playbooks</h2>
+          </div>
+          <span class="badge badge-provisional">Provisional · 0/18 Promoted</span>
+        </div>
+        <div class="wb-grid-2" id="wb-engines-grid" style="margin-bottom: 14px"></div>
+        <h3 style="margin: 0 0 8px; font-size: 1rem">15 Structural Playbooks</h3>
+        <div class="wb-grid-3" id="wb-playbooks-grid"></div>
+      </section>
+
+      <!-- SECTION 2C: TOP CROSS-ARENA MOVE TRANSITIONS -->
+      <section class="panel-card wb-section" id="wb-transitions-section" aria-labelledby="wb-transitions-heading">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 10px">
+          <div>
+            <p class="eyebrow" style="margin-bottom: 4px">Section 2C · Pocket Field Manual</p>
+            <h2 id="wb-transitions-heading" style="margin: 0">Top Cross-Arena Move Transitions (585 Transcripts)</h2>
+          </div>
+          <span class="badge badge-provisional">Provisional · 0/18 Promoted · 100% Disk-Verified Examples</span>
+        </div>
+        <p style="margin: 0 0 12px; font-size: 0.86rem; color: var(--ink-soft)" id="wb-transitions-summary"></p>
+        <div class="wb-table-wrap">
+          <table class="wb-table">
+            <thead>
+              <tr>
+                <th>Arena</th>
+                <th>From Move &rarr; Next Move</th>
+                <th>P(next | current)</th>
+                <th>Count / Lift</th>
+              </tr>
+            </thead>
+            <tbody id="wb-transitions-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 2D: 27 CONCRETE SPEAKING MOVES -->
+      <section class="panel-card wb-section" id="wb-moves-section" aria-labelledby="wb-moves-heading">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 10px">
+          <div>
+            <p class="eyebrow" style="margin-bottom: 4px">Section 2D · Pocket Field Manual</p>
+            <h2 id="wb-moves-heading" style="margin: 0">27 Concrete Speaking Moves</h2>
+          </div>
+          <span class="badge badge-provisional">Provisional · 0/18 Promoted</span>
+        </div>
+        <div class="field wb-no-print" style="margin-bottom: 12px">
+          <label for="wb-move-search">Filter 27 Concrete Moves</label>
+          <input
+            class="search-input"
+            id="wb-move-search"
+            style="width: 100%"
+            type="search"
+            placeholder="Search by move title, principle, or drill..."
+          />
+        </div>
+        <div class="wb-grid-2" id="wb-moves-grid"></div>
+      </section>
+    </main>
+
+    <footer class="studio-footer">
+      <span>
+        Offline Field Workbook · Powered locally by <code>studio-data.js</code> (zero external dependencies).
+      </span>
+      <span>
+        Provisional self-study reference (0/18 communication jobs promoted).
+      </span>
+    </footer>
+
+    <script src="./studio-data.js"></script>
+    <script>
+      (function () {
+        const DATA = window.SPEAKING_STUDIO_DATA;
+        if (!DATA) {
+          document.getElementById("wb-epistemic-banner").textContent =
+            "Error: studio-data.js failed to load. Rebuild with scripts/build_speaking_studio_bundle.py.";
+          return;
+        }
+
+        const STORAGE_KEY = "speaking_workbook_flashcards_v1";
+        const esc = (str) =>
+          String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+
+        const schemaBadge = document.getElementById("wb-schema-badge");
+        if (schemaBadge) {
+          schemaBadge.textContent = `Schema ${DATA.schema_version || "2.3"} · Provisional · ${DATA.counts?.promoted_jobs ?? 0}/18 Promoted`;
+        }
+
+        document.getElementById("btn-wb-print")?.addEventListener("click", () => window.print());
+
+        // -----------------------------------------------------------------
+        // 1. TRAP-TO-COUNTER ACTIVE-RECALL FLASHCARDS
+        // -----------------------------------------------------------------
+        const allCards = Array.isArray(DATA.field_workbook?.flashcards)
+          ? DATA.field_workbook.flashcards
+          : [];
+
+        function loadMastery() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            const parsed = raw ? JSON.parse(raw) : {};
+            return parsed && typeof parsed === "object" ? parsed : {};
+          } catch {
+            return {};
+          }
+        }
+
+        function saveMastery(map) {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+          } catch {
+            // Ignore storage quota / private mode failures
+          }
+        }
+
+        let mastery = loadMastery();
+        const fcState = {
+          category: "all",
+          arena: "all",
+          status: "all",
+          index: 0,
+          flipped: false,
+        };
+
+        const catSel = document.getElementById("wb-fc-category");
+        const arenaSel = document.getElementById("wb-fc-arena");
+        const statusSel = document.getElementById("wb-fc-status-filter");
+        const stageEl = document.getElementById("wb-flashcard-stage");
+        const counterEl = document.getElementById("wb-fc-counter");
+        const sideBadgeEl = document.getElementById("wb-fc-side-badge");
+        const bodyEl = document.getElementById("wb-fc-body");
+        const masterySummaryEl = document.getElementById("wb-mastery-summary");
+
+        const categories = Array.from(new Set(allCards.map((c) => c.category).filter(Boolean))).sort();
+        const arenas = Array.from(new Set(allCards.map((c) => c.arena).filter(Boolean))).sort();
+
+        if (catSel) {
+          catSel.innerHTML = [
+            `<option value="all">All Categories (${allCards.length})</option>`,
+            ...categories.map((cat) => `<option value="${esc(cat)}">${esc(cat.replace(/_/g, " "))}</option>`),
+          ].join("");
+        }
+        if (arenaSel) {
+          arenaSel.innerHTML = [
+            `<option value="all">All Arenas (${allCards.length})</option>`,
+            ...arenas.map((a) => `<option value="${esc(a)}">${esc(a.replace(/_/g, " "))}</option>`),
+          ].join("");
+        }
+
+        function getFilteredCards() {
+          return allCards.filter((card) => {
+            if (fcState.category !== "all" && card.category !== fcState.category) return false;
+            if (fcState.arena !== "all" && card.arena !== fcState.arena) return false;
+            const st = mastery[card.id] || "unseen";
+            if (fcState.status === "got_it" && st !== "got_it") return false;
+            if (fcState.status === "unseen_or_review" && st === "got_it") return false;
+            return true;
+          });
+        }
+
+        function updateMasterySummary() {
+          const gotCount = allCards.filter((c) => mastery[c.id] === "got_it").length;
+          const reviewCount = allCards.filter((c) => mastery[c.id] === "review").length;
+          if (masterySummaryEl) {
+            masterySummaryEl.textContent = `${gotCount} / ${allCards.length} Got It · ${reviewCount} Review Again`;
+          }
+        }
+
+        function renderFlashcard() {
+          updateMasterySummary();
+          const deck = getFilteredCards();
+          if (!deck.length) {
+            if (counterEl) counterEl.textContent = "0 matching cards";
+            if (sideBadgeEl) sideBadgeEl.textContent = "No cards match current filter";
+            if (bodyEl) {
+              bodyEl.innerHTML = `<p style="margin:0; color:var(--ink-soft)">Adjust the Category, Arena, or Mastery filter above to view cards.</p>`;
+            }
+            stageEl?.classList.remove("is-flipped");
+            stageEl?.setAttribute("aria-pressed", "false");
+            return;
+          }
+
+          if (fcState.index >= deck.length) fcState.index = 0;
+          if (fcState.index < 0) fcState.index = deck.length - 1;
+          const card = deck[fcState.index];
+          const cardStatus = mastery[card.id] || "unseen";
+          const statusTag =
+            cardStatus === "got_it"
+              ? " · Got It ✓"
+              : cardStatus === "review"
+                ? " · Review Again ↺"
+                : "";
+
+          if (counterEl) {
+            counterEl.textContent = `Card ${fcState.index + 1} of ${deck.length} (${card.id})${statusTag}`;
+          }
+          stageEl?.classList.toggle("is-flipped", fcState.flipped);
+          stageEl?.setAttribute("aria-pressed", fcState.flipped ? "true" : "false");
+
+          if (!fcState.flipped) {
+            if (sideBadgeEl) {
+              sideBadgeEl.textContent = `FRONT · TRAP / SCENARIO · Provisional (0/18)`;
+            }
+            if (bodyEl) {
+              bodyEl.innerHTML = `
+                <h3 style="margin:0 0 8px">${esc(card.title)}</h3>
+                <p style="margin:0 0 8px; font-size:0.95rem"><strong>Trap / Deployment Trigger:</strong> ${esc(card.trap_prompt)}</p>
+                ${
+                  card.structural_formula
+                    ? `<p style="margin:0; font-size:0.84rem; color:var(--ink-soft)"><strong>Structure:</strong> ${esc(card.structural_formula)}</p>`
+                    : ""
+                }
+              `;
+            }
+          } else {
+            if (sideBadgeEl) {
+              sideBadgeEl.textContent = `BACK · COUNTER-MOVE & DRILL · Provisional (0/18)`;
+            }
+            if (bodyEl) {
+              bodyEl.innerHTML = `
+                <h3 style="margin:0 0 8px">${esc(card.title)} — Counter-Move</h3>
+                <p style="margin:0 0 8px; font-size:0.95rem"><strong>Counter-Move:</strong> ${esc(card.counter_move)}</p>
+                ${
+                  card.ethical_use
+                    ? `<p style="margin:0 0 6px; font-size:0.86rem; color:var(--ink-soft)"><strong>Ethical Use / Live Signal:</strong> ${esc(card.ethical_use)}</p>`
+                    : ""
+                }
+                ${
+                  card.practice_drill
+                    ? `<p style="margin:0; font-size:0.84rem; color:var(--ink-muted)"><strong>Practice Drill:</strong> ${esc(card.practice_drill)}</p>`
+                    : ""
+                }
+              `;
+            }
+          }
+        }
+
+        function flipCard() {
+          fcState.flipped = !fcState.flipped;
+          renderFlashcard();
+        }
+
+        function stepCard(delta) {
+          const deck = getFilteredCards();
+          if (!deck.length) return;
+          fcState.index = (fcState.index + delta + deck.length) % deck.length;
+          fcState.flipped = false;
+          renderFlashcard();
+        }
+
+        function markCurrentCard(statusValue) {
+          const deck = getFilteredCards();
+          if (!deck.length) return;
+          const card = deck[fcState.index];
+          mastery[card.id] = statusValue;
+          saveMastery(mastery);
+          renderFlashcard();
+        }
+
+        stageEl?.addEventListener("click", flipCard);
+        document.getElementById("btn-wb-flip")?.addEventListener("click", flipCard);
+        document.getElementById("btn-wb-prev")?.addEventListener("click", () => stepCard(-1));
+        document.getElementById("btn-wb-next")?.addEventListener("click", () => stepCard(1));
+        document.getElementById("btn-wb-got-it")?.addEventListener("click", () => markCurrentCard("got_it"));
+        document.getElementById("btn-wb-review-again")?.addEventListener("click", () => markCurrentCard("review"));
+        document.getElementById("btn-wb-reset-mastery")?.addEventListener("click", () => {
+          mastery = {};
+          saveMastery(mastery);
+          renderFlashcard();
+        });
+
+        catSel?.addEventListener("change", (e) => {
+          fcState.category = e.target.value;
+          fcState.index = 0;
+          fcState.flipped = false;
+          renderFlashcard();
+        });
+        arenaSel?.addEventListener("change", (e) => {
+          fcState.arena = e.target.value;
+          fcState.index = 0;
+          fcState.flipped = false;
+          renderFlashcard();
+        });
+        statusSel?.addEventListener("change", (e) => {
+          fcState.status = e.target.value;
+          fcState.index = 0;
+          fcState.flipped = false;
+          renderFlashcard();
+        });
+
+        document.addEventListener("keydown", (e) => {
+          const tag = String(e.target?.tagName || "").toUpperCase();
+          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+          if (e.code === "Space") {
+            e.preventDefault();
+            flipCard();
+          } else if (e.key === "ArrowRight") {
+            stepCard(1);
+          } else if (e.key === "ArrowLeft") {
+            stepCard(-1);
+          }
+        });
+
+        renderFlashcard();
+
+        // -----------------------------------------------------------------
+        // 2A. PROSODY ATLAS ARENA WPM IQR BANDS
+        // -----------------------------------------------------------------
+        const prosodyGrid = document.getElementById("wb-prosody-grid");
+        const bands = DATA.prosody_timing_atlas?.arena_target_bands || [];
+        if (prosodyGrid) {
+          prosodyGrid.innerHTML = bands
+            .map((b) => {
+              const w = b.wpm_band || {};
+              return `
+                <article class="wb-card" data-wb-arena="${esc(b.arena_id)}">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap">
+                    <strong>${esc(b.label)}</strong>
+                    <span class="badge badge-provisional">Provisional · 0/18</span>
+                  </div>
+                  <div style="font-size:0.95rem; font-weight:700; color:var(--accent)">
+                    IQR: ${Math.round(w.p25 || 0)}–${Math.round(w.p75 || 0)} WPM (Median ${Math.round(w.p50 || 0)} WPM)
+                  </div>
+                  <div style="font-size:0.8rem; color:var(--ink-muted)">
+                    ${b.transcript_count || 0} timestamped transcripts · ${esc(b.source_summary || "")}
+                  </div>
+                </article>
+              `;
+            })
+            .join("");
+        }
+
+        // -----------------------------------------------------------------
+        // 2B. 5 MASTER ENGINES & 15 PLAYBOOKS
+        // -----------------------------------------------------------------
+        const enginesGrid = document.getElementById("wb-engines-grid");
+        const engines = DATA.master_architecture?.engines || [];
+        if (enginesGrid) {
+          enginesGrid.innerHTML = engines
+            .map(
+              (eng) => `
+                <article class="wb-card" data-wb-engine="${esc(eng.id)}">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap">
+                    <strong>Engine ${eng.number}: ${esc(eng.name)}</strong>
+                    <span class="badge badge-provisional">Provisional</span>
+                  </div>
+                  <div style="font-size:0.84rem; color:var(--ink-soft)">${esc(eng.core_mechanism || eng.subtitle || "")}</div>
+                  <div style="font-size:0.8rem; color:var(--ink-muted)"><strong>Failure Signature:</strong> ${esc(eng.failure_signature || "")}</div>
+                </article>
+              `
+            )
+            .join("");
+        }
+
+        const playbooksGrid = document.getElementById("wb-playbooks-grid");
+        const playbooks = DATA.master_architecture?.playbooks || [];
+        if (playbooksGrid) {
+          playbooksGrid.innerHTML = playbooks
+            .map((pb) => {
+              const beats = (pb.beats || []).map((b) => b.beat_label).filter(Boolean).join(" → ");
+              return `
+                <article class="wb-card" data-wb-playbook="${esc(pb.id)}">
+                  <strong>${esc(pb.name)}</strong>
+                  <div style="font-size:0.8rem; color:var(--ink-soft)">${esc(pb.when_to_deploy || "")}</div>
+                  ${beats ? `<div style="font-size:0.78rem; color:var(--ink-muted)"><strong>Beats:</strong> ${esc(beats)}</div>` : ""}
+                </article>
+              `;
+            })
+            .join("");
+        }
+
+        // -----------------------------------------------------------------
+        // 2C. TOP CROSS-ARENA MOVE TRANSITIONS
+        // -----------------------------------------------------------------
+        const transAtlas = DATA.transition_escalation_atlas;
+        const transSummary = document.getElementById("wb-transitions-summary");
+        const transTbody = document.getElementById("wb-transitions-tbody");
+        if (transAtlas && transSummary) {
+          const t = transAtlas.totals || {};
+          transSummary.textContent =
+            `${t.total_transitions || 0} transitions across ${t.transcripts_scanned || 585} transcripts ` +
+            `(${t.arenas_covered || 6} arenas, ${t.disk_verified_count || 0}/${t.verified_examples_count || 0} disk-verified examples). ` +
+            `Descriptive lexical co-sequence only — Provisional (0/18 communication jobs promoted).`;
+        }
+        if (transAtlas && transTbody) {
+          const labelById = Object.fromEntries(
+            (transAtlas.move_catalog || []).map((m) => [m.move_id, m.label])
+          );
+          const rows = [];
+          Object.values(transAtlas.by_arena || {}).forEach((arena) => {
+            (arena.top_transitions || []).slice(0, 2).forEach((tr) => {
+              rows.push({
+                arenaLabel: arena.label,
+                fromLabel: labelById[tr.from_move] || tr.from_move,
+                toLabel: labelById[tr.to_move] || tr.to_move,
+                prob: (Number(tr.prob || 0) * 100).toFixed(1),
+                count: tr.count || 0,
+                lift: Number(tr.lift || 1).toFixed(2),
+              });
+            });
+          });
+          transTbody.innerHTML = rows
+            .map(
+              (r) => `
+                <tr>
+                  <td><strong>${esc(r.arenaLabel)}</strong></td>
+                  <td>${esc(r.fromLabel)} &rarr; ${esc(r.toLabel)}</td>
+                  <td><strong>${r.prob}%</strong></td>
+                  <td>${r.count} (${r.lift}x lift)</td>
+                </tr>
+              `
+            )
+            .join("");
+        }
+
+        // -----------------------------------------------------------------
+        // 2D. 27 CONCRETE SPEAKING MOVES
+        // -----------------------------------------------------------------
+        const movesGrid = document.getElementById("wb-moves-grid");
+        const moveSearch = document.getElementById("wb-move-search");
+        const approaches = DATA.approaches || [];
+
+        function renderMoves(filterText) {
+          if (!movesGrid) return;
+          const q = String(filterText || "").trim().toLowerCase();
+          const filtered = q
+            ? approaches.filter((a) =>
+                `${a.number} ${a.title} ${a.summary} ${a.principle} ${a.practice_drill}`.toLowerCase().includes(q)
+              )
+            : approaches;
+          movesGrid.innerHTML = filtered
+            .map(
+              (a) => `
+                <article class="wb-card" data-wb-move="${esc(a.number)}">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap">
+                    <strong>Move #${a.number}: ${esc(a.title)}</strong>
+                    <span class="badge badge-provisional">Provisional</span>
+                  </div>
+                  <div style="font-size:0.84rem; color:var(--ink-soft)">${esc(a.summary || "")}</div>
+                  ${
+                    a.when_it_goes_wrong
+                      ? `<div style="font-size:0.78rem; color:var(--ink-muted)"><strong>Watch-out:</strong> ${esc(String(a.when_it_goes_wrong).slice(0, 180))}</div>`
+                      : ""
+                  }
+                </article>
+              `
+            )
+            .join("");
+        }
+
+        moveSearch?.addEventListener("input", (e) => renderMoves(e.target.value));
+        renderMoves("");
+      })();
+    </script>
+  </body>
+</html>

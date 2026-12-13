@@ -347,7 +347,226 @@
     query: "",
   };
 
-  function addTalkBeat(label, kind, promptHint) {
+  let activeWarRoomBrief = null;
+  let teleprompterController = null;
+  const nextBeatState = {
+    arena: "all",
+    fromMove: "opening_orientation",
+    manualMove: false,
+  };
+
+  const MOVE_INFERENCE_KEYWORDS = [
+    ["opening_orientation", ["opening", "orient", "route", "agenda", "destination", "start", "frame"]],
+    ["contrast_reframe", ["contrast", "reframe", "distinction", "not about", "instead", "pivot", "separate"]],
+    ["concession_pivot", ["concession", "concede", "agree", "acknowledge", "grant", "fair point"]],
+    ["story_scene_entry", ["story", "scene", "anecdote", "moment", "remember", "narrative"]],
+    ["question_hook", ["question", "ask", "cross", "hypothetical", "binary", "interrogat"]],
+    ["metaphor_analogy", ["metaphor", "analogy", "like a", "imagine"]],
+    ["explicit_signpost", ["signpost", "first", "second", "third", "three", "roadmap", "structure"]],
+    ["uncertainty_boundary", ["uncertainty", "boundary", "caveat", "unknown", "limit", "hedge", "nuance"]],
+    ["value_elevation", ["value", "mission", "principle", "stakes", "moral", "purpose", "why it matters"]],
+    ["audience_call", ["audience", "call", "room", "you", "action", "next step", "ask"]],
+    ["humor_callback", ["humor", "callback", "laugh", "comed", "wit", "tension release"]],
+    ["compression_headline", ["compress", "headline", "bluf", "bottom line", "takeaway", "blade", "summary"]],
+  ];
+
+  function inferMoveFamilyFromBeat(beat, catalog) {
+    if (!beat) return (catalog && catalog[0] && catalog[0].move_id) || "opening_orientation";
+    if (beat.moveId && (catalog || []).some((m) => m.move_id === beat.moveId)) {
+      return beat.moveId;
+    }
+    const haystack = `${beat.label || ""} ${beat.kind || ""} ${beat.promptHint || ""} ${beat.note || ""}`.toLowerCase();
+    for (const m of catalog || []) {
+      if (haystack.includes(m.move_id.toLowerCase()) || haystack.includes(String(m.label || "").toLowerCase())) {
+        return m.move_id;
+      }
+    }
+    for (const [moveId, keywords] of MOVE_INFERENCE_KEYWORDS) {
+      if (keywords.some((kw) => haystack.includes(kw))) {
+        return moveId;
+      }
+    }
+    return (catalog && catalog[0] && catalog[0].move_id) || "opening_orientation";
+  }
+
+  function findVerifiedTransitionExample(atlas, fromMove, toMove, arena) {
+    const examples = Array.isArray(atlas?.verified_examples) ? atlas.verified_examples : [];
+    if (!examples.length) return null;
+    const exactArena =
+      arena && arena !== "all"
+        ? examples.find((e) => e.from_move === fromMove && e.to_move === toMove && e.arena === arena)
+        : null;
+    if (exactArena) return exactArena;
+    const exactGlobal = examples.find((e) => e.from_move === fromMove && e.to_move === toMove);
+    if (exactGlobal) return exactGlobal;
+    const sameToArena =
+      arena && arena !== "all"
+        ? examples.find((e) => e.to_move === toMove && e.arena === arena)
+        : null;
+    if (sameToArena) return sameToArena;
+    const sameFromArena =
+      arena && arena !== "all"
+        ? examples.find((e) => e.from_move === fromMove && e.arena === arena)
+        : null;
+    if (sameFromArena) return sameFromArena;
+    return (
+      examples.find((e) => e.to_move === toMove) ||
+      (arena && arena !== "all" ? examples.find((e) => e.arena === arena) : null) ||
+      examples[0]
+    );
+  }
+
+  function renderNextBeatRecommender() {
+    const container = document.getElementById("talk-next-beat-recommender");
+    const atlas = DATA.transition_escalation_atlas;
+    if (!container || !atlas) return;
+
+    const catalog = Array.isArray(atlas.move_catalog) ? atlas.move_catalog : [];
+    const byArena = atlas.by_arena || {};
+    const arenaIds = Object.keys(byArena);
+    const beats = store.talkOutline?.beats || [];
+
+    if (!nextBeatState.manualMove) {
+      const lastBeat = beats.length ? beats[beats.length - 1] : null;
+      nextBeatState.fromMove = inferMoveFamilyFromBeat(lastBeat, catalog);
+    }
+    if (!catalog.some((m) => m.move_id === nextBeatState.fromMove) && catalog.length) {
+      nextBeatState.fromMove = catalog[0].move_id;
+    }
+
+    const currentMoveObj = catalog.find((m) => m.move_id === nextBeatState.fromMove) || catalog[0];
+    const currentMoveLabel = currentMoveObj ? currentMoveObj.label : nextBeatState.fromMove;
+
+    let recs = [];
+    let scopeLabel = "Global (All 6 Arenas · 585 Transcripts)";
+    if (nextBeatState.arena !== "all" && byArena[nextBeatState.arena]) {
+      const arenaObj = byArena[nextBeatState.arena];
+      scopeLabel = `${arenaObj.label} (${arenaObj.transcripts_scanned} transcripts)`;
+      const arenaRecs = arenaObj.next_move_recommendations?.[nextBeatState.fromMove];
+      if (Array.isArray(arenaRecs) && arenaRecs.length) {
+        recs = arenaRecs.slice(0, 5);
+      }
+    }
+    if (!recs.length) {
+      const globalRow = atlas.global_matrix?.[nextBeatState.fromMove]?.transitions || {};
+      const globalEntries = Object.entries(globalRow)
+        .map(([toMove, stats]) => {
+          const toObj = catalog.find((m) => m.move_id === toMove);
+          return {
+            to_move: toMove,
+            to_label: toObj ? toObj.label : toMove,
+            count: stats.count || 0,
+            prob: stats.prob || 0,
+            lift: stats.lift || 1.0,
+          };
+        })
+        .sort((a, b) => b.prob - a.prob || b.count - a.count)
+        .slice(0, 5);
+      recs = globalEntries.length ? globalEntries : (currentMoveObj?.recommended_next || []).slice(0, 5);
+    }
+
+    const arenaOptions = [
+      `<option value="all" ${nextBeatState.arena === "all" ? "selected" : ""}>Global (All 6 Arenas · ${atlas.totals?.transcripts_scanned || 585} transcripts)</option>`,
+      ...arenaIds.map((aid) => {
+        const a = byArena[aid];
+        return `<option value="${esc(aid)}" ${nextBeatState.arena === aid ? "selected" : ""}>${esc(a.label)} (${a.transcripts_scanned} transcripts)</option>`;
+      }),
+    ].join("");
+
+    const moveOptions = catalog
+      .map(
+        (m) =>
+          `<option value="${esc(m.move_id)}" ${nextBeatState.fromMove === m.move_id ? "selected" : ""}>${esc(m.label)} (${m.outgoing_transitions} outgoing)</option>`
+      )
+      .join("");
+
+    const cardsHtml = recs
+      .map((rec, idx) => {
+        const pct = (Number(rec.prob || 0) * 100).toFixed(1);
+        const liftVal = Number(rec.lift || 1).toFixed(2);
+        const ex = findVerifiedTransitionExample(atlas, nextBeatState.fromMove, rec.to_move, nextBeatState.arena);
+        const exHtml = ex
+          ? `
+            <div class="nb-example-box">
+              <div style="font-weight:600; margin-bottom:3px">
+                Disk-Verified Example (${esc(ex.arena_label || ex.arena)} · ${esc(ex.verification_mode)}):
+              </div>
+              <div><strong>${esc(ex.from_label)}:</strong> “${esc(String(ex.quote_from || "").slice(0, 140))}”</div>
+              <div style="margin-top:3px"><strong>&rarr; ${esc(ex.to_label)}:</strong> “${esc(String(ex.quote_to || "").slice(0, 140))}”</div>
+            </div>
+          `
+          : "";
+        return `
+          <article class="nb-rec-card" data-nb-to-move="${esc(rec.to_move)}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap">
+              <strong>#${idx + 1} · ${esc(rec.to_label)}</strong>
+              <span class="badge badge-provisional">Provisional · 0/18 promoted</span>
+            </div>
+            <div style="font-size:0.82rem; color:var(--ink-soft)">
+              <strong>P(next | current) = ${pct}%</strong> · ${rec.count} transitions · ${liftVal}x lift
+            </div>
+            ${exHtml}
+            <div style="margin-top:auto; padding-top:4px">
+              <button
+                class="btn btn-sm btn-primary"
+                type="button"
+                data-nb-add-move="${esc(rec.to_move)}"
+                data-nb-add-label="${esc(rec.to_label)}"
+                data-nb-add-hint="Follow ${esc(currentMoveLabel)} with ${esc(rec.to_label)} (${pct}% empirical transition, ${liftVal}x lift · Provisional 0/18 promoted)."
+              >
+                + Add Next Beat
+              </button>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    container.innerHTML = `
+      <div class="nb-header-row">
+        <div>
+          <p class="eyebrow" style="margin-bottom:4px">Campaign 6 · Interactive Next-Beat Recommender</p>
+          <h4 style="margin:0">Empirical Next Moves after “${esc(currentMoveLabel)}”</h4>
+        </div>
+        <span class="badge badge-provisional">Provisional · 0/18 promoted · ${atlas.totals?.verified_examples_count || 54}/${atlas.totals?.verified_examples_count || 54} Disk-Verified</span>
+      </div>
+      <div class="nb-controls-grid">
+        <div class="field" style="margin:0">
+          <label for="nb-arena-select">Arena Scope</label>
+          <select class="select-input" id="nb-arena-select" style="width:100%">${arenaOptions}</select>
+        </div>
+        <div class="field" style="margin:0">
+          <label for="nb-from-move-select">Current Beat Move ${beats.length && !nextBeatState.manualMove ? "(Auto-inferred from last beat)" : "(Manual)"}</label>
+          <select class="select-input" id="nb-from-move-select" style="width:100%">${moveOptions}</select>
+        </div>
+      </div>
+      <p style="margin:0 0 10px; font-size:0.8rem; color:var(--ink-muted)">
+        Scope: ${esc(scopeLabel)} · Descriptive Markov co-sequence across ${atlas.totals?.transcripts_scanned || 585} local transcripts (0/18 communication jobs promoted).
+      </p>
+      <div class="nb-rec-grid">${cardsHtml}</div>
+    `;
+
+    container.querySelector("#nb-arena-select")?.addEventListener("change", (e) => {
+      nextBeatState.arena = e.target.value;
+      renderNextBeatRecommender();
+    });
+    container.querySelector("#nb-from-move-select")?.addEventListener("change", (e) => {
+      nextBeatState.fromMove = e.target.value;
+      nextBeatState.manualMove = true;
+      renderNextBeatRecommender();
+    });
+    container.querySelectorAll("[data-nb-add-move]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const moveId = btn.getAttribute("data-nb-add-move") || "";
+        const moveLabel = btn.getAttribute("data-nb-add-label") || moveId;
+        const hint = btn.getAttribute("data-nb-add-hint") || "";
+        nextBeatState.manualMove = false;
+        addTalkBeat(moveLabel, "Next-Beat Move", hint, moveId);
+      });
+    });
+  }
+
+  function addTalkBeat(label, kind, promptHint, moveId) {
     if (!store.talkOutline) store.talkOutline = { title: "", audience: "", beats: [] };
     store.talkOutline.beats.push({
       id: `beat-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
@@ -355,6 +574,7 @@
       kind,
       promptHint: promptHint || "",
       note: "",
+      ...(moveId ? { moveId } : {}),
     });
     saveStore();
     renderTalkArchitect();
@@ -372,7 +592,8 @@
     document.getElementById("talk-beat-count").textContent = String(outline.beats.length);
     const list = document.getElementById("talk-beats-list");
     if (!outline.beats.length) {
-      list.innerHTML = `<p style="margin:0; font-size:0.88rem; color:var(--ink-muted)">Click <strong>+ Add to Talk</strong> on any Move, Theme/Subtheme, or Compound Sequence below to assemble your speech outline.</p>`;
+      list.innerHTML = `<p style="margin:0; font-size:0.88rem; color:var(--ink-muted)">Click <strong>+ Add to Talk</strong> on any Move, Theme/Subtheme, or Compound Sequence below — or use the Next-Beat Recommender — to assemble your speech outline.</p>`;
+      renderNextBeatRecommender();
       return;
     }
 
@@ -406,6 +627,7 @@
         }
       })
     );
+    renderNextBeatRecommender();
   }
 
   document.getElementById("talk-title-input")?.addEventListener("input", (e) => {
@@ -416,8 +638,18 @@
     store.talkOutline.audience = e.target.value;
     saveStore();
   });
+  document.getElementById("btn-talk-launch-teleprompter")?.addEventListener("click", () => {
+    if (teleprompterController && typeof teleprompterController.loadExternalScript === "function") {
+      teleprompterController.loadExternalScript("talk_outline", store.talkOutline, {
+        label: store.talkOutline?.title ? `Talk: ${store.talkOutline.title}` : "Talk Outline",
+      });
+    }
+    switchView("practice");
+    document.getElementById("teleprompter-coach-panel")?.scrollIntoView({ behavior: "smooth" });
+  });
   document.getElementById("btn-clear-talk")?.addEventListener("click", () => {
     store.talkOutline = { title: "", audience: "", beats: [] };
+    nextBeatState.manualMove = false;
     saveStore();
     renderTalkArchitect();
     toast("Cleared talk outline.");
@@ -3312,7 +3544,7 @@
     const clean = normalizeStore(store);
     return {
       backup_type: "speaking_practice_studio_full_state",
-      schema_version: "2.2",
+      schema_version: "2.3",
       storage_key: STORAGE_KEY,
       exported_at: new Date().toISOString(),
       counts: {
@@ -3348,11 +3580,11 @@
     downloadFile("speaking-studio-backup.json", JSON.stringify(envelope, null, 2), "application/json");
     const c = envelope.counts;
     setBackupStatus(
-      `Exported full backup (schema 2.2): ${c.practiceRecords} practice, ${c.listenerChecks} listener checks, ` +
+      `Exported full backup (schema 2.3): ${c.practiceRecords} practice, ${c.listenerChecks} listener checks, ` +
         `${c.talkBeats} talk beats, ${c.customSparringScenarios} custom sparring, ${c.deconstructions} deconstructions, ` +
         `${c.speechDiagnostics} diagnostics, ${c.warRoomBriefs} war-room briefs, ${c.redTeamRuns} red-team runs.`
     );
-    toast("Exported full local backup JSON (schema 2.2).");
+    toast("Exported full local backup JSON (schema 2.3).");
   });
 
   document.getElementById("btn-copy-backup-json")?.addEventListener("click", async () => {
@@ -3360,7 +3592,7 @@
     const jsonText = JSON.stringify(envelope, null, 2);
     try {
       await navigator.clipboard.writeText(jsonText);
-      setBackupStatus(`Copied full backup JSON to clipboard (${jsonText.length} chars, schema 2.2).`);
+      setBackupStatus(`Copied full backup JSON to clipboard (${jsonText.length} chars, schema 2.3).`);
       toast("Copied full backup JSON to clipboard.");
     } catch {
       setBackupStatus("Clipboard unavailable in this browser context — use Export Full Backup JSON instead.", true);
@@ -5847,6 +6079,7 @@
     function renderBrief(brief) {
       if (!brief) return;
       lastBrief = brief;
+      activeWarRoomBrief = brief;
       outputEl.hidden = false;
 
       if (bannerEl) {
@@ -5925,6 +6158,7 @@
       if (topicInput) topicInput.value = "";
       outputEl.hidden = true;
       lastBrief = null;
+      activeWarRoomBrief = null;
     });
     document.getElementById("btn-wr-generate")?.addEventListener("click", () => {
       const brief = engine.generateBrief(
@@ -5954,6 +6188,22 @@
       (lastBrief.opening_beats || []).forEach((b) => {
         addTalkBeat(`War-Room Beat ${b.beat_number}: ${b.beat_name}`, lastBrief.event_label, `${b.script_cue} | ${b.delivery_cue}`);
       });
+    });
+
+    document.getElementById("btn-wr-launch-teleprompter")?.addEventListener("click", () => {
+      const briefToLoad = activeWarRoomBrief || lastBrief || (store.warRoomBriefs && store.warRoomBriefs[0]) || null;
+      if (!briefToLoad) {
+        toast("Generate a War-Room Brief first.");
+        return;
+      }
+      if (teleprompterController && typeof teleprompterController.loadExternalScript === "function") {
+        teleprompterController.loadExternalScript("war_room", briefToLoad, {
+          label: briefToLoad.event_label ? `War-Room: ${briefToLoad.event_label}` : "War-Room Brief",
+          arenaId: briefToLoad.arena_id,
+        });
+      }
+      switchView("practice");
+      document.getElementById("teleprompter-coach-panel")?.scrollIntoView({ behavior: "smooth" });
     });
 
     document.getElementById("btn-wr-export-md")?.addEventListener("click", () => {
@@ -6206,6 +6456,20 @@
     });
   }
 
+  // =========================================================================
+  // CAMPAIGN 6 TRACK 1: LIVE TELEPROMPTER & STAGE COACH
+  // =========================================================================
+  function initTeleprompterCoach() {
+    const panel = document.getElementById("teleprompter-coach-panel");
+    if (!panel || !window.TeleprompterCoach) return;
+    teleprompterController = window.TeleprompterCoach.mount(panel, {
+      studioData: DATA,
+      getTalkOutline: () => store.talkOutline,
+      getWarRoomBrief: () => activeWarRoomBrief || (store.warRoomBriefs && store.warRoomBriefs[0]) || null,
+      onStatus: (msg) => toast(msg),
+    });
+  }
+
   // Boot
   renderDiagnosticControls();
   renderDiagnosticPlan();
@@ -6217,6 +6481,7 @@
   renderLibraryControls();
   initPracticeLab();
   initSparringArena();
+  initTeleprompterCoach();
   initListenerCheck();
   initFullTalkRehearsal();
   renderMissionsAndSprint();

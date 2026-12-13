@@ -18,6 +18,7 @@ node --check site/war-room-brief.js
 node --check site/studio-exports.js
 node --check site/red-team-coach.js
 node --check site/mastery-tracker.js
+node --check site/teleprompter-coach.js
 node --check site/sw.js
 python3 scripts/ingest_pilot_evidence.py --verify-promotion-gates
 

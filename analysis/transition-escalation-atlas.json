@@ -1,0 +1,5118 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-06T23:28:05Z",
+  "epistemic_status": "provisional",
+  "promoted_jobs": 0,
+  "total_jobs": 18,
+  "claim_boundary": "Provisional descriptive Move -> Next-Move Markov transition atlas mined across all 585 local transcripts (18 corpora, 6 arenas; 0/18 communication jobs promoted). Reflects empirical lexical co-sequence only — not causal proof of persuasion effectiveness.",
+  "totals": {
+    "transcripts_scanned": 585,
+    "primary_transcripts": 105,
+    "youtube_transcripts": 480,
+    "corpora_covered": 18,
+    "arenas_covered": 6,
+    "move_families": 12,
+    "transcripts_with_transitions": 383,
+    "total_move_events": 6843,
+    "total_transitions": 4002,
+    "same_speaker_transitions": 3332,
+    "cross_speaker_transitions": 670,
+    "verified_examples_count": 54,
+    "disk_verified_count": 54,
+    "disk_verified_ratio": 1.0
+  },
+  "move_catalog": [
+    {
+      "move_id": "opening_orientation",
+      "label": "Opening Orientation & Route",
+      "total_events": 186,
+      "outgoing_transitions": 107,
+      "recommended_next": [
+        {
+          "to_move": "question_hook",
+          "to_label": "Direct Listener Question",
+          "count": 26,
+          "prob": 0.243,
+          "lift": 1.32
+        },
+        {
+          "to_move": "contrast_reframe",
+          "to_label": "Contrast & Reframe",
+          "count": 24,
+          "prob": 0.2243,
+          "lift": 1.31
+        },
+        {
+          "to_move": "humor_callback",
+          "to_label": "Shared-Reality Humor & Callback",
+          "count": 12,
+          "prob": 0.1121,
+          "lift": 0.51
+        }
+      ]
+    },
+    {
+      "move_id": "contrast_reframe",
+      "label": "Contrast & Reframe",
+      "total_events": 1217,
+      "outgoing_transitions": 653,
+      "recommended_next": [
+        {
+          "to_move": "question_hook",
+          "to_label": "Direct Listener Question",
+          "count": 213,
+          "prob": 0.3262,
+          "lift": 1.77
+        },
+        {
+          "to_move": "humor_callback",
+          "to_label": "Shared-Reality Humor & Callback",
+          "count": 141,
+          "prob": 0.2159,
+          "lift": 0.98
+        },
+        {
+          "to_move": "explicit_signpost",
+          "to_label": "Explicit Structural Signpost",
+          "count": 96,
+          "prob": 0.147,
+          "lift": 1.54
+        }
+      ]
+    },
+    {
+      "move_id": "concession_pivot",
+      "label": "Concession Before Pivot",
+      "total_events": 279,
+      "outgoing_transitions": 165,
+      "recommended_next": [
+        {
+          "to_move": "contrast_reframe",
+          "to_label": "Contrast & Reframe",
+          "count": 43,
+          "prob": 0.2606,
+          "lift": 1.52
+        },
+        {
+          "to_move": "question_hook",
+          "to_label": "Direct Listener Question",
+          "count": 32,
+          "prob": 0.1939,
+          "lift": 1.05
+        },
+        {
+          "to_move": "humor_callback",
+          "to_label": "Shared-Reality Humor & Callback",
+          "count": 25,
+          "prob": 0.1515,
+          "lift": 0.69
+        }
+      ]
+    },
+    {
+      "move_id": "story_scene_entry",
+      "label": "Concrete Story Scene",
+      "total_events": 647,
+      "outgoing_transitions": 387,
+      "recommended_next": [
+        {
+          "to_move": "humor_callback",
+          "to_label": "Shared-Reality Humor & Callback",
+          "count": 143,
+          "prob": 0.3695,
+          "lift": 1.67
+        },
+        {
+          "to_move": "contrast_reframe",
+          "to_label": "Contrast & Reframe",
+          "count": 65,
+          "prob": 0.168,
+          "lift": 0.98
+        },
+        {
+          "to_move": "question_hook",
+          "to_label": "Direct Listener Question",
+          "count": 59,
+          "prob": 0.1525,
+          "lift": 0.83
+        }
+      ]
+    },
+    {
+      "move_id": "question_hook",
+      "label": "Direct Listener Question",
+      "total_events": 1299,
+      "outgoing_transitions": 755,
+      "recommended_next": [
+        {
+          "to_move": "humor_callback",
+          "to_label": "Shared-Reality Humor & Callback",
+          "count": 229,
+          "prob": 0.3033,
+          "lift": 1.37
+        },
+        {
+          "to_move": "contrast_reframe",
+          "to_label": "Contrast & Reframe",
+          "count": 188,
+          "prob": 0.249,
+          "lift": 1.45
+        },
+        {
+          "to_move": "uncertainty_boundary",
+          "to_label": "Honest Boundary & Qualification",
+          "count": 75,
+          "prob": 0.0993,
+          "lift": 1.05
+        }
+      ]
+    },
+    {
+      "move_id": "metaphor_analogy",
+      "label": "Metaphor & Analogy Anchor",
+      "total_events": 199,
+      "outgoing_transitions": 129,
+      "recommended_next": [
+        {
+          "to_move": "contrast_reframe",
+          "to_label": "Contrast & Reframe",
+          "count": 40,
+          "prob": 0.3101,
+          "lift": 1.81
+        },
+        {
+          "to_move": "question_hook",
+          "to_label": "Direct Listener Question",
+          "count": 29,
+          "prob": 0.2248,
+          "lift": 1.22
+        },
+        {
+          "to_move": "humor_callback",
+          "to_label": "Shared-Reality Humor & Callback",
+          "count": 20,
+          "prob": 0.155,
+          "lift": 0.7
+        }
+      ]
+    },
+    {
+      "move_id": "explicit_signpost",
+      "label": "Explicit Structural Signpost",
+      "total_events": 741,
+      "outgoing_transitions": 402,
+      "recommended_next": [
+        {
+          "to_move": "contrast_reframe",
+          "to_label": "Contrast & Reframe",
+          "count": 94,
+          "prob": 0.2338,
+          "lift": 1.37
+        },
+        {
+          "to_move": "question_hook",
+          "to_label": "Direct Listener Question",
+          "count": 78,
+          "prob": 0.194,
+          "lift": 1.05
+        },
+        {
+          "to_move": "humor_callback",
+          "to_label": "Shared-Reality Humor & Callback",
+          "count": 69,
+          "prob": 0.1716,
+          "lift": 0.78
+        }
+      ]
+    },
+    {
+      "move_id": "uncertainty_boundary",
+      "label": "Honest Boundary & Qualification",
+      "total_events": 649,
+      "outgoing_transitions": 454,
+      "recommended_next": [
+        {
+          "to_move": "humor_callback",
+          "to_label": "Shared-Reality Humor & Callback",
+          "count": 220,
+          "prob": 0.4846,
+          "lift": 2.19
+        },
+        {
+          "to_move": "question_hook",
+          "to_label": "Direct Listener Question",
+          "count": 81,
+          "prob": 0.1784,
+          "lift": 0.97
+        },
+        {
+          "to_move": "contrast_reframe",
+          "to_label": "Contrast & Reframe",
+          "count": 50,
+          "prob": 0.1101,
+          "lift": 0.64
+        }
+      ]
+    },
+    {
+      "move_id": "value_elevation",
+      "label": "Value-Frame Elevation",
+      "total_events": 152,
+      "outgoing_transitions": 76,
+      "recommended_next": [
+        {
+          "to_move": "question_hook",
+          "to_label": "Direct Listener Question",
+          "count": 19,
+          "prob": 0.25,
+          "lift": 1.36
+        },
+        {
+          "to_move": "contrast_reframe",
+          "to_label": "Contrast & Reframe",
+          "count": 18,
+          "prob": 0.2368,
+          "lift": 1.38
+        },
+        {
+          "to_move": "explicit_signpost",
+          "to_label": "Explicit Structural Signpost",
+          "count": 11,
+          "prob": 0.1447,
+          "lift": 1.51
+        }
+      ]
+    },
+    {
+      "move_id": "audience_call",
+      "label": "Audience Invitation & Next Step",
+      "total_events": 243,
+      "outgoing_transitions": 147,
+      "recommended_next": [
+        {
+          "to_move": "question_hook",
+          "to_label": "Direct Listener Question",
+          "count": 34,
+          "prob": 0.2313,
+          "lift": 1.25
+        },
+        {
+          "to_move": "contrast_reframe",
+          "to_label": "Contrast & Reframe",
+          "count": 31,
+          "prob": 0.2109,
+          "lift": 1.23
+        },
+        {
+          "to_move": "explicit_signpost",
+          "to_label": "Explicit Structural Signpost",
+          "count": 21,
+          "prob": 0.1429,
+          "lift": 1.49
+        }
+      ]
+    },
+    {
+      "move_id": "humor_callback",
+      "label": "Shared-Reality Humor & Callback",
+      "total_events": 1154,
+      "outgoing_transitions": 676,
+      "recommended_next": [
+        {
+          "to_move": "question_hook",
+          "to_label": "Direct Listener Question",
+          "count": 158,
+          "prob": 0.2337,
+          "lift": 1.27
+        },
+        {
+          "to_move": "uncertainty_boundary",
+          "to_label": "Honest Boundary & Qualification",
+          "count": 157,
+          "prob": 0.2322,
+          "lift": 2.47
+        },
+        {
+          "to_move": "contrast_reframe",
+          "to_label": "Contrast & Reframe",
+          "count": 121,
+          "prob": 0.179,
+          "lift": 1.05
+        }
+      ]
+    },
+    {
+      "move_id": "compression_headline",
+      "label": "Headline Compression",
+      "total_events": 77,
+      "outgoing_transitions": 51,
+      "recommended_next": [
+        {
+          "to_move": "contrast_reframe",
+          "to_label": "Contrast & Reframe",
+          "count": 11,
+          "prob": 0.2157,
+          "lift": 1.26
+        },
+        {
+          "to_move": "explicit_signpost",
+          "to_label": "Explicit Structural Signpost",
+          "count": 9,
+          "prob": 0.1765,
+          "lift": 1.84
+        },
+        {
+          "to_move": "question_hook",
+          "to_label": "Direct Listener Question",
+          "count": 9,
+          "prob": 0.1765,
+          "lift": 0.96
+        }
+      ]
+    }
+  ],
+  "global_matrix": {
+    "opening_orientation": {
+      "outgoing_total": 107,
+      "transitions": {
+        "question_hook": {
+          "count": 26,
+          "prob": 0.243,
+          "lift": 1.32
+        },
+        "contrast_reframe": {
+          "count": 24,
+          "prob": 0.2243,
+          "lift": 1.31
+        },
+        "humor_callback": {
+          "count": 12,
+          "prob": 0.1121,
+          "lift": 0.51
+        },
+        "explicit_signpost": {
+          "count": 10,
+          "prob": 0.0935,
+          "lift": 0.98
+        },
+        "concession_pivot": {
+          "count": 9,
+          "prob": 0.0841,
+          "lift": 2.31
+        },
+        "story_scene_entry": {
+          "count": 8,
+          "prob": 0.0748,
+          "lift": 0.92
+        },
+        "compression_headline": {
+          "count": 5,
+          "prob": 0.0467,
+          "lift": 4.45
+        },
+        "uncertainty_boundary": {
+          "count": 5,
+          "prob": 0.0467,
+          "lift": 0.5
+        },
+        "metaphor_analogy": {
+          "count": 4,
+          "prob": 0.0374,
+          "lift": 1.31
+        },
+        "value_elevation": {
+          "count": 3,
+          "prob": 0.028,
+          "lift": 1.26
+        },
+        "audience_call": {
+          "count": 1,
+          "prob": 0.0093,
+          "lift": 0.31
+        }
+      }
+    },
+    "contrast_reframe": {
+      "outgoing_total": 653,
+      "transitions": {
+        "question_hook": {
+          "count": 213,
+          "prob": 0.3262,
+          "lift": 1.77
+        },
+        "humor_callback": {
+          "count": 141,
+          "prob": 0.2159,
+          "lift": 0.98
+        },
+        "explicit_signpost": {
+          "count": 96,
+          "prob": 0.147,
+          "lift": 1.54
+        },
+        "uncertainty_boundary": {
+          "count": 48,
+          "prob": 0.0735,
+          "lift": 0.78
+        },
+        "story_scene_entry": {
+          "count": 43,
+          "prob": 0.0658,
+          "lift": 0.81
+        },
+        "concession_pivot": {
+          "count": 29,
+          "prob": 0.0444,
+          "lift": 1.22
+        },
+        "audience_call": {
+          "count": 22,
+          "prob": 0.0337,
+          "lift": 1.12
+        },
+        "metaphor_analogy": {
+          "count": 22,
+          "prob": 0.0337,
+          "lift": 1.18
+        },
+        "opening_orientation": {
+          "count": 18,
+          "prob": 0.0276,
+          "lift": 1.1
+        },
+        "value_elevation": {
+          "count": 15,
+          "prob": 0.023,
+          "lift": 1.03
+        },
+        "compression_headline": {
+          "count": 6,
+          "prob": 0.0092,
+          "lift": 0.88
+        }
+      }
+    },
+    "concession_pivot": {
+      "outgoing_total": 165,
+      "transitions": {
+        "contrast_reframe": {
+          "count": 43,
+          "prob": 0.2606,
+          "lift": 1.52
+        },
+        "question_hook": {
+          "count": 32,
+          "prob": 0.1939,
+          "lift": 1.05
+        },
+        "humor_callback": {
+          "count": 25,
+          "prob": 0.1515,
+          "lift": 0.69
+        },
+        "story_scene_entry": {
+          "count": 17,
+          "prob": 0.103,
+          "lift": 1.27
+        },
+        "uncertainty_boundary": {
+          "count": 15,
+          "prob": 0.0909,
+          "lift": 0.97
+        },
+        "explicit_signpost": {
+          "count": 13,
+          "prob": 0.0788,
+          "lift": 0.82
+        },
+        "opening_orientation": {
+          "count": 7,
+          "prob": 0.0424,
+          "lift": 1.7
+        },
+        "metaphor_analogy": {
+          "count": 5,
+          "prob": 0.0303,
+          "lift": 1.06
+        },
+        "audience_call": {
+          "count": 4,
+          "prob": 0.0242,
+          "lift": 0.81
+        },
+        "compression_headline": {
+          "count": 2,
+          "prob": 0.0121,
+          "lift": 1.15
+        },
+        "value_elevation": {
+          "count": 2,
+          "prob": 0.0121,
+          "lift": 0.55
+        }
+      }
+    },
+    "story_scene_entry": {
+      "outgoing_total": 387,
+      "transitions": {
+        "humor_callback": {
+          "count": 143,
+          "prob": 0.3695,
+          "lift": 1.67
+        },
+        "contrast_reframe": {
+          "count": 65,
+          "prob": 0.168,
+          "lift": 0.98
+        },
+        "question_hook": {
+          "count": 59,
+          "prob": 0.1525,
+          "lift": 0.83
+        },
+        "explicit_signpost": {
+          "count": 43,
+          "prob": 0.1111,
+          "lift": 1.16
+        },
+        "uncertainty_boundary": {
+          "count": 22,
+          "prob": 0.0568,
+          "lift": 0.6
+        },
+        "audience_call": {
+          "count": 10,
+          "prob": 0.0258,
+          "lift": 0.86
+        },
+        "compression_headline": {
+          "count": 10,
+          "prob": 0.0258,
+          "lift": 2.46
+        },
+        "concession_pivot": {
+          "count": 10,
+          "prob": 0.0258,
+          "lift": 0.71
+        },
+        "metaphor_analogy": {
+          "count": 10,
+          "prob": 0.0258,
+          "lift": 0.91
+        },
+        "value_elevation": {
+          "count": 9,
+          "prob": 0.0233,
+          "lift": 1.05
+        },
+        "opening_orientation": {
+          "count": 6,
+          "prob": 0.0155,
+          "lift": 0.62
+        }
+      }
+    },
+    "question_hook": {
+      "outgoing_total": 755,
+      "transitions": {
+        "humor_callback": {
+          "count": 229,
+          "prob": 0.3033,
+          "lift": 1.37
+        },
+        "contrast_reframe": {
+          "count": 188,
+          "prob": 0.249,
+          "lift": 1.45
+        },
+        "uncertainty_boundary": {
+          "count": 75,
+          "prob": 0.0993,
+          "lift": 1.05
+        },
+        "explicit_signpost": {
+          "count": 65,
+          "prob": 0.0861,
+          "lift": 0.9
+        },
+        "story_scene_entry": {
+          "count": 56,
+          "prob": 0.0742,
+          "lift": 0.92
+        },
+        "concession_pivot": {
+          "count": 39,
+          "prob": 0.0517,
+          "lift": 1.42
+        },
+        "audience_call": {
+          "count": 29,
+          "prob": 0.0384,
+          "lift": 1.28
+        },
+        "metaphor_analogy": {
+          "count": 26,
+          "prob": 0.0344,
+          "lift": 1.21
+        },
+        "opening_orientation": {
+          "count": 25,
+          "prob": 0.0331,
+          "lift": 1.33
+        },
+        "value_elevation": {
+          "count": 18,
+          "prob": 0.0238,
+          "lift": 1.07
+        },
+        "compression_headline": {
+          "count": 5,
+          "prob": 0.0066,
+          "lift": 0.63
+        }
+      }
+    },
+    "metaphor_analogy": {
+      "outgoing_total": 129,
+      "transitions": {
+        "contrast_reframe": {
+          "count": 40,
+          "prob": 0.3101,
+          "lift": 1.81
+        },
+        "question_hook": {
+          "count": 29,
+          "prob": 0.2248,
+          "lift": 1.22
+        },
+        "humor_callback": {
+          "count": 20,
+          "prob": 0.155,
+          "lift": 0.7
+        },
+        "explicit_signpost": {
+          "count": 9,
+          "prob": 0.0698,
+          "lift": 0.73
+        },
+        "story_scene_entry": {
+          "count": 8,
+          "prob": 0.062,
+          "lift": 0.77
+        },
+        "uncertainty_boundary": {
+          "count": 7,
+          "prob": 0.0543,
+          "lift": 0.58
+        },
+        "audience_call": {
+          "count": 6,
+          "prob": 0.0465,
+          "lift": 1.55
+        },
+        "opening_orientation": {
+          "count": 5,
+          "prob": 0.0388,
+          "lift": 1.55
+        },
+        "concession_pivot": {
+          "count": 3,
+          "prob": 0.0233,
+          "lift": 0.64
+        },
+        "compression_headline": {
+          "count": 2,
+          "prob": 0.0155,
+          "lift": 1.48
+        }
+      }
+    },
+    "explicit_signpost": {
+      "outgoing_total": 402,
+      "transitions": {
+        "contrast_reframe": {
+          "count": 94,
+          "prob": 0.2338,
+          "lift": 1.37
+        },
+        "question_hook": {
+          "count": 78,
+          "prob": 0.194,
+          "lift": 1.05
+        },
+        "humor_callback": {
+          "count": 69,
+          "prob": 0.1716,
+          "lift": 0.78
+        },
+        "story_scene_entry": {
+          "count": 43,
+          "prob": 0.107,
+          "lift": 1.32
+        },
+        "uncertainty_boundary": {
+          "count": 33,
+          "prob": 0.0821,
+          "lift": 0.87
+        },
+        "opening_orientation": {
+          "count": 19,
+          "prob": 0.0473,
+          "lift": 1.89
+        },
+        "value_elevation": {
+          "count": 19,
+          "prob": 0.0473,
+          "lift": 2.13
+        },
+        "audience_call": {
+          "count": 17,
+          "prob": 0.0423,
+          "lift": 1.41
+        },
+        "concession_pivot": {
+          "count": 15,
+          "prob": 0.0373,
+          "lift": 1.02
+        },
+        "metaphor_analogy": {
+          "count": 12,
+          "prob": 0.0299,
+          "lift": 1.05
+        },
+        "compression_headline": {
+          "count": 3,
+          "prob": 0.0075,
+          "lift": 0.71
+        }
+      }
+    },
+    "uncertainty_boundary": {
+      "outgoing_total": 454,
+      "transitions": {
+        "humor_callback": {
+          "count": 220,
+          "prob": 0.4846,
+          "lift": 2.19
+        },
+        "question_hook": {
+          "count": 81,
+          "prob": 0.1784,
+          "lift": 0.97
+        },
+        "contrast_reframe": {
+          "count": 50,
+          "prob": 0.1101,
+          "lift": 0.64
+        },
+        "explicit_signpost": {
+          "count": 40,
+          "prob": 0.0881,
+          "lift": 0.92
+        },
+        "story_scene_entry": {
+          "count": 23,
+          "prob": 0.0507,
+          "lift": 0.63
+        },
+        "metaphor_analogy": {
+          "count": 13,
+          "prob": 0.0286,
+          "lift": 1.01
+        },
+        "concession_pivot": {
+          "count": 8,
+          "prob": 0.0176,
+          "lift": 0.48
+        },
+        "audience_call": {
+          "count": 7,
+          "prob": 0.0154,
+          "lift": 0.51
+        },
+        "opening_orientation": {
+          "count": 6,
+          "prob": 0.0132,
+          "lift": 0.53
+        },
+        "value_elevation": {
+          "count": 6,
+          "prob": 0.0132,
+          "lift": 0.59
+        }
+      }
+    },
+    "value_elevation": {
+      "outgoing_total": 76,
+      "transitions": {
+        "question_hook": {
+          "count": 19,
+          "prob": 0.25,
+          "lift": 1.36
+        },
+        "contrast_reframe": {
+          "count": 18,
+          "prob": 0.2368,
+          "lift": 1.38
+        },
+        "explicit_signpost": {
+          "count": 11,
+          "prob": 0.1447,
+          "lift": 1.51
+        },
+        "story_scene_entry": {
+          "count": 6,
+          "prob": 0.0789,
+          "lift": 0.98
+        },
+        "compression_headline": {
+          "count": 5,
+          "prob": 0.0658,
+          "lift": 6.27
+        },
+        "humor_callback": {
+          "count": 5,
+          "prob": 0.0658,
+          "lift": 0.3
+        },
+        "metaphor_analogy": {
+          "count": 3,
+          "prob": 0.0395,
+          "lift": 1.39
+        },
+        "uncertainty_boundary": {
+          "count": 3,
+          "prob": 0.0395,
+          "lift": 0.42
+        },
+        "audience_call": {
+          "count": 2,
+          "prob": 0.0263,
+          "lift": 0.88
+        },
+        "concession_pivot": {
+          "count": 2,
+          "prob": 0.0263,
+          "lift": 0.72
+        },
+        "opening_orientation": {
+          "count": 2,
+          "prob": 0.0263,
+          "lift": 1.05
+        }
+      }
+    },
+    "audience_call": {
+      "outgoing_total": 147,
+      "transitions": {
+        "question_hook": {
+          "count": 34,
+          "prob": 0.2313,
+          "lift": 1.25
+        },
+        "contrast_reframe": {
+          "count": 31,
+          "prob": 0.2109,
+          "lift": 1.23
+        },
+        "explicit_signpost": {
+          "count": 21,
+          "prob": 0.1429,
+          "lift": 1.49
+        },
+        "humor_callback": {
+          "count": 17,
+          "prob": 0.1156,
+          "lift": 0.52
+        },
+        "story_scene_entry": {
+          "count": 16,
+          "prob": 0.1088,
+          "lift": 1.34
+        },
+        "uncertainty_boundary": {
+          "count": 11,
+          "prob": 0.0748,
+          "lift": 0.79
+        },
+        "opening_orientation": {
+          "count": 7,
+          "prob": 0.0476,
+          "lift": 1.91
+        },
+        "value_elevation": {
+          "count": 4,
+          "prob": 0.0272,
+          "lift": 1.22
+        },
+        "concession_pivot": {
+          "count": 3,
+          "prob": 0.0204,
+          "lift": 0.56
+        },
+        "metaphor_analogy": {
+          "count": 2,
+          "prob": 0.0136,
+          "lift": 0.48
+        },
+        "compression_headline": {
+          "count": 1,
+          "prob": 0.0068,
+          "lift": 0.65
+        }
+      }
+    },
+    "humor_callback": {
+      "outgoing_total": 676,
+      "transitions": {
+        "question_hook": {
+          "count": 158,
+          "prob": 0.2337,
+          "lift": 1.27
+        },
+        "uncertainty_boundary": {
+          "count": 157,
+          "prob": 0.2322,
+          "lift": 2.47
+        },
+        "contrast_reframe": {
+          "count": 121,
+          "prob": 0.179,
+          "lift": 1.05
+        },
+        "story_scene_entry": {
+          "count": 97,
+          "prob": 0.1435,
+          "lift": 1.77
+        },
+        "explicit_signpost": {
+          "count": 66,
+          "prob": 0.0976,
+          "lift": 1.02
+        },
+        "concession_pivot": {
+          "count": 28,
+          "prob": 0.0414,
+          "lift": 1.14
+        },
+        "audience_call": {
+          "count": 18,
+          "prob": 0.0266,
+          "lift": 0.89
+        },
+        "metaphor_analogy": {
+          "count": 15,
+          "prob": 0.0222,
+          "lift": 0.78
+        },
+        "value_elevation": {
+          "count": 8,
+          "prob": 0.0118,
+          "lift": 0.53
+        },
+        "opening_orientation": {
+          "count": 5,
+          "prob": 0.0074,
+          "lift": 0.3
+        },
+        "compression_headline": {
+          "count": 3,
+          "prob": 0.0044,
+          "lift": 0.42
+        }
+      }
+    },
+    "compression_headline": {
+      "outgoing_total": 51,
+      "transitions": {
+        "contrast_reframe": {
+          "count": 11,
+          "prob": 0.2157,
+          "lift": 1.26
+        },
+        "explicit_signpost": {
+          "count": 9,
+          "prob": 0.1765,
+          "lift": 1.84
+        },
+        "question_hook": {
+          "count": 9,
+          "prob": 0.1765,
+          "lift": 0.96
+        },
+        "story_scene_entry": {
+          "count": 7,
+          "prob": 0.1373,
+          "lift": 1.7
+        },
+        "value_elevation": {
+          "count": 5,
+          "prob": 0.098,
+          "lift": 4.41
+        },
+        "audience_call": {
+          "count": 4,
+          "prob": 0.0784,
+          "lift": 2.62
+        },
+        "humor_callback": {
+          "count": 3,
+          "prob": 0.0588,
+          "lift": 0.27
+        },
+        "metaphor_analogy": {
+          "count": 2,
+          "prob": 0.0392,
+          "lift": 1.38
+        },
+        "uncertainty_boundary": {
+          "count": 1,
+          "prob": 0.0196,
+          "lift": 0.21
+        }
+      }
+    }
+  },
+  "by_arena": {
+    "courtroom_cross_exam": {
+      "arena_id": "courtroom_cross_exam",
+      "label": "Courtroom Cross-Exam",
+      "transcripts_scanned": 25,
+      "total_transitions": 827,
+      "top_transitions": [
+        {
+          "from_move": "contrast_reframe",
+          "to_move": "question_hook",
+          "count": 84,
+          "prob": 0.433,
+          "lift": 1.65,
+          "same_speaker_count": 41,
+          "cross_speaker_count": 43
+        },
+        {
+          "from_move": "question_hook",
+          "to_move": "contrast_reframe",
+          "count": 75,
+          "prob": 0.3769,
+          "lift": 1.52,
+          "same_speaker_count": 36,
+          "cross_speaker_count": 39
+        },
+        {
+          "from_move": "question_hook",
+          "to_move": "uncertainty_boundary",
+          "count": 34,
+          "prob": 0.1709,
+          "lift": 1.7,
+          "same_speaker_count": 19,
+          "cross_speaker_count": 15
+        },
+        {
+          "from_move": "uncertainty_boundary",
+          "to_move": "question_hook",
+          "count": 33,
+          "prob": 0.3548,
+          "lift": 1.35,
+          "same_speaker_count": 17,
+          "cross_speaker_count": 16
+        },
+        {
+          "from_move": "contrast_reframe",
+          "to_move": "explicit_signpost",
+          "count": 23,
+          "prob": 0.1186,
+          "lift": 1.36,
+          "same_speaker_count": 13,
+          "cross_speaker_count": 10
+        },
+        {
+          "from_move": "question_hook",
+          "to_move": "concession_pivot",
+          "count": 22,
+          "prob": 0.1106,
+          "lift": 1.73,
+          "same_speaker_count": 14,
+          "cross_speaker_count": 8
+        },
+        {
+          "from_move": "contrast_reframe",
+          "to_move": "uncertainty_boundary",
+          "count": 22,
+          "prob": 0.1134,
+          "lift": 1.13,
+          "same_speaker_count": 13,
+          "cross_speaker_count": 9
+        },
+        {
+          "from_move": "uncertainty_boundary",
+          "to_move": "contrast_reframe",
+          "count": 22,
+          "prob": 0.2366,
+          "lift": 0.95,
+          "same_speaker_count": 12,
+          "cross_speaker_count": 10
+        },
+        {
+          "from_move": "explicit_signpost",
+          "to_move": "question_hook",
+          "count": 20,
+          "prob": 0.2632,
+          "lift": 1.0,
+          "same_speaker_count": 9,
+          "cross_speaker_count": 11
+        },
+        {
+          "from_move": "concession_pivot",
+          "to_move": "contrast_reframe",
+          "count": 19,
+          "prob": 0.3519,
+          "lift": 1.42,
+          "same_speaker_count": 10,
+          "cross_speaker_count": 9
+        },
+        {
+          "from_move": "explicit_signpost",
+          "to_move": "contrast_reframe",
+          "count": 18,
+          "prob": 0.2368,
+          "lift": 0.96,
+          "same_speaker_count": 15,
+          "cross_speaker_count": 3
+        },
+        {
+          "from_move": "opening_orientation",
+          "to_move": "contrast_reframe",
+          "count": 17,
+          "prob": 0.3953,
+          "lift": 1.59,
+          "same_speaker_count": 6,
+          "cross_speaker_count": 11
+        }
+      ],
+      "next_move_recommendations": {
+        "opening_orientation": [
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 17,
+            "prob": 0.3953,
+            "lift": 1.59
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 14,
+            "prob": 0.3256,
+            "lift": 1.24
+          },
+          {
+            "to_move": "metaphor_analogy",
+            "to_label": "Metaphor & Analogy Anchor",
+            "count": 3,
+            "prob": 0.0698,
+            "lift": 1.52
+          }
+        ],
+        "contrast_reframe": [
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 84,
+            "prob": 0.433,
+            "lift": 1.65
+          },
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 23,
+            "prob": 0.1186,
+            "lift": 1.36
+          },
+          {
+            "to_move": "uncertainty_boundary",
+            "to_label": "Honest Boundary & Qualification",
+            "count": 22,
+            "prob": 0.1134,
+            "lift": 1.13
+          }
+        ],
+        "concession_pivot": [
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 19,
+            "prob": 0.3519,
+            "lift": 1.42
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 17,
+            "prob": 0.3148,
+            "lift": 1.2
+          },
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 7,
+            "prob": 0.1296,
+            "lift": 1.49
+          }
+        ],
+        "story_scene_entry": [
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 9,
+            "prob": 0.3462,
+            "lift": 1.4
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 9,
+            "prob": 0.3462,
+            "lift": 1.32
+          },
+          {
+            "to_move": "audience_call",
+            "to_label": "Audience Invitation & Next Step",
+            "count": 2,
+            "prob": 0.0769,
+            "lift": 2.89
+          }
+        ],
+        "question_hook": [
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 75,
+            "prob": 0.3769,
+            "lift": 1.52
+          },
+          {
+            "to_move": "uncertainty_boundary",
+            "to_label": "Honest Boundary & Qualification",
+            "count": 34,
+            "prob": 0.1709,
+            "lift": 1.7
+          },
+          {
+            "to_move": "concession_pivot",
+            "to_label": "Concession Before Pivot",
+            "count": 22,
+            "prob": 0.1106,
+            "lift": 1.73
+          }
+        ],
+        "metaphor_analogy": [
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 16,
+            "prob": 0.3556,
+            "lift": 1.43
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 14,
+            "prob": 0.3111,
+            "lift": 1.19
+          },
+          {
+            "to_move": "uncertainty_boundary",
+            "to_label": "Honest Boundary & Qualification",
+            "count": 4,
+            "prob": 0.0889,
+            "lift": 0.89
+          }
+        ],
+        "explicit_signpost": [
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 20,
+            "prob": 0.2632,
+            "lift": 1.0
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 18,
+            "prob": 0.2368,
+            "lift": 0.96
+          },
+          {
+            "to_move": "opening_orientation",
+            "to_label": "Opening Orientation & Route",
+            "count": 8,
+            "prob": 0.1053,
+            "lift": 1.98
+          }
+        ],
+        "uncertainty_boundary": [
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 33,
+            "prob": 0.3548,
+            "lift": 1.35
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 22,
+            "prob": 0.2366,
+            "lift": 0.95
+          },
+          {
+            "to_move": "humor_callback",
+            "to_label": "Shared-Reality Humor & Callback",
+            "count": 11,
+            "prob": 0.1183,
+            "lift": 2.04
+          }
+        ],
+        "value_elevation": [
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 4,
+            "prob": 0.3077,
+            "lift": 1.24
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 4,
+            "prob": 0.3077,
+            "lift": 1.17
+          },
+          {
+            "to_move": "metaphor_analogy",
+            "to_label": "Metaphor & Analogy Anchor",
+            "count": 2,
+            "prob": 0.1538,
+            "lift": 3.35
+          }
+        ],
+        "audience_call": [
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 10,
+            "prob": 0.3448,
+            "lift": 1.39
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 8,
+            "prob": 0.2759,
+            "lift": 1.05
+          },
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 4,
+            "prob": 0.1379,
+            "lift": 1.58
+          }
+        ],
+        "humor_callback": [
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 14,
+            "prob": 0.2745,
+            "lift": 1.11
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 13,
+            "prob": 0.2549,
+            "lift": 0.97
+          },
+          {
+            "to_move": "uncertainty_boundary",
+            "to_label": "Honest Boundary & Qualification",
+            "count": 8,
+            "prob": 0.1569,
+            "lift": 1.56
+          }
+        ],
+        "compression_headline": [
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 1,
+            "prob": 0.25,
+            "lift": 1.01
+          },
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 1,
+            "prob": 0.25,
+            "lift": 2.87
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 1,
+            "prob": 0.25,
+            "lift": 0.95
+          }
+        ]
+      },
+      "epistemic_status": "provisional"
+    },
+    "congressional_hearing": {
+      "arena_id": "congressional_hearing",
+      "label": "Congressional Hearing",
+      "transcripts_scanned": 30,
+      "total_transitions": 338,
+      "top_transitions": [
+        {
+          "from_move": "contrast_reframe",
+          "to_move": "question_hook",
+          "count": 19,
+          "prob": 0.2923,
+          "lift": 1.67,
+          "same_speaker_count": 11,
+          "cross_speaker_count": 8
+        },
+        {
+          "from_move": "story_scene_entry",
+          "to_move": "contrast_reframe",
+          "count": 17,
+          "prob": 0.3269,
+          "lift": 1.65,
+          "same_speaker_count": 4,
+          "cross_speaker_count": 13
+        },
+        {
+          "from_move": "explicit_signpost",
+          "to_move": "contrast_reframe",
+          "count": 15,
+          "prob": 0.3947,
+          "lift": 1.99,
+          "same_speaker_count": 11,
+          "cross_speaker_count": 4
+        },
+        {
+          "from_move": "contrast_reframe",
+          "to_move": "explicit_signpost",
+          "count": 14,
+          "prob": 0.2154,
+          "lift": 1.73,
+          "same_speaker_count": 6,
+          "cross_speaker_count": 8
+        },
+        {
+          "from_move": "question_hook",
+          "to_move": "contrast_reframe",
+          "count": 14,
+          "prob": 0.2545,
+          "lift": 1.28,
+          "same_speaker_count": 10,
+          "cross_speaker_count": 4
+        },
+        {
+          "from_move": "question_hook",
+          "to_move": "story_scene_entry",
+          "count": 12,
+          "prob": 0.2182,
+          "lift": 1.51,
+          "same_speaker_count": 7,
+          "cross_speaker_count": 5
+        },
+        {
+          "from_move": "contrast_reframe",
+          "to_move": "story_scene_entry",
+          "count": 12,
+          "prob": 0.1846,
+          "lift": 1.27,
+          "same_speaker_count": 7,
+          "cross_speaker_count": 5
+        },
+        {
+          "from_move": "audience_call",
+          "to_move": "contrast_reframe",
+          "count": 8,
+          "prob": 0.2581,
+          "lift": 1.3,
+          "same_speaker_count": 4,
+          "cross_speaker_count": 4
+        },
+        {
+          "from_move": "question_hook",
+          "to_move": "explicit_signpost",
+          "count": 8,
+          "prob": 0.1455,
+          "lift": 1.17,
+          "same_speaker_count": 3,
+          "cross_speaker_count": 5
+        },
+        {
+          "from_move": "concession_pivot",
+          "to_move": "story_scene_entry",
+          "count": 7,
+          "prob": 0.2692,
+          "lift": 1.86,
+          "same_speaker_count": 3,
+          "cross_speaker_count": 4
+        },
+        {
+          "from_move": "story_scene_entry",
+          "to_move": "explicit_signpost",
+          "count": 7,
+          "prob": 0.1346,
+          "lift": 1.08,
+          "same_speaker_count": 2,
+          "cross_speaker_count": 5
+        },
+        {
+          "from_move": "question_hook",
+          "to_move": "uncertainty_boundary",
+          "count": 6,
+          "prob": 0.1091,
+          "lift": 2.17,
+          "same_speaker_count": 4,
+          "cross_speaker_count": 2
+        }
+      ],
+      "next_move_recommendations": {
+        "opening_orientation": [
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 3,
+            "prob": 0.2727,
+            "lift": 1.56
+          },
+          {
+            "to_move": "concession_pivot",
+            "to_label": "Concession Before Pivot",
+            "count": 2,
+            "prob": 0.1818,
+            "lift": 3.07
+          },
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 2,
+            "prob": 0.1818,
+            "lift": 1.46
+          }
+        ],
+        "contrast_reframe": [
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 19,
+            "prob": 0.2923,
+            "lift": 1.67
+          },
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 14,
+            "prob": 0.2154,
+            "lift": 1.73
+          },
+          {
+            "to_move": "story_scene_entry",
+            "to_label": "Concrete Story Scene",
+            "count": 12,
+            "prob": 0.1846,
+            "lift": 1.27
+          }
+        ],
+        "concession_pivot": [
+          {
+            "to_move": "story_scene_entry",
+            "to_label": "Concrete Story Scene",
+            "count": 7,
+            "prob": 0.2692,
+            "lift": 1.86
+          },
+          {
+            "to_move": "audience_call",
+            "to_label": "Audience Invitation & Next Step",
+            "count": 4,
+            "prob": 0.1538,
+            "lift": 2.0
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 4,
+            "prob": 0.1538,
+            "lift": 0.78
+          }
+        ],
+        "story_scene_entry": [
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 17,
+            "prob": 0.3269,
+            "lift": 1.65
+          },
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 7,
+            "prob": 0.1346,
+            "lift": 1.08
+          },
+          {
+            "to_move": "compression_headline",
+            "to_label": "Headline Compression",
+            "count": 5,
+            "prob": 0.0962,
+            "lift": 3.61
+          }
+        ],
+        "question_hook": [
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 14,
+            "prob": 0.2545,
+            "lift": 1.28
+          },
+          {
+            "to_move": "story_scene_entry",
+            "to_label": "Concrete Story Scene",
+            "count": 12,
+            "prob": 0.2182,
+            "lift": 1.51
+          },
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 8,
+            "prob": 0.1455,
+            "lift": 1.17
+          }
+        ],
+        "metaphor_analogy": [
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 3,
+            "prob": 0.3333,
+            "lift": 1.68
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 3,
+            "prob": 0.3333,
+            "lift": 1.91
+          },
+          {
+            "to_move": "audience_call",
+            "to_label": "Audience Invitation & Next Step",
+            "count": 1,
+            "prob": 0.1111,
+            "lift": 1.44
+          }
+        ],
+        "explicit_signpost": [
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 15,
+            "prob": 0.3947,
+            "lift": 1.99
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 6,
+            "prob": 0.1579,
+            "lift": 0.9
+          },
+          {
+            "to_move": "concession_pivot",
+            "to_label": "Concession Before Pivot",
+            "count": 4,
+            "prob": 0.1053,
+            "lift": 1.78
+          }
+        ],
+        "uncertainty_boundary": [
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 4,
+            "prob": 0.2667,
+            "lift": 1.53
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 3,
+            "prob": 0.2,
+            "lift": 1.01
+          },
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 3,
+            "prob": 0.2,
+            "lift": 1.61
+          }
+        ],
+        "value_elevation": [
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 4,
+            "prob": 0.2857,
+            "lift": 1.64
+          },
+          {
+            "to_move": "story_scene_entry",
+            "to_label": "Concrete Story Scene",
+            "count": 4,
+            "prob": 0.2857,
+            "lift": 1.97
+          },
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 2,
+            "prob": 0.1429,
+            "lift": 1.15
+          }
+        ],
+        "audience_call": [
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 8,
+            "prob": 0.2581,
+            "lift": 1.3
+          },
+          {
+            "to_move": "uncertainty_boundary",
+            "to_label": "Honest Boundary & Qualification",
+            "count": 5,
+            "prob": 0.1613,
+            "lift": 3.21
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 4,
+            "prob": 0.129,
+            "lift": 0.74
+          }
+        ],
+        "humor_callback": [
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 5,
+            "prob": 0.5556,
+            "lift": 3.18
+          },
+          {
+            "to_move": "story_scene_entry",
+            "to_label": "Concrete Story Scene",
+            "count": 3,
+            "prob": 0.3333,
+            "lift": 2.3
+          },
+          {
+            "to_move": "audience_call",
+            "to_label": "Audience Invitation & Next Step",
+            "count": 1,
+            "prob": 0.1111,
+            "lift": 1.44
+          }
+        ],
+        "compression_headline": [
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 4,
+            "prob": 0.3077,
+            "lift": 1.76
+          },
+          {
+            "to_move": "audience_call",
+            "to_label": "Audience Invitation & Next Step",
+            "count": 3,
+            "prob": 0.2308,
+            "lift": 3.0
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 2,
+            "prob": 0.1538,
+            "lift": 0.78
+          }
+        ]
+      },
+      "epistemic_status": "provisional"
+    },
+    "formal_debate": {
+      "arena_id": "formal_debate",
+      "label": "Formal Debate",
+      "transcripts_scanned": 20,
+      "total_transitions": 234,
+      "top_transitions": [
+        {
+          "from_move": "explicit_signpost",
+          "to_move": "story_scene_entry",
+          "count": 22,
+          "prob": 0.3492,
+          "lift": 1.57,
+          "same_speaker_count": 16,
+          "cross_speaker_count": 6
+        },
+        {
+          "from_move": "story_scene_entry",
+          "to_move": "explicit_signpost",
+          "count": 16,
+          "prob": 0.3333,
+          "lift": 1.39,
+          "same_speaker_count": 6,
+          "cross_speaker_count": 10
+        },
+        {
+          "from_move": "contrast_reframe",
+          "to_move": "story_scene_entry",
+          "count": 10,
+          "prob": 0.3571,
+          "lift": 1.61,
+          "same_speaker_count": 5,
+          "cross_speaker_count": 5
+        },
+        {
+          "from_move": "explicit_signpost",
+          "to_move": "question_hook",
+          "count": 10,
+          "prob": 0.1587,
+          "lift": 1.33,
+          "same_speaker_count": 5,
+          "cross_speaker_count": 5
+        },
+        {
+          "from_move": "story_scene_entry",
+          "to_move": "question_hook",
+          "count": 9,
+          "prob": 0.1875,
+          "lift": 1.57,
+          "same_speaker_count": 0,
+          "cross_speaker_count": 9
+        },
+        {
+          "from_move": "story_scene_entry",
+          "to_move": "contrast_reframe",
+          "count": 9,
+          "prob": 0.1875,
+          "lift": 1.46,
+          "same_speaker_count": 4,
+          "cross_speaker_count": 5
+        },
+        {
+          "from_move": "explicit_signpost",
+          "to_move": "contrast_reframe",
+          "count": 9,
+          "prob": 0.1429,
+          "lift": 1.11,
+          "same_speaker_count": 4,
+          "cross_speaker_count": 5
+        },
+        {
+          "from_move": "question_hook",
+          "to_move": "explicit_signpost",
+          "count": 8,
+          "prob": 0.3478,
+          "lift": 1.45,
+          "same_speaker_count": 2,
+          "cross_speaker_count": 6
+        },
+        {
+          "from_move": "contrast_reframe",
+          "to_move": "explicit_signpost",
+          "count": 8,
+          "prob": 0.2857,
+          "lift": 1.19,
+          "same_speaker_count": 3,
+          "cross_speaker_count": 5
+        },
+        {
+          "from_move": "explicit_signpost",
+          "to_move": "opening_orientation",
+          "count": 7,
+          "prob": 0.1111,
+          "lift": 1.86,
+          "same_speaker_count": 5,
+          "cross_speaker_count": 2
+        },
+        {
+          "from_move": "value_elevation",
+          "to_move": "explicit_signpost",
+          "count": 6,
+          "prob": 0.5455,
+          "lift": 2.28,
+          "same_speaker_count": 2,
+          "cross_speaker_count": 4
+        },
+        {
+          "from_move": "humor_callback",
+          "to_move": "explicit_signpost",
+          "count": 6,
+          "prob": 0.375,
+          "lift": 1.57,
+          "same_speaker_count": 2,
+          "cross_speaker_count": 4
+        }
+      ],
+      "next_move_recommendations": {
+        "opening_orientation": [
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 4,
+            "prob": 0.3636,
+            "lift": 1.52
+          },
+          {
+            "to_move": "story_scene_entry",
+            "to_label": "Concrete Story Scene",
+            "count": 3,
+            "prob": 0.2727,
+            "lift": 1.23
+          },
+          {
+            "to_move": "concession_pivot",
+            "to_label": "Concession Before Pivot",
+            "count": 2,
+            "prob": 0.1818,
+            "lift": 6.08
+          }
+        ],
+        "contrast_reframe": [
+          {
+            "to_move": "story_scene_entry",
+            "to_label": "Concrete Story Scene",
+            "count": 10,
+            "prob": 0.3571,
+            "lift": 1.61
+          },
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 8,
+            "prob": 0.2857,
+            "lift": 1.19
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 4,
+            "prob": 0.1429,
+            "lift": 1.19
+          }
+        ],
+        "concession_pivot": [
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 3,
+            "prob": 0.3,
+            "lift": 2.34
+          },
+          {
+            "to_move": "humor_callback",
+            "to_label": "Shared-Reality Humor & Callback",
+            "count": 2,
+            "prob": 0.2,
+            "lift": 2.92
+          },
+          {
+            "to_move": "story_scene_entry",
+            "to_label": "Concrete Story Scene",
+            "count": 2,
+            "prob": 0.2,
+            "lift": 0.9
+          }
+        ],
+        "story_scene_entry": [
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 16,
+            "prob": 0.3333,
+            "lift": 1.39
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 9,
+            "prob": 0.1875,
+            "lift": 1.46
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 9,
+            "prob": 0.1875,
+            "lift": 1.57
+          }
+        ],
+        "question_hook": [
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 8,
+            "prob": 0.3478,
+            "lift": 1.45
+          },
+          {
+            "to_move": "story_scene_entry",
+            "to_label": "Concrete Story Scene",
+            "count": 5,
+            "prob": 0.2174,
+            "lift": 0.98
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 2,
+            "prob": 0.087,
+            "lift": 0.68
+          }
+        ],
+        "metaphor_analogy": [
+          {
+            "to_move": "story_scene_entry",
+            "to_label": "Concrete Story Scene",
+            "count": 4,
+            "prob": 0.5,
+            "lift": 2.25
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 1,
+            "prob": 0.125,
+            "lift": 0.98
+          },
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 1,
+            "prob": 0.125,
+            "lift": 0.52
+          }
+        ],
+        "explicit_signpost": [
+          {
+            "to_move": "story_scene_entry",
+            "to_label": "Concrete Story Scene",
+            "count": 22,
+            "prob": 0.3492,
+            "lift": 1.57
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 10,
+            "prob": 0.1587,
+            "lift": 1.33
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 9,
+            "prob": 0.1429,
+            "lift": 1.11
+          }
+        ],
+        "uncertainty_boundary": [
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 2,
+            "prob": 0.6667,
+            "lift": 2.79
+          },
+          {
+            "to_move": "story_scene_entry",
+            "to_label": "Concrete Story Scene",
+            "count": 1,
+            "prob": 0.3333,
+            "lift": 1.5
+          }
+        ],
+        "value_elevation": [
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 6,
+            "prob": 0.5455,
+            "lift": 2.28
+          },
+          {
+            "to_move": "compression_headline",
+            "to_label": "Headline Compression",
+            "count": 2,
+            "prob": 0.1818,
+            "lift": 8.51
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 2,
+            "prob": 0.1818,
+            "lift": 1.42
+          }
+        ],
+        "audience_call": [
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 3,
+            "prob": 0.3333,
+            "lift": 1.39
+          },
+          {
+            "to_move": "story_scene_entry",
+            "to_label": "Concrete Story Scene",
+            "count": 3,
+            "prob": 0.3333,
+            "lift": 1.5
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 2,
+            "prob": 0.2222,
+            "lift": 1.73
+          }
+        ],
+        "humor_callback": [
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 6,
+            "prob": 0.375,
+            "lift": 1.57
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 3,
+            "prob": 0.1875,
+            "lift": 1.57
+          },
+          {
+            "to_move": "audience_call",
+            "to_label": "Audience Invitation & Next Step",
+            "count": 2,
+            "prob": 0.125,
+            "lift": 4.88
+          }
+        ],
+        "compression_headline": [
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 2,
+            "prob": 0.5,
+            "lift": 3.9
+          },
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 1,
+            "prob": 0.25,
+            "lift": 1.04
+          },
+          {
+            "to_move": "value_elevation",
+            "to_label": "Value-Frame Elevation",
+            "count": 1,
+            "prob": 0.25,
+            "lift": 8.36
+          }
+        ]
+      },
+      "epistemic_status": "provisional"
+    },
+    "motivational_keynote": {
+      "arena_id": "motivational_keynote",
+      "label": "Motivational Keynote",
+      "transcripts_scanned": 88,
+      "total_transitions": 277,
+      "top_transitions": [
+        {
+          "from_move": "question_hook",
+          "to_move": "humor_callback",
+          "count": 25,
+          "prob": 0.4098,
+          "lift": 1.53,
+          "same_speaker_count": 25,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "story_scene_entry",
+          "to_move": "humor_callback",
+          "count": 22,
+          "prob": 0.4783,
+          "lift": 1.79,
+          "same_speaker_count": 22,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "humor_callback",
+          "to_move": "question_hook",
+          "count": 15,
+          "prob": 0.2679,
+          "lift": 1.24,
+          "same_speaker_count": 15,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "contrast_reframe",
+          "to_move": "question_hook",
+          "count": 12,
+          "prob": 0.4138,
+          "lift": 1.91,
+          "same_speaker_count": 12,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "humor_callback",
+          "to_move": "story_scene_entry",
+          "count": 12,
+          "prob": 0.2143,
+          "lift": 1.75,
+          "same_speaker_count": 12,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "story_scene_entry",
+          "to_move": "question_hook",
+          "count": 12,
+          "prob": 0.2609,
+          "lift": 1.2,
+          "same_speaker_count": 12,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "humor_callback",
+          "to_move": "contrast_reframe",
+          "count": 9,
+          "prob": 0.1607,
+          "lift": 1.44,
+          "same_speaker_count": 9,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "uncertainty_boundary",
+          "to_move": "question_hook",
+          "count": 7,
+          "prob": 0.35,
+          "lift": 1.62,
+          "same_speaker_count": 7,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "uncertainty_boundary",
+          "to_move": "humor_callback",
+          "count": 7,
+          "prob": 0.35,
+          "lift": 1.31,
+          "same_speaker_count": 7,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "question_hook",
+          "to_move": "contrast_reframe",
+          "count": 7,
+          "prob": 0.1148,
+          "lift": 1.03,
+          "same_speaker_count": 7,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "contrast_reframe",
+          "to_move": "humor_callback",
+          "count": 7,
+          "prob": 0.2414,
+          "lift": 0.9,
+          "same_speaker_count": 7,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "question_hook",
+          "to_move": "concession_pivot",
+          "count": 6,
+          "prob": 0.0984,
+          "lift": 2.27,
+          "same_speaker_count": 6,
+          "cross_speaker_count": 0
+        }
+      ],
+      "next_move_recommendations": {
+        "opening_orientation": [
+          {
+            "to_move": "story_scene_entry",
+            "to_label": "Concrete Story Scene",
+            "count": 2,
+            "prob": 0.3333,
+            "lift": 2.72
+          },
+          {
+            "to_move": "compression_headline",
+            "to_label": "Headline Compression",
+            "count": 1,
+            "prob": 0.1667,
+            "lift": 11.54
+          },
+          {
+            "to_move": "concession_pivot",
+            "to_label": "Concession Before Pivot",
+            "count": 1,
+            "prob": 0.1667,
+            "lift": 3.85
+          }
+        ],
+        "contrast_reframe": [
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 12,
+            "prob": 0.4138,
+            "lift": 1.91
+          },
+          {
+            "to_move": "humor_callback",
+            "to_label": "Shared-Reality Humor & Callback",
+            "count": 7,
+            "prob": 0.2414,
+            "lift": 0.9
+          },
+          {
+            "to_move": "story_scene_entry",
+            "to_label": "Concrete Story Scene",
+            "count": 3,
+            "prob": 0.1034,
+            "lift": 0.84
+          }
+        ],
+        "concession_pivot": [
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 4,
+            "prob": 0.3077,
+            "lift": 1.42
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 3,
+            "prob": 0.2308,
+            "lift": 2.06
+          },
+          {
+            "to_move": "humor_callback",
+            "to_label": "Shared-Reality Humor & Callback",
+            "count": 2,
+            "prob": 0.1538,
+            "lift": 0.58
+          }
+        ],
+        "story_scene_entry": [
+          {
+            "to_move": "humor_callback",
+            "to_label": "Shared-Reality Humor & Callback",
+            "count": 22,
+            "prob": 0.4783,
+            "lift": 1.79
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 12,
+            "prob": 0.2609,
+            "lift": 1.2
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 5,
+            "prob": 0.1087,
+            "lift": 0.97
+          }
+        ],
+        "question_hook": [
+          {
+            "to_move": "humor_callback",
+            "to_label": "Shared-Reality Humor & Callback",
+            "count": 25,
+            "prob": 0.4098,
+            "lift": 1.53
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 7,
+            "prob": 0.1148,
+            "lift": 1.03
+          },
+          {
+            "to_move": "concession_pivot",
+            "to_label": "Concession Before Pivot",
+            "count": 6,
+            "prob": 0.0984,
+            "lift": 2.27
+          }
+        ],
+        "metaphor_analogy": [
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 2,
+            "prob": 0.3333,
+            "lift": 1.54
+          },
+          {
+            "to_move": "audience_call",
+            "to_label": "Audience Invitation & Next Step",
+            "count": 1,
+            "prob": 0.1667,
+            "lift": 3.3
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 1,
+            "prob": 0.1667,
+            "lift": 1.49
+          }
+        ],
+        "explicit_signpost": [
+          {
+            "to_move": "humor_callback",
+            "to_label": "Shared-Reality Humor & Callback",
+            "count": 6,
+            "prob": 0.3333,
+            "lift": 1.25
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 3,
+            "prob": 0.1667,
+            "lift": 0.77
+          },
+          {
+            "to_move": "uncertainty_boundary",
+            "to_label": "Honest Boundary & Qualification",
+            "count": 3,
+            "prob": 0.1667,
+            "lift": 2.72
+          }
+        ],
+        "uncertainty_boundary": [
+          {
+            "to_move": "humor_callback",
+            "to_label": "Shared-Reality Humor & Callback",
+            "count": 7,
+            "prob": 0.35,
+            "lift": 1.31
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 7,
+            "prob": 0.35,
+            "lift": 1.62
+          },
+          {
+            "to_move": "audience_call",
+            "to_label": "Audience Invitation & Next Step",
+            "count": 2,
+            "prob": 0.1,
+            "lift": 1.98
+          }
+        ],
+        "value_elevation": [
+          {
+            "to_move": "concession_pivot",
+            "to_label": "Concession Before Pivot",
+            "count": 1,
+            "prob": 0.2,
+            "lift": 4.62
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 1,
+            "prob": 0.2,
+            "lift": 1.79
+          },
+          {
+            "to_move": "opening_orientation",
+            "to_label": "Opening Orientation & Route",
+            "count": 1,
+            "prob": 0.2,
+            "lift": 18.47
+          }
+        ],
+        "audience_call": [
+          {
+            "to_move": "humor_callback",
+            "to_label": "Shared-Reality Humor & Callback",
+            "count": 4,
+            "prob": 0.3077,
+            "lift": 1.15
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 3,
+            "prob": 0.2308,
+            "lift": 1.07
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 2,
+            "prob": 0.1538,
+            "lift": 1.37
+          }
+        ],
+        "humor_callback": [
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 15,
+            "prob": 0.2679,
+            "lift": 1.24
+          },
+          {
+            "to_move": "story_scene_entry",
+            "to_label": "Concrete Story Scene",
+            "count": 12,
+            "prob": 0.2143,
+            "lift": 1.75
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 9,
+            "prob": 0.1607,
+            "lift": 1.44
+          }
+        ],
+        "compression_headline": [
+          {
+            "to_move": "story_scene_entry",
+            "to_label": "Concrete Story Scene",
+            "count": 3,
+            "prob": 0.75,
+            "lift": 6.11
+          },
+          {
+            "to_move": "value_elevation",
+            "to_label": "Value-Frame Elevation",
+            "count": 1,
+            "prob": 0.25,
+            "lift": 11.54
+          }
+        ]
+      },
+      "epistemic_status": "provisional"
+    },
+    "executive_qa": {
+      "arena_id": "executive_qa",
+      "label": "Executive Q&A",
+      "transcripts_scanned": 148,
+      "total_transitions": 1035,
+      "top_transitions": [
+        {
+          "from_move": "question_hook",
+          "to_move": "contrast_reframe",
+          "count": 87,
+          "prob": 0.3884,
+          "lift": 1.59,
+          "same_speaker_count": 87,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "contrast_reframe",
+          "to_move": "question_hook",
+          "count": 84,
+          "prob": 0.3818,
+          "lift": 1.73,
+          "same_speaker_count": 84,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "explicit_signpost",
+          "to_move": "contrast_reframe",
+          "count": 45,
+          "prob": 0.3147,
+          "lift": 1.29,
+          "same_speaker_count": 45,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "contrast_reframe",
+          "to_move": "explicit_signpost",
+          "count": 43,
+          "prob": 0.1955,
+          "lift": 1.51,
+          "same_speaker_count": 43,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "explicit_signpost",
+          "to_move": "question_hook",
+          "count": 35,
+          "prob": 0.2448,
+          "lift": 1.11,
+          "same_speaker_count": 35,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "contrast_reframe",
+          "to_move": "humor_callback",
+          "count": 29,
+          "prob": 0.1318,
+          "lift": 1.29,
+          "same_speaker_count": 29,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "humor_callback",
+          "to_move": "question_hook",
+          "count": 27,
+          "prob": 0.2647,
+          "lift": 1.2,
+          "same_speaker_count": 27,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "question_hook",
+          "to_move": "humor_callback",
+          "count": 27,
+          "prob": 0.1205,
+          "lift": 1.18,
+          "same_speaker_count": 27,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "question_hook",
+          "to_move": "explicit_signpost",
+          "count": 27,
+          "prob": 0.1205,
+          "lift": 0.93,
+          "same_speaker_count": 27,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "humor_callback",
+          "to_move": "contrast_reframe",
+          "count": 25,
+          "prob": 0.2451,
+          "lift": 1.0,
+          "same_speaker_count": 25,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "metaphor_analogy",
+          "to_move": "contrast_reframe",
+          "count": 19,
+          "prob": 0.4222,
+          "lift": 1.73,
+          "same_speaker_count": 19,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "humor_callback",
+          "to_move": "explicit_signpost",
+          "count": 18,
+          "prob": 0.1765,
+          "lift": 1.36,
+          "same_speaker_count": 18,
+          "cross_speaker_count": 0
+        }
+      ],
+      "next_move_recommendations": {
+        "opening_orientation": [
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 8,
+            "prob": 0.2759,
+            "lift": 1.25
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 6,
+            "prob": 0.2069,
+            "lift": 0.85
+          },
+          {
+            "to_move": "humor_callback",
+            "to_label": "Shared-Reality Humor & Callback",
+            "count": 4,
+            "prob": 0.1379,
+            "lift": 1.35
+          }
+        ],
+        "contrast_reframe": [
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 84,
+            "prob": 0.3818,
+            "lift": 1.73
+          },
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 43,
+            "prob": 0.1955,
+            "lift": 1.51
+          },
+          {
+            "to_move": "humor_callback",
+            "to_label": "Shared-Reality Humor & Callback",
+            "count": 29,
+            "prob": 0.1318,
+            "lift": 1.29
+          }
+        ],
+        "concession_pivot": [
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 13,
+            "prob": 0.325,
+            "lift": 1.33
+          },
+          {
+            "to_move": "uncertainty_boundary",
+            "to_label": "Honest Boundary & Qualification",
+            "count": 7,
+            "prob": 0.175,
+            "lift": 2.59
+          },
+          {
+            "to_move": "humor_callback",
+            "to_label": "Shared-Reality Humor & Callback",
+            "count": 5,
+            "prob": 0.125,
+            "lift": 1.22
+          }
+        ],
+        "story_scene_entry": [
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 18,
+            "prob": 0.2769,
+            "lift": 1.25
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 17,
+            "prob": 0.2615,
+            "lift": 1.07
+          },
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 10,
+            "prob": 0.1538,
+            "lift": 1.19
+          }
+        ],
+        "question_hook": [
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 87,
+            "prob": 0.3884,
+            "lift": 1.59
+          },
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 27,
+            "prob": 0.1205,
+            "lift": 0.93
+          },
+          {
+            "to_move": "humor_callback",
+            "to_label": "Shared-Reality Humor & Callback",
+            "count": 27,
+            "prob": 0.1205,
+            "lift": 1.18
+          }
+        ],
+        "metaphor_analogy": [
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 19,
+            "prob": 0.4222,
+            "lift": 1.73
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 7,
+            "prob": 0.1556,
+            "lift": 0.7
+          },
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 5,
+            "prob": 0.1111,
+            "lift": 0.86
+          }
+        ],
+        "explicit_signpost": [
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 45,
+            "prob": 0.3147,
+            "lift": 1.29
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 35,
+            "prob": 0.2448,
+            "lift": 1.11
+          },
+          {
+            "to_move": "humor_callback",
+            "to_label": "Shared-Reality Humor & Callback",
+            "count": 16,
+            "prob": 0.1119,
+            "lift": 1.09
+          }
+        ],
+        "uncertainty_boundary": [
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 18,
+            "prob": 0.2571,
+            "lift": 1.16
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 17,
+            "prob": 0.2429,
+            "lift": 0.99
+          },
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 10,
+            "prob": 0.1429,
+            "lift": 1.1
+          }
+        ],
+        "value_elevation": [
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 10,
+            "prob": 0.3704,
+            "lift": 1.52
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 8,
+            "prob": 0.2963,
+            "lift": 1.34
+          },
+          {
+            "to_move": "compression_headline",
+            "to_label": "Headline Compression",
+            "count": 2,
+            "prob": 0.0741,
+            "lift": 4.51
+          }
+        ],
+        "audience_call": [
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 17,
+            "prob": 0.3333,
+            "lift": 1.51
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 9,
+            "prob": 0.1765,
+            "lift": 0.72
+          },
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 9,
+            "prob": 0.1765,
+            "lift": 1.36
+          }
+        ],
+        "humor_callback": [
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 27,
+            "prob": 0.2647,
+            "lift": 1.2
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 25,
+            "prob": 0.2451,
+            "lift": 1.0
+          },
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 18,
+            "prob": 0.1765,
+            "lift": 1.36
+          }
+        ],
+        "compression_headline": [
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 6,
+            "prob": 0.3158,
+            "lift": 2.44
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 5,
+            "prob": 0.2632,
+            "lift": 1.08
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 3,
+            "prob": 0.1579,
+            "lift": 0.71
+          }
+        ]
+      },
+      "epistemic_status": "provisional"
+    },
+    "standup_storytelling": {
+      "arena_id": "standup_storytelling",
+      "label": "Stand-up & Storytelling",
+      "transcripts_scanned": 274,
+      "total_transitions": 1291,
+      "top_transitions": [
+        {
+          "from_move": "uncertainty_boundary",
+          "to_move": "humor_callback",
+          "count": 192,
+          "prob": 0.7589,
+          "lift": 1.55,
+          "same_speaker_count": 192,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "question_hook",
+          "to_move": "humor_callback",
+          "count": 159,
+          "prob": 0.8238,
+          "lift": 1.68,
+          "same_speaker_count": 159,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "humor_callback",
+          "to_move": "uncertainty_boundary",
+          "count": 138,
+          "prob": 0.3122,
+          "lift": 2.17,
+          "same_speaker_count": 138,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "story_scene_entry",
+          "to_move": "humor_callback",
+          "count": 108,
+          "prob": 0.72,
+          "lift": 1.47,
+          "same_speaker_count": 108,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "humor_callback",
+          "to_move": "question_hook",
+          "count": 95,
+          "prob": 0.2149,
+          "lift": 1.91,
+          "same_speaker_count": 95,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "contrast_reframe",
+          "to_move": "humor_callback",
+          "count": 89,
+          "prob": 0.7607,
+          "lift": 1.55,
+          "same_speaker_count": 89,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "humor_callback",
+          "to_move": "contrast_reframe",
+          "count": 73,
+          "prob": 0.1652,
+          "lift": 2.15,
+          "same_speaker_count": 73,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "humor_callback",
+          "to_move": "story_scene_entry",
+          "count": 71,
+          "prob": 0.1606,
+          "lift": 1.9,
+          "same_speaker_count": 71,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "explicit_signpost",
+          "to_move": "humor_callback",
+          "count": 39,
+          "prob": 0.6094,
+          "lift": 1.24,
+          "same_speaker_count": 39,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "humor_callback",
+          "to_move": "explicit_signpost",
+          "count": 32,
+          "prob": 0.0724,
+          "lift": 1.51,
+          "same_speaker_count": 32,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "uncertainty_boundary",
+          "to_move": "question_hook",
+          "count": 19,
+          "prob": 0.0751,
+          "lift": 0.67,
+          "same_speaker_count": 19,
+          "cross_speaker_count": 0
+        },
+        {
+          "from_move": "story_scene_entry",
+          "to_move": "uncertainty_boundary",
+          "count": 15,
+          "prob": 0.1,
+          "lift": 0.69,
+          "same_speaker_count": 15,
+          "cross_speaker_count": 0
+        }
+      ],
+      "next_move_recommendations": {
+        "opening_orientation": [
+          {
+            "to_move": "humor_callback",
+            "to_label": "Shared-Reality Humor & Callback",
+            "count": 5,
+            "prob": 0.7143,
+            "lift": 1.46
+          },
+          {
+            "to_move": "audience_call",
+            "to_label": "Audience Invitation & Next Step",
+            "count": 1,
+            "prob": 0.1429,
+            "lift": 15.37
+          },
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 1,
+            "prob": 0.1429,
+            "lift": 2.97
+          }
+        ],
+        "contrast_reframe": [
+          {
+            "to_move": "humor_callback",
+            "to_label": "Shared-Reality Humor & Callback",
+            "count": 89,
+            "prob": 0.7607,
+            "lift": 1.55
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 10,
+            "prob": 0.0855,
+            "lift": 0.76
+          },
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 7,
+            "prob": 0.0598,
+            "lift": 1.25
+          }
+        ],
+        "concession_pivot": [
+          {
+            "to_move": "humor_callback",
+            "to_label": "Shared-Reality Humor & Callback",
+            "count": 14,
+            "prob": 0.6364,
+            "lift": 1.3
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 3,
+            "prob": 0.1364,
+            "lift": 1.21
+          },
+          {
+            "to_move": "story_scene_entry",
+            "to_label": "Concrete Story Scene",
+            "count": 2,
+            "prob": 0.0909,
+            "lift": 1.08
+          }
+        ],
+        "story_scene_entry": [
+          {
+            "to_move": "humor_callback",
+            "to_label": "Shared-Reality Humor & Callback",
+            "count": 108,
+            "prob": 0.72,
+            "lift": 1.47
+          },
+          {
+            "to_move": "uncertainty_boundary",
+            "to_label": "Honest Boundary & Qualification",
+            "count": 15,
+            "prob": 0.1,
+            "lift": 0.69
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 8,
+            "prob": 0.0533,
+            "lift": 0.7
+          }
+        ],
+        "question_hook": [
+          {
+            "to_move": "humor_callback",
+            "to_label": "Shared-Reality Humor & Callback",
+            "count": 159,
+            "prob": 0.8238,
+            "lift": 1.68
+          },
+          {
+            "to_move": "uncertainty_boundary",
+            "to_label": "Honest Boundary & Qualification",
+            "count": 13,
+            "prob": 0.0674,
+            "lift": 0.47
+          },
+          {
+            "to_move": "story_scene_entry",
+            "to_label": "Concrete Story Scene",
+            "count": 8,
+            "prob": 0.0415,
+            "lift": 0.49
+          }
+        ],
+        "metaphor_analogy": [
+          {
+            "to_move": "humor_callback",
+            "to_label": "Shared-Reality Humor & Callback",
+            "count": 13,
+            "prob": 0.8125,
+            "lift": 1.66
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 2,
+            "prob": 0.125,
+            "lift": 1.11
+          },
+          {
+            "to_move": "story_scene_entry",
+            "to_label": "Concrete Story Scene",
+            "count": 1,
+            "prob": 0.0625,
+            "lift": 0.74
+          }
+        ],
+        "explicit_signpost": [
+          {
+            "to_move": "humor_callback",
+            "to_label": "Shared-Reality Humor & Callback",
+            "count": 39,
+            "prob": 0.6094,
+            "lift": 1.24
+          },
+          {
+            "to_move": "uncertainty_boundary",
+            "to_label": "Honest Boundary & Qualification",
+            "count": 11,
+            "prob": 0.1719,
+            "lift": 1.19
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 5,
+            "prob": 0.0781,
+            "lift": 1.02
+          }
+        ],
+        "uncertainty_boundary": [
+          {
+            "to_move": "humor_callback",
+            "to_label": "Shared-Reality Humor & Callback",
+            "count": 192,
+            "prob": 0.7589,
+            "lift": 1.55
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 19,
+            "prob": 0.0751,
+            "lift": 0.67
+          },
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 14,
+            "prob": 0.0553,
+            "lift": 1.15
+          }
+        ],
+        "value_elevation": [
+          {
+            "to_move": "humor_callback",
+            "to_label": "Shared-Reality Humor & Callback",
+            "count": 3,
+            "prob": 0.5,
+            "lift": 1.02
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 2,
+            "prob": 0.3333,
+            "lift": 2.97
+          },
+          {
+            "to_move": "uncertainty_boundary",
+            "to_label": "Honest Boundary & Qualification",
+            "count": 1,
+            "prob": 0.1667,
+            "lift": 1.16
+          }
+        ],
+        "audience_call": [
+          {
+            "to_move": "humor_callback",
+            "to_label": "Shared-Reality Humor & Callback",
+            "count": 8,
+            "prob": 0.5714,
+            "lift": 1.17
+          },
+          {
+            "to_move": "story_scene_entry",
+            "to_label": "Concrete Story Scene",
+            "count": 4,
+            "prob": 0.2857,
+            "lift": 3.38
+          },
+          {
+            "to_move": "explicit_signpost",
+            "to_label": "Explicit Structural Signpost",
+            "count": 1,
+            "prob": 0.0714,
+            "lift": 1.49
+          }
+        ],
+        "humor_callback": [
+          {
+            "to_move": "uncertainty_boundary",
+            "to_label": "Honest Boundary & Qualification",
+            "count": 138,
+            "prob": 0.3122,
+            "lift": 2.17
+          },
+          {
+            "to_move": "question_hook",
+            "to_label": "Direct Listener Question",
+            "count": 95,
+            "prob": 0.2149,
+            "lift": 1.91
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 73,
+            "prob": 0.1652,
+            "lift": 2.15
+          }
+        ],
+        "compression_headline": [
+          {
+            "to_move": "humor_callback",
+            "to_label": "Shared-Reality Humor & Callback",
+            "count": 3,
+            "prob": 0.4286,
+            "lift": 0.87
+          },
+          {
+            "to_move": "story_scene_entry",
+            "to_label": "Concrete Story Scene",
+            "count": 2,
+            "prob": 0.2857,
+            "lift": 3.38
+          },
+          {
+            "to_move": "contrast_reframe",
+            "to_label": "Contrast & Reframe",
+            "count": 1,
+            "prob": 0.1429,
+            "lift": 1.86
+          }
+        ]
+      },
+      "epistemic_status": "provisional"
+    }
+  },
+  "cross_speaker_escalation": {
+    "portals_included": [
+      "oyez-scotus",
+      "govinfo-congress",
+      "cpd-debates"
+    ],
+    "total_cross_speaker_transitions": 670,
+    "top_escalations": [
+      {
+        "from_move": "contrast_reframe",
+        "to_move": "question_hook",
+        "count": 53,
+        "prob": 0.3786,
+        "lift": 1.64
+      },
+      {
+        "from_move": "question_hook",
+        "to_move": "contrast_reframe",
+        "count": 44,
+        "prob": 0.3308,
+        "lift": 1.61
+      },
+      {
+        "from_move": "contrast_reframe",
+        "to_move": "explicit_signpost",
+        "count": 23,
+        "prob": 0.1643,
+        "lift": 1.1
+      },
+      {
+        "from_move": "story_scene_entry",
+        "to_move": "contrast_reframe",
+        "count": 22,
+        "prob": 0.3014,
+        "lift": 1.46
+      },
+      {
+        "from_move": "question_hook",
+        "to_move": "explicit_signpost",
+        "count": 21,
+        "prob": 0.1579,
+        "lift": 1.06
+      },
+      {
+        "from_move": "explicit_signpost",
+        "to_move": "question_hook",
+        "count": 20,
+        "prob": 0.2941,
+        "lift": 1.27
+      },
+      {
+        "from_move": "question_hook",
+        "to_move": "uncertainty_boundary",
+        "count": 17,
+        "prob": 0.1278,
+        "lift": 1.82
+      },
+      {
+        "from_move": "uncertainty_boundary",
+        "to_move": "question_hook",
+        "count": 16,
+        "prob": 0.32,
+        "lift": 1.38
+      },
+      {
+        "from_move": "story_scene_entry",
+        "to_move": "explicit_signpost",
+        "count": 15,
+        "prob": 0.2055,
+        "lift": 1.38
+      },
+      {
+        "from_move": "concession_pivot",
+        "to_move": "question_hook",
+        "count": 14,
+        "prob": 0.3182,
+        "lift": 1.38
+      },
+      {
+        "from_move": "story_scene_entry",
+        "to_move": "question_hook",
+        "count": 14,
+        "prob": 0.1918,
+        "lift": 0.83
+      },
+      {
+        "from_move": "contrast_reframe",
+        "to_move": "story_scene_entry",
+        "count": 13,
+        "prob": 0.0929,
+        "lift": 1.22
+      },
+      {
+        "from_move": "explicit_signpost",
+        "to_move": "contrast_reframe",
+        "count": 12,
+        "prob": 0.1765,
+        "lift": 0.86
+      },
+      {
+        "from_move": "opening_orientation",
+        "to_move": "contrast_reframe",
+        "count": 11,
+        "prob": 0.3548,
+        "lift": 1.72
+      },
+      {
+        "from_move": "question_hook",
+        "to_move": "story_scene_entry",
+        "count": 11,
+        "prob": 0.0827,
+        "lift": 1.09
+      }
+    ],
+    "epistemic_status": "provisional"
+  },
+  "verified_examples": [
+    {
+      "id": "tr-001",
+      "from_move": "contrast_reframe",
+      "to_move": "question_hook",
+      "from_label": "Contrast & Reframe",
+      "to_label": "Direct Listener Question",
+      "arena": "courtroom_cross_exam",
+      "arena_label": "Courtroom Cross-Exam",
+      "corpus": "oyez-scotus",
+      "source_type": "primary",
+      "source_id": "scotus-2022-21-454",
+      "source_title": "Sackett v. Environmental Protection Agency (Oral Argument - October 03, 2022)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25446",
+      "source_file": "raw-material/portals/oyez-scotus/clean/scotus-2022-21-454.txt",
+      "same_speaker": false,
+      "speaker_from": "Brian H. Fletcher",
+      "speaker_to": "Neil Gorsuch",
+      "quote_from": "Respectfully, Justice Gorsuch, in law, I think there's a qualitative standard with guideposts that isn't determinative.",
+      "quote_to": "You can call out your local friendly agent and he'll tell you, yes or no?",
+      "char_start_from": 95609,
+      "char_end_from": 95728,
+      "line_start_from": 753,
+      "char_start_to": 95744,
+      "char_end_to": 95817,
+      "line_start_to": 755,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-002",
+      "from_move": "explicit_signpost",
+      "to_move": "concession_pivot",
+      "from_label": "Explicit Structural Signpost",
+      "to_label": "Concession Before Pivot",
+      "arena": "courtroom_cross_exam",
+      "arena_label": "Courtroom Cross-Exam",
+      "corpus": "oyez-scotus",
+      "source_type": "primary",
+      "source_id": "scotus-2023-22-807",
+      "source_title": "Alexander v. South Carolina State Conference of the NAACP (Oral Argument - October 11, 2023)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25483",
+      "source_file": "raw-material/portals/oyez-scotus/clean/scotus-2023-22-807.txt",
+      "same_speaker": false,
+      "speaker_from": "Elena Kagan",
+      "speaker_to": "John M. Gore",
+      "quote_from": "That's subject to the clear error standard, going back to Justice Thomas's question.",
+      "quote_to": "To the extent we've also made a clear error argument, I agree, but we've pointed out that the district court failed to properly apply the standards the district court required in Cooper.",
+      "char_start_from": 13161,
+      "char_end_from": 13245,
+      "line_start_from": 83,
+      "char_start_to": 13261,
+      "char_end_to": 13447,
+      "line_start_to": 85,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-003",
+      "from_move": "story_scene_entry",
+      "to_move": "question_hook",
+      "from_label": "Concrete Story Scene",
+      "to_label": "Direct Listener Question",
+      "arena": "courtroom_cross_exam",
+      "arena_label": "Courtroom Cross-Exam",
+      "corpus": "oyez-scotus",
+      "source_type": "primary",
+      "source_id": "scotus-2022-21-476",
+      "source_title": "303 Creative LLC v. Elenis (Oral Argument - December 05, 2022)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25462",
+      "source_file": "raw-material/portals/oyez-scotus/clean/scotus-2022-21-476.txt",
+      "same_speaker": false,
+      "speaker_from": "Eric R. Olson",
+      "speaker_to": "Neil Gorsuch",
+      "quote_from": "And -- and I admit I don't have firmly in mind the exact contours of my answer a couple years ago to the Tenth Circuit, but I -- I will tell you what Colorado law says, which is you -- a freelance writer may or may not be a public accommodation --",
+      "quote_to": "Well, let's -- let's assume they -- they are --",
+      "char_start_from": 84577,
+      "char_end_from": 84824,
+      "line_start_from": 699,
+      "char_start_to": 84840,
+      "char_end_to": 84887,
+      "line_start_to": 701,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-004",
+      "from_move": "question_hook",
+      "to_move": "explicit_signpost",
+      "from_label": "Direct Listener Question",
+      "to_label": "Explicit Structural Signpost",
+      "arena": "courtroom_cross_exam",
+      "arena_label": "Courtroom Cross-Exam",
+      "corpus": "oyez-scotus",
+      "source_type": "primary",
+      "source_id": "scotus-2022-21-869",
+      "source_title": "Andy Warhol Foundation for the Visual Arts, Inc. v. Goldsmith (Oral Argument - October 12, 2022)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25448",
+      "source_file": "raw-material/portals/oyez-scotus/clean/scotus-2022-21-869.txt",
+      "same_speaker": false,
+      "speaker_from": "Elena Kagan",
+      "speaker_to": "Roman Martinez",
+      "quote_from": "So why is it that we, you know, can't imagine that Hollywood could just take a book and make a movie out of it without paying?",
+      "quote_to": "I -- I -- first of all, I -- I certainly agree with your -- your bottom-line conclusion that you can't just take a -- a book and make a movie out of it.",
+      "char_start_from": 11442,
+      "char_end_from": 11568,
+      "line_start_from": 87,
+      "char_start_to": 11586,
+      "char_end_to": 11738,
+      "line_start_to": 89,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-005",
+      "from_move": "concession_pivot",
+      "to_move": "contrast_reframe",
+      "from_label": "Concession Before Pivot",
+      "to_label": "Contrast & Reframe",
+      "arena": "courtroom_cross_exam",
+      "arena_label": "Courtroom Cross-Exam",
+      "corpus": "oyez-scotus",
+      "source_type": "primary",
+      "source_id": "scotus-2022-21-468",
+      "source_title": "National Pork Producers Council v. Ross (Oral Argument - October 11, 2022)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25447",
+      "source_file": "raw-material/portals/oyez-scotus/clean/scotus-2022-21-468.txt",
+      "same_speaker": true,
+      "speaker_from": "Jeffrey A. Lamken",
+      "speaker_to": "Jeffrey A. Lamken",
+      "quote_from": "California, for example, couldn't regulate high school curriculum in Texas, even though it has nothing to do with commerce.",
+      "quote_to": "But, when you're making that distinction, you would look at the closeness of the fit between, is this product somehow immoral?",
+      "char_start_from": 121204,
+      "char_end_from": 121327,
+      "line_start_from": 1055,
+      "char_start_to": 121328,
+      "char_end_to": 121454,
+      "line_start_to": 1055,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-006",
+      "from_move": "opening_orientation",
+      "to_move": "explicit_signpost",
+      "from_label": "Opening Orientation & Route",
+      "to_label": "Explicit Structural Signpost",
+      "arena": "courtroom_cross_exam",
+      "arena_label": "Courtroom Cross-Exam",
+      "corpus": "oyez-scotus",
+      "source_type": "primary",
+      "source_id": "scotus-2023-22-859",
+      "source_title": "Securities and Exchange Commission v. Jarkesy (Oral Argument - November 29, 2023)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25500",
+      "source_file": "raw-material/portals/oyez-scotus/clean/scotus-2023-22-859.txt",
+      "same_speaker": true,
+      "speaker_from": "Brian H. Fletcher",
+      "speaker_to": "Brian H. Fletcher",
+      "quote_from": "And the reason why I think that can't be the way to ask the question is that in all of -- many of the Court's public rights cases",
+      "quote_to": "going back to Murray's Lessee, there have been private property interests that would be affected.",
+      "char_start_from": 41525,
+      "char_end_from": 41654,
+      "line_start_from": 359,
+      "char_start_to": 41655,
+      "char_end_to": 41752,
+      "line_start_to": 359,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-007",
+      "from_move": "uncertainty_boundary",
+      "to_move": "contrast_reframe",
+      "from_label": "Honest Boundary & Qualification",
+      "to_label": "Contrast & Reframe",
+      "arena": "courtroom_cross_exam",
+      "arena_label": "Courtroom Cross-Exam",
+      "corpus": "oyez-scotus",
+      "source_type": "primary",
+      "source_id": "scotus-2023-22-448",
+      "source_title": "Consumer Financial Protection Bureau v. Community Financial Services Association of America (Oral Argument - October 03, 2023)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25479",
+      "source_file": "raw-material/portals/oyez-scotus/clean/scotus-2023-22-448.txt",
+      "same_speaker": true,
+      "speaker_from": "Ketanji Brown Jackson",
+      "speaker_to": "Ketanji Brown Jackson",
+      "quote_from": "And I guess my answer is maybe that it depends on what the power of the purse is in order for us to know whether or not it's being given away.",
+      "quote_to": "And so I'm thinking of these two separate scenarios, and maybe -- I don't know if this is helpful, but I'd like to get your reaction.",
+      "char_start_from": 90685,
+      "char_end_from": 90827,
+      "line_start_from": 727,
+      "char_start_to": 90828,
+      "char_end_to": 90961,
+      "line_start_to": 727,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-008",
+      "from_move": "explicit_signpost",
+      "to_move": "contrast_reframe",
+      "from_label": "Explicit Structural Signpost",
+      "to_label": "Contrast & Reframe",
+      "arena": "courtroom_cross_exam",
+      "arena_label": "Courtroom Cross-Exam",
+      "corpus": "oyez-scotus",
+      "source_type": "primary",
+      "source_id": "scotus-2024-23-477",
+      "source_title": "United States v. Skrmetti (Oral Argument - December 04, 2024)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25673",
+      "source_file": "raw-material/portals/oyez-scotus/clean/scotus-2024-23-477.txt",
+      "same_speaker": true,
+      "speaker_from": "Chase B. Strangio",
+      "speaker_to": "Chase B. Strangio",
+      "quote_from": "And -- and the first is going back to the Solicitor General's example of -- of West Virginia, where West Virginia looked at the underlying science and,",
+      "quote_to": "instead of categorically banning this medical treatment, created pathways with guardrails for individuals to access medical care.",
+      "char_start_from": 84256,
+      "char_end_from": 84407,
+      "line_start_from": 405,
+      "char_start_to": 84408,
+      "char_end_to": 84537,
+      "line_start_to": 405,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-009",
+      "from_move": "uncertainty_boundary",
+      "to_move": "opening_orientation",
+      "from_label": "Honest Boundary & Qualification",
+      "to_label": "Opening Orientation & Route",
+      "arena": "courtroom_cross_exam",
+      "arena_label": "Courtroom Cross-Exam",
+      "corpus": "oyez-scotus",
+      "source_type": "primary",
+      "source_id": "scotus-2023-22-451",
+      "source_title": "Loper Bright Enterprises v. Raimondo (Oral Argument - January 17, 2024)",
+      "source_url": "https://api.oyez.org/case_media/oral_argument_audio/25560",
+      "source_file": "raw-material/portals/oyez-scotus/clean/scotus-2023-22-451.txt",
+      "same_speaker": true,
+      "speaker_from": "Paul D. Clement",
+      "speaker_to": "Paul D. Clement",
+      "quote_from": "So I think there is, I don't know whether you call it humility or just clarity, but when",
+      "quote_to": "the question is judicial methodology, I think it's very weird to ask Congress to fix your problems for you.",
+      "char_start_from": 33235,
+      "char_end_from": 33323,
+      "line_start_from": 143,
+      "char_start_to": 33324,
+      "char_end_to": 33431,
+      "line_start_to": 143,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-010",
+      "from_move": "audience_call",
+      "to_move": "uncertainty_boundary",
+      "from_label": "Audience Invitation & Next Step",
+      "to_label": "Honest Boundary & Qualification",
+      "arena": "congressional_hearing",
+      "arena_label": "Congressional Hearing",
+      "corpus": "govinfo-congress",
+      "source_type": "primary",
+      "source_id": "chrg-118shrg55848",
+      "source_title": "ADDRESSING LONG COVID: ADVANCING RESEARCH AND IMPROVING PATIENT CARE",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg55848/html/CHRG-118shrg55848.htm",
+      "source_file": "raw-material/portals/govinfo-congress/clean/chrg-118shrg55848.txt",
+      "same_speaker": false,
+      "speaker_from": "Senator Cassidy",
+      "speaker_to": "Ms. Heim",
+      "quote_from": "We are going to try this drug versus placebo to see if this drug is beneficial.",
+      "quote_to": "I don't know if it is trials necessarily. But again, they have learned that there is COVID in the stool, right.",
+      "char_start_from": 52911,
+      "char_end_from": 52990,
+      "line_start_from": 123,
+      "char_start_to": 53002,
+      "char_end_to": 53113,
+      "line_start_to": 125,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-011",
+      "from_move": "story_scene_entry",
+      "to_move": "uncertainty_boundary",
+      "from_label": "Concrete Story Scene",
+      "to_label": "Honest Boundary & Qualification",
+      "arena": "congressional_hearing",
+      "arena_label": "Congressional Hearing",
+      "corpus": "govinfo-congress",
+      "source_type": "primary",
+      "source_id": "chrg-118hhrg54569",
+      "source_title": "THE BIDEN ADMINISTRATION'S REGULATORY AND POLICYMAKING EFFORTS TO UNDERMINE U.S. IMMIGRATION LAW",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118hhrg54569/html/CHRG-118hhrg54569.htm",
+      "source_file": "raw-material/portals/govinfo-congress/clean/chrg-118hhrg54569.txt",
+      "same_speaker": false,
+      "speaker_from": "Mr. Grothman",
+      "speaker_to": "Mr. Homan",
+      "quote_from": "Is that accurate, 30 times more people coming into the interior of this country than 2 years ago?",
+      "quote_to": "It depends on what month you look at, but overall, as I explained earlier, total encounters are 5 times as many under this Administration than Trump, and the gentleman to my left talks about percentages of people being removed under Trump, removed under Biden.",
+      "char_start_from": 31979,
+      "char_end_from": 32076,
+      "line_start_from": 37,
+      "char_start_to": 32089,
+      "char_end_to": 32349,
+      "line_start_to": 39,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-012",
+      "from_move": "value_elevation",
+      "to_move": "question_hook",
+      "from_label": "Value-Frame Elevation",
+      "to_label": "Direct Listener Question",
+      "arena": "congressional_hearing",
+      "arena_label": "Congressional Hearing",
+      "corpus": "govinfo-congress",
+      "source_type": "primary",
+      "source_id": "chrg-118hhrg56520",
+      "source_title": "PHA OVERSIGHT: HOW SCANDALS AND MISMANAGEMENT HARM RESIDENTS AND TAXPAYERS",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118hhrg56520/html/CHRG-118hhrg56520.htm",
+      "source_file": "raw-material/portals/govinfo-congress/clean/chrg-118hhrg56520.txt",
+      "same_speaker": false,
+      "speaker_from": "Mr. Slover",
+      "speaker_to": "Ms. De La Cruz",
+      "quote_from": "That is it at the end of the day. All your decisions need to be made on how to improve the enterprise, not what you can get out of it.",
+      "quote_to": "It almost seems like it is a culture within the Agency. Would you agree with that?",
+      "char_start_from": 80238,
+      "char_end_from": 80372,
+      "line_start_from": 299,
+      "char_start_to": 80390,
+      "char_end_to": 80472,
+      "line_start_to": 301,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-013",
+      "from_move": "question_hook",
+      "to_move": "story_scene_entry",
+      "from_label": "Direct Listener Question",
+      "to_label": "Concrete Story Scene",
+      "arena": "congressional_hearing",
+      "arena_label": "Congressional Hearing",
+      "corpus": "govinfo-congress",
+      "source_type": "primary",
+      "source_id": "chrg-118shrg57203",
+      "source_title": "HEARING ON OVERSIGHT OF TOXIC SUBSTANCES CONTROL ACT AMENDMENTS IMPLEMENTATION",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg57203/html/CHRG-118shrg57203.htm",
+      "source_file": "raw-material/portals/govinfo-congress/clean/chrg-118shrg57203.txt",
+      "same_speaker": false,
+      "speaker_from": "Senator Fetterman",
+      "speaker_to": "Ms. Freedhoff",
+      "quote_from": "Do you agree, how you are seeing the dynamic play out, how you lead the EPA's work regulating toxic substances?",
+      "quote_to": "As we talked about last week, I really do not believe you have to choose between good paying jobs and having clean air to breathe and clean water to drink.",
+      "char_start_from": 86196,
+      "char_end_from": 86307,
+      "line_start_from": 291,
+      "char_start_to": 86344,
+      "char_end_to": 86499,
+      "line_start_to": 293,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-014",
+      "from_move": "question_hook",
+      "to_move": "contrast_reframe",
+      "from_label": "Direct Listener Question",
+      "to_label": "Contrast & Reframe",
+      "arena": "congressional_hearing",
+      "arena_label": "Congressional Hearing",
+      "corpus": "govinfo-congress",
+      "source_type": "primary",
+      "source_id": "chrg-118hhrg56650",
+      "source_title": "COUNTERING CHINA ON THE WORLD STAGE: EMPOWERING AMERICAN BUSINESSES AND DENYING CHINESE MILITARY OUR TECHNOLOGY",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118hhrg56650/html/CHRG-118hhrg56650.htm",
+      "source_file": "raw-material/portals/govinfo-congress/clean/chrg-118hhrg56650.txt",
+      "same_speaker": true,
+      "speaker_from": "Mr. Estevez",
+      "speaker_to": "Mr. Estevez",
+      "quote_from": "Did you agree with these decisions? What responses did you get when you engaged, et cetera?",
+      "quote_to": "But my time has expired, and I will respectfully yield back and hopefully look forward to your answer in writing.",
+      "char_start_from": 37118,
+      "char_end_from": 37209,
+      "line_start_from": 87,
+      "char_start_to": 37210,
+      "char_end_to": 37323,
+      "line_start_to": 87,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-015",
+      "from_move": "opening_orientation",
+      "to_move": "story_scene_entry",
+      "from_label": "Opening Orientation & Route",
+      "to_label": "Concrete Story Scene",
+      "arena": "congressional_hearing",
+      "arena_label": "Congressional Hearing",
+      "corpus": "govinfo-congress",
+      "source_type": "primary",
+      "source_id": "chrg-118hhrg62995",
+      "source_title": "ELIMINATING U.S. AID TO TERRORISTS--NEW POLICIES FOR THE U.S. GOV'T AND ITS PARTNERS",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118hhrg62995/html/CHRG-118hhrg62995.htm",
+      "source_file": "raw-material/portals/govinfo-congress/clean/chrg-118hhrg62995.txt",
+      "same_speaker": true,
+      "speaker_from": "Mr. Neuer",
+      "speaker_to": "Mr. Neuer",
+      "quote_from": "The question is whether UNRWA is the right one, and we just released a report",
+      "quote_to": "last week on May 8th whereby--it's on our website, unwatch.org, and was widely reported--UNRWA staff are stealing aid.",
+      "char_start_from": 26684,
+      "char_end_from": 26761,
+      "line_start_from": 23,
+      "char_start_to": 26762,
+      "char_end_to": 26880,
+      "line_start_to": 23,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-016",
+      "from_move": "story_scene_entry",
+      "to_move": "value_elevation",
+      "from_label": "Concrete Story Scene",
+      "to_label": "Value-Frame Elevation",
+      "arena": "congressional_hearing",
+      "arena_label": "Congressional Hearing",
+      "corpus": "govinfo-congress",
+      "source_type": "primary",
+      "source_id": "chrg-118shrg57701",
+      "source_title": "AMERICAN DIPLOMACY AND GLOBAL LEADERSHIP: REVIEW OF THE FISCAL YEAR 2025 STATE DEPARTMENT BUDGET REQUEST",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg57701/html/CHRG-118shrg57701.htm",
+      "source_file": "raw-material/portals/govinfo-congress/clean/chrg-118shrg57701.txt",
+      "same_speaker": true,
+      "speaker_from": "Mr. Blinken",
+      "speaker_to": "Mr. Blinken",
+      "quote_from": "In fact, as you know well, starting many years ago President Biden was at",
+      "quote_to": "the heart of the MOU that led to Israel having a 10 year guaranteed supply of assistance when it--which is very important----",
+      "char_start_from": 142807,
+      "char_end_from": 142880,
+      "line_start_from": 429,
+      "char_start_to": 142881,
+      "char_end_to": 143006,
+      "line_start_to": 429,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-017",
+      "from_move": "story_scene_entry",
+      "to_move": "compression_headline",
+      "from_label": "Concrete Story Scene",
+      "to_label": "Headline Compression",
+      "arena": "congressional_hearing",
+      "arena_label": "Congressional Hearing",
+      "corpus": "govinfo-congress",
+      "source_type": "primary",
+      "source_id": "chrg-118shrg54677",
+      "source_title": "THE USE OF ARTIFICIAL INTELLIGENCE AT THE LIBRARY OF CONGRESS, GOVERNMENT PUBLISHING OFFICE, AND SMITHSONIAN INSTITUTION",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg54677/html/CHRG-118shrg54677.htm",
+      "source_file": "raw-material/portals/govinfo-congress/clean/chrg-118shrg54677.txt",
+      "same_speaker": true,
+      "speaker_from": "Ms. Park",
+      "speaker_to": "Ms. Park",
+      "quote_from": "Fast forward to a few years ago, when we helped create the first image of a black hole at the center of the Milky Way.",
+      "quote_to": "In short, we have always embraced revolutionary technology, from the locomotive to the pocket watch, from the telegraph to the internet, and artificial intelligence is no different.",
+      "char_start_from": 20485,
+      "char_end_from": 20603,
+      "line_start_from": 17,
+      "char_start_to": 20604,
+      "char_end_to": 20785,
+      "line_start_to": 17,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-018",
+      "from_move": "uncertainty_boundary",
+      "to_move": "question_hook",
+      "from_label": "Honest Boundary & Qualification",
+      "to_label": "Direct Listener Question",
+      "arena": "congressional_hearing",
+      "arena_label": "Congressional Hearing",
+      "corpus": "govinfo-congress",
+      "source_type": "primary",
+      "source_id": "chrg-118shrg56473",
+      "source_title": "KEEPING OUR PROMISE TO OLDER ADULTS AND PEOPLE WITH DISABILITIES: THE STATUS OF SOCIAL SECURITY TODAY",
+      "source_url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg56473/html/CHRG-118shrg56473.htm",
+      "source_file": "raw-material/portals/govinfo-congress/clean/chrg-118shrg56473.txt",
+      "same_speaker": true,
+      "speaker_from": "Senator Rick Scott",
+      "speaker_to": "Senator Rick Scott",
+      "quote_from": "I can't imagine, I don't know, when you walked in, if you had as Governor, you know, I don't know where your pension plan was, but you tried to make sure it was fully funded.",
+      "quote_to": "Aren't you surprised that there is nothing in the budget to deal with the solvency issue of Social Security?",
+      "char_start_from": 29771,
+      "char_end_from": 29945,
+      "line_start_from": 43,
+      "char_start_to": 29946,
+      "char_end_to": 30054,
+      "line_start_to": 43,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-019",
+      "from_move": "value_elevation",
+      "to_move": "explicit_signpost",
+      "from_label": "Value-Frame Elevation",
+      "to_label": "Explicit Structural Signpost",
+      "arena": "formal_debate",
+      "arena_label": "Formal Debate",
+      "corpus": "cpd-debates",
+      "source_type": "primary",
+      "source_id": "cpd-2008-presidential-2",
+      "source_title": "2008 Second Presidential Debate (Obama-McCain)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/october-7-2008-debate-transcrip/",
+      "source_file": "raw-material/portals/cpd-debates/clean/cpd-2008-presidential-2.txt",
+      "same_speaker": false,
+      "speaker_from": "McCain",
+      "speaker_to": "Obama",
+      "quote_from": "But, at the end of the day, my friend, I have to tell you again, and you know what it’s like to serve, and you know what it’s like to sacrifice, but we can never allow a second Holocaust to take place.",
+      "quote_to": "Well, Terry, first of all, we honor your service, and we’re grateful for it.",
+      "char_start_from": 81971,
+      "char_end_from": 82172,
+      "line_start_from": 277,
+      "char_start_to": 82205,
+      "char_end_to": 82281,
+      "line_start_to": 281,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-020",
+      "from_move": "question_hook",
+      "to_move": "story_scene_entry",
+      "from_label": "Direct Listener Question",
+      "to_label": "Concrete Story Scene",
+      "arena": "formal_debate",
+      "arena_label": "Formal Debate",
+      "corpus": "cpd-debates",
+      "source_type": "primary",
+      "source_id": "cpd-2016-vp",
+      "source_title": "2016 Vice Presidential Debate (Kaine-Pence)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/october-4-2016-debate-transcript/",
+      "source_file": "raw-material/portals/cpd-debates/clean/cpd-2016-vp.txt",
+      "same_speaker": false,
+      "speaker_from": "Kaine",
+      "speaker_to": "Quijano",
+      "quote_from": "When Donald Trump says Mexicans are rapists and criminals, Mexican immigrants, when Donald Trump says about your judge, a Hoosier judge, he said that Judge Curiel was unqualified to hear a case because his parents were Mexican, I can’t imagine how you could defend that.",
+      "quote_to": "Do you think the world today is a safer or more dangerous place than it was eight years ago?",
+      "char_start_from": 47863,
+      "char_end_from": 48133,
+      "line_start_from": 421,
+      "char_start_to": 48205,
+      "char_end_to": 48297,
+      "line_start_to": 423,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-021",
+      "from_move": "audience_call",
+      "to_move": "contrast_reframe",
+      "from_label": "Audience Invitation & Next Step",
+      "to_label": "Contrast & Reframe",
+      "arena": "formal_debate",
+      "arena_label": "Formal Debate",
+      "corpus": "cpd-debates",
+      "source_type": "primary",
+      "source_id": "cpd-2016-presidential-1",
+      "source_title": "2016 First Presidential Debate (Clinton-Trump)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/september-26-2016-debate-transcript/",
+      "source_file": "raw-material/portals/cpd-debates/clean/cpd-2016-presidential-1.txt",
+      "same_speaker": false,
+      "speaker_from": "Holt",
+      "speaker_to": "Clinton",
+      "quote_from": "Our next segment is called “Securing America.” We want to start with a 21st century war happening every day in this country.",
+      "quote_to": "Well, I think cyber security, cyber warfare will be one of the biggest challenges facing the next president, because clearly we’re facing at this point two different kinds of adversaries.",
+      "char_start_from": 62349,
+      "char_end_from": 62473,
+      "line_start_from": 389,
+      "char_start_to": 62663,
+      "char_end_to": 62850,
+      "line_start_to": 391,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-022",
+      "from_move": "contrast_reframe",
+      "to_move": "humor_callback",
+      "from_label": "Contrast & Reframe",
+      "to_label": "Shared-Reality Humor & Callback",
+      "arena": "formal_debate",
+      "arena_label": "Formal Debate",
+      "corpus": "cpd-debates",
+      "source_type": "primary",
+      "source_id": "cpd-2008-vp",
+      "source_title": "2008 Vice Presidential Debate (Biden-Palin)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/2008-debate-transcript-2/",
+      "source_file": "raw-material/portals/cpd-debates/clean/cpd-2008-vp.txt",
+      "same_speaker": false,
+      "speaker_from": "Biden",
+      "speaker_to": "Ifill",
+      "quote_from": "The bottom line though is, and I’m glad to hear the governor, I take her at her word, obviously, that she think there should be no civil rights distinction, none whatsoever, between a committed gay couple and a committed heterosexual couple.",
+      "quote_to": "On that note, let’s move to foreign policy. (LAUGHTER)",
+      "char_start_from": 38866,
+      "char_end_from": 39107,
+      "line_start_from": 147,
+      "char_start_to": 39350,
+      "char_end_to": 39404,
+      "line_start_to": 153,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-023",
+      "from_move": "contrast_reframe",
+      "to_move": "story_scene_entry",
+      "from_label": "Contrast & Reframe",
+      "to_label": "Concrete Story Scene",
+      "arena": "formal_debate",
+      "arena_label": "Formal Debate",
+      "corpus": "cpd-debates",
+      "source_type": "primary",
+      "source_id": "cpd-2008-presidential-3",
+      "source_title": "2008 Third Presidential Debate (Obama-McCain)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/october-15-2008-debate-transcript/",
+      "source_file": "raw-material/portals/cpd-debates/clean/cpd-2008-presidential-3.txt",
+      "same_speaker": true,
+      "speaker_from": "McCain",
+      "speaker_to": "McCain",
+      "quote_from": "And I believe strongly that we should have nominees to the United States Supreme Court based on their qualifications rather than any litmus test.",
+      "quote_to": "Now, let me say that there was a time a few years ago when the United States Senate was about to blow up.",
+      "char_start_from": 63270,
+      "char_end_from": 63415,
+      "line_start_from": 269,
+      "char_start_to": 63416,
+      "char_end_to": 63521,
+      "line_start_to": 269,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-024",
+      "from_move": "story_scene_entry",
+      "to_move": "uncertainty_boundary",
+      "from_label": "Concrete Story Scene",
+      "to_label": "Honest Boundary & Qualification",
+      "arena": "formal_debate",
+      "arena_label": "Formal Debate",
+      "corpus": "cpd-debates",
+      "source_type": "primary",
+      "source_id": "cpd-2012-presidential-3",
+      "source_title": "2012 Third Presidential Debate (Obama-Romney)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/october-22-2012-the-third-obama-romney-presidential-debate/",
+      "source_file": "raw-material/portals/cpd-debates/clean/cpd-2012-presidential-3.txt",
+      "same_speaker": true,
+      "speaker_from": "Obama",
+      "speaker_to": "Obama",
+      "quote_from": "But just a few years ago you said that’s something you’d never do.",
+      "quote_to": "In the same way that you initially opposed a timetable in Afghanistan, now you’re for it, although it depends.",
+      "char_start_from": 62217,
+      "char_end_from": 62283,
+      "line_start_from": 251,
+      "char_start_to": 62284,
+      "char_end_to": 62394,
+      "line_start_to": 251,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-025",
+      "from_move": "concession_pivot",
+      "to_move": "contrast_reframe",
+      "from_label": "Concession Before Pivot",
+      "to_label": "Contrast & Reframe",
+      "arena": "formal_debate",
+      "arena_label": "Formal Debate",
+      "corpus": "cpd-debates",
+      "source_type": "primary",
+      "source_id": "cpd-1980-presidential-2",
+      "source_title": "1980 Presidential Debate (Carter-Reagan)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/october-28-1980-debate-transcript/",
+      "source_file": "raw-material/portals/cpd-debates/clean/cpd-1980-presidential-2.txt",
+      "same_speaker": true,
+      "speaker_from": "Mr. Reagan",
+      "speaker_to": "Mr. Reagan",
+      "quote_from": "Because someone didn’t meet exactly our standards of human rights, even though they were an ally of ours,",
+      "quote_to": "instead of trying patiently to persuade them to change their ways, we have, in a number of instances, aided a revolutionary overthrow which results in complete totalitarianism, instead, for those people.",
+      "char_start_from": 40343,
+      "char_end_from": 40448,
+      "line_start_from": 125,
+      "char_start_to": 40449,
+      "char_end_to": 40652,
+      "line_start_to": 125,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-026",
+      "from_move": "humor_callback",
+      "to_move": "story_scene_entry",
+      "from_label": "Shared-Reality Humor & Callback",
+      "to_label": "Concrete Story Scene",
+      "arena": "formal_debate",
+      "arena_label": "Formal Debate",
+      "corpus": "cpd-debates",
+      "source_type": "primary",
+      "source_id": "cpd-2012-presidential-1",
+      "source_title": "2012 First Presidential Debate (Obama-Romney)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/october-3-2012-debate-transcript/",
+      "source_file": "raw-material/portals/cpd-debates/clean/cpd-2012-presidential-1.txt",
+      "same_speaker": true,
+      "speaker_from": "Obama",
+      "speaker_to": "Obama",
+      "quote_from": "And so I just want to wish, Sweetie, you happy anniversary and let you know that a year from now we will not be celebrating it in front of 40 million people. (LAUGHTER) You know, four",
+      "quote_to": "years ago we went through the worst financial crisis since the Great Depression.",
+      "char_start_from": 2166,
+      "char_end_from": 2349,
+      "line_start_from": 7,
+      "char_start_to": 2350,
+      "char_end_to": 2430,
+      "line_start_to": 7,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-027",
+      "from_move": "contrast_reframe",
+      "to_move": "value_elevation",
+      "from_label": "Contrast & Reframe",
+      "to_label": "Value-Frame Elevation",
+      "arena": "formal_debate",
+      "arena_label": "Formal Debate",
+      "corpus": "cpd-debates",
+      "source_type": "primary",
+      "source_id": "cpd-2012-vp",
+      "source_title": "2012 Vice Presidential Debate (Biden-Ryan)",
+      "source_url": "https://www.debates.org/voter-education/debate-transcripts/october-11-2012-the-biden-romney-vice-presidential-debate/",
+      "source_file": "raw-material/portals/cpd-debates/clean/cpd-2012-vp.txt",
+      "same_speaker": true,
+      "speaker_from": "Raddatz",
+      "speaker_to": "Raddatz",
+      "quote_from": "He told me, quote, “the ads are so negative and they are all tearing down each other rather than building up the country.” What would you say to that American hero about this campaign?",
+      "quote_to": "And at the end of the day, are you ever embarrassed by the tone?",
+      "char_start_from": 83598,
+      "char_end_from": 83782,
+      "line_start_from": 785,
+      "char_start_to": 83783,
+      "char_end_to": 83847,
+      "line_start_to": 785,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-028",
+      "from_move": "value_elevation",
+      "to_move": "contrast_reframe",
+      "from_label": "Value-Frame Elevation",
+      "to_label": "Contrast & Reframe",
+      "arena": "motivational_keynote",
+      "arena_label": "Motivational Keynote",
+      "corpus": "millercenter-speeches",
+      "source_type": "primary",
+      "source_id": "carter-1979-crisis-confidence",
+      "source_title": "July 15, 1979: \"Crisis of Confidence\" Speech",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/july-15-1979-crisis-confidence-speech",
+      "source_file": "raw-material/portals/millercenter-speeches/clean/carter-1979-crisis-confidence.txt",
+      "same_speaker": true,
+      "speaker_from": "Jimmy Carter",
+      "speaker_to": "Jimmy Carter",
+      "quote_from": "And this one from a labor leader got to the heart of it: \"",
+      "quote_to": "The real issue is freedom. We must deal with the energy problem on a war footing.\"",
+      "char_start_from": 4563,
+      "char_end_from": 4621,
+      "line_start_from": 49,
+      "char_start_to": 4621,
+      "char_end_to": 4703,
+      "line_start_to": 49,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-029",
+      "from_move": "story_scene_entry",
+      "to_move": "humor_callback",
+      "from_label": "Concrete Story Scene",
+      "to_label": "Shared-Reality Humor & Callback",
+      "arena": "motivational_keynote",
+      "arena_label": "Motivational Keynote",
+      "corpus": "ted-wave-2-starter",
+      "source_type": "youtube",
+      "source_id": "owRN5fVLoEk",
+      "source_title": "The Four Steps to Hearing Hard Feedback Gracefully | Chris Wheatley | TED",
+      "source_url": "https://www.youtube.com/watch?v=owRN5fVLoEk",
+      "source_file": "raw-material/youtube/transcripts/ted-wave-2-starter/clean/006-owRN5fVLoEk.txt",
+      "same_speaker": true,
+      "speaker_from": "TED",
+      "speaker_to": "TED",
+      "quote_from": "And it started with Christy. She came to me one day, \"What's my thing?\" (",
+      "quote_to": "Laughter) And I kind of think we all have a thing, right?",
+      "char_start_from": 3775,
+      "char_end_from": 3848,
+      "line_start_from": 136,
+      "char_start_to": 3848,
+      "char_end_to": 3905,
+      "line_start_to": 139,
+      "verification_mode": "exact_slice_ws_collapsed",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-030",
+      "from_move": "uncertainty_boundary",
+      "to_move": "humor_callback",
+      "from_label": "Honest Boundary & Qualification",
+      "to_label": "Shared-Reality Humor & Callback",
+      "arena": "motivational_keynote",
+      "arena_label": "Motivational Keynote",
+      "corpus": "ted-wave-2-starter",
+      "source_type": "youtube",
+      "source_id": "rUhllpnYWR8",
+      "source_title": "How to Make Learning Impossibly Fun | Mark Rober | TED",
+      "source_url": "https://www.youtube.com/watch?v=rUhllpnYWR8",
+      "source_file": "raw-material/youtube/transcripts/ted-wave-2-starter/clean/011-rUhllpnYWR8.txt",
+      "same_speaker": true,
+      "speaker_from": "TED",
+      "speaker_to": "TED",
+      "quote_from": "And even in the talk I did this like in a meta I don't know how many people even picked up on this but at the end when I was like talking about class crunch labs and you know I said like so to all those teachers out there in the trenches like I want you to know reinforcements ar",
+      "quote_to": "e on the way like when I got to that punchline like I was very adamant that Ted let me like play music not just in the video but in the auditorium because it's like this is me demonstrating my point of how you hide the vegetables of how you get people to remember of",
+      "char_start_from": 14256,
+      "char_end_from": 14535,
+      "line_start_from": 383,
+      "char_start_to": 14535,
+      "char_end_to": 14801,
+      "line_start_to": 390,
+      "verification_mode": "exact_slice_ws_collapsed",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-031",
+      "from_move": "question_hook",
+      "to_move": "explicit_signpost",
+      "from_label": "Direct Listener Question",
+      "to_label": "Explicit Structural Signpost",
+      "arena": "motivational_keynote",
+      "arena_label": "Motivational Keynote",
+      "corpus": "millercenter-speeches",
+      "source_type": "primary",
+      "source_id": "nixon-1952-checkers",
+      "source_title": "September 23, 1952: \"Checkers\" Speech",
+      "source_url": "https://millercenter.org/the-presidency/presidential-speeches/september-23-1952-checkers-speech",
+      "source_file": "raw-material/portals/millercenter-speeches/clean/nixon-1952-checkers.txt",
+      "same_speaker": true,
+      "speaker_from": "Richard Nixon",
+      "speaker_to": "Richard Nixon",
+      "quote_from": "This will surprise you, Because it is so little, I suppose, as standards generally go, of people in public life.",
+      "quote_to": "First of all, we've got a house in Washington which cost $41,000 and on which we owe $20,000.",
+      "char_start_from": 13720,
+      "char_end_from": 13832,
+      "line_start_from": 89,
+      "char_start_to": 13833,
+      "char_end_to": 13926,
+      "line_start_to": 89,
+      "verification_mode": "exact_literal",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-032",
+      "from_move": "uncertainty_boundary",
+      "to_move": "explicit_signpost",
+      "from_label": "Honest Boundary & Qualification",
+      "to_label": "Explicit Structural Signpost",
+      "arena": "motivational_keynote",
+      "arena_label": "Motivational Keynote",
+      "corpus": "toastmasters-wave-1",
+      "source_type": "youtube",
+      "source_id": "Dmk8HmqleyY",
+      "source_title": "The Humor Workshop—Part I",
+      "source_url": "https://www.youtube.com/watch?v=Dmk8HmqleyY",
+      "source_file": "raw-material/youtube/transcripts/toastmasters-wave-1/clean/128-Dmk8HmqleyY.txt",
+      "same_speaker": true,
+      "speaker_from": "Toastmasters International",
+      "speaker_to": "Toastmasters International",
+      "quote_from": "Well, I mean, it depends on how much time we have to answer that.",
+      "quote_to": "First of all, I want to give a shout-out to some of the people in the chat because apparently we're answering questions very well.",
+      "char_start_from": 14322,
+      "char_end_from": 14387,
+      "line_start_from": 420,
+      "char_start_to": 14388,
+      "char_end_to": 14518,
+      "line_start_to": 422,
+      "verification_mode": "exact_slice_ws_collapsed",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-033",
+      "from_move": "question_hook",
+      "to_move": "humor_callback",
+      "from_label": "Direct Listener Question",
+      "to_label": "Shared-Reality Humor & Callback",
+      "arena": "motivational_keynote",
+      "arena_label": "Motivational Keynote",
+      "corpus": "ted-wave-2-starter",
+      "source_type": "youtube",
+      "source_id": "Ip77mh3Of0I",
+      "source_title": "Why Economic Inequality Is the Biggest Threat to Democracy | Sally Kohn | TED",
+      "source_url": "https://www.youtube.com/watch?v=Ip77mh3Of0I",
+      "source_file": "raw-material/youtube/transcripts/ted-wave-2-starter/clean/027-Ip77mh3Of0I.txt",
+      "same_speaker": true,
+      "speaker_from": "TED",
+      "speaker_to": "TED",
+      "quote_from": "(Applause) But -- (Laughter) Did you hear it coming?",
+      "quote_to": "(Laughter) 'Cause there's a but. In the US today, your zip code predicts your life expectancy, your race, your wealth.",
+      "char_start_from": 6315,
+      "char_end_from": 6367,
+      "line_start_from": 230,
+      "char_start_to": 6368,
+      "char_end_to": 6486,
+      "line_start_to": 234,
+      "verification_mode": "exact_slice_ws_collapsed",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-034",
+      "from_move": "explicit_signpost",
+      "to_move": "question_hook",
+      "from_label": "Explicit Structural Signpost",
+      "to_label": "Direct Listener Question",
+      "arena": "motivational_keynote",
+      "arena_label": "Motivational Keynote",
+      "corpus": "ted-wave-2-starter",
+      "source_type": "youtube",
+      "source_id": "jM5MIRDCL-8",
+      "source_title": "Why Overtourism Could Ruin Your Next Vacation | Suresh Subudhi | TED",
+      "source_url": "https://www.youtube.com/watch?v=jM5MIRDCL-8",
+      "source_file": "raw-material/youtube/transcripts/ted-wave-2-starter/clean/033-jM5MIRDCL-8.txt",
+      "same_speaker": true,
+      "speaker_from": "TED",
+      "speaker_to": "TED",
+      "quote_from": "They will do three things: one, help manage crowd, help discover authentic experiences and help drive a really, really respectful connection between the resident and the traveler.",
+      "quote_to": "On your last trip, did you feel rushed? Did you feel like you were going through a checklist, moving from one place to another place?",
+      "char_start_from": 3436,
+      "char_end_from": 3615,
+      "line_start_from": 119,
+      "char_start_to": 3616,
+      "char_end_to": 3749,
+      "line_start_to": 125,
+      "verification_mode": "exact_slice_ws_collapsed",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-035",
+      "from_move": "contrast_reframe",
+      "to_move": "question_hook",
+      "from_label": "Contrast & Reframe",
+      "to_label": "Direct Listener Question",
+      "arena": "motivational_keynote",
+      "arena_label": "Motivational Keynote",
+      "corpus": "ted-wave-2-starter",
+      "source_type": "youtube",
+      "source_id": "9LTGzEzDat0",
+      "source_title": "Our Last, Best Chance to Cool the Earth | Bill McKibben | TED",
+      "source_url": "https://www.youtube.com/watch?v=9LTGzEzDat0",
+      "source_file": "raw-material/youtube/transcripts/ted-wave-2-starter/clean/036-9LTGzEzDat0.txt",
+      "same_speaker": true,
+      "speaker_from": "TED",
+      "speaker_to": "TED",
+      "quote_from": "Instead of, say, attacking Venezuela to secure its oil or threatening to cut off Europe's gas supply to force the subjugation of Ukraine, we get to",
+      "quote_to": "imagine a world where hydrocarbons no longer equal wealth and power.",
+      "char_start_from": 3108,
+      "char_end_from": 3255,
+      "line_start_from": 106,
+      "char_start_to": 3256,
+      "char_end_to": 3324,
+      "line_start_to": 111,
+      "verification_mode": "exact_slice_ws_collapsed",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-036",
+      "from_move": "humor_callback",
+      "to_move": "value_elevation",
+      "from_label": "Shared-Reality Humor & Callback",
+      "to_label": "Value-Frame Elevation",
+      "arena": "motivational_keynote",
+      "arena_label": "Motivational Keynote",
+      "corpus": "ted-wave-2-starter",
+      "source_type": "youtube",
+      "source_id": "E-Se-_A4o-Y",
+      "source_title": "The Creative Genius of Sneaker Design | Salehe Bembury and Cloe Shasha Brooks | TED",
+      "source_url": "https://www.youtube.com/watch?v=E-Se-_A4o-Y",
+      "source_file": "raw-material/youtube/transcripts/ted-wave-2-starter/clean/018-E-Se-_A4o-Y.txt",
+      "same_speaker": true,
+      "speaker_from": "TED",
+      "speaker_to": "TED",
+      "quote_from": "(Laughter) And so again, that was maybe a little bit of my industrial design background, you know, trying to figure out how to find utility within maybe something that doesn't have as much.",
+      "quote_to": "But then more importantly, I think it's kind of cool to just do something first in footwear, there's never been a whistle on a shoe.",
+      "char_start_from": 10418,
+      "char_end_from": 10607,
+      "line_start_from": 359,
+      "char_start_to": 10608,
+      "char_end_to": 10740,
+      "line_start_to": 366,
+      "verification_mode": "exact_slice_ws_collapsed",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-037",
+      "from_move": "question_hook",
+      "to_move": "contrast_reframe",
+      "from_label": "Direct Listener Question",
+      "to_label": "Contrast & Reframe",
+      "arena": "executive_qa",
+      "arena_label": "Executive Q&A",
+      "corpus": "think-fast-talk-smart-wave-1",
+      "source_type": "youtube",
+      "source_id": "63Sv85jlYWg",
+      "source_title": "Stanford's Top Negotiator Reveals What Most People Get Dead Wrong",
+      "source_url": "https://www.youtube.com/watch?v=63Sv85jlYWg",
+      "source_file": "raw-material/youtube/transcripts/think-fast-talk-smart-wave-1/clean/019-63Sv85jlYWg.txt",
+      "same_speaker": true,
+      "speaker_from": "Think Fast Talk Smart",
+      "speaker_to": "Think Fast Talk Smart",
+      "quote_from": "And so I simply said to the director of the facility, what if we had that nurse stay with her and have the nurse travel",
+      "quote_to": "rather than her get someone new? And they said that'd be fine and she said that'd be fine and so we solved the problem.",
+      "char_start_from": 4520,
+      "char_end_from": 4639,
+      "line_start_from": 124,
+      "char_start_to": 4640,
+      "char_end_to": 4759,
+      "line_start_to": 128,
+      "verification_mode": "exact_slice_ws_collapsed",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-038",
+      "from_move": "contrast_reframe",
+      "to_move": "question_hook",
+      "from_label": "Contrast & Reframe",
+      "to_label": "Direct Listener Question",
+      "arena": "executive_qa",
+      "arena_label": "Executive Q&A",
+      "corpus": "think-fast-talk-smart-wave-1",
+      "source_type": "youtube",
+      "source_id": "8w9HaJcHYD8",
+      "source_title": "Your Voice Is a Wind Instrument | Matt Abrahams on Projecting Without Straining",
+      "source_url": "https://www.youtube.com/watch?v=8w9HaJcHYD8",
+      "source_file": "raw-material/youtube/transcripts/think-fast-talk-smart-wave-1/clean/001-8w9HaJcHYD8.txt",
+      "same_speaker": true,
+      "speaker_from": "Think Fast Talk Smart",
+      "speaker_to": "Think Fast Talk Smart",
+      "quote_from": "Rather than just thinking about projecting your voice forward, actually pick a place where you want to put your voice.",
+      "quote_to": "So, imagine you're in a conference room sitting around a large table, you're at one end, and there are people far away from you.",
+      "char_start_from": 2492,
+      "char_end_from": 2610,
+      "line_start_from": 73,
+      "char_start_to": 2611,
+      "char_end_to": 2739,
+      "line_start_to": 76,
+      "verification_mode": "exact_slice_ws_collapsed",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-039",
+      "from_move": "audience_call",
+      "to_move": "question_hook",
+      "from_label": "Audience Invitation & Next Step",
+      "to_label": "Direct Listener Question",
+      "arena": "executive_qa",
+      "arena_label": "Executive Q&A",
+      "corpus": "jefferson-fisher-wave-1",
+      "source_type": "youtube",
+      "source_id": "kozZ0Vt26A8",
+      "source_title": "How to Be Direct Without Sounding Rude",
+      "source_url": "https://www.youtube.com/watch?v=kozZ0Vt26A8",
+      "source_file": "raw-material/youtube/transcripts/jefferson-fisher-wave-1/clean/054-kozZ0Vt26A8.txt",
+      "same_speaker": true,
+      "speaker_from": "Jefferson Fisher",
+      "speaker_to": "Jefferson Fisher",
+      "quote_from": "So you start with a story, I can promise you you're going to end up being disappointed when it comes to being direct.",
+      "quote_to": "Unless Let's say unless there was a reason why the story is important, and that would come on the back end.",
+      "char_start_from": 16329,
+      "char_end_from": 16446,
+      "line_start_from": 475,
+      "char_start_to": 16447,
+      "char_end_to": 16554,
+      "line_start_to": 479,
+      "verification_mode": "exact_slice_ws_collapsed",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-040",
+      "from_move": "explicit_signpost",
+      "to_move": "story_scene_entry",
+      "from_label": "Explicit Structural Signpost",
+      "to_label": "Concrete Story Scene",
+      "arena": "executive_qa",
+      "arena_label": "Executive Q&A",
+      "corpus": "think-fast-talk-smart-wave-1",
+      "source_type": "youtube",
+      "source_id": "-tgPyunhoLM",
+      "source_title": "The First 5 Seconds: How to Start a Speech the Moment All Eyes Suddenly Turn to You | AMA",
+      "source_url": "https://www.youtube.com/watch?v=-tgPyunhoLM",
+      "source_file": "raw-material/youtube/transcripts/think-fast-talk-smart-wave-1/clean/013--tgPyunhoLM.txt",
+      "same_speaker": true,
+      "speaker_from": "Think Fast Talk Smart",
+      "speaker_to": "Think Fast Talk Smart",
+      "quote_from": "That exact moment when it just feels like all the eyes suddenly turn to you. So, in fact, I just had one, or one second",
+      "quote_to": "I was sitting here listening, and next thing I'm popped up on everyone's screen, asked this question.",
+      "char_start_from": 7288,
+      "char_end_from": 7407,
+      "line_start_from": 201,
+      "char_start_to": 7408,
+      "char_end_to": 7509,
+      "line_start_to": 204,
+      "verification_mode": "exact_slice_ws_collapsed",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-041",
+      "from_move": "question_hook",
+      "to_move": "uncertainty_boundary",
+      "from_label": "Direct Listener Question",
+      "to_label": "Honest Boundary & Qualification",
+      "arena": "executive_qa",
+      "arena_label": "Executive Q&A",
+      "corpus": "jefferson-fisher-wave-1",
+      "source_type": "youtube",
+      "source_id": "Wg2d1dQgEF4",
+      "source_title": "5 Practical Ways to Handle High Conflict Conversations Without Losing Control | Jefferson Fisher",
+      "source_url": "https://www.youtube.com/watch?v=Wg2d1dQgEF4",
+      "source_file": "raw-material/youtube/transcripts/jefferson-fisher-wave-1/clean/040-Wg2d1dQgEF4.txt",
+      "same_speaker": true,
+      "speaker_from": "Jefferson Fisher",
+      "speaker_to": "Jefferson Fisher",
+      "quote_from": "If it's sadness and the other person is very sad, and let's say they're crying a whole lot, you know,",
+      "quote_to": "I don't know really how to deal with that. What I can tell you is that it's not helpful if you try to avoid it and distance.",
+      "char_start_from": 5429,
+      "char_end_from": 5530,
+      "line_start_from": 154,
+      "char_start_to": 5531,
+      "char_end_to": 5655,
+      "line_start_to": 157,
+      "verification_mode": "exact_slice_ws_collapsed",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-042",
+      "from_move": "opening_orientation",
+      "to_move": "explicit_signpost",
+      "from_label": "Opening Orientation & Route",
+      "to_label": "Explicit Structural Signpost",
+      "arena": "executive_qa",
+      "arena_label": "Executive Q&A",
+      "corpus": "alexander-lyon-wave-1",
+      "source_type": "youtube",
+      "source_id": "9sj-qulIcVo",
+      "source_title": "Effective Communication Skills When You're New to a Group or Team",
+      "source_url": "https://www.youtube.com/watch?v=9sj-qulIcVo",
+      "source_file": "raw-material/youtube/transcripts/alexander-lyon-wave-1/clean/348-9sj-qulIcVo.txt",
+      "same_speaker": true,
+      "speaker_from": "Alexander Lyon Communication Coach",
+      "speaker_to": "Alexander Lyon Communication Coach",
+      "quote_from": "Let's talk about three ways that you can instantly position yourself as a credible contributor to that group.",
+      "quote_to": "Number one. Open a communication channel. That means non-verbally and verbally open a line of communication",
+      "char_start_from": 1194,
+      "char_end_from": 1303,
+      "line_start_from": 31,
+      "char_start_to": 1304,
+      "char_end_to": 1411,
+      "line_start_to": 34,
+      "verification_mode": "exact_slice_ws_collapsed",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-043",
+      "from_move": "question_hook",
+      "to_move": "opening_orientation",
+      "from_label": "Direct Listener Question",
+      "to_label": "Opening Orientation & Route",
+      "arena": "executive_qa",
+      "arena_label": "Executive Q&A",
+      "corpus": "jefferson-fisher-wave-1",
+      "source_type": "youtube",
+      "source_id": "cFEznRgIrho",
+      "source_title": "5 Phrases You Must Use to Sound Confident & Undisturbed During Conflict | Jefferson Fisher",
+      "source_url": "https://www.youtube.com/watch?v=cFEznRgIrho",
+      "source_file": "raw-material/youtube/transcripts/jefferson-fisher-wave-1/clean/045-cFEznRgIrho.txt",
+      "same_speaker": true,
+      "speaker_from": "Jefferson Fisher",
+      "speaker_to": "Jefferson Fisher",
+      "quote_from": "So, let's say they've taken a time out, a specific time out, but they're going to be coming back together.",
+      "quote_to": "And then let's talk about um you're in the middle of it and you realize this isn't going the way I want it to.",
+      "char_start_from": 19314,
+      "char_end_from": 19420,
+      "line_start_from": 586,
+      "char_start_to": 19421,
+      "char_end_to": 19531,
+      "line_start_to": 589,
+      "verification_mode": "exact_slice_ws_collapsed",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-044",
+      "from_move": "uncertainty_boundary",
+      "to_move": "humor_callback",
+      "from_label": "Honest Boundary & Qualification",
+      "to_label": "Shared-Reality Humor & Callback",
+      "arena": "executive_qa",
+      "arena_label": "Executive Q&A",
+      "corpus": "chad-littlefield-wave-1",
+      "source_type": "youtube",
+      "source_id": "TJXhYtrU6dQ",
+      "source_title": "How To Create Humor In Conversations",
+      "source_url": "https://www.youtube.com/watch?v=TJXhYtrU6dQ",
+      "source_file": "raw-material/youtube/transcripts/chad-littlefield-wave-1/clean/210-TJXhYtrU6dQ.txt",
+      "same_speaker": true,
+      "speaker_from": "Chad Littlefield",
+      "speaker_to": "Chad Littlefield",
+      "quote_from": "Like,&nbsp; I don't know what that is and then I realized&nbsp;&nbsp; that is an essential element to why people",
+      "quote_to": "laugh&nbsp; at a story that I tell or why people are really&nbsp;&nbsp; present when I lower my voice.",
+      "char_start_from": 7554,
+      "char_end_from": 7666,
+      "line_start_from": 143,
+      "char_start_to": 7667,
+      "char_end_to": 7769,
+      "line_start_to": 145,
+      "verification_mode": "exact_slice_ws_collapsed",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-045",
+      "from_move": "humor_callback",
+      "to_move": "concession_pivot",
+      "from_label": "Shared-Reality Humor & Callback",
+      "to_label": "Concession Before Pivot",
+      "arena": "executive_qa",
+      "arena_label": "Executive Q&A",
+      "corpus": "alexander-lyon-wave-1",
+      "source_type": "youtube",
+      "source_id": "3zWRJSNtcHQ",
+      "source_title": "Effective Communication Skills Training: Concise, Clear, Confident. Part 7 (of 7) | Nonverbal Tips",
+      "source_url": "https://www.youtube.com/watch?v=3zWRJSNtcHQ",
+      "source_file": "raw-material/youtube/transcripts/alexander-lyon-wave-1/clean/349-3zWRJSNtcHQ.txt",
+      "same_speaker": true,
+      "speaker_from": "Alexander Lyon Communication Coach",
+      "speaker_to": "Alexander Lyon Communication Coach",
+      "quote_from": "Sarah Silverman, a comedian, was talking to a young friend of hers who had that scowl on her face",
+      "quote_to": "even though she claims she wasn't upset. And Sarah Silverman said, \"I going to change your life right now.",
+      "char_start_from": 4969,
+      "char_end_from": 5066,
+      "line_start_from": 125,
+      "char_start_to": 5067,
+      "char_end_to": 5173,
+      "line_start_to": 127,
+      "verification_mode": "exact_slice_ws_collapsed",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-046",
+      "from_move": "humor_callback",
+      "to_move": "concession_pivot",
+      "from_label": "Shared-Reality Humor & Callback",
+      "to_label": "Concession Before Pivot",
+      "arena": "standup_storytelling",
+      "arena_label": "Stand-up & Storytelling",
+      "corpus": "dry-bar-comedy-wave-2-starter",
+      "source_type": "youtube",
+      "source_id": "QOX9nT-laHk",
+      "source_title": "You Can't Follow in Your Dad's Footsteps if You Can't Find Him | Andrew Rudick Stand-Up Comedy",
+      "source_url": "https://www.youtube.com/watch?v=QOX9nT-laHk",
+      "source_file": "raw-material/youtube/transcripts/dry-bar-comedy-wave-2-starter/clean/040-QOX9nT-laHk.txt",
+      "same_speaker": true,
+      "speaker_from": "Dry Bar Comedy",
+      "speaker_to": "Dry Bar Comedy",
+      "quote_from": "I did that joke in Cincinnati, Ohio, where I'm from, and a woman in the audience yelled out, \"He's a sexy boy.\" And I was like, \"",
+      "quote_to": "You're right, he is a sexy boy. I'm just jealous.\" And she's like, \"No, I said he's a Cincy boy.",
+      "char_start_from": 5509,
+      "char_end_from": 5638,
+      "line_start_from": 187,
+      "char_start_to": 5638,
+      "char_end_to": 5734,
+      "line_start_to": 191,
+      "verification_mode": "exact_slice_ws_collapsed",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-047",
+      "from_move": "question_hook",
+      "to_move": "uncertainty_boundary",
+      "from_label": "Direct Listener Question",
+      "to_label": "Honest Boundary & Qualification",
+      "arena": "standup_storytelling",
+      "arena_label": "Stand-up & Storytelling",
+      "corpus": "dry-bar-comedy-wave-2-starter",
+      "source_type": "youtube",
+      "source_id": "GXHijJg7usE",
+      "source_title": "I Don't Fit the Usual Black People Stereotype | Mike Goodwin FULL SPECIAL",
+      "source_url": "https://www.youtube.com/watch?v=GXHijJg7usE",
+      "source_file": "raw-material/youtube/transcripts/dry-bar-comedy-wave-2-starter/clean/010-GXHijJg7usE.txt",
+      "same_speaker": true,
+      "speaker_from": "Dry Bar Comedy",
+      "speaker_to": "Dry Bar Comedy",
+      "quote_from": "He says, \"Hey , dude, did you know that Mark Davis' mom died ?\" I reply : \"",
+      "quote_to": "I don't know any Mark Davis, man.\" He's like, \"Sticks, man.\" \"Stinky's mom died.\" I say: \" Why didn't you say that right away?\" This is my first time in Utah.",
+      "char_start_from": 84,
+      "char_end_from": 159,
+      "line_start_from": 5,
+      "char_start_to": 159,
+      "char_end_to": 317,
+      "line_start_to": 9,
+      "verification_mode": "exact_slice_ws_collapsed",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-048",
+      "from_move": "uncertainty_boundary",
+      "to_move": "question_hook",
+      "from_label": "Honest Boundary & Qualification",
+      "to_label": "Direct Listener Question",
+      "arena": "standup_storytelling",
+      "arena_label": "Stand-up & Storytelling",
+      "corpus": "ali-siddiq-wave-2",
+      "source_type": "youtube",
+      "source_id": "PB4--bXNswc",
+      "source_title": "My Friend Was Caught Cheating (Part 6 of 15) | Marcus D. Wiley: REHAB | Stand Up Comedy",
+      "source_url": "https://www.youtube.com/watch?v=PB4--bXNswc",
+      "source_file": "raw-material/youtube/transcripts/ali-siddiq-wave-2/clean/028-PB4--bXNswc.txt",
+      "same_speaker": true,
+      "speaker_from": "Ali Siddiq",
+      "speaker_to": "Ali Siddiq",
+      "quote_from": "I don't know.\" I said, \"Okay. Let me ask you some questions.\" I said, um \"",
+      "quote_to": "Did you send any money? Is that on the text message?\" He said, \"Oh, no, no, no.",
+      "char_start_from": 3590,
+      "char_end_from": 3664,
+      "line_start_from": 113,
+      "char_start_to": 3664,
+      "char_end_to": 3743,
+      "line_start_to": 116,
+      "verification_mode": "exact_slice_ws_collapsed",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-049",
+      "from_move": "question_hook",
+      "to_move": "story_scene_entry",
+      "from_label": "Direct Listener Question",
+      "to_label": "Concrete Story Scene",
+      "arena": "standup_storytelling",
+      "arena_label": "Stand-up & Storytelling",
+      "corpus": "ali-siddiq-wave-2",
+      "source_type": "youtube",
+      "source_id": "0jPUikpbyck",
+      "source_title": "ALI SIDDIQ presents THE JIVE TURKEYS Comedy Special  {Full Stand Up Special}",
+      "source_url": "https://www.youtube.com/watch?v=0jPUikpbyck",
+      "source_file": "raw-material/youtube/transcripts/ali-siddiq-wave-2/clean/010-0jPUikpbyck.txt",
+      "same_speaker": true,
+      "speaker_from": "Ali Siddiq",
+      "speaker_to": "Ali Siddiq",
+      "quote_from": "Listen, have you ever been somewhere where you didn't think you was going to have a good time, but you end up having a great time?",
+      "quote_to": "So, I was at a funeral last week. No. No. No. Hold on. No. Hold on. No. No. No, cuz I hadn't been to a funeral in a long time.",
+      "char_start_from": 59629,
+      "char_end_from": 59759,
+      "line_start_from": 2070,
+      "char_start_to": 59760,
+      "char_end_to": 59886,
+      "line_start_to": 2075,
+      "verification_mode": "exact_slice_ws_collapsed",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-050",
+      "from_move": "concession_pivot",
+      "to_move": "humor_callback",
+      "from_label": "Concession Before Pivot",
+      "to_label": "Shared-Reality Humor & Callback",
+      "arena": "standup_storytelling",
+      "arena_label": "Stand-up & Storytelling",
+      "corpus": "matthew-dicks-wave-1",
+      "source_type": "youtube",
+      "source_id": "K4UWblV9Y_E",
+      "source_title": "The Storytelling Choice That Made This Ad Work",
+      "source_url": "https://www.youtube.com/watch?v=K4UWblV9Y_E",
+      "source_file": "raw-material/youtube/transcripts/matthew-dicks-wave-1/clean/013-K4UWblV9Y_E.txt",
+      "same_speaker": true,
+      "speaker_from": "Matthew Dicks",
+      "speaker_to": "Matthew Dicks",
+      "quote_from": "It's not the first thing, even though my name is, even though my name is Ford, which is a",
+      "quote_to": "joke. And then the only elder character in the commercial speaks a tiny bit, which is the dog makes a little wine.",
+      "char_start_from": 4218,
+      "char_end_from": 4307,
+      "line_start_from": 141,
+      "char_start_to": 4308,
+      "char_end_to": 4422,
+      "line_start_to": 144,
+      "verification_mode": "exact_slice_ws_collapsed",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-051",
+      "from_move": "story_scene_entry",
+      "to_move": "question_hook",
+      "from_label": "Concrete Story Scene",
+      "to_label": "Direct Listener Question",
+      "arena": "standup_storytelling",
+      "arena_label": "Stand-up & Storytelling",
+      "corpus": "dry-bar-comedy-wave-2-starter",
+      "source_type": "youtube",
+      "source_id": "bmsA5dw9OMQ",
+      "source_title": "It's Not Easy Being a Step-Parent | Andy Woodhull FULL SPECIAL",
+      "source_url": "https://www.youtube.com/watch?v=bmsA5dw9OMQ",
+      "source_file": "raw-material/youtube/transcripts/dry-bar-comedy-wave-2-starter/clean/039-bmsA5dw9OMQ.txt",
+      "same_speaker": true,
+      "speaker_from": "Dry Bar Comedy",
+      "speaker_to": "Dry Bar Comedy",
+      "quote_from": "I was scared that she might one day find out all the stuff my wife and I say about her behind her back.",
+      "quote_to": "Cuz the stuff we say is worse, isn't it? The kids at school are just making fun of her backpack.",
+      "char_start_from": 9924,
+      "char_end_from": 10027,
+      "line_start_from": 315,
+      "char_start_to": 10028,
+      "char_end_to": 10124,
+      "line_start_to": 318,
+      "verification_mode": "exact_slice_ws_collapsed",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-052",
+      "from_move": "contrast_reframe",
+      "to_move": "humor_callback",
+      "from_label": "Contrast & Reframe",
+      "to_label": "Shared-Reality Humor & Callback",
+      "arena": "standup_storytelling",
+      "arena_label": "Stand-up & Storytelling",
+      "corpus": "dry-bar-comedy-wave-2-starter",
+      "source_type": "youtube",
+      "source_id": "dykBd5NUc2M",
+      "source_title": "Being 7-Foot Tall Makes me Feel Like a Mythical Creature | Liam Nelson FULL SPECIAL",
+      "source_url": "https://www.youtube.com/watch?v=dykBd5NUc2M",
+      "source_file": "raw-material/youtube/transcripts/dry-bar-comedy-wave-2-starter/clean/003-dykBd5NUc2M.txt",
+      "same_speaker": true,
+      "speaker_from": "Dry Bar Comedy",
+      "speaker_to": "Dry Bar Comedy",
+      "quote_from": "real thing about me. You heard it when you came out. Yes, that is real. That's not a",
+      "quote_to": "joke. My name is actually Liam Nelson. Your brain all did that thing where you're like, \"Oh, did",
+      "char_start_from": 14518,
+      "char_end_from": 14602,
+      "line_start_from": 457,
+      "char_start_to": 14603,
+      "char_end_to": 14699,
+      "line_start_to": 459,
+      "verification_mode": "exact_slice_ws_collapsed",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-053",
+      "from_move": "explicit_signpost",
+      "to_move": "humor_callback",
+      "from_label": "Explicit Structural Signpost",
+      "to_label": "Shared-Reality Humor & Callback",
+      "arena": "standup_storytelling",
+      "arena_label": "Stand-up & Storytelling",
+      "corpus": "dry-bar-comedy-wave-2-starter",
+      "source_type": "youtube",
+      "source_id": "hQIA7TGSAes",
+      "source_title": "Being On a Diet Will Make You Do Unthinkable Things | Jonnie W. Double Feature",
+      "source_url": "https://www.youtube.com/watch?v=hQIA7TGSAes",
+      "source_file": "raw-material/youtube/transcripts/dry-bar-comedy-wave-2-starter/clean/036-hQIA7TGSAes.txt",
+      "same_speaker": true,
+      "speaker_from": "Dry Bar Comedy",
+      "speaker_to": "Dry Bar Comedy",
+      "quote_from": "Person number one, someone trips and falls, you ask if they're okay, and then you",
+      "quote_to": "laugh at them. That's person number one. Then there's person number two, you laugh first and you're",
+      "char_start_from": 48924,
+      "char_end_from": 49005,
+      "line_start_from": 1523,
+      "char_start_to": 49006,
+      "char_end_to": 49105,
+      "line_start_to": 1525,
+      "verification_mode": "exact_slice_ws_collapsed",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    },
+    {
+      "id": "tr-054",
+      "from_move": "humor_callback",
+      "to_move": "explicit_signpost",
+      "from_label": "Shared-Reality Humor & Callback",
+      "to_label": "Explicit Structural Signpost",
+      "arena": "standup_storytelling",
+      "arena_label": "Stand-up & Storytelling",
+      "corpus": "ali-siddiq-wave-2",
+      "source_type": "youtube",
+      "source_id": "ye4CRnO5zQ8",
+      "source_title": "How I Got Started in Stand-Up      #shorts #comedian #vice #standupcomedy #mystory",
+      "source_url": "https://www.youtube.com/watch?v=ye4CRnO5zQ8",
+      "source_file": "raw-material/youtube/transcripts/ali-siddiq-wave-2/clean/153-ye4CRnO5zQ8.txt",
+      "same_speaker": true,
+      "speaker_from": "Ali Siddiq",
+      "speaker_to": "Ali Siddiq",
+      "quote_from": "doing the stand up how is that gonna be a challenge for me to make you laugh when I was making people in dude they had nothing to actually laugh about laugh or me just",
+      "quote_to": "talking logical sarcastic that I would normally say my whole life that people like yo either first of all you're an but that was funny",
+      "char_start_from": 629,
+      "char_end_from": 796,
+      "line_start_from": 22,
+      "char_start_to": 797,
+      "char_end_to": 931,
+      "line_start_to": 28,
+      "verification_mode": "exact_slice_ws_collapsed",
+      "disk_verified": true,
+      "epistemic_status": "provisional"
+    }
+  ]
+}

@@ -54,6 +54,7 @@ SPEAKER_ARCHETYPES_PATH = ROOT / "analysis" / "speaker-archetypes.json"
 SITE_INDEX_PATH = ROOT / "site" / "index.html"
 SITE_STUDIO_PATH = ROOT / "site" / "studio.html"
 SITE_PILOT_KIT_PATH = ROOT / "site" / "pilot-kit.html"
+SITE_WORKBOOK_PATH = ROOT / "site" / "workbook.html"
 
 
 def load(path: Path):
@@ -517,8 +518,8 @@ def validate() -> list[str]:
         errors.append(f"missing studio data bundle: {STUDIO_DATA_PATH}")
     else:
         studio_data = load(STUDIO_DATA_PATH)
-        if studio_data.get("schema_version") != "2.2":
-            errors.append(f"studio-data.json expected schema_version '2.2', found {studio_data.get('schema_version')!r}")
+        if studio_data.get("schema_version") != "2.3":
+            errors.append(f"studio-data.json expected schema_version '2.3', found {studio_data.get('schema_version')!r}")
         counts = studio_data.get("counts", {})
         if (counts.get("primary_adversarial_transcripts") or 0) < 100:
             errors.append(
@@ -538,6 +539,14 @@ def validate() -> list[str]:
             errors.append(
                 f"studio-data.json expected prosody_timestamped_transcripts == 505 and prosody_arena_bands == 4, found {counts.get('prosody_timestamped_transcripts')!r}/{counts.get('prosody_arena_bands')!r}"
             )
+        if counts.get("transition_atlas_transcripts") != 585 or counts.get("transition_atlas_verified_pct") != 100.0:
+            errors.append(
+                f"studio-data.json expected transition_atlas_transcripts == 585 and transition_atlas_verified_pct == 100.0, found {counts.get('transition_atlas_transcripts')!r}/{counts.get('transition_atlas_verified_pct')!r}"
+            )
+        if (counts.get("workbook_flashcards") or 0) < 16:
+            errors.append(
+                f"studio-data.json expected workbook_flashcards >= 16, found {counts.get('workbook_flashcards')!r}"
+            )
         if counts.get("promoted_jobs") != 0:
             errors.append(f"studio-data.json expected promoted_jobs == 0, found {counts.get('promoted_jobs')}")
         ev_idx = studio_data.get("evidence_search_index", {})
@@ -553,6 +562,19 @@ def validate() -> list[str]:
             errors.append("studio-data.json prosody_timing_atlas must be provisional with promoted_jobs == 0")
         if len(prosody_bundle.get("arena_target_bands", [])) != 4:
             errors.append(f"studio-data.json prosody_timing_atlas expected 4 arena_target_bands, found {len(prosody_bundle.get('arena_target_bands', []))}")
+        trans_bundle = studio_data.get("transition_escalation_atlas", {})
+        if trans_bundle.get("epistemic_status") != "provisional" or trans_bundle.get("promoted_jobs") != 0:
+            errors.append("studio-data.json transition_escalation_atlas must be provisional with promoted_jobs == 0")
+        if trans_bundle.get("totals", {}).get("disk_verified_ratio") != 1.0:
+            errors.append("studio-data.json transition_escalation_atlas must have disk_verified_ratio == 1.0")
+        tp_meta = studio_data.get("teleprompter_coach", {})
+        if tp_meta.get("epistemic_status") != "provisional" or tp_meta.get("promoted_jobs") != 0:
+            errors.append("studio-data.json teleprompter_coach must be provisional with promoted_jobs == 0")
+        wb_bundle = studio_data.get("field_workbook", {})
+        if wb_bundle.get("epistemic_status") != "provisional" or wb_bundle.get("promoted_jobs") != 0:
+            errors.append("studio-data.json field_workbook must be provisional with promoted_jobs == 0")
+        if len(wb_bundle.get("flashcards", [])) < 16:
+            errors.append(f"studio-data.json field_workbook expected >=16 flashcards, found {len(wb_bundle.get('flashcards', []))}")
         wr_meta = studio_data.get("war_room_briefs", {})
         if wr_meta.get("epistemic_status") != "provisional" or wr_meta.get("promoted_jobs") != 0:
             errors.append("studio-data.json war_room_briefs must be provisional with promoted_jobs == 0")
@@ -600,14 +622,34 @@ def validate() -> list[str]:
                 f"prosody-timing-atlas.json expected 4 arena_target_bands, found {len(prosody_doc.get('arena_target_bands', []))}"
             )
 
+    transition_path = ROOT / "analysis/transition-escalation-atlas.json"
+    if not transition_path.is_file():
+        errors.append(f"missing transition escalation atlas artifact: {transition_path}")
+    else:
+        trans_doc = load(transition_path)
+        if trans_doc.get("epistemic_status") != "provisional" or trans_doc.get("promoted_jobs") != 0:
+            errors.append("transition-escalation-atlas.json must be provisional with promoted_jobs == 0")
+        t_totals = trans_doc.get("totals", {})
+        if t_totals.get("transcripts_scanned") != 585 or t_totals.get("arenas_covered") != 6 or t_totals.get("corpora_covered") != 18:
+            errors.append(
+                f"transition-escalation-atlas.json expected 585 transcripts / 6 arenas / 18 corpora, found {t_totals.get('transcripts_scanned')!r}/{t_totals.get('arenas_covered')!r}/{t_totals.get('corpora_covered')!r}"
+            )
+        if t_totals.get("disk_verified_ratio") != 1.0:
+            errors.append(
+                f"transition-escalation-atlas.json expected disk_verified_ratio == 1.0, found {t_totals.get('disk_verified_ratio')!r}"
+            )
+
+    if not (ROOT / "site/teleprompter-coach.js").is_file():
+        errors.append("missing site/teleprompter-coach.js")
+
     sw_path = ROOT / "site/sw.js"
     if not sw_path.is_file():
         errors.append(f"missing service worker: {sw_path}")
     else:
         sw_text = sw_path.read_text(encoding="utf-8")
-        if "speaking-practice-studio-v13" not in sw_text:
-            errors.append("site/sw.js must define speaking-practice-studio-v13")
-        for asset in ("./red-team-coach.js", "./mastery-tracker.js"):
+        if "speaking-practice-studio-v14" not in sw_text:
+            errors.append("site/sw.js must define speaking-practice-studio-v14")
+        for asset in ("./red-team-coach.js", "./mastery-tracker.js", "./teleprompter-coach.js", "./workbook.html"):
             if asset not in sw_text:
                 errors.append(f"site/sw.js must precache {asset}")
 
@@ -663,9 +705,10 @@ def validate() -> list[str]:
             errors.append("canonical_job IDs mismatch between Repo 2 shared-lesson-cards.json and communication-job-promotion-readiness.json")
 
     onboarding_checks = [
-        (SITE_INDEX_PATH, ("studio.html", "pilot-kit.html", "speaking-practice.html")),
-        (SITE_STUDIO_PATH, ("index.html", "pilot-kit.html")),
+        (SITE_INDEX_PATH, ("studio.html", "pilot-kit.html", "workbook.html", "speaking-practice.html")),
+        (SITE_STUDIO_PATH, ("index.html", "pilot-kit.html", "workbook.html")),
         (SITE_PILOT_KIT_PATH, ("index.html", "studio.html")),
+        (SITE_WORKBOOK_PATH, ("index.html", "studio.html")),
     ]
     for page_path, required_links in onboarding_checks:
         if not page_path.is_file():

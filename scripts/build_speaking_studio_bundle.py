@@ -725,6 +725,16 @@ def load_prosody_timing_atlas() -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def load_transition_escalation_atlas() -> dict[str, Any]:
+    path = ROOT / "analysis/transition-escalation-atlas.json"
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"Missing required transition escalation atlas: {path}. "
+            "Run scripts/build_transition_escalation_atlas.py first."
+        )
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 FORBIDDEN_PROSODY_KEYS = {
     "confidence_score",
     "charisma_score",
@@ -767,6 +777,7 @@ def main() -> int:
     evidence_raw = load_evidence_search_index()
     masterclasses_raw = load_masterclass_case_studies()
     prosody_raw = load_prosody_timing_atlas()
+    transition_raw = load_transition_escalation_atlas()
 
     promo_by_job = {row["canonical_job"]: row for row in promotion_status.get("jobs", [])}
     for j in jobs:
@@ -874,6 +885,38 @@ def main() -> int:
     ), "Expected every prosody arena target band to have epistemic_status == 'provisional'"
     assert_no_forbidden_keys(prosody_raw, FORBIDDEN_PROSODY_KEYS, "prosody_timing_atlas")
 
+    # Validate Campaign 6 Track 2: Cross-Arena Move-Transition Escalation Atlas (585 transcripts, 6 arenas, 18 corpora)
+    trans_totals = transition_raw.get("totals", {})
+    trans_examples = transition_raw.get("verified_examples", [])
+    assert transition_raw.get("epistemic_status") == "provisional", (
+        f"Expected transition_escalation_atlas epistemic_status == 'provisional', found {transition_raw.get('epistemic_status')!r}"
+    )
+    assert type(transition_raw.get("promoted_jobs")) is int and transition_raw.get("promoted_jobs") == 0, (
+        f"Expected transition_escalation_atlas promoted_jobs == 0 (int), found {transition_raw.get('promoted_jobs')!r}"
+    )
+    assert transition_raw.get("total_jobs") == 18, (
+        f"Expected transition_escalation_atlas total_jobs == 18, found {transition_raw.get('total_jobs')!r}"
+    )
+    assert trans_totals.get("transcripts_scanned") == 585, (
+        f"Expected transition_escalation_atlas transcripts_scanned == 585, found {trans_totals.get('transcripts_scanned')!r}"
+    )
+    assert trans_totals.get("arenas_covered") == 6, (
+        f"Expected transition_escalation_atlas arenas_covered == 6, found {trans_totals.get('arenas_covered')!r}"
+    )
+    assert trans_totals.get("corpora_covered") == 18, (
+        f"Expected transition_escalation_atlas corpora_covered == 18, found {trans_totals.get('corpora_covered')!r}"
+    )
+    assert trans_totals.get("disk_verified_ratio") == 1.0, (
+        f"Expected transition_escalation_atlas disk_verified_ratio == 1.0, found {trans_totals.get('disk_verified_ratio')!r}"
+    )
+    assert len(trans_examples) >= 48 and trans_totals.get("disk_verified_count") == len(trans_examples), (
+        f"Expected >=48 disk-verified transition examples matching disk_verified_count, found {len(trans_examples)}/{trans_totals.get('disk_verified_count')!r}"
+    )
+    assert all(
+        ex.get("disk_verified") is True and ex.get("epistemic_status") == "provisional"
+        for ex in trans_examples
+    ), "Expected every transition verified_example to be disk_verified == True and epistemic_status == 'provisional'"
+
     compact_excerpt_keys = (
         "id",
         "corpus",
@@ -943,8 +986,88 @@ def main() -> int:
         ),
     }
 
+    teleprompter_coach_meta = {
+        "epistemic_status": "provisional",
+        "promoted_jobs": 0,
+        "total_jobs": 18,
+        "supported_sources": ["talk_outline", "war_room_brief", "pasted_text", "sample"],
+        "cue_tokens": ["[PAUSE]", "[DROP VOLUME]", "[SLOW DOWN]", "[HOLD EYE CONTACT]"],
+        "arena_wpm_presets": [
+            {
+                "arena_id": b["arena_id"],
+                "label": b["label"],
+                "wpm_band": b["wpm_band"],
+                "default_wpm": round(float(b["wpm_band"]["p50"])),
+                "epistemic_status": "provisional",
+            }
+            for b in prosody_bands
+        ],
+        "claim_boundary": (
+            "Provisional 100% client-side Live Teleprompter & Stage Coach (0/18 communication jobs promoted). "
+            "Calibrates scroll pace strictly to descriptive Prosody & Turn-Timing Atlas WPM IQR bands — never fake charisma or confidence scores."
+        ),
+    }
+    assert_no_forbidden_keys(teleprompter_coach_meta, FORBIDDEN_PROSODY_KEYS, "teleprompter_coach")
+
+    workbook_flashcards: list[dict[str, Any]] = []
+    for idx, card in enumerate(rhetoric_pack.get("cards", []), start=1):
+        workbook_flashcards.append(
+            {
+                "id": f"wb-rh-{idx:02d}",
+                "source_kind": "rhetoric_defense",
+                "category": card.get("family", "rhetorical_devices"),
+                "arena": "cross_arena",
+                "title": card.get("title", ""),
+                "trap_prompt": card.get("propaganda_mirror", ""),
+                "structural_formula": card.get("structural_formula", ""),
+                "counter_move": card.get("counter_move", ""),
+                "ethical_use": card.get("ethical_use", ""),
+                "practice_drill": card.get("practice_drill", ""),
+                "non_fit_warning": card.get("non_fit_warning", ""),
+                "epistemic_status": "provisional",
+                "promoted_jobs": 0,
+            }
+        )
+    for idx, pb in enumerate(master_architecture.get("playbooks", []), start=1):
+        arenas = pb.get("target_arenas") or ["cross_arena"]
+        beat_summary = " -> ".join(
+            str(b.get("beat_label", "")).strip() for b in (pb.get("beats") or []) if b.get("beat_label")
+        )
+        workbook_flashcards.append(
+            {
+                "id": f"wb-pb-{idx:02d}",
+                "source_kind": "master_playbook",
+                "category": pb.get("engine_id", "master_playbook"),
+                "arena": arenas[0],
+                "title": pb.get("name", ""),
+                "trap_prompt": f"When to deploy: {pb.get('when_to_deploy', '')} Escape valves closed: {pb.get('escape_valves_closed', '')}".strip(),
+                "structural_formula": beat_summary,
+                "counter_move": pb.get("counter_strategy", ""),
+                "ethical_use": pb.get("live_room_signals", ""),
+                "practice_drill": pb.get("drill_90s", ""),
+                "non_fit_warning": "Provisional playbook — verify fit against live room stakes before deploying.",
+                "epistemic_status": "provisional",
+                "promoted_jobs": 0,
+            }
+        )
+    assert len(workbook_flashcards) >= 16, f"Expected >=16 workbook flashcards, found {len(workbook_flashcards)}"
+
+    field_workbook_bundle = {
+        "epistemic_status": "provisional",
+        "promoted_jobs": 0,
+        "total_jobs": 18,
+        "page": "workbook.html",
+        "storage_key": "speaking_workbook_flashcards_v1",
+        "flashcards_count": len(workbook_flashcards),
+        "claim_boundary": (
+            "Provisional standalone Offline Field Workbook & Trap-to-Counter Active-Recall Flashcards "
+            "(0/18 communication jobs promoted). Local-only study & print companion — never validated effectiveness proof."
+        ),
+        "flashcards": workbook_flashcards,
+    }
+
     bundle = {
-        "schema_version": "2.2",
+        "schema_version": "2.3",
         "product": "Speaking Practice Studio",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "epistemic_boundary": (
@@ -954,6 +1077,9 @@ def main() -> int:
             "8 speaker archetypes & arena signatures, personal speech diagnostics, 1-page war-room briefs, "
             "Red-Team My Talk adversarial drills, 505-transcript Prosody & Turn-Timing Arena IQR bands, "
             "5-Engine Skill Radar & 14-Day Mastery Plan self-tracking, "
+            f"585-transcript Cross-Arena Move-Transition Escalation Atlas ({len(trans_examples)} 100% disk-verified examples across 6 arenas), "
+            "Live Teleprompter & Stage Coach pacing bands, "
+            f"Standalone Offline Field Workbook & Active-Recall Flashcards ({len(workbook_flashcards)} trap-to-counter cards), "
             f"8 primary-source masterclasses ({mc_total_beats} 100% disk-verified verbatim beats across 4 portals), "
             f"{len(evidence_excerpts)} disk-verified verbatim evidence excerpts across 18 corpora, "
             "primary-source SCOTUS, Senate, Debate & Keynote turn analyses, 15 novel multi-genre candidate themes, "
@@ -988,6 +1114,11 @@ def main() -> int:
             "prosody_timestamped_transcripts": prosody_totals.get("timestamped_transcripts", 505),
             "prosody_arena_bands": len(prosody_bands),
             "prosody_pause_events": prosody_totals.get("total_pause_events", 0),
+            "transition_atlas_transcripts": trans_totals.get("transcripts_scanned", 585),
+            "transition_atlas_transitions": trans_totals.get("total_transitions", 0),
+            "transition_atlas_verified_examples": len(trans_examples),
+            "transition_atlas_verified_pct": 100.0,
+            "workbook_flashcards": len(workbook_flashcards),
             "novel_candidates": len(novel_candidates.get("candidates", [])),
             "promoted_jobs": promotion_status.get("summary", {}).get("promoted_jobs", 0),
             "prompt_families": len(prompt_families),
@@ -1008,6 +1139,9 @@ def main() -> int:
         "evidence_search_index": evidence_search_index,
         "masterclass_case_studies": masterclasses_raw,
         "prosody_timing_atlas": prosody_raw,
+        "transition_escalation_atlas": transition_raw,
+        "teleprompter_coach": teleprompter_coach_meta,
+        "field_workbook": field_workbook_bundle,
         "war_room_briefs": war_room_briefs_meta,
         "red_team_coach": red_team_coach_meta,
         "mastery_tracker": mastery_tracker_meta,
@@ -1051,6 +1185,9 @@ def main() -> int:
         f"{bundle['counts']['primary_adversarial_transcripts']} primary adversarial transcripts, "
         f"{bundle['counts']['speaker_archetypes']} speaker archetypes across {bundle['counts']['archetype_arenas']} arenas, "
         f"{bundle['counts']['masterclasses']} masterclasses ({bundle['counts']['masterclass_beats']} verified beats), "
+        f"{bundle['counts']['transition_atlas_transitions']} transitions across {bundle['counts']['transition_atlas_transcripts']} transcripts "
+        f"({bundle['counts']['transition_atlas_verified_examples']} verified examples), "
+        f"{bundle['counts']['workbook_flashcards']} workbook flashcards, "
         f"{bundle['counts']['evidence_search_excerpts']} disk-verified verbatim evidence excerpts across {bundle['counts']['evidence_search_corpora']} corpora."
     )
     return 0
