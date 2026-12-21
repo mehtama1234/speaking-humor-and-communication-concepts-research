@@ -2057,3 +2057,190 @@ h3 {
   }
 }
 
+/* Campaign 8: 10-Arena Speaking Flight Simulator Launcher Bar */
+.flight-sim-bar {
+  margin: 0 0 20px;
+  padding: 16px 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-tint) 100%);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.flight-sim-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  min-width: 0;
+}
+
+.flight-sim-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.flight-sim-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.flight-arena-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.flight-arena-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.flight-arena-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.flight-arena-btn.is-everyday {
+  border-left: 3px solid var(--sage);
+}
+
+.flight-arena-btn.is-active {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.flight-arena-btn.is-active .flight-arena-num {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.flight-arena-num {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--surface-warm);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.flight-arena-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.flight-sim-dock {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.flight-dock-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 260px;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.flight-dock-info strong {
+  color: var(--ink);
+  font-size: 0.94rem;
+}
+
+.flight-dock-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.flight-dock-actions .btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .flight-sim-bar {
+    padding: 12px;
+  }
+
+  .flight-arena-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .flight-arena-btn {
+    padding: 7px 8px;
+    font-size: 0.78rem;
+  }
+
+  .flight-sim-dock {
+    padding: 10px 12px;
+  }
+
+  .flight-dock-actions {
+    width: 100%;
+  }
+
+  .flight-dock-actions .btn {
+    flex: 1 1 calc(50% - 6px);
+  }
+}
+
+

@@ -3544,7 +3544,7 @@
     const clean = normalizeStore(store);
     return {
       backup_type: "speaking_practice_studio_full_state",
-      schema_version: "2.3",
+      schema_version: "2.4",
       storage_key: STORAGE_KEY,
       exported_at: new Date().toISOString(),
       counts: {
@@ -3580,11 +3580,11 @@
     downloadFile("speaking-studio-backup.json", JSON.stringify(envelope, null, 2), "application/json");
     const c = envelope.counts;
     setBackupStatus(
-      `Exported full backup (schema 2.3): ${c.practiceRecords} practice, ${c.listenerChecks} listener checks, ` +
+      `Exported full backup (schema 2.4): ${c.practiceRecords} practice, ${c.listenerChecks} listener checks, ` +
         `${c.talkBeats} talk beats, ${c.customSparringScenarios} custom sparring, ${c.deconstructions} deconstructions, ` +
         `${c.speechDiagnostics} diagnostics, ${c.warRoomBriefs} war-room briefs, ${c.redTeamRuns} red-team runs.`
     );
-    toast("Exported full local backup JSON (schema 2.3).");
+    toast("Exported full local backup JSON (schema 2.4).");
   });
 
   document.getElementById("btn-copy-backup-json")?.addEventListener("click", async () => {
@@ -3592,7 +3592,7 @@
     const jsonText = JSON.stringify(envelope, null, 2);
     try {
       await navigator.clipboard.writeText(jsonText);
-      setBackupStatus(`Copied full backup JSON to clipboard (${jsonText.length} chars, schema 2.3).`);
+      setBackupStatus(`Copied full backup JSON to clipboard (${jsonText.length} chars, schema 2.4).`);
       toast("Copied full backup JSON to clipboard.");
     } catch {
       setBackupStatus("Clipboard unavailable in this browser context — use Export Full Backup JSON instead.", true);
@@ -4511,6 +4511,162 @@
           model_response:
             "Fair to be skeptical—anyone in your seat should ask that. Judge us by the public scorecard we release on the first of every month, not by anything I say in a studio today.",
           trap_keywords: ["fair", "skeptical", "judge", "scorecard", "public", "proof", "results", "actions", "data"],
+        },
+      ],
+    },
+    deal_negotiator: {
+      label: "Tough Deal / Salary Negotiator",
+      engine: "Engine 2 & 3 · Value Anchoring, Tactical Labeling & Clean Boundaries",
+      rounds: [
+        {
+          trap: "Lowball Anchor + 'Budget Is Frozen'",
+          prompt:
+            "We really like you, but our compensation band is locked at $145K—which is $25K below what you asked. Everyone here starts at the midpoint. Can you sign at $145K?",
+          interruption_prompt:
+            "Don't recite market blogs — our band is fixed. Give me one concrete reason to reopen the numbers.",
+          target_play: "Label their constraint calmly + anchor to one verified outcome + ask a 'how' question.",
+          model_response:
+            "It sounds like base band exceptions are tough to approve right now. Given the $400K in renewal savings I delivered last year, how can we bridge that $25K gap using a sign-on bonus, equity, or a written 6-month milestone review?",
+          trap_keywords: ["sounds", "constraint", "bridge", "how", "milestone", "equity", "bonus", "value", "review"],
+        },
+        {
+          trap: "False Urgency / Exploding Offer",
+          prompt:
+            "Look, we have another finalist ready to accept. If you don't sign this exact package by 5 PM today, we have to move on.",
+          interruption_prompt:
+            "Yes or no — are you in today or are we calling the second candidate?",
+          target_play: "Stay calm, refuse to sign blind under fake rush, and set one short concrete decision gate.",
+          model_response:
+            "I want this role and I respect your hiring timeline, so I won't drag this out. I cannot sign a multi-year commitment without seeing the written milestone terms—if you send them this afternoon, I will give you a clear answer by 10 AM tomorrow.",
+          trap_keywords: ["respect", "timeline", "written", "terms", "clear", "answer", "tomorrow", "commit", "review"],
+        },
+        {
+          trap: "Final Flinch / Walk-Away Test",
+          prompt:
+            "We bumped it by $5K, and that is truly our final ceiling. If you walk away over $20K, you're leaving a great team on the table.",
+          interruption_prompt:
+            "Last chance — take the extra $5K right now or we close the req.",
+          target_play: "Hold your walk-away boundary calmly with zero guilt or hostility, leaving the door open cleanly.",
+          model_response:
+            "I appreciate you moving $5K—that shows good faith. My floor for this scope is $165K total cash or a written 6-month trigger to get there. If the budget cannot support that today, I will pass cleanly and stay in touch for future roles.",
+          trap_keywords: ["appreciate", "floor", "scope", "written", "trigger", "budget", "pass", "cleanly", "boundary"],
+        },
+      ],
+    },
+    angry_stakeholder: {
+      label: "Angry Stakeholder / Difficult 1-on-1",
+      engine: "Engine 2 & 5 · De-Escalation, Zero-Spin Ownership & Calm Boundaries",
+      rounds: [
+        {
+          trap: "Heat & Blame Explosion",
+          prompt:
+            "Your team blew the Tuesday release, my clients screamed at me all morning, and nobody even warned us! Are you even paying attention over there?",
+          interruption_prompt:
+            "Skip the corporate apology — tell me plainly why my clients found out before I did!",
+          target_play: "Lower speed, own the miss in one plain sentence with zero spin, and name the exact impact.",
+          model_response:
+            "You are right to be angry—we broke the Tuesday release and failed to warn you before your clients saw it. That is on me, not on your team. Here is the exact cause and the fix we are pushing by 4 PM today.",
+          trap_keywords: ["right", "angry", "broke", "failed", "own", "plainly", "cause", "fix", "today"],
+        },
+        {
+          trap: "Personal Attack / Respect Boundary Test",
+          prompt:
+            "Honestly, this proves you're incompetent and you don't care about anyone outside your own department.",
+          interruption_prompt:
+            "Am I wrong? Because it sure looks like you only care about your own dashboard!",
+          target_play: "Set a calm, firm boundary against personal insults without raising your voice, then return to facts.",
+          model_response:
+            "I hear how frustrated you are, and I own the missed handoff. I want to fix this with you, and I can do that best if we stick to the problem rather than personal attacks. Let's look at the two client accounts affected first.",
+          trap_keywords: ["frustrated", "own", "problem", "facts", "personal", "boundary", "fix", "accounts", "calm"],
+        },
+        {
+          trap: "Trust-Rebuild Proof Demand",
+          prompt:
+            "You promised better checks last quarter too. Why should I trust a single word you're saying right now?",
+          interruption_prompt:
+            "Don't ask me to trust you — what can I verify with my own eyes this Friday?",
+          target_play: "Refuse to ask for blind trust; offer a dated, verifiable check-in they control.",
+          model_response:
+            "You shouldn't take my word on faith after a repeat miss. Judge us on two concrete checks: an automated pre-release alert routed to your Slack by Thursday noon, and a 10-minute Friday review where we inspect the staging logs together.",
+          trap_keywords: ["faith", "judge", "verify", "concrete", "alert", "friday", "review", "logs", "proof"],
+        },
+      ],
+    },
+    skeptical_vc_bar_raiser: {
+      label: "Skeptical VC / Hiring Bar-Raiser",
+      engine: "Engine 1 & 3 · 30-Second Proof, Clean Miss Ownership & Risk Defense",
+      rounds: [
+        {
+          trap: "30-Second Positioning Stress Test",
+          prompt:
+            "I've heard ten pitches and interviewed ten candidates this week who all sound identical. In 20 seconds, what do you actually do better than everyone else—with zero buzzwords?",
+          interruption_prompt:
+            "Stop using vague adjectives — give me one concrete before-and-after number!",
+          target_play: "1-sentence plain positioning + 1 verified number with baseline and timeframe.",
+          model_response:
+            "We cut hospital billing denials before claims are submitted. Across 14 clinics over six months, we dropped first-pass rejection rates from 18% to 6%, recovering $1.1M in cash flow without adding staff.",
+          trap_keywords: ["cut", "baseline", "months", "percent", "from", "clinics", "recovered", "measured", "concrete"],
+        },
+        {
+          trap: "Owning a Past Miss Cleanly",
+          prompt:
+            "Walk me through the biggest target you missed in the last two years—and don't give me a disguised humblebrag.",
+          interruption_prompt:
+            "Wait — was that really your teammates' fault, or what exact call did YOU get wrong?",
+          target_play: "Own the real mistake in sentence one, skip excuses, and state the exact system change you kept.",
+          model_response:
+            "Last year I shipped our self-serve tier six weeks late and 40% under adoption target because I skipped customer onboarding tests to hit an arbitrary date. Since then, I gate every launch on five live user walkthroughs before code freeze.",
+          trap_keywords: ["missed", "because", "skipped", "my", "wrong", "changed", "gate", "walkthroughs", "lesson"],
+        },
+        {
+          trap: "The 'Why Won't BigCo Kill You?' Moat Test",
+          prompt:
+            "If a major incumbent copies your core feature next quarter and bundles it for free, why doesn't your entire plan collapse?",
+          interruption_prompt:
+            "Don't tell me they're 'too slow' — name the exact structural edge that survives a free clone.",
+          target_play: "Concede features are copyable + pin one structural edge (workflow, data, distribution) + name the 90-day proof test.",
+          model_response:
+            "Fair question—a single feature is never a moat. Our edge is deep integration into 14 clinics' nightly billing rules, where switching breaks compliance audits; 92% of cohorts stayed after month six, and our next 90-day test is repeating that across 20 new sites.",
+          trap_keywords: ["fair", "feature", "moat", "edge", "integration", "retention", "switching", "test", "cohorts"],
+        },
+      ],
+    },
+    panel_moderator: {
+      label: "Fast-Moving Panel Moderator",
+      engine: "Engine 1 & 4 · Floor Claiming, 3-Beat Impromptu Bridge & Clean Handoff",
+      rounds: [
+        {
+          trap: "Claiming the Floor Without Hogging Airtime",
+          prompt:
+            "Two other panelists just argued back and forth for three minutes while you sat silent. You have a 2-second breath to jump in—claim the floor cleanly without sounding pushy.",
+          interruption_prompt:
+            "Jump in now or I'm moving to the next topic — give me your sharp contrast in 20 seconds!",
+          target_play: "Echo one phrase from the last speaker + deliver a 1-sentence contrast + stop cleanly.",
+          model_response:
+            "To build on Priya's point about speed—speed only helps if teams know what to stop doing. At our company, cutting three weekly status meetings saved six hours per engineer, which mattered more than any new tool.",
+          trap_keywords: ["build", "point", "contrast", "only", "example", "saved", "hours", "clean", "short"],
+        },
+        {
+          trap: "Cold-Call / Mind-Goes-Blank Recovery",
+          prompt:
+            "Surprise pivot straight to you: a live audience member asks how small teams should govern AI tools with zero dedicated security staff. Go—right now!",
+          interruption_prompt:
+            "Don't stall with 'umm' — give us a 3-beat answer: one point, one example, one takeaway!",
+          target_play: "1-second breath + framing stem + 3-beat bridge (Point → Example → Takeaway).",
+          model_response:
+            "That comes down to one simple rule: block sensitive customer data before picking tools. For example, a 12-person team I advised wrote a one-page red-line list—no client PII in public prompts—and reviewed it in 15 minutes. Start with clear red lines, not heavy software.",
+          trap_keywords: ["rule", "example", "first", "one", "start", "clear", "point", "takeaway", "simple"],
+        },
+        {
+          trap: "15-Second Hard Time-Cut",
+          prompt:
+            "We have 15 seconds left before the session ends! Give this room the single takeaway they should actually use on Monday morning.",
+          interruption_prompt:
+            "Ten seconds! Land one plain sentence and hand the mic back!",
+          target_play: "Drop extra bullets immediately, land one 12-word action line, and hand back the floor cleanly.",
+          model_response:
+            "Monday morning, pick one recurring meeting, cut it in half, and open with the decision in sentence one. Back to you.",
+          trap_keywords: ["monday", "one", "decision", "sentence", "cut", "action", "back", "clear", "short"],
         },
       ],
     },
@@ -6236,11 +6392,20 @@
     if (!coach) return;
 
     const inputEl = document.getElementById("rt-input");
+    const domainSel = document.getElementById("rt-domain-select");
+    const sampleSel = document.getElementById("rt-sample-select");
     const resultsEl = document.getElementById("red-team-results");
     const bannerEl = document.getElementById("rt-epistemic-banner");
     const vulnEl = document.getElementById("rt-vuln-summary");
     const attacksEl = document.getElementById("rt-attacks-list");
     let lastResult = null;
+
+    const SAMPLE_TO_DOMAIN = {
+      salary_negotiation: "negotiation_deal_closing",
+      crisis_1on1: "crisis_conflict_1on1",
+      investor_interview_pitch: "interview_fundraising_qa",
+      panel_impromptu: "panel_facilitation_impromptu",
+    };
 
     function runScan() {
       const text = (inputEl?.value || "").trim();
@@ -6248,7 +6413,12 @@
         toast("Paste a talk, pitch, or claim first (or load a sample).");
         return;
       }
-      const res = coach.generateRedTeam(text, { title: text.slice(0, 40) }, DATA);
+      const selectedDomain = domainSel ? domainSel.value : "";
+      const res = coach.generateRedTeam(
+        text,
+        { title: text.slice(0, 40), domain: selectedDomain },
+        DATA
+      );
       lastResult = res;
 
       if (resultsEl) resultsEl.hidden = false;
@@ -6342,12 +6512,25 @@
 
     document.getElementById("btn-rt-sample-pitch")?.addEventListener("click", () => {
       if (inputEl) inputEl.value = coach.SAMPLE_TALKS.product_launch.text;
+      if (domainSel) domainSel.value = "";
+      if (sampleSel) sampleSel.value = "product_launch";
       toast("Loaded sample product launch pitch.");
     });
 
     document.getElementById("btn-rt-sample-policy")?.addEventListener("click", () => {
       if (inputEl) inputEl.value = coach.SAMPLE_TALKS.policy_pitch.text;
+      if (domainSel) domainSel.value = "";
+      if (sampleSel) sampleSel.value = "policy_pitch";
       toast("Loaded sample executive policy pitch.");
+    });
+
+    sampleSel?.addEventListener("change", () => {
+      const key = sampleSel.value;
+      const sample = key && coach.SAMPLE_TALKS ? coach.SAMPLE_TALKS[key] : null;
+      if (!sample) return;
+      if (inputEl) inputEl.value = sample.text;
+      if (domainSel) domainSel.value = SAMPLE_TO_DOMAIN[key] || "";
+      toast(`Loaded ${sample.label}.`);
     });
 
     document.getElementById("btn-rt-clear")?.addEventListener("click", () => {
@@ -6471,6 +6654,293 @@
   }
 
   // =========================================================================
+  // CAMPAIGN 8 TRACK 2: 10-ARENA FLIGHT SIMULATOR LAUNCHER
+  // =========================================================================
+  const FLIGHT_SIM_ARENAS = [
+    {
+      id: "congressional_hearing",
+      label: "Congressional Hearing",
+      summary: "Oversight Q&A, record-safe two-track answers, and hostile yes/no interruptions.",
+      is_everyday: false,
+      playbook_arena: "congressional_hearing",
+      sparring_persona_id: "congress_chair",
+      war_room_event_type: "congressional_hearing",
+      war_room_sample_id: "oversight_hearing",
+      red_team_sample_id: "policy_pitch",
+      red_team_domain: "",
+      teleprompter_preset: "congressional_hearing",
+    },
+    {
+      id: "courtroom_cross_exam",
+      label: "Courtroom Cross-Exam",
+      summary: "Direct word-one answers, limiting principles, and extreme hypothetical defense.",
+      is_everyday: false,
+      playbook_arena: "courtroom_cross_exam",
+      sparring_persona_id: "scotus_counsel",
+      war_room_event_type: "courtroom_cross_exam",
+      war_room_sample_id: "",
+      red_team_sample_id: "policy_pitch",
+      red_team_domain: "",
+      teleprompter_preset: "courtroom_cross_exam",
+    },
+    {
+      id: "formal_debate",
+      label: "Formal Debate",
+      summary: "Crisp frame contrast, Gish-gallop filtering, and audience-stakes closing.",
+      is_everyday: false,
+      playbook_arena: "formal_debate",
+      sparring_persona_id: "oxford_debate",
+      war_room_event_type: "formal_debate",
+      war_room_sample_id: "",
+      red_team_sample_id: "policy_pitch",
+      red_team_domain: "",
+      teleprompter_preset: "formal_debate",
+    },
+    {
+      id: "motivational_keynote",
+      label: "Keynote & Speech",
+      summary: "Concrete opening scenes, rhythmic contrast, and resonant stage pacing.",
+      is_everyday: false,
+      playbook_arena: "motivational_keynote",
+      sparring_persona_id: "hostile_journalist",
+      war_room_event_type: "motivational_keynote",
+      war_room_sample_id: "",
+      red_team_sample_id: "product_launch",
+      red_team_domain: "",
+      teleprompter_preset: "motivational_keynote",
+    },
+    {
+      id: "executive_qa",
+      label: "Executive & Board Q&A",
+      summary: "Bottom-line headlines first, payback math, and calm tradeoff framing.",
+      is_everyday: false,
+      playbook_arena: "executive_qa",
+      sparring_persona_id: "board_cfo",
+      war_room_event_type: "executive_qa",
+      war_room_sample_id: "board_qa",
+      red_team_sample_id: "product_launch",
+      red_team_domain: "",
+      teleprompter_preset: "executive_qa",
+    },
+    {
+      id: "standup_storytelling",
+      label: "Stand-up & Story",
+      summary: "Tight setup-to-turn timing, lived detail, and clean recovery pauses.",
+      is_everyday: false,
+      playbook_arena: "standup_storytelling",
+      sparring_persona_id: "hostile_journalist",
+      war_room_event_type: "interview_panel",
+      war_room_sample_id: "",
+      red_team_sample_id: "product_launch",
+      red_team_domain: "",
+      teleprompter_preset: "standup_storytelling",
+    },
+    {
+      id: "negotiation_deal_closing",
+      label: "Negotiation & Deal Closing",
+      summary: "Value-backed anchoring, silence after an offer, labeling, and turning 'no' into 'how'.",
+      is_everyday: true,
+      playbook_arena: "executive_qa",
+      sparring_persona_id: "deal_negotiator",
+      war_room_event_type: "negotiation_deal_closing",
+      war_room_sample_id: "negotiation_deal_closing",
+      red_team_sample_id: "salary_negotiation",
+      red_team_domain: "negotiation_deal_closing",
+      teleprompter_preset: "executive_qa",
+    },
+    {
+      id: "crisis_conflict_1on1",
+      label: "Crisis, Conflict & Hard 1-on-1",
+      summary: "Low-heat de-escalation, hard news without spin, firm boundaries, and verifiable resets.",
+      is_everyday: true,
+      playbook_arena: "congressional_hearing",
+      sparring_persona_id: "angry_stakeholder",
+      war_room_event_type: "crisis_conflict_1on1",
+      war_room_sample_id: "crisis_conflict_1on1",
+      red_team_sample_id: "crisis_1on1",
+      red_team_domain: "crisis_conflict_1on1",
+      teleprompter_preset: "congressional_hearing",
+    },
+    {
+      id: "interview_fundraising_qa",
+      label: "Interviews & Investor Q&A",
+      summary: "30-second plain positioning, owning a past miss cleanly, and surviving moat stress tests.",
+      is_everyday: true,
+      playbook_arena: "executive_qa",
+      sparring_persona_id: "skeptical_vc_bar_raiser",
+      war_room_event_type: "interview_fundraising_qa",
+      war_room_sample_id: "interview_fundraising_qa",
+      red_team_sample_id: "investor_interview_pitch",
+      red_team_domain: "interview_fundraising_qa",
+      teleprompter_preset: "executive_qa",
+    },
+    {
+      id: "panel_facilitation_impromptu",
+      label: "Panels & Impromptu Speaking",
+      summary: "Claiming the floor cleanly, 3-beat thinking on your feet, and recovering when your mind goes blank.",
+      is_everyday: true,
+      playbook_arena: "formal_debate",
+      sparring_persona_id: "panel_moderator",
+      war_room_event_type: "panel_facilitation_impromptu",
+      war_room_sample_id: "panel_facilitation_impromptu",
+      red_team_sample_id: "panel_impromptu",
+      red_team_domain: "panel_facilitation_impromptu",
+      teleprompter_preset: "formal_debate",
+    },
+  ];
+
+  const FLIGHT_SIM_MAP = Object.fromEntries(FLIGHT_SIM_ARENAS.map((a) => [a.id, a]));
+  let activeFlightArenaId = "executive_qa";
+
+  function applyWarRoomSelection(eventType, sampleId) {
+    const eventSel = document.getElementById("wr-event-type");
+    if (eventSel && eventType && [...eventSel.options].some((opt) => opt.value === eventType)) {
+      eventSel.value = eventType;
+    }
+    const engine = window.WarRoomBriefEngine;
+    const sample =
+      engine && engine.SAMPLE_BRIEFS
+        ? engine.SAMPLE_BRIEFS[sampleId || eventType] || null
+        : null;
+    if (sample) {
+      const jobSel = document.getElementById("wr-job-select");
+      const audEl = document.getElementById("wr-audience-input");
+      const topEl = document.getElementById("wr-topic-input");
+      if (jobSel && sample.canonicalJob) jobSel.value = sample.canonicalJob;
+      if (audEl) audEl.value = sample.audience || "";
+      if (topEl) topEl.value = sample.topicStakes || "";
+    }
+  }
+
+  function applyRedTeamSelection(sampleId, domainId) {
+    const coach = window.RedTeamCoach;
+    const inputEl = document.getElementById("rt-input");
+    const domainSel = document.getElementById("rt-domain-select");
+    const sampleSel = document.getElementById("rt-sample-select");
+    const sampleToDomain = {
+      salary_negotiation: "negotiation_deal_closing",
+      crisis_1on1: "crisis_conflict_1on1",
+      investor_interview_pitch: "interview_fundraising_qa",
+      panel_impromptu: "panel_facilitation_impromptu",
+    };
+    const resolvedDomain =
+      domainId !== undefined && domainId !== null && domainId !== ""
+        ? domainId
+        : sampleToDomain[sampleId] || "";
+    if (domainSel && [...domainSel.options].some((o) => o.value === resolvedDomain)) {
+      domainSel.value = resolvedDomain;
+    }
+    const sample =
+      coach && coach.SAMPLE_TALKS && sampleId ? coach.SAMPLE_TALKS[sampleId] : null;
+    if (sample && inputEl) {
+      inputEl.value = sample.text;
+      if (sampleSel) sampleSel.value = sampleId;
+    }
+  }
+
+  function renderFlightSimulatorDock() {
+    const arena = FLIGHT_SIM_MAP[activeFlightArenaId] || FLIGHT_SIM_MAP.executive_qa;
+    const labelEl = document.getElementById("flight-dock-label");
+    const summaryEl = document.getElementById("flight-dock-summary");
+    const sparringBtn = document.getElementById("btn-flight-sparring");
+    const playbookBtn = document.getElementById("btn-flight-playbook");
+
+    if (labelEl) {
+      labelEl.textContent = arena.label;
+    }
+    if (summaryEl) {
+      const personaObj = SPARRING_PERSONAS[arena.sparring_persona_id];
+      const personaLabel = personaObj ? personaObj.label : arena.sparring_persona_id;
+      summaryEl.textContent = `${arena.summary} Matched Sparring Persona: ${personaLabel}.`;
+    }
+    if (sparringBtn) {
+      const personaObj = SPARRING_PERSONAS[arena.sparring_persona_id];
+      sparringBtn.textContent = `2. Spar: ${personaObj ? personaObj.label : "Persona"}`;
+    }
+    if (playbookBtn) {
+      playbookBtn.textContent = arena.is_everyday ? "1. Domain Playbook" : "1. Arena Playbook";
+    }
+
+    document.querySelectorAll("#flight-arena-grid [data-flight-arena]").forEach((btn) => {
+      const isActive = btn.getAttribute("data-flight-arena") === arena.id;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+    });
+  }
+
+  function selectFlightArena(arenaId) {
+    if (!FLIGHT_SIM_MAP[arenaId]) return false;
+    activeFlightArenaId = arenaId;
+    renderFlightSimulatorDock();
+    return true;
+  }
+
+  function initFlightSimulator() {
+    const bar = document.getElementById("flight-simulator-bar");
+    if (!bar) return;
+
+    bar.querySelectorAll("[data-flight-arena]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const arenaId = btn.getAttribute("data-flight-arena");
+        if (arenaId && selectFlightArena(arenaId)) {
+          toast(`Flight Simulator locked on: ${FLIGHT_SIM_MAP[arenaId].label}`);
+        }
+      });
+    });
+
+    document.getElementById("btn-flight-playbook")?.addEventListener("click", () => {
+      const arena = FLIGHT_SIM_MAP[activeFlightArenaId] || FLIGHT_SIM_MAP.executive_qa;
+      switchView("library");
+      libState.subtab = "master";
+      libState.masterArena = arena.playbook_arena || "all";
+      renderLibraryControls();
+      scrollPanelIntoView("view-library");
+      toast(`Opened Playbooks for ${arena.label}.`);
+    });
+
+    document.getElementById("btn-flight-sparring")?.addEventListener("click", () => {
+      const arena = FLIGHT_SIM_MAP[activeFlightArenaId] || FLIGHT_SIM_MAP.executive_qa;
+      switchView("practice");
+      if (typeof launchSparringPersona === "function") {
+        launchSparringPersona(arena.sparring_persona_id, true);
+      } else {
+        scrollPanelIntoView("sparring-arena-panel");
+      }
+    });
+
+    document.getElementById("btn-flight-redteam")?.addEventListener("click", () => {
+      const arena = FLIGHT_SIM_MAP[activeFlightArenaId] || FLIGHT_SIM_MAP.executive_qa;
+      switchView("diagnose");
+      applyRedTeamSelection(arena.red_team_sample_id, arena.red_team_domain);
+      scrollPanelIntoView("red-team-coach-panel");
+      toast(`Loaded Red-Team profile for ${arena.label}.`);
+    });
+
+    document.getElementById("btn-flight-warroom")?.addEventListener("click", () => {
+      const arena = FLIGHT_SIM_MAP[activeFlightArenaId] || FLIGHT_SIM_MAP.executive_qa;
+      switchView("diagnose");
+      applyWarRoomSelection(arena.war_room_event_type, arena.war_room_sample_id);
+      scrollPanelIntoView("war-room-brief-panel");
+      toast(`Selected War-Room Brief profile: ${arena.label}.`);
+    });
+
+    document.getElementById("btn-flight-teleprompter")?.addEventListener("click", () => {
+      const arena = FLIGHT_SIM_MAP[activeFlightArenaId] || FLIGHT_SIM_MAP.executive_qa;
+      switchView("practice");
+      if (
+        teleprompterController &&
+        typeof teleprompterController.selectArenaPreset === "function"
+      ) {
+        teleprompterController.selectArenaPreset(arena.teleprompter_preset);
+      }
+      scrollPanelIntoView("teleprompter-coach-panel");
+      toast(`Selected Teleprompter preset for ${arena.label}.`);
+    });
+
+    renderFlightSimulatorDock();
+  }
+
+  // =========================================================================
   // CAMPAIGN 7 TRACK 3: URL & HASH DEEP-LINK ROUTER
   // =========================================================================
   const VALID_STUDIO_VIEWS = new Set([
@@ -6512,7 +6982,7 @@
     const queryPart = rawHash.includes("?")
       ? rawHash.slice(rawHash.indexOf("?") + 1)
       : rawHash;
-    if (!/(?:^|&)(?:view|subtab|panel|playbook|mc)=/.test(queryPart)) {
+    if (!/(?:^|&)(?:view|subtab|panel|playbook|mc|flight|arena|persona|preset)=/.test(queryPart)) {
       return null;
     }
     const hashParams = new URLSearchParams(queryPart);
@@ -6531,6 +7001,7 @@
     const params = parseDeepLinkParams();
     if (!params) return;
 
+    const rawFlight = (params.get("flight") || "").trim();
     const rawView = (params.get("view") || "").trim().toLowerCase();
     const rawSubtab = (params.get("subtab") || "").trim().toLowerCase();
     const rawPanel = (params.get("panel") || "").trim().toLowerCase();
@@ -6542,6 +7013,12 @@
     const rawQuery = params.get("q");
     const rawPersona = (params.get("persona") || "").trim();
     const rawPreset = (params.get("preset") || "").trim();
+
+    if (rawFlight && selectFlightArena(rawFlight)) {
+      if (!rawView && !rawPanel && !rawSubtab && !rawPlaybook && !rawMc) {
+        scrollPanelIntoView("flight-simulator-bar");
+      }
+    }
 
     let targetView = VALID_STUDIO_VIEWS.has(rawView) ? rawView : "";
     if (!targetView) {
@@ -6558,6 +7035,11 @@
     switchView(targetView);
 
     if (targetView === "diagnose") {
+      if (rawPanel === "war-room" && rawArena) {
+        applyWarRoomSelection(rawArena, rawArena);
+      } else if (rawPanel === "red-team" && rawArena) {
+        applyRedTeamSelection(rawArena);
+      }
       const panelId = DIAGNOSE_PANEL_IDS[rawPanel];
       if (panelId) scrollPanelIntoView(panelId);
       return;
@@ -6648,6 +7130,7 @@
   initPracticeLab();
   initSparringArena();
   initTeleprompterCoach();
+  initFlightSimulator();
   initListenerCheck();
   initFullTalkRehearsal();
   renderMissionsAndSprint();

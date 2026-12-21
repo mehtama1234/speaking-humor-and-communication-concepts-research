@@ -735,6 +735,16 @@ def load_transition_escalation_atlas() -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def load_everyday_domains_pack() -> dict[str, Any]:
+    path = ROOT / "analysis/everyday-domains-pack.json"
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"Missing required everyday domains pack: {path}. "
+            "Run scripts/build_everyday_domains_pack.py first."
+        )
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 FORBIDDEN_PROSODY_KEYS = {
     "confidence_score",
     "charisma_score",
@@ -778,6 +788,7 @@ def main() -> int:
     masterclasses_raw = load_masterclass_case_studies()
     prosody_raw = load_prosody_timing_atlas()
     transition_raw = load_transition_escalation_atlas()
+    everyday_domains_pack = load_everyday_domains_pack()
 
     promo_by_job = {row["canonical_job"]: row for row in promotion_status.get("jobs", [])}
     for j in jobs:
@@ -917,6 +928,44 @@ def main() -> int:
         for ex in trans_examples
     ), "Expected every transition verified_example to be disk_verified == True and epistemic_status == 'provisional'"
 
+    # Validate Campaign 8 Track 1: 4 Everyday High-Stakes Domains Pack
+    ed_domains = everyday_domains_pack.get("domains", [])
+    ed_totals = everyday_domains_pack.get("totals", {})
+    assert everyday_domains_pack.get("epistemic_status") == "provisional", (
+        f"Expected everyday_domains_pack epistemic_status == 'provisional', found {everyday_domains_pack.get('epistemic_status')!r}"
+    )
+    assert (
+        type(everyday_domains_pack.get("promoted_jobs")) is int
+        and everyday_domains_pack.get("promoted_jobs") == 0
+    ), f"Expected everyday_domains_pack promoted_jobs == 0 (int), found {everyday_domains_pack.get('promoted_jobs')!r}"
+    assert everyday_domains_pack.get("total_jobs") == 18, (
+        f"Expected everyday_domains_pack total_jobs == 18, found {everyday_domains_pack.get('total_jobs')!r}"
+    )
+    assert len(ed_domains) == 4, (
+        f"Expected 4 everyday domains, found {len(ed_domains)}"
+    )
+    assert ed_totals.get("disk_verified_ratio") == 1.0, (
+        f"Expected everyday_domains_pack disk_verified_ratio == 1.0, found {ed_totals.get('disk_verified_ratio')!r}"
+    )
+    assert ed_totals.get("techniques") == 16, (
+        f"Expected everyday_domains_pack techniques == 16, found {ed_totals.get('techniques')!r}"
+    )
+    assert ed_totals.get("verified_transcript_links") == 16 and ed_totals.get("disk_verified_count") == 16, (
+        f"Expected 16/16 disk-verified everyday domain links, found {ed_totals.get('disk_verified_count')!r}/{ed_totals.get('verified_transcript_links')!r}"
+    )
+    for dom in ed_domains:
+        assert dom.get("epistemic_status") == "provisional" and dom.get("promoted_jobs") == 0, (
+            f"Expected provisional everyday domain with promoted_jobs == 0: {dom.get('id')!r}"
+        )
+        assert len(dom.get("techniques", [])) == 4, (
+            f"Expected 4 techniques in domain {dom.get('id')!r}, found {len(dom.get('techniques', []))}"
+        )
+        assert all(
+            lk.get("disk_verified") is True and lk.get("epistemic_status") == "provisional"
+            for lk in dom.get("verified_transcript_links", [])
+        ), f"Expected all transcript links disk_verified and provisional in {dom.get('id')!r}"
+    assert_no_forbidden_keys(everyday_domains_pack, FORBIDDEN_PROSODY_KEYS, "everyday_domains_pack")
+
     compact_excerpt_keys = (
         "id",
         "corpus",
@@ -956,8 +1005,10 @@ def main() -> int:
         "epistemic_status": "provisional",
         "promoted_jobs": 0,
         "total_jobs": 18,
+        "event_profiles": 10,
+        "everyday_domain_profiles": 4,
         "claim_boundary": (
-            "Provisional 1-page pre-event War-Room Brief generator (0/18 communication jobs promoted). "
+            "Provisional 1-page pre-event War-Room Brief generator across 10 arenas (6 core + 4 everyday high-stakes domains; 0/18 communication jobs promoted). "
             "Synthesizes local 585-transcript arena signatures and structural playbooks for self-practice only."
         ),
     }
@@ -966,11 +1017,12 @@ def main() -> int:
         "epistemic_status": "provisional",
         "promoted_jobs": 0,
         "total_jobs": 18,
-        "personas": 5,
+        "personas": 9,
+        "everyday_domain_profiles": 4,
         "vulnerability_categories": ["absolutes", "missing_denominators", "hidden_premises"],
         "claim_boundary": (
             "Provisional 100% client-side Red-Team My Talk scanner (0/18 communication jobs promoted). "
-            "Flags absolutes, missing denominators, and hidden premises to generate 5-persona Two-Track sparring drills only."
+            "Flags absolutes, missing denominators, and hidden premises to generate 9-persona Two-Track sparring drills across 10 arenas only."
         ),
     }
 
@@ -1050,7 +1102,35 @@ def main() -> int:
                 "promoted_jobs": 0,
             }
         )
-    assert len(workbook_flashcards) >= 16, f"Expected >=16 workbook flashcards, found {len(workbook_flashcards)}"
+    ed_fc_idx = 0
+    for dom in ed_domains:
+        drill = dom.get("drill_90s", {})
+        drill_text = (
+            f"{drill.get('title', '')}: {drill.get('setup', '')}".strip(": ")
+            if isinstance(drill, dict)
+            else str(drill)
+        )
+        for tech in dom.get("techniques", []):
+            ed_fc_idx += 1
+            workbook_flashcards.append(
+                {
+                    "id": f"wb-ed-{ed_fc_idx:02d}",
+                    "source_kind": "everyday_domain",
+                    "category": dom["id"],
+                    "arena": dom["id"],
+                    "title": f"{dom.get('short_label', dom.get('title', ''))}: {tech.get('name', '')}",
+                    "trap_prompt": f"{tech.get('trigger_trap', '')} Failure mode: {tech.get('failure_mode', '')}".strip(),
+                    "structural_formula": tech.get("fill_in_blank", ""),
+                    "counter_move": tech.get("counter_move", ""),
+                    "ethical_use": tech.get("prosody_cue", ""),
+                    "practice_drill": drill_text,
+                    "non_fit_warning": dom.get("non_fit_warning", ""),
+                    "epistemic_status": "provisional",
+                    "promoted_jobs": 0,
+                }
+            )
+    assert ed_fc_idx == 16, f"Expected 16 everyday-domain flashcards, found {ed_fc_idx}"
+    assert len(workbook_flashcards) == 47, f"Expected 47 workbook flashcards, found {len(workbook_flashcards)}"
 
     field_workbook_bundle = {
         "epistemic_status": "provisional",
@@ -1061,20 +1141,23 @@ def main() -> int:
         "flashcards_count": len(workbook_flashcards),
         "claim_boundary": (
             "Provisional standalone Offline Field Workbook & Trap-to-Counter Active-Recall Flashcards "
-            "(0/18 communication jobs promoted). Local-only study & print companion — never validated effectiveness proof."
+            "(47 cards across rhetoric defense, 15 master playbooks, and 4 everyday high-stakes domains; 0/18 communication jobs promoted). "
+            "Local-only study & print companion — never validated effectiveness proof."
         ),
         "flashcards": workbook_flashcards,
     }
 
     bundle = {
-        "schema_version": "2.3",
+        "schema_version": "2.4",
         "product": "Speaking Practice Studio",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "epistemic_boundary": (
             "All 18 communication-job cards (0/18 promoted), 55 presentation themes/subthemes, 24 compound triads, "
             "16 rhetoric/framing/propaganda-defense moves, 12 high-stakes arena deconstructions, "
             "5 master engines / 20 subthemes / 60 micro-techniques / 15 playbooks, "
-            "8 speaker archetypes & arena signatures, personal speech diagnostics, 1-page war-room briefs, "
+            "4 Everyday High-Stakes Domains (16 techniques, 16 disk-verified transcript links), "
+            "10-Arena Flight Simulator launcher & 9-persona / 27-round Live Adversarial Sparring Arena, "
+            "8 speaker archetypes & arena signatures, personal speech diagnostics, 1-page war-room briefs across 10 arenas, "
             "Red-Team My Talk adversarial drills, 505-transcript Prosody & Turn-Timing Arena IQR bands, "
             "5-Engine Skill Radar & 14-Day Mastery Plan self-tracking, "
             f"585-transcript Cross-Arena Move-Transition Escalation Atlas ({len(trans_examples)} 100% disk-verified examples across 6 arenas), "
@@ -1118,6 +1201,12 @@ def main() -> int:
             "transition_atlas_transitions": trans_totals.get("total_transitions", 0),
             "transition_atlas_verified_examples": len(trans_examples),
             "transition_atlas_verified_pct": 100.0,
+            "everyday_domains": len(ed_domains),
+            "everyday_domain_techniques": ed_totals.get("techniques", 16),
+            "everyday_domain_verified_links": ed_totals.get("verified_transcript_links", 16),
+            "sparring_personas": 9,
+            "sparring_rounds": 27,
+            "flight_simulator_arenas": 10,
             "workbook_flashcards": len(workbook_flashcards),
             "novel_candidates": len(novel_candidates.get("candidates", [])),
             "promoted_jobs": promotion_status.get("summary", {}).get("promoted_jobs", 0),
@@ -1140,6 +1229,7 @@ def main() -> int:
         "masterclass_case_studies": masterclasses_raw,
         "prosody_timing_atlas": prosody_raw,
         "transition_escalation_atlas": transition_raw,
+        "everyday_domains_pack": everyday_domains_pack,
         "teleprompter_coach": teleprompter_coach_meta,
         "field_workbook": field_workbook_bundle,
         "war_room_briefs": war_room_briefs_meta,
@@ -1182,6 +1272,8 @@ def main() -> int:
         f"{bundle['counts']['arena_deconstructions']} arena deconstructions, "
         f"{bundle['counts']['concept_tensions']} concept tensions, "
         f"{bundle['counts']['master_engines']} master engines / {bundle['counts']['master_playbooks']} playbooks, "
+        f"{bundle['counts']['everyday_domains']} everyday domains ({bundle['counts']['everyday_domain_techniques']} techniques, {bundle['counts']['everyday_domain_verified_links']} verified links), "
+        f"{bundle['counts']['flight_simulator_arenas']} flight-simulator arenas / {bundle['counts']['sparring_personas']} sparring personas ({bundle['counts']['sparring_rounds']} rounds), "
         f"{bundle['counts']['primary_adversarial_transcripts']} primary adversarial transcripts, "
         f"{bundle['counts']['speaker_archetypes']} speaker archetypes across {bundle['counts']['archetype_arenas']} arenas, "
         f"{bundle['counts']['masterclasses']} masterclasses ({bundle['counts']['masterclass_beats']} verified beats), "

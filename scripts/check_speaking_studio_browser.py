@@ -84,8 +84,36 @@ def main() -> int:
                     assert page.locator("#room-options .choice-btn").count() == 11
                     assert page.locator("#plan-launch-lab").is_visible()
                     assert page.locator('.studio-header a[href="./pilot-kit.html"]').is_visible()
+                    assert page.locator('.studio-header a[href="./domains.html"]').is_visible()
                     assert "0/18 promoted" in page.locator("#epistemic-summary").inner_text()
                     assert "8 masterclasses" in page.locator("#epistemic-summary").inner_text()
+
+                    # Campaign 8 (390px & 1280px): 10-Arena Flight Simulator Launcher & 9-Persona Sparring Arena
+                    assert page.locator("#flight-simulator-bar").is_visible()
+                    assert page.locator("#flight-arena-grid [data-flight-arena]").count() == 10
+                    page.locator('#flight-arena-grid [data-flight-arena="negotiation_deal_closing"]').click()
+                    assert page.locator("#flight-sim-dock").is_visible()
+                    assert "negotiation" in page.locator("#flight-dock-label").inner_text().lower()
+                    overflow_flight = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                    assert not overflow_flight, f"Horizontal overflow on 10-Arena Flight Simulator at width={width}"
+                    page.locator("#btn-flight-sparring").click()
+                    assert page.locator("#view-practice.is-active").is_visible()
+                    assert page.locator("#sparring-arena-panel").is_visible()
+                    assert page.locator("#sparring-persona-bar [data-persona]").count() == 9
+                    assert page.locator('#sparring-persona-bar [data-persona="deal_negotiator"].btn-dark').is_visible()
+                    assert "Round 1 of 3" in page.locator("#sparring-round-badge").inner_text()
+                    page.fill(
+                        "#sparring-response-input",
+                        "It sounds like budget certainty is your top priority. Based on market data for this scope, our target is $180K—how can we structure performance milestones so that fits?",
+                    )
+                    page.locator("#btn-sparring-grade").click()
+                    assert page.locator("#sparring-feedback").is_visible()
+                    overflow_sparring9 = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                    assert not overflow_sparring9, f"Horizontal overflow on 9-Persona Sparring Arena at width={width}"
+                    # Reset sparring persona and return to Diagnose view for subsequent checks
+                    page.locator('#sparring-persona-bar [data-persona="congress_chair"]').click()
+                    page.locator("#tab-diagnose").click()
+                    assert page.locator("#view-diagnose.is-active").is_visible()
 
                     if width == 390:
                         # Campaign 3 Track 1 + Campaign 4 Track 3a (390px): Speech Diagnostic Workbench + Exports + 0 overflow
@@ -777,7 +805,7 @@ def main() -> int:
                         assert dl_path is not None, "Expected downloaded backup file path"
                         exported_envelope = json.loads(Path(dl_path).read_text(encoding="utf-8"))
                         assert exported_envelope.get("backup_type") == "speaking_practice_studio_full_state"
-                        assert exported_envelope.get("schema_version") == "2.3"
+                        assert exported_envelope.get("schema_version") == "2.4"
                         assert exported_envelope.get("storage_key") == "speaking_practice_studio_state_v1"
                         assert len(exported_envelope.get("state", {}).get("practiceRecords", [])) >= 2
                         assert len(exported_envelope.get("state", {}).get("speechDiagnostics", [])) == 1
@@ -830,7 +858,7 @@ def main() -> int:
                         assert page.locator("#promotion-matrix-list .plan-item").count() == 18
                         assert page.locator("#novel-candidates-grid .item-card").count() == 15
 
-                        # 8. Check PWA manifest, service worker activation, and SW v15 cache name
+                        # 8. Check PWA manifest, service worker activation, and SW v16 cache name
                         manifest_ok = page.evaluate(
                             "fetch('./manifest.webmanifest').then(r => r.json()).then(m => m.name === 'Speaking Practice Studio')"
                         )
@@ -840,9 +868,10 @@ def main() -> int:
                         )
                         assert sw_ok, "PWA service worker failed to activate"
                         sw_src = (ROOT / "site/sw.js").read_text(encoding="utf-8")
-                        assert "speaking-practice-studio-v15" in sw_src, "Expected site/sw.js to contain speaking-practice-studio-v15"
+                        assert "speaking-practice-studio-v16" in sw_src, "Expected site/sw.js to contain speaking-practice-studio-v16"
                         assert "./red-team-coach.js" in sw_src and "./mastery-tracker.js" in sw_src, "Expected site/sw.js to precache Campaign 5 modules"
                         assert "./teleprompter-coach.js" in sw_src and "./workbook.html" in sw_src, "Expected site/sw.js to precache Campaign 6 assets"
+                        assert "./domains.html" in sw_src and "./course-editorial.css" in sw_src, "Expected site/sw.js to precache Campaign 8 assets"
 
                     # 9. Verify standalone shareable 2-minute listener check page
                     open_page(
@@ -910,7 +939,7 @@ def main() -> int:
                     wb_epistemic = page.locator("#wb-epistemic-banner").inner_text()
                     assert "Provisional" in wb_epistemic and "0/18" in wb_epistemic
                     assert page.locator("main.workbook-main").is_visible()
-                    for nav_href in ("./index.html", "./studio.html", "./workbook.html", "./pilot-kit.html", "./speaking-practice.html"):
+                    for nav_href in ("./index.html", "./domains.html", "./studio.html", "./workbook.html", "./pilot-kit.html", "./speaking-practice.html"):
                         assert page.locator(f'.studio-header a[href="{nav_href}"]').first.is_visible(), (
                             f"Missing unified nav link {nav_href} on workbook.html at width={width}"
                         )
@@ -919,6 +948,8 @@ def main() -> int:
                     assert page.locator("#wb-playbooks-grid [data-wb-playbook]").count() == 15
                     assert page.locator("#wb-transitions-tbody tr").count() >= 6
                     assert page.locator("#wb-moves-grid [data-wb-move]").count() == 27
+                    assert page.locator("#wb-everyday-domains-section").is_visible()
+                    assert page.locator("#wb-everyday-domains-grid [data-wb-domain]").count() == 4
                     assert not page.locator("#wb-flashcard-stage").evaluate("el => el.classList.contains('is-flipped')")
                     page.locator("#btn-wb-flip").click()
                     assert page.locator("#wb-flashcard-stage").evaluate("el => el.classList.contains('is-flipped')")
@@ -928,7 +959,8 @@ def main() -> int:
                         "Object.values(JSON.parse(localStorage.getItem('speaking_workbook_flashcards_v1') || '{}')).includes('got_it')"
                     )
                     assert wb_mastery_saved, f"Expected workbook flashcard mastery persisted at width={width}"
-                    assert "1 /" in page.locator("#wb-mastery-summary").inner_text()
+                    wb_summary_txt = page.locator("#wb-mastery-summary").inner_text()
+                    assert "1 / 47" in wb_summary_txt, f"Expected '1 / 47' in workbook mastery summary, got: {wb_summary_txt}"
                     wb_html_src = (ROOT / "site/workbook.html").read_text(encoding="utf-8")
                     assert "@media print" in wb_html_src and ".workbook-main" in wb_html_src
 
@@ -942,9 +974,11 @@ def main() -> int:
                     idx_body_lower = page.evaluate("document.body.innerText.toLowerCase()")
                     assert "campaign 2" not in idx_body_lower, f"Stale 'Campaign 2' text found on index.html at width={width}"
                     assert "ten complementary" not in idx_body_lower, f"Stale 'ten complementary' text found on index.html at width={width}"
+                    assert page.locator('.topnav a[href="./domains.html"]').is_visible()
                     assert page.locator('.topnav a[href="./studio.html"]').is_visible()
                     assert page.locator('.topnav a[href="./pilot-kit.html"]').is_visible()
                     assert page.locator('.topnav a[href="./workbook.html"]').is_visible()
+                    assert page.locator('.hero-actions a[href="./domains.html"]').is_visible()
                     assert page.locator('.hero-actions a[href="./studio.html"]').is_visible()
                     assert page.locator('.hero-actions a[href="./pilot-kit.html"]').is_visible()
                     assert page.locator('.hero-actions a[href="./workbook.html"]').is_visible()
@@ -1026,6 +1060,38 @@ def main() -> int:
                                 and p.locator("#tp-arena-select").input_value() == "executive_qa"
                             ),
                         ),
+                        (
+                            "?flight=negotiation_deal_closing",
+                            lambda p: (
+                                p.locator("#flight-simulator-bar").is_visible()
+                                and p.locator("#flight-sim-dock").is_visible()
+                                and "negotiation" in p.locator("#flight-dock-label").inner_text().lower()
+                            ),
+                        ),
+                        (
+                            "?view=practice&panel=sparring&persona=deal_negotiator",
+                            lambda p: (
+                                p.locator("#view-practice.is-active").is_visible()
+                                and p.locator("#sparring-arena-panel").is_visible()
+                                and p.locator('#sparring-persona-bar [data-persona="deal_negotiator"].btn-dark').is_visible()
+                            ),
+                        ),
+                        (
+                            "?view=diagnose&panel=war-room&arena=crisis_conflict_1on1",
+                            lambda p: (
+                                p.locator("#view-diagnose.is-active").is_visible()
+                                and p.locator("#war-room-brief-panel").is_visible()
+                                and p.locator("#wr-event-type").input_value() == "crisis_conflict_1on1"
+                            ),
+                        ),
+                        (
+                            "?view=diagnose&panel=red-team&arena=investor_interview_pitch",
+                            lambda p: (
+                                p.locator("#view-diagnose.is-active").is_visible()
+                                and p.locator("#red-team-coach-panel").is_visible()
+                                and p.locator("#rt-sample-select").input_value() == "investor_interview_pitch"
+                            ),
+                        ),
                     ]
                     for query_str, check_fn in deep_link_cases:
                         open_page(f"http://127.0.0.1:{port}/site/studio.html{query_str}")
@@ -1078,7 +1144,7 @@ def main() -> int:
                         page.wait_for_selector(".c7-unit-deep-dive", timeout=10000)
                         overflow_course = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
                         assert not overflow_course, f"Horizontal overflow on {course_page} at width={width}"
-                        for nav_href in ("./index.html", "./studio.html", "./workbook.html", "./pilot-kit.html", "./speaking-practice.html"):
+                        for nav_href in ("./index.html", "./domains.html", "./studio.html", "./workbook.html", "./pilot-kit.html", "./speaking-practice.html"):
                             assert page.locator(f'.c7-topnav a[href="{nav_href}"]').first.is_visible(), (
                                 f"Missing unified nav link {nav_href} on {course_page} at width={width}"
                             )
@@ -1111,7 +1177,7 @@ def main() -> int:
                     page.wait_for_selector(".jump-index", timeout=10000)
                     overflow_sp = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
                     assert not overflow_sp, f"Horizontal overflow on speaking-practice.html at width={width}"
-                    for nav_href in ("./index.html", "./studio.html", "./workbook.html", "./pilot-kit.html", "./speaking-practice.html"):
+                    for nav_href in ("./index.html", "./domains.html", "./studio.html", "./workbook.html", "./pilot-kit.html", "./speaking-practice.html"):
                         assert page.locator(f'nav.top a[href="{nav_href}"]').first.is_visible(), (
                             f"Missing unified nav link {nav_href} on speaking-practice.html at width={width}"
                         )
@@ -1127,6 +1193,31 @@ def main() -> int:
                     assert page.locator('.drill-in-studio a[href^="./studio.html?"]').count() >= 27, (
                         f"Expected Studio deep links inside .drill-in-studio at width={width}"
                     )
+
+                    # 15. Verify Illustrated Domains Showcase (site/domains.html) at both 390px & 1280px
+                    open_page(f"http://127.0.0.1:{port}/site/domains.html")
+                    page.wait_for_selector("#domains-epistemic-banner", timeout=10000)
+                    overflow_dom = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                    assert not overflow_dom, f"Horizontal overflow on domains.html at width={width}"
+                    dom_epistemic = page.locator("#domains-epistemic-banner").inner_text()
+                    assert "Provisional" in dom_epistemic and "0/18" in dom_epistemic, (
+                        f"Missing provisional 0/18 notice on domains.html at width={width}: {dom_epistemic}"
+                    )
+                    for nav_href in ("./index.html", "./domains.html", "./studio.html", "./workbook.html", "./pilot-kit.html", "./speaking-practice.html"):
+                        assert page.locator(f'.c7-topnav a[href="{nav_href}"]').first.is_visible(), (
+                            f"Missing unified nav link {nav_href} on domains.html at width={width}"
+                        )
+                    assert page.locator("#ten-arena-overview-grid .c8-arena-card").count() == 10, (
+                        f"Expected 10 arena overview cards on domains.html at width={width}"
+                    )
+                    for svg_id in ("#svg-negotiation-anchor", "#svg-deescalation-curve", "#svg-proof-triangle", "#svg-impromptu-bridge"):
+                        svg_box = page.locator(svg_id).bounding_box()
+                        assert svg_box and svg_box["width"] > 0 and svg_box["height"] > 0, (
+                            f"Expected non-zero bounding box for {svg_id} on domains.html at width={width}, got {svg_box}"
+                        )
+                    assert page.locator('a[href^="./studio.html?"]').count() >= 26, (
+                        f"Expected >= 26 direct Studio deep links on domains.html at width={width}"
+                    )
                 finally:
                     if page is not None and not page.is_closed():
                         page.close()
@@ -1137,7 +1228,7 @@ def main() -> int:
 
     assert not console_errors, f"Console errors: {console_errors}"
     assert not page_errors, f"Page errors: {page_errors}"
-    print("PASS: Speaking Practice Studio full smoke test (390px & 1280px, Index + 8 Quick-Launch + 5-Engine SVG + Studio Schema 2.3 + 7 Deep-Link Routes + Teleprompter Coach + Next-Beat Recommender + Offline Field Workbook + Curriculum & Units 1-6 Deep-Why/SVGs + Readable Course Book + Rehearsal + Rhetoric + Track B Proofs + Track C Voice Sparring + Adaptive Gauntlet & Delta Replay + Archetype Explorer + Acoustic Mirror + PWA SW v15 + Listener Check + Track D Pilot Kit, 0 errors)")
+    print("PASS: Speaking Practice Studio full smoke test (390px & 1280px, Index + 8 Quick-Launch + 5-Engine SVG + Domains Page 4 SVGs + Studio Schema 2.4 + 10-Arena Flight Simulator + 9-Persona Sparring + 11 Deep-Link Routes + Teleprompter Coach + Next-Beat Recommender + Offline Field Workbook 47 Cards & Section 2E + Curriculum & Units 1-6 Deep-Why/SVGs + Readable Course Book + Rehearsal + Rhetoric + Track B Proofs + Track C Voice Sparring + Adaptive Gauntlet & Delta Replay + Archetype Explorer + Acoustic Mirror + PWA SW v16 + Listener Check + Track D Pilot Kit, 0 errors)")
     return 0
 
 
