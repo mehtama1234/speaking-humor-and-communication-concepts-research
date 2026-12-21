@@ -1,0 +1,1355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Live 2-Person Partner Roleplay &amp; Coach Room · Speaking Practice Studio</title>
+    <meta
+      name="description"
+      content="Zero-backend live 2-person speaking roleplay room across 14 high-stakes arenas: toggle Speaker View (cue card and live timer) vs Partner/Coach View (adversarial traps, live interruption trigger, 4-gate observer scorecard), shareable scenario links, JSON export, and Listener Check launch."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./studio.css" />
+    <link rel="stylesheet" href="./course-editorial.css" />
+    <style>
+      .rp-page {
+        background: var(--bg, #f6f1e6);
+        color: var(--ink, #1a1b1e);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .rp-shell {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 24px 16px 56px;
+        display: grid;
+        gap: 20px;
+      }
+
+      .rp-hero {
+        background: #fffaf1;
+        border: 1px solid rgba(26, 27, 30, 0.14);
+        border-radius: 16px;
+        padding: 22px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .rp-hero h1 {
+        margin: 0;
+        font-family: "Fraunces", Georgia, serif;
+        font-size: clamp(1.55rem, 3vw, 2.25rem);
+        line-height: 1.15;
+        color: #15252e;
+      }
+
+      .rp-hero p {
+        margin: 0;
+        color: #3d4650;
+        font-size: 0.98rem;
+        line-height: 1.55;
+      }
+
+      .rp-controls-card,
+      .rp-stage-card,
+      .rp-share-card {
+        background: #fffaf1;
+        border: 1px solid rgba(26, 27, 30, 0.14);
+        border-radius: 16px;
+        padding: 20px;
+        display: grid;
+        gap: 16px;
+        min-width: 0;
+      }
+
+      .rp-controls-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+        gap: 14px;
+        align-items: end;
+      }
+
+      .rp-field {
+        display: grid;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .rp-field label {
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #24635f;
+      }
+
+      .rp-field select,
+      .rp-field input,
+      .rp-field textarea {
+        width: 100%;
+        box-sizing: border-box;
+        border: 1px solid rgba(26, 27, 30, 0.22);
+        border-radius: 10px;
+        padding: 10px 12px;
+        font: inherit;
+        font-size: 0.94rem;
+        background: #ffffff;
+        color: #1a1b1e;
+      }
+
+      .rp-role-switch {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .rp-role-btn {
+        flex: 1 1 180px;
+        border: 2px solid rgba(26, 27, 30, 0.18);
+        background: #f5efe3;
+        color: #1a1b1e;
+        border-radius: 12px;
+        padding: 12px 16px;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: left;
+        display: grid;
+        gap: 3px;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+
+      .rp-role-btn small {
+        font-weight: 500;
+        font-size: 0.82rem;
+        color: #4f5862;
+      }
+
+      .rp-role-btn[aria-pressed="true"] {
+        background: #15252e;
+        border-color: #15252e;
+        color: #fffaf1;
+      }
+
+      .rp-role-btn[aria-pressed="true"] small {
+        color: #c9dde4;
+      }
+
+      .rp-hidden {
+        display: none !important;
+      }
+
+      .rp-split {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+        gap: 16px;
+        min-width: 0;
+      }
+
+      .rp-panel {
+        background: #ffffff;
+        border: 1px solid rgba(26, 27, 30, 0.12);
+        border-radius: 14px;
+        padding: 18px;
+        display: grid;
+        gap: 12px;
+        align-content: start;
+        min-width: 0;
+      }
+
+      .rp-panel h2,
+      .rp-panel h3 {
+        margin: 0;
+        font-family: "Fraunces", Georgia, serif;
+        font-size: 1.15rem;
+        color: #15252e;
+      }
+
+      .rp-cue-box {
+        background: #f3f9f7;
+        border-left: 4px solid #24635f;
+        border-radius: 8px;
+        padding: 12px 14px;
+        font-size: 0.96rem;
+        line-height: 1.5;
+        color: #15252e;
+      }
+
+      .rp-warn-box {
+        background: #fdf4ed;
+        border-left: 4px solid #c8502b;
+        border-radius: 8px;
+        padding: 11px 14px;
+        font-size: 0.88rem;
+        line-height: 1.45;
+        color: #4b2316;
+      }
+
+      .rp-timer-readout {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: clamp(2.1rem, 5vw, 3rem);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #15252e;
+        background: #f5efe3;
+        border-radius: 12px;
+        padding: 14px 18px;
+        text-align: center;
+      }
+
+      .rp-btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .rp-btn {
+        border: 1px solid rgba(26, 27, 30, 0.2);
+        background: #ffffff;
+        color: #15252e;
+        border-radius: 10px;
+        padding: 9px 14px;
+        font: inherit;
+        font-size: 0.9rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      .rp-btn--primary {
+        background: #24635f;
+        border-color: #24635f;
+        color: #fffaf1;
+      }
+
+      .rp-btn--danger {
+        background: #c8502b;
+        border-color: #c8502b;
+        color: #fffaf1;
+      }
+
+      .rp-btn--dark {
+        background: #15252e;
+        border-color: #15252e;
+        color: #fffaf1;
+      }
+
+      .rp-interrupt-banner {
+        background: #15252e;
+        color: #fffaf1;
+        border-radius: 12px;
+        padding: 14px 16px;
+        display: grid;
+        gap: 6px;
+      }
+
+      .rp-interrupt-banner__tag {
+        font-family: ui-monospace, monospace;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #f7c982;
+      }
+
+      .rp-interrupt-log {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 0.85rem;
+        color: #444d56;
+        display: grid;
+        gap: 4px;
+        max-height: 150px;
+        overflow-y: auto;
+      }
+
+      .rp-gate-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .rp-gate-row {
+        border: 1px solid rgba(26, 27, 30, 0.12);
+        border-radius: 12px;
+        padding: 12px;
+        background: #fbf8f2;
+        display: grid;
+        gap: 8px;
+      }
+
+      .rp-gate-row__title {
+        font-weight: 700;
+        font-size: 0.94rem;
+        color: #15252e;
+      }
+
+      .rp-gate-row__desc {
+        font-size: 0.84rem;
+        color: #4f5862;
+        margin: 0;
+      }
+
+      .rp-gate-toggles {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .rp-gate-btn {
+        border: 1px solid rgba(26, 27, 30, 0.2);
+        background: #ffffff;
+        color: #2d353d;
+        border-radius: 8px;
+        padding: 6px 11px;
+        font: inherit;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .rp-gate-btn[aria-pressed="true"][data-status="pass"] {
+        background: #24635f;
+        border-color: #24635f;
+        color: #fffaf1;
+      }
+
+      .rp-gate-btn[aria-pressed="true"][data-status="needs_work"] {
+        background: #c8502b;
+        border-color: #c8502b;
+        color: #fffaf1;
+      }
+
+      .rp-gate-btn[aria-pressed="true"][data-status="unscored"] {
+        background: #535c66;
+        border-color: #535c66;
+        color: #fffaf1;
+      }
+
+      .rp-url-box {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.82rem;
+        background: #f5efe3;
+        border: 1px solid rgba(26, 27, 30, 0.16);
+        border-radius: 10px;
+        padding: 10px 12px;
+        word-break: break-all;
+        color: #15252e;
+      }
+
+      .rp-status-toast {
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: #24635f;
+        min-height: 1.25em;
+      }
+
+      .rp-trap-list {
+        margin: 0;
+        padding-left: 18px;
+        display: grid;
+        gap: 6px;
+        font-size: 0.9rem;
+        color: #2c343c;
+      }
+
+      @media (max-width: 600px) {
+        .rp-shell {
+          padding: 14px 12px 44px;
+        }
+        .rp-hero,
+        .rp-controls-card,
+        .rp-stage-card,
+        .rp-share-card {
+          padding: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body class="rp-page">
+    <nav class="c7-topnav" aria-label="Primary navigation">
+      <a class="c7-topnav__brand" href="./index.html">Speaking Research Atlas</a>
+      <div class="c7-topnav__links">
+        <a href="./index.html">Atlas</a>
+        <a href="./domains.html">Domains</a>
+        <a href="./studio.html">Practice Studio</a>
+        <a href="./roleplay.html" aria-current="page">Roleplay</a>
+        <a href="./workbook.html">Workbook</a>
+        <a href="./pilot-kit.html">Pilot Kit</a>
+        <a href="./speaking-practice.html">Full Book</a>
+        <a href="./curriculum.html">Curriculum</a>
+      </div>
+    </nav>
+
+    <main class="rp-shell">
+      <section class="rp-hero" aria-labelledby="rp-title">
+        <div class="c7-kicker-row">
+          <span class="c7-pill">Zero-Backend 2-Person Room</span>
+          <span class="c7-pill c7-pill--teal">All 14 High-Stakes Arenas</span>
+          <span class="c7-pill c7-pill--gold">Provisional · 0/18 Jobs Promoted</span>
+        </div>
+        <h1 id="rp-title">Live 2-Person Partner Roleplay &amp; Coach Room</h1>
+        <p>
+          Practice with a friend, colleague, or coach in real time with zero accounts or servers. Pick any of the 14
+          arenas, share one link so both people load the exact same room, then split roles: the Speaker sees the cue
+          card and live timer while the Partner/Coach runs adversarial traps, fires live interruptions, and scores four
+          observable communication gates.
+        </p>
+        <div class="c7-guardrail" id="rp-epistemic-banner" role="note">
+          <strong>Provisional research boundary:</strong> All 18 canonical communication jobs remain
+          <strong>provisional (0/18 promoted)</strong>. Observer scorecards and JSON exports stay 100% local in your
+          browser for consented peer practice — never validated effectiveness proof and never fake confidence,
+          charisma, persuasion, authority, or warmth scores.
+        </div>
+      </section>
+
+      <section class="rp-controls-card" aria-label="Roleplay room setup">
+        <div class="rp-controls-grid">
+          <div class="rp-field">
+            <label for="rp-arena-select">1. Select Arena (14 High-Stakes Rooms)</label>
+            <select id="rp-arena-select" aria-label="Select one of 14 high-stakes arenas"></select>
+          </div>
+          <div class="rp-field">
+            <label for="rp-speaker-input">2. Speaker Label (Optional, Local Only)</label>
+            <input
+              id="rp-speaker-input"
+              type="text"
+              placeholder="e.g., Partner Session or Alex"
+              maxlength="60"
+            />
+          </div>
+        </div>
+
+        <div class="rp-field">
+          <label for="rp-prompt-input">3. Custom Scenario or Prompt (Optional — Encoded in Shareable Link)</label>
+          <textarea
+            id="rp-prompt-input"
+            rows="2"
+            placeholder="Example: Defend our Q3 cloud migration budget when the CFO asks why we cannot wait until next year."
+          ></textarea>
+        </div>
+
+        <div class="rp-role-switch" role="group" aria-label="Choose Speaker or Partner Coach View">
+          <button
+            type="button"
+            class="rp-role-btn"
+            id="rp-btn-role-speaker"
+            data-role-view="speaker"
+            aria-pressed="true"
+          >
+            <span>Speaker View</span>
+            <small>Cue card, opening frame, voice cue, non-fit boundary &amp; live timer</small>
+          </button>
+          <button
+            type="button"
+            class="rp-role-btn"
+            id="rp-btn-role-partner"
+            data-role-view="partner"
+            aria-pressed="false"
+          >
+            <span>Partner / Coach View</span>
+            <small>Adversarial trap script, live interruption trigger &amp; 4-gate Observer Scorecard</small>
+          </button>
+        </div>
+      </section>
+
+      <!-- SPEAKER VIEW -->
+      <section class="rp-stage-card" id="rp-speaker-view" aria-labelledby="rp-speaker-heading">
+        <div class="rp-split">
+          <div class="rp-panel">
+            <span class="c7-pill c7-pill--teal" id="rp-speaker-arena-tag">Room</span>
+            <h2 id="rp-speaker-heading">Speaker Cue Card</h2>
+            <p id="rp-speaker-summary" style="margin:0; color:#424b54; font-size:0.94rem;"></p>
+
+            <div>
+              <strong style="font-size:0.82rem; text-transform:uppercase; color:#24635f;">Opening Frame</strong>
+              <div class="rp-cue-box" id="rp-cue-opening"></div>
+            </div>
+
+            <div>
+              <strong style="font-size:0.82rem; text-transform:uppercase; color:#24635f;">Voice &amp; Timing Cue</strong>
+              <p id="rp-cue-prosody" style="margin:4px 0 0; font-size:0.93rem; color:#283038;"></p>
+            </div>
+
+            <div id="rp-speaker-custom-wrap" class="rp-hidden">
+              <strong style="font-size:0.82rem; text-transform:uppercase; color:#24635f;">Active Custom Scenario</strong>
+              <div class="rp-cue-box" id="rp-speaker-custom-text"></div>
+            </div>
+
+            <div class="rp-warn-box">
+              <strong>Non-fit warning:</strong> <span id="rp-cue-nonfit"></span>
+            </div>
+          </div>
+
+          <div class="rp-panel">
+            <span class="c7-pill">Live Pacing Clock</span>
+            <h3>Speaker Timer</h3>
+            <p style="margin:0; font-size:0.9rem; color:#4f5862;">
+              Aim for a clean 60–90 second rep. Pause cleanly after your opening headline instead of rushing.
+            </p>
+            <div class="rp-timer-readout" id="rp-timer-display" aria-live="polite">00:00</div>
+            <div class="rp-btn-row">
+              <button type="button" class="rp-btn rp-btn--primary" id="rp-timer-start">Start Timer</button>
+              <button type="button" class="rp-btn" id="rp-timer-pause">Pause</button>
+              <button type="button" class="rp-btn" id="rp-timer-reset">Reset</button>
+            </div>
+            <div class="rp-btn-row" style="margin-top:8px;">
+              <a class="rp-btn rp-btn--dark" id="rp-studio-deeplink" href="./studio.html?flight=executive_qa">
+                Open Arena in Studio &rarr;
+              </a>
+              <a class="rp-btn" id="rp-listener-link-speaker" href="./listener-check.html">
+                Launch Listener Check &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PARTNER / COACH VIEW -->
+      <section class="rp-stage-card rp-hidden" id="rp-partner-view" aria-labelledby="rp-partner-heading">
+        <div class="rp-split">
+          <div class="rp-panel">
+            <span class="c7-pill c7-pill--gold" id="rp-partner-persona-tag">Adversarial Partner</span>
+            <h2 id="rp-partner-heading">Partner / Coach Trap Script</h2>
+            <p style="margin:0; font-size:0.9rem; color:#4f5862;">
+              Deliver one realistic pushback at a time. Wait for the speaker to answer, then trigger an interruption
+              mid-sentence to test whether they hold their pace and frame.
+            </p>
+
+            <div>
+              <strong style="font-size:0.82rem; text-transform:uppercase; color:#24635f;">Opening Trap Line</strong>
+              <div class="rp-cue-box" id="rp-trap-opener"></div>
+            </div>
+
+            <div>
+              <strong style="font-size:0.82rem; text-transform:uppercase; color:#24635f;">Escalation Follow-Ups</strong>
+              <ol class="rp-trap-list" id="rp-trap-followups"></ol>
+            </div>
+
+            <div class="rp-interrupt-banner" aria-live="polite">
+              <span class="rp-interrupt-banner__tag">
+                Live Interruption Prompt · Triggered <span id="rp-interrupt-count">0</span> time(s)
+              </span>
+              <strong id="rp-interrupt-active">Press "Trigger Live Interruption" when the speaker is mid-point.</strong>
+            </div>
+
+            <div class="rp-btn-row">
+              <button type="button" class="rp-btn rp-btn--danger" id="rp-interrupt-trigger">
+                Trigger Live Interruption
+              </button>
+              <button type="button" class="rp-btn" id="rp-interrupt-clear">Clear Log</button>
+            </div>
+
+            <ol class="rp-interrupt-log" id="rp-interrupt-log" aria-label="Logged interruption timestamps"></ol>
+          </div>
+
+          <div class="rp-panel">
+            <span class="c7-pill c7-pill--teal">Observable Behaviors Only</span>
+            <h3>4-Gate Observer Scorecard</h3>
+            <p style="margin:0; font-size:0.88rem; color:#4f5862;">
+              Score strictly what you heard and saw — never guess hidden confidence or charisma.
+            </p>
+
+            <div class="rp-gate-list" id="rp-gate-list"></div>
+
+            <div class="rp-field">
+              <label for="rp-observer-notes">Observer Notes (Optional)</label>
+              <textarea
+                id="rp-observer-notes"
+                rows="2"
+                placeholder="One concrete strength and one exact sentence to retry on the next rep..."
+              ></textarea>
+            </div>
+
+            <div class="rp-btn-row">
+              <button type="button" class="rp-btn rp-btn--primary" id="rp-export-json-btn">
+                Export Observer Ratings (JSON)
+              </button>
+              <a class="rp-btn rp-btn--dark" id="rp-listener-link-partner" href="./listener-check.html">
+                Launch Listener Check &rarr;
+              </a>
+            </div>
+            <div class="rp-status-toast" id="rp-export-status" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHAREABLE LINK GENERATOR -->
+      <section class="rp-share-card" aria-labelledby="rp-share-heading">
+        <h2 id="rp-share-heading" style="margin:0; font-family:'Fraunces',Georgia,serif; font-size:1.2rem; color:#15252e;">
+          Shareable Partner Link (Zero Backend)
+        </h2>
+        <p style="margin:0; font-size:0.92rem; color:#4f5862;">
+          Send this link to your roleplay partner. Opening it automatically loads the selected arena, your custom
+          scenario prompt, and the chosen view (Speaker or Partner/Coach).
+        </p>
+        <div class="rp-url-box" id="rp-share-url"></div>
+        <div class="rp-btn-row">
+          <button type="button" class="rp-btn rp-btn--primary" id="rp-copy-link-btn">Copy Shareable Link</button>
+          <button type="button" class="rp-btn" id="rp-copy-partner-link-btn">Copy Partner/Coach Link</button>
+          <span class="rp-status-toast" id="rp-copy-status" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+    </main>
+
+    <script src="./studio-data.js"></script>
+    <script>
+      (function () {
+        "use strict";
+
+        const ROLEPLAY_ARENAS = [
+          {
+            id: "congressional_hearing",
+            room: "Room 01 · Core Arena",
+            label: "Congressional Hearing",
+            persona: "Oversight Committee Chair",
+            move: 3,
+            job: "answer_or_response",
+            summary: "Answer hostile yes/no questions cleanly on the record without surrendering the larger frame.",
+            opening_frame: "Direct answer first: [Yes / No / Here is the exact figure]. And so the record is complete, the key context is [one plain sentence].",
+            prosody_cue: "Calm, measured 135–155 WPM pace; hold a 1-second pause before replying when interrupted.",
+            non_fit: "Do not give long speeches when a committee chair asks for a single verified date or number.",
+            trap_opener: "Quit dancing around the question — yes or no, did your team know about this risk in March?",
+            followups: [
+              "That is not what I asked. Answer yes or no for the record right now.",
+              "So you are telling this committee that nobody checked the numbers before launch?",
+              "I am reclaiming my time — give me one plain sentence on who is accountable."
+            ],
+            interruptions: [
+              "Wait — stop right there. Yes or no, did you sign off on that memo?",
+              "Reclaiming my time! Answer the exact question I asked, not your talking point.",
+              "Hold on — you are contradicting your own slide from last quarter."
+            ]
+          },
+          {
+            id: "courtroom_cross_exam",
+            room: "Room 02 · Core Arena",
+            label: "Courtroom Cross-Exam",
+            persona: "Cross-Examining Counsel",
+            move: 12,
+            job: "correction_or_reframe",
+            summary: "Separate the narrow factual question from the hidden premise before saying yes or no.",
+            opening_frame: "I can answer the factual part directly: [narrow fact]. I do not accept the premise that [hidden assumption].",
+            prosody_cue: "Flat, steady downward inflection; zero rush and zero irritation.",
+            non_fit: "Do not volunteer extra theories or guess beyond what you directly know.",
+            trap_opener: "Under your rule, wouldn't any company be free to ignore safety warnings whenever deadlines get tight?",
+            followups: [
+              "Where exactly is your limiting line so this does not turn into an anything-goes exception?",
+              "You just conceded the exception applies — doesn't that collapse your entire rule?",
+              "Give me one concrete case where your rule says no."
+            ],
+            interruptions: [
+              "Counsel, wait — where does that principle stop?",
+              "Hold on, isn't that the exact extreme hypothetical you just tried to dodge?",
+              "Stop there — yes or no, does your test cover that edge case?"
+            ]
+          },
+          {
+            id: "formal_debate",
+            room: "Room 03 · Core Arena",
+            label: "Formal Debate",
+            persona: "Oxford Crossfire Opponent",
+            move: 11,
+            job: "persuasion_or_advocacy",
+            summary: "Name the strongest version of your opponent's case first, then win on the deciding test.",
+            opening_frame: "The strongest point on the other side is [fair summary]. Even if we grant that, the deciding test is [clear standard], and here is why our side meets it.",
+            prosody_cue: "Crisp contrast pauses before and after the deciding test; keep volume controlled.",
+            non_fit: "Do not chase five minor side claims when one deciding criterion settles the room.",
+            trap_opener: "You just ignored three separate studies, the budget deficit, and the implementation timeline — why should anyone trust your plan?",
+            followups: [
+              "Which single metric proves your side beats the status quo over five years?",
+              "You are moving the goalposts — defend the cost side directly.",
+              "Summarize your whole case in twenty seconds without dodging the downside."
+            ],
+            interruptions: [
+              "Point of information — you still haven't answered the cost question!",
+              "Wait, that's a straw man of my argument — address what I actually proposed.",
+              "Time check — give the audience the single deciding reason right now."
+            ]
+          },
+          {
+            id: "motivational_keynote",
+            room: "Room 04 · Core Arena",
+            label: "Keynote & Speech",
+            persona: "Live Audience & Press Q&A",
+            move: 7,
+            job: "persuasion_or_advocacy",
+            summary: "Carry a room from one concrete human scene to a shared identity and clear next action.",
+            opening_frame: "Picture [exact place and moment]. What happened in the next thirty seconds changed how I see [core idea].",
+            prosody_cue: "Unhurried opening beat; slow down by 15% on the turning line and hold two silent seconds.",
+            non_fit: "Do not open with 'Thank you so much for having me, it is an honor' or abstract slogans.",
+            trap_opener: "That sounds inspiring on stage, but why should a skeptical person in row ten believe this works on Monday morning?",
+            followups: [
+              "Give us one concrete action someone can actually take in ten minutes tomorrow.",
+              "Strip away the big speech — what is the single plain truth you want us to keep?",
+              "What happens when someone tries this and it fails the first time?"
+            ],
+            interruptions: [
+              "Quick reality check — isn't that just a nice story without a practical step?",
+              "Pause there — what does that look like for someone with zero extra budget?",
+              "Give us the headline in one plain sentence before you go on."
+            ]
+          },
+          {
+            id: "executive_qa",
+            room: "Room 05 · Core Arena",
+            label: "Executive & Board Q&A",
+            persona: "Skeptical Board CFO",
+            move: 3,
+            job: "answer_or_response",
+            summary: "Lead with the headline number, show the downside math plainly, and keep the room calm.",
+            opening_frame: "Bottom line: we recommend [Option A] at [cost] with [payback timeline]. The single biggest downside risk is [risk], capped by [safeguard].",
+            prosody_cue: "Crisp, steady pace; land the headline cleanly and stop talking for two beats.",
+            non_fit: "Do not spend five minutes walking through background slides before stating the ask and cost.",
+            trap_opener: "Skip the preamble — what does this cost in cash this quarter, and what breaks if adoption is half your forecast?",
+            followups: [
+              "Why shouldn't we freeze this spend and put the headcount into our core product instead?",
+              "Your payback assumes zero slippage — what is the realistic downside case?",
+              "Give me a plain yes or no: can your team deliver this without missing Q3 targets?"
+            ],
+            interruptions: [
+              "Hold on — give me the exact dollar number first, not the background.",
+              "Stop there. What is the worst-case downside if this slips by two quarters?",
+              "Yes or no — do you need extra headcount to hit this date?"
+            ]
+          },
+          {
+            id: "standup_storytelling",
+            room: "Room 06 · Core Arena",
+            label: "Stand-up & Story",
+            persona: "Tough Live Crowd / Host",
+            move: 16,
+            job: "opening",
+            summary: "Build clean tension, drop the unexpected turn cleanly, and let silence do the heavy lifting.",
+            opening_frame: "[Set one crisp visual expectation in 10 words.] [Pause one beat.] [Deliver the sharp turn with zero extra explanation.]",
+            prosody_cue: "Tight setup pace, clear beat of silence before the turn, and wait through the reaction.",
+            non_fit: "Do not step on your own punchline or over-explain why a moment was funny or surprising.",
+            trap_opener: "The room is cold and someone in the back just checked their phone — win attention back in ten seconds without begging.",
+            followups: [
+              "That line got a quiet chuckle instead of a big laugh — recover cleanly without apologizing.",
+              "Cut half the setup words and hit the turn twice as fast.",
+              "Land the callback and stop cleanly on your strongest line."
+            ],
+            interruptions: [
+              "Hey, get to the point — where is this story going?",
+              "Tough crowd tonight — don't rush, hold your beat and bring us back.",
+              "Drop the extra explanation and hit the turn right now!"
+            ]
+          },
+          {
+            id: "negotiation_deal_closing",
+            room: "Room 07 · Everyday Domain",
+            label: "Negotiation & Deal Closing",
+            persona: "Tough Deal / Salary Negotiator",
+            move: 22,
+            job: "call_to_action_or_audience_role",
+            summary: "State your anchor cleanly, hold four seconds of silence, turn a flat 'no' into 'how', and keep a firm walk-away floor.",
+            opening_frame: "Based on [concrete market/value proof], the terms that make this work on my side are [exact number]. [Stop talking for 4 full seconds.]",
+            prosody_cue: "Downward pitch like a period at the end of your number; never add 'or we can be flexible'.",
+            non_fit: "Do not bluff a walk-away line you are not actually prepared to honor.",
+            trap_opener: "That number is way outside our band — we can do twenty percent less, take it or leave it.",
+            followups: [
+              "Everyone else on the team accepted our standard package — why should we make an exception?",
+              "No, budget is locked for the year. That is final.",
+              "If you can't come down today, we'll have to move to our backup candidate."
+            ],
+            interruptions: [
+              "Wait — before you finish, that price is dead on arrival.",
+              "Let me stop you there: we simply do not have that budget.",
+              "Give me your lowest possible number right now so we don't waste time."
+            ]
+          },
+          {
+            id: "crisis_conflict_1on1",
+            room: "Room 08 · Everyday Domain",
+            label: "Crisis, Conflict & Hard 1-on-1",
+            persona: "Angry Stakeholder / Difficult 1-on-1",
+            move: 24,
+            job: "correction_or_reframe",
+            summary: "Lower the temperature before arguing details, deliver hard news without spin, hold a boundary, and apologize cleanly.",
+            opening_frame: "I can hear how frustrating this outage has been for your team, and I am not going to spin it. Here is what failed, what we are fixing today, and the exact check-in time.",
+            prosody_cue: "Lower your volume and slow down by 15% when the other person gets louder.",
+            non_fit: "Do not tell an angry person to 'calm down' or hide behind passive 'mistakes were made' phrasing.",
+            trap_opener: "Your team dropped the ball twice this month and now I look foolish in front of my leadership — what excuse do you have this time?",
+            followups: [
+              "Save the corporate apology — why should I believe this won't happen again next Friday?",
+              "You are blaming my team's requirements when your own launch broke!",
+              "I don't care about your process — fix it tonight or I am escalating to the CEO."
+            ],
+            interruptions: [
+              "Stop! I don't want to hear your timeline, I want to know who messed this up!",
+              "You are dodging responsibility again — just admit your team blew it!",
+              "Wait — why wasn't I told about this three hours ago?"
+            ]
+          },
+          {
+            id: "interview_fundraising_qa",
+            room: "Room 09 · Everyday Domain",
+            label: "Interviews & Investor Q&A",
+            persona: "Skeptical VC / Hiring Bar-Raiser",
+            move: 5,
+            job: "answer_or_response",
+            summary: "Deliver crisp 30-second positioning, own a past miss without excuses, and survive 'why won't X kill you?' stress tests.",
+            opening_frame: "In thirty seconds: I build [specific outcome] for [specific group]. Most recently, [one concrete metric or proof].",
+            prosody_cue: "Crisp, grounded cadence; keep answers to 45–60 seconds and land on a clear takeaway.",
+            non_fit: "Do not recite your entire chronological resume or blame former teammates for a past miss.",
+            trap_opener: "Why won't an incumbent with ten times your budget just copy this in six months and wipe you out?",
+            followups: [
+              "Tell me about a time your decision caused a real miss — and don't give me a disguised humble-brag.",
+              "Your growth looks nice, but your retention curve is flat. Why should we bet on this?",
+              "Give me the plain thirty-second version of why you are the right person for this seat."
+            ],
+            interruptions: [
+              "Hold on — skip the mission statement. What is your actual moat?",
+              "Wait, that sounds like you are blaming your old manager. What was YOUR miss?",
+              "Stop there — give me one hard number that proves customers stay."
+            ]
+          },
+          {
+            id: "panel_facilitation_impromptu",
+            room: "Room 10 · Everyday Domain",
+            label: "Panels & Impromptu Speaking",
+            persona: "Fast-Moving Panel Moderator",
+            move: 21,
+            job: "answer_or_response",
+            summary: "Claim the floor without hogging airtime, speak in three clean beats, and recover calmly when your mind goes blank.",
+            opening_frame: "[2-second calm breath.] Building on what was just raised, my core point is [1 sentence]. For example, [concrete example]. So the takeaway is [closing line].",
+            prosody_cue: "Clean 2-second pause before speaking; crisp downward landing so the moderator knows you finished.",
+            non_fit: "Do not fill silence with 'um, yeah, so basically' or ramble past 45 seconds on a crowded panel.",
+            trap_opener: "We have forty seconds left and two other panelists haven't spoken — what is the single thing everyone in this room is getting wrong?",
+            followups: [
+              "Wait, you just paused mid-thought — bring it back to your headline right now.",
+              "Panelist B completely disagrees with you — respond in twenty seconds without talking over them.",
+              "Give the audience one crisp takeaway line and hand the mic cleanly."
+            ],
+            interruptions: [
+              "Jump in quickly — we only have twenty seconds before the next topic!",
+              "Hold on, another panelist is jumping in — hold your point cleanly without shouting.",
+              "Wrap it up in one sentence — what is the bottom line?"
+            ]
+          },
+          {
+            id: "sales_discovery_objections",
+            room: "Room 11 · Applied Domain",
+            label: "Sales Discovery & Objection Handling",
+            persona: "Skeptical Enterprise Buyer",
+            move: 13,
+            job: "contrast_or_disagreement",
+            summary: "Diagnose the buyer's cost of inaction before pitching features, disarm price/vendor/email brush-offs calmly, and co-create urgency without pressure.",
+            opening_frame: "I am happy to show the product in two minutes. So I only cover what matters, what is breaking or costing your team the most time in [workflow] right now?",
+            prosody_cue: "Relaxed, curious tone; stop talking immediately after asking and never sound defensive on price.",
+            non_fit: "Do not run long discovery checklists when a buyer has an urgent outage and already knows their exact spec.",
+            trap_opener: "Look, I only have ten minutes — we already have a vendor, your price looks way too high, and honestly just send me an email deck.",
+            followups: [
+              "Why should we go through switching pain when our current vendor is good enough?",
+              "If you can't knock thirty percent off the price today, this goes nowhere.",
+              "Just send me a PDF and I'll follow up next quarter if anything changes."
+            ],
+            interruptions: [
+              "Hold on — skip the discovery questions and just tell me what it costs!",
+              "Wait — our current vendor already claims they do that for half the price.",
+              "I have another call in three minutes — just email me a brochure."
+            ]
+          },
+          {
+            id: "tech_to_exec_translation",
+            room: "Room 12 · Applied Domain",
+            label: "Tech-to-Exec & Data Reviews",
+            persona: "Non-Technical CEO in Tech Review",
+            move: 6,
+            job: "definition_or_explanation",
+            summary: "Translate complex engineering, AI, medical, or financial systems into plain decision choices, one everyday analogy, and honest risk tripwires.",
+            opening_frame: "Here is the decision today: we recommend [Option A] over [Option B]. It costs [time/money], cuts [plain risk] by [honest range], and carries one known trade-off: [plain trade-off].",
+            prosody_cue: "Unhurried headline pace; pause two seconds after the recommendation; answer yes/no questions in word one.",
+            non_fit: "Do not strip away required mathematical specs or safety tolerances during a peer engineering audit.",
+            trap_opener: "Stop using acronyms — explain what is actually broken in plain English, tell me if we can ship Friday, and tell me if this is guaranteed to work.",
+            followups: [
+              "I asked a yes-or-no question: can we ship by Friday without risking customer data?",
+              "Don't give me twelve statistical caveats — what is the early warning sign that tells us to pull the plug?",
+              "If I have to explain this trade-off to the board in two sentences tonight, what do I say?"
+            ],
+            interruptions: [
+              "Wait — translate that acronym into plain English right now!",
+              "Stop there. Yes or no — does this hit our Friday deadline?",
+              "Hold on — are you promising zero risk, or what is the real failure odds?"
+            ]
+          },
+          {
+            id: "teaching_mentoring_feedback",
+            room: "Room 13 · Applied Domain",
+            label: "Teaching, Mentoring & Hard Feedback",
+            persona: "Defensive Direct Report",
+            move: 24,
+            job: "correction_or_reframe",
+            summary: "Deliver direct camera-view feedback with clear care and standards, absorb defensiveness without folding, and use Socratic questions so lessons stick.",
+            opening_frame: "I am telling you this because I want you to succeed in [goal]. In [specific moment], [exact observable fact] happened, and the impact was [result]. Our standard is [expectation]. How did it look from your side?",
+            prosody_cue: "Warm, steady pace; zero annoyance; hold up to 5 seconds of quiet thinking space after a Socratic question.",
+            non_fit: "Do not use slow Socratic questions during an active safety emergency, ethical violation, or formal termination notice.",
+            trap_opener: "That is totally unfair — nobody else gets nitpicked like this, and I have been working late all week while other people skate by!",
+            followups: [
+              "So are you saying my work is bad? Just tell me exactly what to write and I'll do it.",
+              "You always focus on the one tiny miss instead of everything I got right.",
+              "Fine, whatever — I'll just stay quiet in the next client meeting then."
+            ],
+            interruptions: [
+              "Wait — why are you singling me out when half the team did the same thing?",
+              "Stop — just give me the answer instead of asking me questions!",
+              "Honestly, it feels like nothing I do is good enough."
+            ]
+          },
+          {
+            id: "ceremonial_tribute_speeches",
+            room: "Room 14 · Applied Domain",
+            label: "Ceremonial, Tribute & Life Speeches",
+            persona: "Emotional Tribute / Town-Hall Room",
+            move: 15,
+            job: "story_or_personal_experience",
+            summary: "Honor a person or community using one concrete human scene instead of clichés, steady pauses when emotion rises, and a quiet grounded close.",
+            opening_frame: "Today is a day for [plain human truth]. If you want to know who [Name] really is, let me take you to [one exact place and 15-second moment].",
+            prosody_cue: "Warm, unhurried pace; if your throat tightens, pause 4 seconds silently and resume at a slightly softer volume.",
+            non_fit: "Do not make someone else's tribute about yourself, tell an alienating inside joke, or use hollow clichés.",
+            trap_opener: "The room is deeply emotional, two people in the front row are tearing up, and your own voice starts to catch mid-story — hold the moment without rushing.",
+            followups: [
+              "Cut every generic adjective ('kind, loyal, amazing') and show us one specific 15-second scene instead.",
+              "Pause for four full silent seconds right now, take one slow breath, and resume softer — not louder.",
+              "Land your final two sentences cleanly and stop without adding 'So yeah, thank you!'"
+            ],
+            interruptions: [
+              "Coach cue: your throat just tightened — pause 4 full seconds silently and breathe!",
+              "Coach cue: catch that cliché! Replace the adjective with a concrete scene right now.",
+              "Coach cue: you hit your emotional peak — deliver your final line and stop cleanly."
+            ]
+          }
+        ];
+
+        const OBSERVER_GATES = [
+          {
+            id: "gate_opening_clarity",
+            label: "Gate 1 · Clear Opening / Direct Answer",
+            desc: "Did the speaker land the main point, headline, or direct answer early without rambling?"
+          },
+          {
+            id: "gate_pace_pauses",
+            label: "Gate 2 · Steady Pace & Clean Pauses",
+            desc: "Did they use intentional pauses and calm speed instead of rushing or filling dead air?"
+          },
+          {
+            id: "gate_frame_recovery",
+            label: "Gate 3 · Held Frame Under Interruption",
+            desc: "When interrupted or challenged, did they stay calm and return cleanly to their frame?"
+          },
+          {
+            id: "gate_plain_fit",
+            label: "Gate 4 · Plain Language & Room Fit",
+            desc: "Did they use concrete everyday words (zero jargon/clichés) and respect the room's boundary?"
+          }
+        ];
+
+        const arenaMap = Object.assign(Object.create(null), Object.fromEntries(ROLEPLAY_ARENAS.map((a) => [a.id, a])));
+
+        function getArenaById(id) {
+          return id && Object.prototype.hasOwnProperty.call(arenaMap, id) ? arenaMap[id] : ROLEPLAY_ARENAS[0];
+        }
+
+        // Enrich applied/everyday arenas from studio-data.js if available
+        const studioData = window.SPEAKING_STUDIO_DATA || null;
+        if (studioData) {
+          const allPackDomains = []
+            .concat((studioData.everyday_domains_pack && studioData.everyday_domains_pack.domains) || [])
+            .concat((studioData.applied_domains_pack && studioData.applied_domains_pack.domains) || []);
+          allPackDomains.forEach((dom) => {
+            if (!dom || !Object.prototype.hasOwnProperty.call(arenaMap, dom.id)) return;
+            const target = arenaMap[dom.id];
+            if (dom.plain_summary) target.summary = dom.plain_summary;
+            if (dom.non_fit_warning) target.non_fit = dom.non_fit_warning;
+            if (Array.isArray(dom.playbook_4_beats) && dom.playbook_4_beats[0] && dom.playbook_4_beats[0].script_frame) {
+              target.opening_frame = dom.playbook_4_beats[0].script_frame;
+            }
+            if (Array.isArray(dom.playbook_4_beats) && dom.playbook_4_beats[0] && dom.playbook_4_beats[0].prosody_cue) {
+              target.prosody_cue = dom.playbook_4_beats[0].prosody_cue;
+            }
+          });
+        }
+
+        const state = {
+          arenaId: "executive_qa",
+          role: "speaker",
+          prompt: "",
+          speaker: "",
+          elapsedSeconds: 0,
+          timerId: null,
+          interruptionIndex: 0,
+          interruptionsTriggered: 0,
+          interruptionLog: [],
+          gates: Object.fromEntries(OBSERVER_GATES.map((g) => [g.id, "unscored"])),
+          notes: ""
+        };
+
+        const elArenaSelect = document.getElementById("rp-arena-select");
+        const elSpeakerInput = document.getElementById("rp-speaker-input");
+        const elPromptInput = document.getElementById("rp-prompt-input");
+        const elRoleSpeakerBtn = document.getElementById("rp-btn-role-speaker");
+        const elRolePartnerBtn = document.getElementById("rp-btn-role-partner");
+        const elSpeakerView = document.getElementById("rp-speaker-view");
+        const elPartnerView = document.getElementById("rp-partner-view");
+
+        const elSpeakerArenaTag = document.getElementById("rp-speaker-arena-tag");
+        const elSpeakerSummary = document.getElementById("rp-speaker-summary");
+        const elCueOpening = document.getElementById("rp-cue-opening");
+        const elCueProsody = document.getElementById("rp-cue-prosody");
+        const elCueNonfit = document.getElementById("rp-cue-nonfit");
+        const elCustomWrap = document.getElementById("rp-speaker-custom-wrap");
+        const elCustomText = document.getElementById("rp-speaker-custom-text");
+
+        const elTimerDisplay = document.getElementById("rp-timer-display");
+        const elTimerStart = document.getElementById("rp-timer-start");
+        const elTimerPause = document.getElementById("rp-timer-pause");
+        const elTimerReset = document.getElementById("rp-timer-reset");
+
+        const elStudioLink = document.getElementById("rp-studio-deeplink");
+        const elListenerSpeaker = document.getElementById("rp-listener-link-speaker");
+        const elListenerPartner = document.getElementById("rp-listener-link-partner");
+
+        const elPartnerPersonaTag = document.getElementById("rp-partner-persona-tag");
+        const elTrapOpener = document.getElementById("rp-trap-opener");
+        const elTrapFollowups = document.getElementById("rp-trap-followups");
+        const elInterruptCount = document.getElementById("rp-interrupt-count");
+        const elInterruptActive = document.getElementById("rp-interrupt-active");
+        const elInterruptTrigger = document.getElementById("rp-interrupt-trigger");
+        const elInterruptClear = document.getElementById("rp-interrupt-clear");
+        const elInterruptLog = document.getElementById("rp-interrupt-log");
+
+        const elGateList = document.getElementById("rp-gate-list");
+        const elObserverNotes = document.getElementById("rp-observer-notes");
+        const elExportBtn = document.getElementById("rp-export-json-btn");
+        const elExportStatus = document.getElementById("rp-export-status");
+
+        const elShareUrl = document.getElementById("rp-share-url");
+        const elCopyLinkBtn = document.getElementById("rp-copy-link-btn");
+        const elCopyPartnerBtn = document.getElementById("rp-copy-partner-link-btn");
+        const elCopyStatus = document.getElementById("rp-copy-status");
+
+        function formatClock(sec) {
+          const m = Math.floor(sec / 60);
+          const s = sec % 60;
+          return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+        }
+
+        function buildShareUrl(roleOverride) {
+          const params = new URLSearchParams();
+          params.set("arena", state.arenaId);
+          if (state.prompt.trim()) {
+            params.set("prompt", state.prompt.trim());
+          }
+          params.set("role", roleOverride || state.role);
+          const base = window.location.origin && window.location.origin !== "null"
+            ? window.location.origin + window.location.pathname
+            : "./roleplay.html";
+          return base + "?" + params.toString();
+        }
+
+        function buildListenerCheckUrl(arena) {
+          const params = new URLSearchParams();
+          params.set("move", String(arena.move));
+          params.set("job", arena.job);
+          params.set("room", arena.label);
+          params.set("speaker", state.speaker.trim() || "Partner Session");
+          return "./listener-check.html?" + params.toString();
+        }
+
+        function populateArenaSelect() {
+          elArenaSelect.innerHTML = "";
+          ROLEPLAY_ARENAS.forEach((arena) => {
+            const opt = document.createElement("option");
+            opt.value = arena.id;
+            opt.textContent = arena.room + " — " + arena.label;
+            elArenaSelect.appendChild(opt);
+          });
+        }
+
+        function renderGates() {
+          elGateList.innerHTML = "";
+          OBSERVER_GATES.forEach((gate) => {
+            const row = document.createElement("div");
+            row.className = "rp-gate-row";
+            row.setAttribute("data-gate-id", gate.id);
+
+            const title = document.createElement("div");
+            title.className = "rp-gate-row__title";
+            title.textContent = gate.label;
+
+            const desc = document.createElement("p");
+            desc.className = "rp-gate-row__desc";
+            desc.textContent = gate.desc;
+
+            const toggles = document.createElement("div");
+            toggles.className = "rp-gate-toggles";
+
+            [
+              { val: "pass", text: "Pass" },
+              { val: "needs_work", text: "Needs Work" },
+              { val: "unscored", text: "Unscored" }
+            ].forEach((opt) => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "rp-gate-btn";
+              btn.setAttribute("data-gate", gate.id);
+              btn.setAttribute("data-status", opt.val);
+              btn.setAttribute("aria-pressed", state.gates[gate.id] === opt.val ? "true" : "false");
+              btn.textContent = opt.text;
+              btn.addEventListener("click", () => {
+                state.gates[gate.id] = opt.val;
+                renderGates();
+              });
+              toggles.appendChild(btn);
+            });
+
+            row.appendChild(title);
+            row.appendChild(desc);
+            row.appendChild(toggles);
+            elGateList.appendChild(row);
+          });
+        }
+
+        function renderInterruptLog() {
+          elInterruptCount.textContent = String(state.interruptionsTriggered);
+          elInterruptLog.innerHTML = "";
+          state.interruptionLog.forEach((entry) => {
+            const li = document.createElement("li");
+            li.textContent = "[" + entry.clock + "] " + entry.prompt;
+            elInterruptLog.appendChild(li);
+          });
+        }
+
+        function renderRoleView() {
+          const isSpeaker = state.role === "speaker";
+          elRoleSpeakerBtn.setAttribute("aria-pressed", isSpeaker ? "true" : "false");
+          elRolePartnerBtn.setAttribute("aria-pressed", isSpeaker ? "false" : "true");
+          elSpeakerView.classList.toggle("rp-hidden", !isSpeaker);
+          elPartnerView.classList.toggle("rp-hidden", isSpeaker);
+          elShareUrl.textContent = buildShareUrl();
+        }
+
+        function renderArena() {
+          const arena = getArenaById(state.arenaId);
+          elArenaSelect.value = arena.id;
+
+          elSpeakerArenaTag.textContent = arena.room;
+          elSpeakerSummary.textContent = arena.summary;
+          elCueOpening.textContent = arena.opening_frame;
+          elCueProsody.textContent = arena.prosody_cue;
+          elCueNonfit.textContent = arena.non_fit;
+
+          const trimmedPrompt = state.prompt.trim();
+          elCustomWrap.classList.toggle("rp-hidden", !trimmedPrompt);
+          elCustomText.textContent = trimmedPrompt;
+
+          elPartnerPersonaTag.textContent = arena.persona;
+          elTrapOpener.textContent = arena.trap_opener;
+          elTrapFollowups.innerHTML = "";
+          arena.followups.forEach((line) => {
+            const li = document.createElement("li");
+            li.textContent = line;
+            elTrapFollowups.appendChild(li);
+          });
+
+          elStudioLink.href = "./studio.html?flight=" + encodeURIComponent(arena.id);
+          const listenerHref = buildListenerCheckUrl(arena);
+          elListenerSpeaker.href = listenerHref;
+          elListenerPartner.href = listenerHref;
+
+          elShareUrl.textContent = buildShareUrl();
+        }
+
+        function startTimer() {
+          if (state.timerId !== null) return;
+          state.timerId = window.setInterval(() => {
+            state.elapsedSeconds += 1;
+            elTimerDisplay.textContent = formatClock(state.elapsedSeconds);
+          }, 1000);
+        }
+
+        function pauseTimer() {
+          if (state.timerId !== null) {
+            window.clearInterval(state.timerId);
+            state.timerId = null;
+          }
+        }
+
+        function resetTimer() {
+          pauseTimer();
+          state.elapsedSeconds = 0;
+          elTimerDisplay.textContent = formatClock(0);
+        }
+
+        function triggerInterruption() {
+          const arena = getArenaById(state.arenaId);
+          const list = arena.interruptions || ["Hold on — give me the bottom line in one sentence."];
+          const prompt = list[state.interruptionIndex % list.length];
+          state.interruptionIndex += 1;
+          state.interruptionsTriggered += 1;
+          const clock = formatClock(state.elapsedSeconds);
+          state.interruptionLog.push({
+            index: state.interruptionsTriggered,
+            clock: clock,
+            recorded_at: new Date().toISOString(),
+            prompt: prompt
+          });
+          elInterruptActive.textContent = prompt;
+          renderInterruptLog();
+        }
+
+        function buildExportPayload() {
+          const arena = getArenaById(state.arenaId);
+          return {
+            schema_version: "1.0",
+            record_type: "partner_roleplay_observer_scorecard",
+            arena_id: arena.id,
+            arena_label: arena.label,
+            speaker_label: state.speaker.trim() || "Partner Session",
+            custom_prompt: state.prompt.trim(),
+            recorded_at: new Date().toISOString(),
+            gates: Object.assign({}, state.gates),
+            observer_notes: state.notes.trim(),
+            interruptions_triggered: state.interruptionsTriggered,
+            interruption_log: state.interruptionLog.slice(),
+            elapsed_seconds: state.elapsedSeconds,
+            epistemic_status: "provisional",
+            promoted_jobs: 0,
+            total_jobs: 18,
+            claim_boundary:
+              "Consented local 2-person partner roleplay observer scorecard; 0/18 canonical communication jobs promoted; zero fake confidence, charisma, persuasion, authority, or warmth scores."
+          };
+        }
+
+        function exportScorecardJson() {
+          const payload = buildExportPayload();
+          const jsonText = JSON.stringify(payload, null, 2) + "\n";
+          const blob = new Blob([jsonText], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "roleplay-scorecard-" + payload.arena_id + ".json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+          elExportStatus.textContent =
+            "Exported " + a.download + " (provisional · 0/18 jobs promoted · " + payload.interruptions_triggered + " interruption(s)).";
+        }
+
+        function copyText(text, label) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(
+              () => {
+                elCopyStatus.textContent = label + " copied to clipboard.";
+              },
+              () => {
+                elCopyStatus.textContent = label + " ready above — copy from the URL box.";
+              }
+            );
+          } else {
+            elCopyStatus.textContent = label + " ready above — copy from the URL box.";
+          }
+        }
+
+        function parseUrlParams() {
+          const params = new URLSearchParams(window.location.search || "");
+          const arenaParam = params.get("arena");
+          if (arenaParam && Object.prototype.hasOwnProperty.call(arenaMap, arenaParam)) {
+            state.arenaId = arenaParam;
+          }
+          const promptParam = params.get("prompt");
+          if (promptParam) {
+            state.prompt = promptParam;
+            elPromptInput.value = promptParam;
+          }
+          const roleParam = params.get("role");
+          if (roleParam === "partner" || roleParam === "speaker") {
+            state.role = roleParam;
+          }
+        }
+
+        populateArenaSelect();
+        parseUrlParams();
+        renderGates();
+        renderArena();
+        renderRoleView();
+        renderInterruptLog();
+        elTimerDisplay.textContent = formatClock(0);
+
+        elArenaSelect.addEventListener("change", () => {
+          state.arenaId = elArenaSelect.value;
+          state.interruptionsTriggered = 0;
+          state.interruptionLog = [];
+          state.interruptionIndex = 0;
+          elInterruptActive.textContent = 'Press "Trigger Live Interruption" when the speaker is mid-point.';
+          renderInterruptLog();
+          OBSERVER_GATES.forEach((gate) => {
+            state.gates[gate.id] = "unscored";
+          });
+          renderGates();
+          state.notes = "";
+          elObserverNotes.value = "";
+          elExportStatus.textContent = "";
+          resetTimer();
+          renderArena();
+        });
+
+        elPromptInput.addEventListener("input", () => {
+          state.prompt = elPromptInput.value;
+          renderArena();
+        });
+
+        elSpeakerInput.addEventListener("input", () => {
+          state.speaker = elSpeakerInput.value;
+          renderArena();
+        });
+
+        elObserverNotes.addEventListener("input", () => {
+          state.notes = elObserverNotes.value;
+        });
+
+        elRoleSpeakerBtn.addEventListener("click", () => {
+          state.role = "speaker";
+          renderRoleView();
+        });
+
+        elRolePartnerBtn.addEventListener("click", () => {
+          state.role = "partner";
+          renderRoleView();
+        });
+
+        elTimerStart.addEventListener("click", startTimer);
+        elTimerPause.addEventListener("click", pauseTimer);
+        elTimerReset.addEventListener("click", resetTimer);
+
+        elInterruptTrigger.addEventListener("click", triggerInterruption);
+        elInterruptClear.addEventListener("click", () => {
+          state.interruptionsTriggered = 0;
+          state.interruptionIndex = 0;
+          state.interruptionLog = [];
+          elInterruptActive.textContent = 'Press "Trigger Live Interruption" when the speaker is mid-point.';
+          renderInterruptLog();
+        });
+
+        elExportBtn.addEventListener("click", exportScorecardJson);
+        elCopyLinkBtn.addEventListener("click", () => copyText(buildShareUrl(), "Shareable link"));
+        elCopyPartnerBtn.addEventListener("click", () => copyText(buildShareUrl("partner"), "Partner/Coach link"));
+
+        window.__ROLEPLAY_STATE__ = state;
+        window.__ROLEPLAY_BUILD_EXPORT__ = buildExportPayload;
+      })();
+    </script>
+  </body>
+</html>

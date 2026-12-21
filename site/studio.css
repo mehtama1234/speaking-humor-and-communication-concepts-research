@@ -2057,7 +2057,7 @@ h3 {
   }
 }
 
-/* Campaign 8: 10-Arena Speaking Flight Simulator Launcher Bar */
+/* Campaign 8 & 9: 14-Arena Speaking Flight Simulator Launcher Bar */
 .flight-sim-bar {
   margin: 0 0 20px;
   padding: 16px 18px;
@@ -2133,6 +2133,10 @@ h3 {
 
 .flight-arena-btn.is-everyday {
   border-left: 3px solid var(--sage);
+}
+
+.flight-arena-btn.is-applied {
+  border-left: 3px solid var(--accent);
 }
 
 .flight-arena-btn.is-active {
