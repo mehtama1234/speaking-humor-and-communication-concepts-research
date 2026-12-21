@@ -227,6 +227,7 @@
         <div class="brand-group">
           <a class="brand-title" href="./workbook.html">Offline Field Workbook</a>
           <a class="brand-back" href="./index.html">Atlas</a>
+          <a class="brand-back" href="./domains.html">Domains</a>
           <a class="brand-back" href="./studio.html">Practice Studio</a>
           <a class="brand-back" href="./pilot-kit.html">Pilot Kit</a>
           <a class="brand-back" href="./curriculum.html">Curriculum</a>
@@ -400,6 +401,23 @@
         </div>
         <div class="wb-grid-2" id="wb-moves-grid"></div>
       </section>
+
+      <!-- SECTION 2E: 4 EVERYDAY HIGH-STAKES DOMAINS -->
+      <section class="panel-card wb-section" id="wb-everyday-domains-section" aria-labelledby="wb-everyday-domains-heading">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 10px">
+          <div>
+            <p class="eyebrow" style="margin-bottom: 4px">Section 2E · Pocket Field Manual</p>
+            <h2 id="wb-everyday-domains-heading" style="margin: 0">4 Everyday High-Stakes Domains — Quick Reference</h2>
+          </div>
+          <span class="badge badge-provisional">Provisional · 0/18 Promoted</span>
+        </div>
+        <p style="margin: 0 0 12px; font-size: 0.86rem; color: var(--ink-soft)">
+          Plain-language playbooks, fill-in-the-blank phrasing, and 90-second drills for Negotiation,
+          Crisis 1-on-1s, Interviews &amp; Investor Q&amp;A, and Panels &amp; Impromptu Speaking.
+          <a href="./domains.html">Read full illustrated guides &rarr;</a>
+        </p>
+        <div class="wb-grid-2" id="wb-everyday-domains-grid"></div>
+      </section>
     </main>
 
     <footer class="studio-footer">
@@ -432,7 +450,7 @@
 
         const schemaBadge = document.getElementById("wb-schema-badge");
         if (schemaBadge) {
-          schemaBadge.textContent = `Schema ${DATA.schema_version || "2.3"} · Provisional · ${DATA.counts?.promoted_jobs ?? 0}/18 Promoted`;
+          schemaBadge.textContent = `Schema ${DATA.schema_version || "2.4"} · Provisional · ${DATA.counts?.promoted_jobs ?? 0}/18 Promoted`;
         }
 
         document.getElementById("btn-wb-print")?.addEventListener("click", () => window.print());
@@ -799,6 +817,66 @@
 
         moveSearch?.addEventListener("input", (e) => renderMoves(e.target.value));
         renderMoves("");
+
+        // -----------------------------------------------------------------
+        // 2E. 4 EVERYDAY HIGH-STAKES DOMAINS — QUICK REFERENCE
+        // -----------------------------------------------------------------
+        const edGrid = document.getElementById("wb-everyday-domains-grid");
+        const edDomains = Array.isArray(DATA.everyday_domains_pack?.domains)
+          ? DATA.everyday_domains_pack.domains
+          : [];
+        if (edGrid) {
+          if (!edDomains.length) {
+            edGrid.innerHTML = `
+              <article class="wb-card">
+                <strong>Everyday Domains Pack Pending Bundle</strong>
+                <div style="font-size:0.84rem; color:var(--ink-soft)">
+                  Rebuild the Schema 2.4 bundle via <code>scripts/build_speaking_studio_bundle.py</code> to display all 4 everyday domains and their 16 trap-to-counter flashcards offline.
+                </div>
+              </article>
+            `;
+          } else {
+            edGrid.innerHTML = edDomains
+              .map((dom) => {
+                const techItems = (dom.techniques || [])
+                  .map(
+                    (t) =>
+                      `<li><strong>${esc(t.name)}:</strong> ${esc(t.counter_move || t.fill_in_blank || "")}</li>`
+                  )
+                  .join("");
+                const drillText =
+                  typeof dom.drill_90s === "string"
+                    ? dom.drill_90s
+                    : dom.drill_90s?.title
+                      ? `${dom.drill_90s.title} — ${dom.drill_90s.setup || ""}`
+                      : "";
+                return `
+                  <article class="wb-card" data-wb-domain="${esc(dom.id)}">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap">
+                      <strong>Domain ${esc(dom.number || "")}: ${esc(dom.title)}</strong>
+                      <span class="badge badge-provisional">Provisional · 0/18</span>
+                    </div>
+                    <div style="font-size:0.84rem; color:var(--ink-soft)">${esc(dom.plain_summary || "")}</div>
+                    ${
+                      techItems
+                        ? `<ul style="margin:4px 0 0; padding-left:18px; font-size:0.8rem; color:var(--ink-soft)">${techItems}</ul>`
+                        : ""
+                    }
+                    ${
+                      drillText
+                        ? `<div style="font-size:0.78rem; color:var(--ink-muted)"><strong>90s Drill:</strong> ${esc(drillText)}</div>`
+                        : ""
+                    }
+                    <div class="wb-no-print" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px">
+                      <a class="btn btn-sm" href="./studio.html?flight=${encodeURIComponent(dom.id)}">Open in Flight Simulator</a>
+                      <a class="btn btn-sm" href="./domains.html#${encodeURIComponent(dom.id)}">Full Domain Guide</a>
+                    </div>
+                  </article>
+                `;
+              })
+              .join("");
+          }
+        }
       })();
     </script>
   </body>

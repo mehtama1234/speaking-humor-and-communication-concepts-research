@@ -450,6 +450,298 @@
         },
       ],
     },
+
+    negotiation_deal_closing: {
+      id: "negotiation_deal_closing",
+      label: "Negotiation & Deal Closing",
+      arena_id: "executive_qa",
+      wpm_band: "130–145 WPM (calm, unhurried anchor cadence)",
+      opening_pause: "1.5–2.0s grounded silence before stating your number or counter",
+      pause_cadence: "Hold 2.0–3.0s of full silence immediately after stating an offer or boundary",
+      acoustic_boundary: "Do not talk past your own offer; rushing to fill silence signals you are willing to bid against yourself.",
+      non_fit:
+        "Do not use hard price-anchoring or walk-away pressure in routine collaborative planning with teammates where shared trust matters more than squeezing a single term.",
+      opening_beat_templates: [
+        {
+          beat_number: 1,
+          beat_name: "Shared Goal & Constraint Label",
+          purpose: "Show {audience} you understand their side before naming your number.",
+          script_template:
+            "Open with {audience} by naming the shared goal on {topic_stakes} and labeling their main constraint in plain words.",
+          delivery_cue: "Warm, steady tone; pause 1 second after the label so they can confirm or correct it.",
+        },
+        {
+          beat_number: 2,
+          beat_name: "Value-Backed Anchor + Silence",
+          purpose: "State one concrete number tied to verified value, then stop talking.",
+          script_template:
+            "Present your anchor on {topic_stakes} tied to one measurable result, then stop cleanly without adding apologies or filler.",
+          delivery_cue: "Drop pitch on the number and hold 2–3 seconds of calm silence.",
+        },
+        {
+          beat_number: 3,
+          beat_name: "Collaborative 'How' & Walk-Away Boundary",
+          purpose: "Invite problem-solving without hiding your bottom line.",
+          script_template:
+            "Ask {audience} how both sides can bridge any gap on {topic_stakes} through terms, timing, or milestones while keeping your boundary clear.",
+          delivery_cue: "Keep your voice curious, not confrontational, when asking 'How can we make that work?'",
+        },
+      ],
+      expected_traps: [
+        {
+          trap_name: "Lowball Anchor / 'Budget Is Frozen'",
+          attacker_pattern: "Opens far below market or claims policy leaves zero room to move.",
+          track_a_label: "Track A (Label the Constraint)",
+          track_a_script: "Acknowledge the budget squeeze calmly without accepting the lowball number as fair.",
+          track_b_label: "Track B (Turn 'No' Into 'How')",
+          track_b_script: "Ask how {audience} can bridge {topic_stakes} via scope, milestone review, or non-cash terms.",
+          two_track_counter:
+            "Label their budget constraint calmly (Track A), then ask a calibrated 'how' question to expand the deal levers on {topic_stakes} (Track B).",
+          linked_approach_num: 3,
+        },
+        {
+          trap_name: "False Urgency / Exploding Deadline",
+          attacker_pattern: "Demands you sign today or lose the deal so you skip checking the terms.",
+          track_a_label: "Track A (Slow the Clock)",
+          track_a_script: "Name the rush calmly and refuse to sign blind.",
+          track_b_label: "Track B (Exact Review Gate)",
+          track_b_script: "Offer a concrete 24-hour decision window once the written terms for {topic_stakes} are clear.",
+          two_track_counter:
+            "Decline artificial urgency calmly (Track A), and propose a specific short review deadline to close {topic_stakes} cleanly (Track B).",
+          linked_approach_num: 14,
+        },
+        {
+          trap_name: "Awkward Silence / Flinch Test",
+          attacker_pattern: "Stares silently after your offer hoping you will discount yourself.",
+          track_a_label: "Track A (Hold the Offer)",
+          track_a_script: "State your number once and stop talking.",
+          track_b_label: "Track B (Curiosity Prompt)",
+          track_b_script: "If silence stretches past 5 seconds, ask calmly what part of {topic_stakes} feels hardest for {audience} to support.",
+          two_track_counter:
+            "Hold your anchor without bidding against yourself (Track A), then ask one calm diagnostic question about {topic_stakes} (Track B).",
+          linked_approach_num: 12,
+        },
+      ],
+    },
+
+    crisis_conflict_1on1: {
+      id: "crisis_conflict_1on1",
+      label: "Crisis, Conflict & Hard 1-on-1",
+      arena_id: "congressional_hearing",
+      wpm_band: "120–135 WPM (low-heat, grounded cadence)",
+      opening_pause: "1.5s slow breath before responding to anger or blame",
+      pause_cadence: "1.0s pause after owning a fact or setting a boundary so heat drops",
+      acoustic_boundary: "Lower your speed and volume slightly when the other person escalates; matching volume fuels the fire.",
+      non_fit:
+        "Do not use clinical crisis de-escalation scripts during celebratory wins or casual team brainstorming where warmth and spontaneity build energy.",
+      opening_beat_templates: [
+        {
+          beat_number: 1,
+          beat_name: "Hard News Plainly, Zero Spin",
+          purpose: "Deliver the real headline in sentence one without burying it in excuses.",
+          script_template:
+            "Tell {audience} the plain truth about {topic_stakes} in one clear sentence before explaining context.",
+          delivery_cue: "Slow down to ~125 WPM; avoid softening phrases like 'unfortunately' or 'mistakes were made.'",
+        },
+        {
+          beat_number: 2,
+          beat_name: "Direct Ownership & Impact Check",
+          purpose: "Name what broke and acknowledge how it hit the other person.",
+          script_template:
+            "State clearly what went wrong on {topic_stakes}, own your part directly, and name the real impact on {audience}.",
+          delivery_cue: "Pause 1 second after owning the miss so they know you are not rushing past it.",
+        },
+        {
+          beat_number: 3,
+          beat_name: "Concrete Fix & Verification Gate",
+          purpose: "Replace vague promises with one dated action they can verify.",
+          script_template:
+            "Close by naming the exact next fix for {topic_stakes}, who owns it, and the date {audience} will see proof.",
+          delivery_cue: "End on a steady downward tone; invite their reaction without getting defensive.",
+        },
+      ],
+      expected_traps: [
+        {
+          trap_name: "Volume Escalation / Personal Attack",
+          attacker_pattern: "Raises voice or attacks your character instead of the problem.",
+          track_a_label: "Track A (De-Escalate + Boundary)",
+          track_a_script: "Acknowledge the frustration while calmly holding a line against personal insults.",
+          track_b_label: "Track B (Return to Actionable Fix)",
+          track_b_script: "Redirect {audience} to the concrete fix and timeline for {topic_stakes}.",
+          two_track_counter:
+            "Hold a calm boundary against personal attacks without matching their heat (Track A), then steer {audience} back to fixing {topic_stakes} (Track B).",
+          linked_approach_num: 13,
+        },
+        {
+          trap_name: "Blame Loop / Relitigating History",
+          attacker_pattern: "Keeps circling back to old grievances to block any forward plan.",
+          track_a_label: "Track A (Validate Once Plainly)",
+          track_a_script: "Confirm the past miss directly so they do not feel unheard.",
+          track_b_label: "Track B (Pivot to Next Gate)",
+          track_b_script: "Ask what concrete check-in on {topic_stakes} would let {audience} judge progress by facts.",
+          two_track_counter:
+            "Own the past miss once without spin (Track A), then anchor {audience} on a verifiable check-in for {topic_stakes} (Track B).",
+          linked_approach_num: 14,
+        },
+        {
+          trap_name: "Premature 'Promise It Will Never Happen Again'",
+          attacker_pattern: "Pushes you into an absolute guarantee that will destroy trust if anything slips.",
+          track_a_label: "Track A (Refuse Fake Guarantees)",
+          track_a_script: "Decline to make an empty 100% promise.",
+          track_b_label: "Track B (Name the Safeguard)",
+          track_b_script: "Explain the specific structural guardrail and monitoring alert now protecting {topic_stakes}.",
+          two_track_counter:
+            "Refuse to offer a fake guarantee (Track A), and name the exact safeguard now guarding {topic_stakes} (Track B).",
+          linked_approach_num: 6,
+        },
+      ],
+    },
+
+    interview_fundraising_qa: {
+      id: "interview_fundraising_qa",
+      label: "Interviews & Investor Q&A",
+      arena_id: "executive_qa",
+      wpm_band: "140–155 WPM (sharp, proof-first cadence)",
+      opening_pause: "1.0s calm beat before answering a tough stress-test question",
+      pause_cadence: "0.6s pause after your 1-sentence headline and after your key metric",
+      acoustic_boundary: "Keep answers to 30–45 seconds; over-talking after a good proof point invites nitpicking.",
+      non_fit:
+        "Do not use crisp investor pitch compression during deep peer design reviews where showing messy work-in-progress builds better solutions.",
+      opening_beat_templates: [
+        {
+          beat_number: 1,
+          beat_name: "30-Second Sharp Positioning",
+          purpose: "Tell {audience} what problem you solve, for whom, and what changed—in plain words.",
+          script_template:
+            "Give {audience} a 1-sentence plain-English headline on {topic_stakes} with zero buzzwords.",
+          delivery_cue: "Land sentence one under 18 words; pause 0.6s so it registers.",
+        },
+        {
+          beat_number: 2,
+          beat_name: "Hard Proof With Denominator",
+          purpose: "Anchor the claim in one verified number, baseline, and timeframe.",
+          script_template:
+            "Back {topic_stakes} with one exact result including baseline, sample size, and timeframe.",
+          delivery_cue: "Slow slightly on the numbers so {audience} can write them down.",
+        },
+        {
+          beat_number: 3,
+          beat_name: "Risk Awareness & Next Milestone",
+          purpose: "Show maturity by naming the real risk and the next 90-day test.",
+          script_template:
+            "Name the top risk on {topic_stakes} honestly and tell {audience} the exact milestone that proves it out.",
+          delivery_cue: "Stop cleanly once the milestone lands; leave space for their follow-up.",
+        },
+      ],
+      expected_traps: [
+        {
+          trap_name: "The 'Why Won't BigCo Kill You?' Stress Test",
+          attacker_pattern: "Tests whether your advantage is real or just a feature an incumbent can copy.",
+          track_a_label: "Track A (Concede the Feature Risk)",
+          track_a_script: "Agree plainly that a single feature is never a moat.",
+          track_b_label: "Track B (Pin the Hard-to-Copy Edge)",
+          track_b_script: "Point to the specific workflow lock, distribution proof, or execution speed you already have on {topic_stakes}.",
+          two_track_counter:
+            "Agree that features alone are copyable (Track A), then show the concrete execution or distribution proof protecting {topic_stakes} (Track B).",
+          linked_approach_num: 6,
+        },
+        {
+          trap_name: "Past Miss / Failure Probe",
+          attacker_pattern: "Digs into a missed target or failed project to see if you spin or own it.",
+          track_a_label: "Track A (Clean 1-Sentence Ownership)",
+          track_a_script: "State what went wrong and your exact role in one plain sentence.",
+          track_b_label: "Track B (System Change Proof)",
+          track_b_script: "Name the concrete habit or system you changed afterward and how it shows up in {topic_stakes}.",
+          two_track_counter:
+            "Own the miss plainly without blaming others (Track A), then show the specific safeguard that improved {topic_stakes} (Track B).",
+          linked_approach_num: 14,
+        },
+        {
+          trap_name: "Vanity Metric / Denominator Trap",
+          attacker_pattern: "Challenges a headline percentage by asking for churn, CAC, or retention cohort.",
+          track_a_label: "Track A (Give Exact Baseline)",
+          track_a_script: "Supply the denominator and timeframe immediately, or say 'I don't have the split here.'",
+          track_b_label: "Track B (Connect to Unit Health)",
+          track_b_script: "Tie the verified cohort number back to why {topic_stakes} scales sustainably.",
+          two_track_counter:
+            "Give the exact denominator without guessing (Track A), then tie it to unit health for {topic_stakes} (Track B).",
+          linked_approach_num: 3,
+        },
+      ],
+    },
+
+    panel_facilitation_impromptu: {
+      id: "panel_facilitation_impromptu",
+      label: "Panels & Impromptu Speaking",
+      arena_id: "formal_debate",
+      wpm_band: "145–160 WPM (crisp, energetic room cadence)",
+      opening_pause: "0.8–1.0s calm breath to pick your 1-sentence headline before speaking",
+      pause_cadence: "0.5s beat between your headline, your example, and your clean handoff",
+      acoustic_boundary: "Keep each turn to 25–40 seconds; hogging the mic loses the room faster than a short answer.",
+      non_fit:
+        "Do not use rapid 30-second panel handoffs when you are the sole speaker delivering a deep technical walkthrough that requires step-by-step buildup.",
+      opening_beat_templates: [
+        {
+          beat_number: 1,
+          beat_name: "Beat 1 · One-Sentence Point",
+          purpose: "Claim the floor with one clear headline the room can follow instantly.",
+          script_template:
+            "Open for {audience} with a single clear take on {topic_stakes} in 15 words or fewer.",
+          delivery_cue: "Sit forward, make eye contact with the moderator, and drop pitch on your headline.",
+        },
+        {
+          beat_number: 2,
+          beat_name: "Beat 2 · One Concrete Example",
+          purpose: "Make the point real in 15 seconds with one specific story or number.",
+          script_template:
+            "Back your point on {topic_stakes} with one short, vivid example from real work.",
+          delivery_cue: "Skip long backstory; start right at the turning point.",
+        },
+        {
+          beat_number: 3,
+          beat_name: "Beat 3 · Clean Landing & Pass",
+          purpose: "End cleanly and invite another voice so you look generous and sharp.",
+          script_template:
+            "Summarize the takeaway on {topic_stakes} in one short line and hand the floor cleanly back to {audience} or the panel.",
+          delivery_cue: "Stop cleanly; never trail off with 'so yeah, that's my thought.'",
+        },
+      ],
+      expected_traps: [
+        {
+          trap_name: "Airtime Hog / Rapid Cross-Talk",
+          attacker_pattern: "Another panelist talks over the room, leaving you no natural gap.",
+          track_a_label: "Track A (Bridge-In Entry)",
+          track_a_script: "Build on one phrase they just used ('To build on that exact point...') to step in cleanly.",
+          track_b_label: "Track B (Crisp 20-Second Contrast)",
+          track_b_script: "Deliver one tight contrast on {topic_stakes} and pass the mic back.",
+          two_track_counter:
+            "Enter by echoing one phrase cleanly (Track A), then deliver a tight 20-second contrast on {topic_stakes} (Track B).",
+          linked_approach_num: 3,
+        },
+        {
+          trap_name: "Sudden Cold-Call / Mind Goes Blank",
+          attacker_pattern: "Moderator puts you on the spot with a surprise question and zero prep.",
+          track_a_label: "Track A (Buy 2 Seconds Cleanly)",
+          track_a_script: "Pause 1 second and frame the question ('That comes down to one real tradeoff...').",
+          track_b_label: "Track B (3-Beat Bridge)",
+          track_b_script: "Give one point, one example, and one takeaway on {topic_stakes}—then stop.",
+          two_track_counter:
+            "Use a 1-second breath and a clean framing stem to steady your thoughts (Track A), then run the 3-beat bridge on {topic_stakes} (Track B).",
+          linked_approach_num: 1,
+        },
+        {
+          trap_name: "Moderator Time-Cut ('15 Seconds Left!')",
+          attacker_pattern: "Cuts your turn short right before you reach your conclusion.",
+          track_a_label: "Track A (Skip to Headline)",
+          track_a_script: "Drop the remaining middle bullets immediately without apologizing.",
+          track_b_label: "Track B (One-Line Takeaway)",
+          track_b_script: "Land the single most useful takeaway for {audience} on {topic_stakes} in 12 words.",
+          two_track_counter:
+            "Drop the middle bullets without fluster (Track A), and land your 12-word takeaway on {topic_stakes} cleanly (Track B).",
+          linked_approach_num: 8,
+        },
+      ],
+    },
   };
 
   const SAMPLE_BRIEFS = {
@@ -470,6 +762,42 @@
       audience: "Senate Subcommittee Members & Public Record",
       topicStakes:
         "Clarify the timeline of our March safety audit findings and separate verified remediation steps from unverified press claims",
+    },
+    negotiation_deal_closing: {
+      id: "negotiation_deal_closing",
+      label: "Negotiation: Senior Role Comp & Scope",
+      eventType: "negotiation_deal_closing",
+      canonicalJob: "proposal_or_recommendation",
+      audience: "VP of Engineering & Comp Partner",
+      topicStakes:
+        "Close a 15% base adjustment and written 6-month milestone review tied to leading two core platform launches",
+    },
+    crisis_conflict_1on1: {
+      id: "crisis_conflict_1on1",
+      label: "Crisis 1-on-1: Missed Delivery & Trust Reset",
+      eventType: "crisis_conflict_1on1",
+      canonicalJob: "correction_or_reframe",
+      audience: "Frustrated Enterprise Customer Lead",
+      topicStakes:
+        "Own Tuesday's 4-hour billing outage plainly, drop spin, and lock in a verified Friday fix with daily status checks",
+    },
+    interview_fundraising_qa: {
+      id: "interview_fundraising_qa",
+      label: "Investor Q&A: Series A Moat Stress Test",
+      eventType: "interview_fundraising_qa",
+      canonicalJob: "answer_or_response",
+      audience: "Lead Series A Partner & Hiring Bar-Raiser",
+      topicStakes:
+        "Defend our 92% 6-month customer retention across 48 teams and explain why incumbents cannot replicate our workflow overnight",
+    },
+    panel_facilitation_impromptu: {
+      id: "panel_facilitation_impromptu",
+      label: "Panel: Live 30-Second Impromptu Turn",
+      eventType: "panel_facilitation_impromptu",
+      canonicalJob: "opening_hook",
+      audience: "200 Industry Attendees & Fast-Moving Moderator",
+      topicStakes:
+        "Claim the floor cleanly on AI team workflows using a 3-beat answer (point, real example, clean handoff) in under 35 seconds",
     },
   };
 

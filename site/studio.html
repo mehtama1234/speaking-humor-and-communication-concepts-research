@@ -27,6 +27,7 @@
         <div class="brand-group">
           <a class="brand-title" href="./studio.html">Speaking Practice Studio</a>
           <a class="brand-back" href="./index.html">Atlas</a>
+          <a class="brand-back" href="./domains.html">Domains</a>
           <a class="brand-back" href="./workbook.html">Workbook</a>
           <a class="brand-back" href="./pilot-kit.html">Pilot Kit</a>
           <a class="brand-back" href="./curriculum.html">Curriculum</a>
@@ -65,6 +66,91 @@
           <span class="badge badge-provisional">Provisional Practice System · Local-First</span>
         </div>
       </div>
+
+      <!-- CAMPAIGN 8: 1-CLICK 10-ARENA FLIGHT SIMULATOR LAUNCHER -->
+      <section class="flight-sim-bar" id="flight-simulator-bar" aria-labelledby="flight-sim-heading">
+        <div class="flight-sim-head">
+          <div>
+            <p class="eyebrow" style="margin: 0 0 2px">10-Arena Speaking Flight Simulator</p>
+            <h2 id="flight-sim-heading" class="flight-sim-title">
+              Pick your room. Jump straight to its matched tools.
+            </h2>
+          </div>
+          <div class="flight-sim-meta">
+            <span class="badge badge-provisional">10 Rooms · 5 Matched Tools · 0/18 Promoted</span>
+            <a class="btn btn-sm" href="./domains.html">Read 4 Everyday Domain Guides &rarr;</a>
+          </div>
+        </div>
+
+        <div class="flight-arena-grid" id="flight-arena-grid" role="group" aria-label="Select one of 10 speaking arenas">
+          <button class="flight-arena-btn" data-flight-arena="congressional_hearing" type="button">
+            <span class="flight-arena-num">01</span>
+            <span class="flight-arena-name">Congressional Hearing</span>
+          </button>
+          <button class="flight-arena-btn" data-flight-arena="courtroom_cross_exam" type="button">
+            <span class="flight-arena-num">02</span>
+            <span class="flight-arena-name">Courtroom Cross-Exam</span>
+          </button>
+          <button class="flight-arena-btn" data-flight-arena="formal_debate" type="button">
+            <span class="flight-arena-num">03</span>
+            <span class="flight-arena-name">Formal Debate</span>
+          </button>
+          <button class="flight-arena-btn" data-flight-arena="motivational_keynote" type="button">
+            <span class="flight-arena-num">04</span>
+            <span class="flight-arena-name">Keynote &amp; Speech</span>
+          </button>
+          <button class="flight-arena-btn is-active" data-flight-arena="executive_qa" type="button" aria-pressed="true">
+            <span class="flight-arena-num">05</span>
+            <span class="flight-arena-name">Executive &amp; Board Q&amp;A</span>
+          </button>
+          <button class="flight-arena-btn" data-flight-arena="standup_storytelling" type="button">
+            <span class="flight-arena-num">06</span>
+            <span class="flight-arena-name">Stand-up &amp; Story</span>
+          </button>
+          <button class="flight-arena-btn is-everyday" data-flight-arena="negotiation_deal_closing" type="button">
+            <span class="flight-arena-num">07</span>
+            <span class="flight-arena-name">Negotiation &amp; Deal Closing</span>
+          </button>
+          <button class="flight-arena-btn is-everyday" data-flight-arena="crisis_conflict_1on1" type="button">
+            <span class="flight-arena-num">08</span>
+            <span class="flight-arena-name">Crisis, Conflict &amp; Hard 1-on-1</span>
+          </button>
+          <button class="flight-arena-btn is-everyday" data-flight-arena="interview_fundraising_qa" type="button">
+            <span class="flight-arena-num">09</span>
+            <span class="flight-arena-name">Interviews &amp; Investor Q&amp;A</span>
+          </button>
+          <button class="flight-arena-btn is-everyday" data-flight-arena="panel_facilitation_impromptu" type="button">
+            <span class="flight-arena-num">10</span>
+            <span class="flight-arena-name">Panels &amp; Impromptu Speaking</span>
+          </button>
+        </div>
+
+        <div class="flight-sim-dock" id="flight-sim-dock" aria-live="polite">
+          <div class="flight-dock-info">
+            <strong id="flight-dock-label">Executive &amp; Board Q&amp;A</strong>
+            <span id="flight-dock-summary">
+              Jump directly into the matched Playbook, Sparring Persona, Red-Team Profile, War-Room Brief, or Teleprompter Preset.
+            </span>
+          </div>
+          <div class="flight-dock-actions">
+            <button class="btn btn-sm" id="btn-flight-playbook" data-flight-action="playbook" type="button">
+              1. Playbook
+            </button>
+            <button class="btn btn-sm btn-dark" id="btn-flight-sparring" data-flight-action="sparring" type="button">
+              2. Sparring Persona
+            </button>
+            <button class="btn btn-sm" id="btn-flight-redteam" data-flight-action="red-team" type="button">
+              3. Red-Team Profile
+            </button>
+            <button class="btn btn-sm" id="btn-flight-warroom" data-flight-action="war-room" type="button">
+              4. War-Room Brief
+            </button>
+            <button class="btn btn-sm btn-primary" id="btn-flight-teleprompter" data-flight-action="teleprompter" type="button">
+              5. Teleprompter Preset
+            </button>
+          </div>
+        </div>
+      </section>
 
       <!-- VIEW 1: DIAGNOSE -->
       <section class="view-panel is-active" id="view-diagnose" aria-labelledby="diagnose-heading">
@@ -194,6 +280,10 @@
                 <option value="formal_debate">Formal / Live Debate</option>
                 <option value="motivational_keynote">Keynote &amp; Landmark Speech</option>
                 <option value="interview_panel">Media / High-Stakes Interview Panel</option>
+                <option value="negotiation_deal_closing">Negotiation &amp; Deal Closing</option>
+                <option value="crisis_conflict_1on1">Crisis, Conflict &amp; Hard 1-on-1</option>
+                <option value="interview_fundraising_qa">Interviews &amp; Investor Q&amp;A</option>
+                <option value="panel_facilitation_impromptu">Panels &amp; Impromptu Speaking</option>
               </select>
             </div>
             <div class="field">
@@ -263,6 +353,31 @@
             <strong>missing denominators</strong>, and <strong>hidden premises</strong>, then generates
             <strong>5 persona-tailored adversarial attacks + Two-Track counters</strong> you can 1-click load into Live Sparring Arena.
           </p>
+
+          <div class="wr-controls-grid" style="margin-bottom: 12px">
+            <div class="field" style="margin: 0">
+              <label for="rt-domain-select">Red-Team Persona Profile</label>
+              <select class="select-input" id="rt-domain-select" style="width: 100%">
+                <option value="">Default 5-Persona Mix (Core Arenas)</option>
+                <option value="negotiation_deal_closing">Negotiation &amp; Deal Closing (Deal Negotiator)</option>
+                <option value="crisis_conflict_1on1">Crisis, Conflict &amp; Hard 1-on-1 (Angry Stakeholder)</option>
+                <option value="interview_fundraising_qa">Interviews &amp; Investor Q&amp;A (Skeptical VC / Bar-Raiser)</option>
+                <option value="panel_facilitation_impromptu">Panels &amp; Impromptu Speaking (Panel Moderator)</option>
+              </select>
+            </div>
+            <div class="field" style="margin: 0">
+              <label for="rt-sample-select">Quick-Load Everyday Domain Sample</label>
+              <select class="select-input" id="rt-sample-select" style="width: 100%">
+                <option value="">Choose a sample talk...</option>
+                <option value="product_launch">Sample: Product Launch Pitch</option>
+                <option value="policy_pitch">Sample: Executive Policy Pitch</option>
+                <option value="salary_negotiation">Sample: Salary &amp; Deal Negotiation</option>
+                <option value="crisis_1on1">Sample: Crisis &amp; Hard 1-on-1</option>
+                <option value="investor_interview_pitch">Sample: Investor / Interview Q&amp;A</option>
+                <option value="panel_impromptu">Sample: Panel &amp; Impromptu Answer</option>
+              </select>
+            </div>
+          </div>
 
           <div class="field">
             <label for="rt-input">Your talk, pitch, or claim (100% local — never uploaded)</label>
@@ -563,7 +678,7 @@
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
             <div>
               <p class="eyebrow" style="margin-bottom: 4px">Horizon 2 · Live Adversarial Sparring Arena</p>
-              <h3 style="margin: 0">Spar Against 5 High-Stakes Personas (3-Round Escalation)</h3>
+              <h3 style="margin: 0">Spar Against 9 High-Stakes Personas (27 Escalating Rounds)</h3>
             </div>
             <span class="badge badge-provisional" id="sparring-round-badge">Round 1 of 3</span>
           </div>
@@ -577,6 +692,10 @@
             <button class="btn btn-sm" data-persona="oxford_debate" type="button">Oxford Debate Crossfire</button>
             <button class="btn btn-sm" data-persona="board_cfo" type="button">Skeptical Board CFO</button>
             <button class="btn btn-sm" data-persona="hostile_journalist" type="button">Hostile Journalist</button>
+            <button class="btn btn-sm" data-persona="deal_negotiator" type="button">Tough Deal / Salary Negotiator</button>
+            <button class="btn btn-sm" data-persona="angry_stakeholder" type="button">Angry Stakeholder / Hard 1-on-1</button>
+            <button class="btn btn-sm" data-persona="skeptical_vc_bar_raiser" type="button">Skeptical VC / Bar-Raiser</button>
+            <button class="btn btn-sm" data-persona="panel_moderator" type="button">Fast-Moving Panel Moderator</button>
           </div>
           <div class="prompt-callout" id="sparring-prompt-box" style="margin-top: 0"></div>
 

@@ -33,6 +33,165 @@
         "Everyone knows burnout is the only reason projects slip, so either we mandate this policy immediately across all divisions or we accept massive attrition.",
       ].join(" "),
     },
+    salary_negotiation: {
+      id: "salary_negotiation",
+      label: "Sample: Salary & Deal Negotiation",
+      text: [
+        "I delivered 40% faster launches last year and everyone on the team knows my scope doubled without a title change.",
+        "Other companies always pay at least 25% more for this role, so clearly the only fair move is to match my top number immediately.",
+        "Either we lock in this compensation package today or it is impossible for me to keep carrying two teams.",
+      ].join(" "),
+    },
+    crisis_1on1: {
+      id: "crisis_1on1",
+      label: "Sample: Crisis & Hard 1-on-1",
+      text: [
+        "The outage was completely unavoidable because legacy systems always break under sudden traffic spikes.",
+        "Nobody could have predicted a 3x load surge, and obviously our engineers worked around the clock so there is zero risk of a repeat.",
+        "Everyone understands we need to move forward immediately instead of relitigating every single mistake from Tuesday.",
+      ].join(" "),
+    },
+    investor_interview_pitch: {
+      id: "investor_interview_pitch",
+      label: "Sample: Investor / Interview Q&A",
+      text: [
+        "We tripled pipeline in six months and cut onboarding time in half, proving that incumbents are completely obsolete.",
+        "No competitor can ever copy our workflow, and 100% of pilot users said they would never switch back.",
+        "Clearly, either we raise this round now to capture the whole category or we leave billions on the table.",
+      ].join(" "),
+    },
+    panel_impromptu: {
+      id: "panel_impromptu",
+      label: "Sample: Panel & Impromptu Answer",
+      text: [
+        "AI tools always save teams hours every week and completely remove the need for junior review.",
+        "Most leaders saw productivity jump 50% overnight, which obviously proves traditional training is dead.",
+        "Everyone in this room knows you either automate everything this year or your business disappears.",
+      ].join(" "),
+    },
+  };
+
+  const DOMAIN_ATTACK_PROFILES = {
+    negotiation_deal_closing: {
+      id: "rt_deal_negotiator",
+      persona_id: "deal_negotiator",
+      persona_label: "Tough Deal / Salary Negotiator",
+      arena_id: "negotiation_deal_closing",
+      label: "Negotiation & Deal Closing",
+      buildAttack(target) {
+        return {
+          id: "rt_deal_negotiator",
+          persona_id: "deal_negotiator",
+          persona_label: "Tough Deal / Salary Negotiator",
+          arena_id: "negotiation_deal_closing",
+          vulnerability_type: "negotiation_anchor",
+          vulnerability_label: "Unanchored Leverage Claim",
+          flagged_phrase: target.phrase,
+          flagged_sentence: shortenQuote(target.sentence),
+          attack_prompt: `You just anchored on "${target.phrase}" ("${shortenQuote(target.sentence, 105)}"). Our budget is frozen and two other candidates will take less. Why shouldn't I hold firm at our current offer?`,
+          interruption_prompt:
+            "Save the speech — give me one concrete number that pays for itself, or take the offer on the table.",
+          track_a_label: "Track A · Label Constraint + Concrete Value Anchor",
+          track_a_counter: `It sounds like budget headroom is tight this quarter. Rather than asking for a flat exception, here is the exact measurable outcome I delivered—[verified metric]—and how we can structure base plus milestone upside.`,
+          track_b_label: "Track B · Turn 'No' Into 'How' + Clean Boundary",
+          track_b_counter: `I hear that base band is capped today. How can we bridge the gap through scope, equity, or a written 6-month review gate? If we cannot align on a path, I will have to pass cleanly.`,
+          target_play:
+            "Label their constraint calmly, replace vague leverage with one verifiable value number, and ask a 'how' question instead of arguing.",
+          trap_keywords: extractKeywords(target.phrase, ["sounds", "constraint", "how", "milestone", "bridge"]),
+          epistemic_status: "provisional",
+        };
+      },
+    },
+    crisis_conflict_1on1: {
+      id: "rt_angry_stakeholder",
+      persona_id: "angry_stakeholder",
+      persona_label: "Angry Stakeholder / Difficult 1-on-1",
+      arena_id: "crisis_conflict_1on1",
+      label: "Crisis, Conflict & Hard 1-on-1",
+      buildAttack(target) {
+        return {
+          id: "rt_angry_stakeholder",
+          persona_id: "angry_stakeholder",
+          persona_label: "Angry Stakeholder / Difficult 1-on-1",
+          arena_id: "crisis_conflict_1on1",
+          vulnerability_type: "defensive_spin",
+          vulnerability_label: "Defensive Spin / Trust Friction",
+          flagged_phrase: target.phrase,
+          flagged_sentence: shortenQuote(target.sentence),
+          attack_prompt: `Hearing "${target.phrase}" ("${shortenQuote(target.sentence, 105)}") sounds like you are dodging blame. My team got burned because of this—why should I trust anything you promise next?`,
+          interruption_prompt:
+            "Stop making excuses! Tell me plainly what broke and who owns fixing it by Friday.",
+          track_a_label: "Track A · Plain Ownership + Zero Spin",
+          track_a_counter: `You are right to be frustrated—we missed our mark and your team paid the price. I am not going to spin it: here is the exact failure point and the single fix I own by [date].`,
+          track_b_label: "Track B · Calm Boundary + Verifiable Reset",
+          track_b_counter: `I want to solve this directly, and I can do that best if we stay focused on the facts rather than personal attacks. Here is our daily check-in schedule so you can verify progress yourself.`,
+          target_play:
+            "Drop every defensive word, own the miss in one plain sentence, and offer a dated check-in instead of asking for blind trust.",
+          trap_keywords: extractKeywords(target.phrase, ["missed", "own", "facts", "verify", "boundary"]),
+          epistemic_status: "provisional",
+        };
+      },
+    },
+    interview_fundraising_qa: {
+      id: "rt_skeptical_vc_bar_raiser",
+      persona_id: "skeptical_vc_bar_raiser",
+      persona_label: "Skeptical VC / Hiring Bar-Raiser",
+      arena_id: "interview_fundraising_qa",
+      label: "Interviews & Investor Q&A",
+      buildAttack(target) {
+        return {
+          id: "rt_skeptical_vc_bar_raiser",
+          persona_id: "skeptical_vc_bar_raiser",
+          persona_label: "Skeptical VC / Hiring Bar-Raiser",
+          arena_id: "interview_fundraising_qa",
+          vulnerability_type: "credibility_gap",
+          vulnerability_label: "Unproven Moat / Hype Claim",
+          flagged_phrase: target.phrase,
+          flagged_sentence: shortenQuote(target.sentence),
+          attack_prompt: `You claimed "${target.phrase}" ("${shortenQuote(target.sentence, 105)}"). Every candidate and founder says that. What happens when a bigger player copies this in six months—why won't they crush you?`,
+          interruption_prompt:
+            "Don't pitch me vision — give me one hard proof point from real users or a real miss you owned.",
+          track_a_label: "Track A · Concrete Proof + Clear Edge",
+          track_a_counter: `Fair pushback—features alone are easy to copy. What is hard to copy is [specific distribution/data/execution proof] across [N real users] over [timeframe], which drove [verified retention or outcome].`,
+          track_b_label: "Track B · Own the Risk + Testable Milestone",
+          track_b_counter: `That is our biggest real risk, not a small footnote. Here is the exact tripwire we watch every month, and the concrete milestone we must hit in the next 90 days to prove the moat holds.`,
+          target_play:
+            "Agree that hype proves nothing, cite one verifiable user/execution proof point, and name the exact risk you are actively testing.",
+          trap_keywords: extractKeywords(target.phrase, ["risk", "proof", "users", "retention", "milestone"]),
+          epistemic_status: "provisional",
+        };
+      },
+    },
+    panel_facilitation_impromptu: {
+      id: "rt_panel_moderator",
+      persona_id: "panel_moderator",
+      persona_label: "Fast-Moving Panel Moderator",
+      arena_id: "panel_facilitation_impromptu",
+      label: "Panels & Impromptu Speaking",
+      buildAttack(target) {
+        return {
+          id: "rt_panel_moderator",
+          persona_id: "panel_moderator",
+          persona_label: "Fast-Moving Panel Moderator",
+          arena_id: "panel_facilitation_impromptu",
+          vulnerability_type: "airtime_overclaim",
+          vulnerability_label: "Sweeping Soundbite / Airtime Risk",
+          flagged_phrase: target.phrase,
+          flagged_sentence: shortenQuote(target.sentence),
+          attack_prompt: `We only have 30 seconds left and you just said "${target.phrase}" ("${shortenQuote(target.sentence, 100)}"). Another panelist is shaking their head—what is your one-sentence point without the sweeping claim?`,
+          interruption_prompt:
+            "Jump in quick — give the room one crisp headline and one example, then pass the mic!",
+          track_a_label: "Track A · 3-Beat Bridge (Point → Example → Pass)",
+          track_a_counter: `My core point is narrower: [one plain claim]. For example, [one 10-second concrete case]. That is why I would love to hear how [other panelist] sees the tradeoff.`,
+          track_b_label: "Track B · Trim the Absolute + Clean Landing",
+          track_b_counter: `Let me sharpen that—it does not apply everywhere. It holds specifically when [clear condition], and outside that box the older method still wins.`,
+          target_play:
+            "Compress to a 3-beat answer (1-sentence point, 1 concrete example, clean handoff) in under 25 seconds.",
+          trap_keywords: extractKeywords(target.phrase, ["point", "example", "narrower", "condition", "tradeoff"]),
+          epistemic_status: "provisional",
+        };
+      },
+    },
   };
 
   const ABSOLUTE_RE =
@@ -306,11 +465,18 @@
       },
     ];
 
+    const domainKey = String(options.domain || "").trim();
+    const domainProfile = DOMAIN_ATTACK_PROFILES[domainKey] || null;
+    const finalAttacks = domainProfile
+      ? [domainProfile.buildAttack(absTarget), ...attacks.slice(0, 4)]
+      : attacks;
+
     return {
       ...scan,
       generated_at: new Date().toISOString(),
       title: options.title || "Red-Team Talk Scan",
-      attacks,
+      domain: domainProfile ? domainKey : "",
+      attacks: finalAttacks,
     };
   }
 
@@ -331,7 +497,7 @@
       promoted_jobs: 0,
       label: `Red-Team: ${shortTitle}`,
       engine: "Engine 3 · Red-Team Adversarial Defense (Provisional)",
-      arena_id: "executive_qa",
+      arena_id: redTeamResult.domain || "executive_qa",
       rounds: redTeamResult.attacks.slice(0, 5).map((atk) => ({
         trap: `${atk.persona_label} · ${atk.vulnerability_label} ("${atk.flagged_phrase}")`,
         prompt: atk.attack_prompt,
@@ -346,6 +512,7 @@
   return {
     CLAIM_BOUNDARY,
     SAMPLE_TALKS,
+    DOMAIN_ATTACK_PROFILES,
     scanText,
     generateRedTeam,
     buildSparringScenario,

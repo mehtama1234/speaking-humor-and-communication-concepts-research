@@ -55,6 +55,8 @@ SITE_INDEX_PATH = ROOT / "site" / "index.html"
 SITE_STUDIO_PATH = ROOT / "site" / "studio.html"
 SITE_PILOT_KIT_PATH = ROOT / "site" / "pilot-kit.html"
 SITE_WORKBOOK_PATH = ROOT / "site" / "workbook.html"
+SITE_DOMAINS_PATH = ROOT / "site" / "domains.html"
+EVERYDAY_DOMAINS_PATH = ROOT / "analysis" / "everyday-domains-pack.json"
 
 
 def load(path: Path):
@@ -518,8 +520,8 @@ def validate() -> list[str]:
         errors.append(f"missing studio data bundle: {STUDIO_DATA_PATH}")
     else:
         studio_data = load(STUDIO_DATA_PATH)
-        if studio_data.get("schema_version") != "2.3":
-            errors.append(f"studio-data.json expected schema_version '2.3', found {studio_data.get('schema_version')!r}")
+        if studio_data.get("schema_version") != "2.4":
+            errors.append(f"studio-data.json expected schema_version '2.4', found {studio_data.get('schema_version')!r}")
         counts = studio_data.get("counts", {})
         if (counts.get("primary_adversarial_transcripts") or 0) < 100:
             errors.append(
@@ -543,9 +545,17 @@ def validate() -> list[str]:
             errors.append(
                 f"studio-data.json expected transition_atlas_transcripts == 585 and transition_atlas_verified_pct == 100.0, found {counts.get('transition_atlas_transcripts')!r}/{counts.get('transition_atlas_verified_pct')!r}"
             )
-        if (counts.get("workbook_flashcards") or 0) < 16:
+        if (counts.get("workbook_flashcards") or 0) < 47:
             errors.append(
-                f"studio-data.json expected workbook_flashcards >= 16, found {counts.get('workbook_flashcards')!r}"
+                f"studio-data.json expected workbook_flashcards >= 47, found {counts.get('workbook_flashcards')!r}"
+            )
+        if counts.get("everyday_domains") != 4:
+            errors.append(
+                f"studio-data.json expected everyday_domains == 4, found {counts.get('everyday_domains')!r}"
+            )
+        if counts.get("sparring_personas") != 9 or counts.get("flight_simulator_arenas") != 10:
+            errors.append(
+                f"studio-data.json expected sparring_personas == 9 and flight_simulator_arenas == 10, found {counts.get('sparring_personas')!r}/{counts.get('flight_simulator_arenas')!r}"
             )
         if counts.get("promoted_jobs") != 0:
             errors.append(f"studio-data.json expected promoted_jobs == 0, found {counts.get('promoted_jobs')}")
@@ -573,8 +583,8 @@ def validate() -> list[str]:
         wb_bundle = studio_data.get("field_workbook", {})
         if wb_bundle.get("epistemic_status") != "provisional" or wb_bundle.get("promoted_jobs") != 0:
             errors.append("studio-data.json field_workbook must be provisional with promoted_jobs == 0")
-        if len(wb_bundle.get("flashcards", [])) < 16:
-            errors.append(f"studio-data.json field_workbook expected >=16 flashcards, found {len(wb_bundle.get('flashcards', []))}")
+        if len(wb_bundle.get("flashcards", [])) < 47:
+            errors.append(f"studio-data.json field_workbook expected >=47 flashcards, found {len(wb_bundle.get('flashcards', []))}")
         wr_meta = studio_data.get("war_room_briefs", {})
         if wr_meta.get("epistemic_status") != "provisional" or wr_meta.get("promoted_jobs") != 0:
             errors.append("studio-data.json war_room_briefs must be provisional with promoted_jobs == 0")
@@ -584,6 +594,18 @@ def validate() -> list[str]:
         mt_meta = studio_data.get("mastery_tracker", {})
         if mt_meta.get("epistemic_status") != "provisional" or mt_meta.get("promoted_jobs") != 0:
             errors.append("studio-data.json mastery_tracker must be provisional with promoted_jobs == 0")
+        ed_bundle = studio_data.get("everyday_domains_pack", {})
+        if (
+            ed_bundle.get("epistemic_status") != "provisional"
+            or type(ed_bundle.get("promoted_jobs")) is not int
+            or ed_bundle.get("promoted_jobs") != 0
+            or ed_bundle.get("total_jobs") != 18
+        ):
+            errors.append("studio-data.json everyday_domains_pack must be provisional with promoted_jobs == 0 and total_jobs == 18")
+        if len(ed_bundle.get("domains", [])) != 4:
+            errors.append(f"studio-data.json everyday_domains_pack expected 4 domains, found {len(ed_bundle.get('domains', []))}")
+        if ed_bundle.get("totals", {}).get("disk_verified_ratio") != 1.0:
+            errors.append("studio-data.json everyday_domains_pack must have disk_verified_ratio == 1.0")
         studio_jobs = studio_data.get("communication_jobs", [])
         studio_job_ids = {j.get("canonical_job") for j in studio_jobs if j.get("canonical_job")}
         if len(studio_job_ids) != 18:
@@ -639,6 +661,24 @@ def validate() -> list[str]:
                 f"transition-escalation-atlas.json expected disk_verified_ratio == 1.0, found {t_totals.get('disk_verified_ratio')!r}"
             )
 
+    if not EVERYDAY_DOMAINS_PATH.is_file():
+        errors.append(f"missing everyday domains pack artifact: {EVERYDAY_DOMAINS_PATH}")
+    else:
+        ed_doc = load(EVERYDAY_DOMAINS_PATH)
+        if (
+            ed_doc.get("epistemic_status") != "provisional"
+            or type(ed_doc.get("promoted_jobs")) is not int
+            or ed_doc.get("promoted_jobs") != 0
+            or ed_doc.get("total_jobs") != 18
+        ):
+            errors.append("everyday-domains-pack.json must be provisional with promoted_jobs == 0 and total_jobs == 18")
+        if len(ed_doc.get("domains", [])) != 4:
+            errors.append(f"everyday-domains-pack.json expected 4 domains, found {len(ed_doc.get('domains', []))}")
+        if ed_doc.get("totals", {}).get("disk_verified_ratio") != 1.0:
+            errors.append(
+                f"everyday-domains-pack.json expected disk_verified_ratio == 1.0, found {ed_doc.get('totals', {}).get('disk_verified_ratio')!r}"
+            )
+
     if not (ROOT / "site/teleprompter-coach.js").is_file():
         errors.append("missing site/teleprompter-coach.js")
 
@@ -647,9 +687,9 @@ def validate() -> list[str]:
         errors.append(f"missing service worker: {sw_path}")
     else:
         sw_text = sw_path.read_text(encoding="utf-8")
-        if "speaking-practice-studio-v15" not in sw_text:
-            errors.append("site/sw.js must define speaking-practice-studio-v15")
-        for asset in ("./red-team-coach.js", "./mastery-tracker.js", "./teleprompter-coach.js", "./workbook.html"):
+        if "speaking-practice-studio-v16" not in sw_text:
+            errors.append("site/sw.js must define speaking-practice-studio-v16")
+        for asset in ("./red-team-coach.js", "./mastery-tracker.js", "./teleprompter-coach.js", "./workbook.html", "./domains.html", "./course-editorial.css"):
             if asset not in sw_text:
                 errors.append(f"site/sw.js must precache {asset}")
 
@@ -705,10 +745,11 @@ def validate() -> list[str]:
             errors.append("canonical_job IDs mismatch between Repo 2 shared-lesson-cards.json and communication-job-promotion-readiness.json")
 
     onboarding_checks = [
-        (SITE_INDEX_PATH, ("studio.html", "pilot-kit.html", "workbook.html", "speaking-practice.html")),
-        (SITE_STUDIO_PATH, ("index.html", "pilot-kit.html", "workbook.html")),
-        (SITE_PILOT_KIT_PATH, ("index.html", "studio.html")),
-        (SITE_WORKBOOK_PATH, ("index.html", "studio.html")),
+        (SITE_INDEX_PATH, ("studio.html", "domains.html", "pilot-kit.html", "workbook.html", "speaking-practice.html")),
+        (SITE_STUDIO_PATH, ("index.html", "domains.html", "pilot-kit.html", "workbook.html")),
+        (SITE_PILOT_KIT_PATH, ("index.html", "domains.html", "studio.html")),
+        (SITE_WORKBOOK_PATH, ("index.html", "domains.html", "studio.html")),
+        (SITE_DOMAINS_PATH, ("index.html", "studio.html", "workbook.html")),
     ]
     for page_path, required_links in onboarding_checks:
         if not page_path.is_file():
