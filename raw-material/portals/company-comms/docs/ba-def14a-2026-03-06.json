@@ -1,0 +1,230 @@
+{
+  "id": "ba-def14a-2026-03-06",
+  "company": "The Boeing Company",
+  "ticker": "BA",
+  "cik": "0000012927",
+  "sector": "Aerospace & Defense",
+  "source_type": "sec_def14a_proxy",
+  "form": "DEF 14A",
+  "filing_or_hearing_date": "2026-03-06",
+  "accession_number": "0001193125-26-096787",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/12927/000119312526096787/d39411ddef14a.htm",
+  "http_status": 200,
+  "paragraph_count": 42,
+  "word_count": 4665,
+  "sha256": "b09b9b72582245e3dce3141b7e0173feb41c10c59831f175f22f145dc865e19e",
+  "clean_file": "raw-material/portals/company-comms/clean/ba-def14a-2026-03-06.txt",
+  "doc_file": "raw-material/portals/company-comms/docs/ba-def14a-2026-03-06.json",
+  "paragraphs": [
+    {
+      "index": 1,
+      "word_count": 94,
+      "text": "The past year has been marked by significant progress on the road to regaining the trust of our shareholders and all those who rely on us to perform like the company we know Boeing can and must be. Under Kelly Ortberg's leadership as CEO, Boeing has continued to stabilize operations, transform the company's culture, and achieve key growth milestones, all with a relentless focus on safety and quality. We remain committed to the strategy we've developed, and we believe the determination, innovation and capability of Boeing's employees will ensure we can execute it successfully."
+    },
+    {
+      "index": 2,
+      "word_count": 93,
+      "text": "The Board believes that widespread culture change is fundamental to restoring Boeing as an aerospace leader. Accordingly, the Board continues to actively oversee the company's culture transformation with multiple briefings during 2025 to the full Board and the Compensation Committee. The Compensation Committee also made changes to the company's 2025 compensation plan designed to reinforce a culture of unity and accountability. While culture change of this magnitude takes time, I am encouraged by the progress the company has made to date and seeing employees at all levels embracing the new Values and Behaviors."
+    },
+    {
+      "index": 3,
+      "word_count": 182,
+      "text": "The Board continues to be fully engaged in the company's execution of its strategic priorities, providing guidance and oversight informed by the diverse skills, experiences and tenures of our directors. Last year, Brad Tilden, former Chairman, President and CEO of Alaska Air Group, Inc., joined the Board as our 10th new independent director since 2019. Brad brings a distinct customer perspective, proven leadership in the airline industry, deep expertise in safety management systems, and more than three decades of aviation experience. His addition reflects the Board's commitment to regularly assessing Board composition in light of the company's evolving risks and priorities and identifying highly qualified directors who add depth in key areas. I am confident this year's Board nominees, who collectively bring expertise in aerospace, safety and quality, engineering, complex manufacturing, human capital management, digital technologies and cybersecurity, risk oversight, audit, supply chain management, sustainability and finance, as well as the perspectives of pilots, customers, suppliers, engineers and veterans, have the right mix of skills and experiences to effectively oversee the company and position it for long-term success in this dynamic environment."
+    },
+    {
+      "index": 4,
+      "word_count": 132,
+      "text": "Over the past year, we continued our robust shareholder engagement program, which remains integral to the Board's decision-making process. The topics discussed included risk oversight, safety and quality initiatives, culture transformation, management succession, executive compensation, retention, board composition and strategic planning. I continued to participate in a number of these engagements and appreciated the opportunity to hear directly from shareholders. I remain confident in our future and believe that the progress we have made over the last year is just the beginning of our journey to restore Boeing as an industry leader. On behalf of the Board, thank you for your continued investment in Boeing and for the trust you place in the Board and leadership team as we navigate this critical phase and work to create long-term value for our shareholders."
+    },
+    {
+      "index": 5,
+      "word_count": 20,
+      "text": "Shareholders will also transact such other business as may properly come before the meeting and any postponement or adjournment thereof."
+    },
+    {
+      "index": 6,
+      "word_count": 23,
+      "text": "Your vote is important to us. We urge you to vote as soon as possible, even if you own only a few shares."
+    },
+    {
+      "index": 7,
+      "word_count": 82,
+      "text": "This proxy statement is issued in connection with the solicitation of proxies by the Board of Directors of The Boeing Company for use at the 2026 Annual Meeting of Shareholders and at any adjournment or postponement thereof. On or about March 6, 2026, we will begin distributing print or electronic materials regarding the annual meeting to each shareholder entitled to vote at the meeting. Shares represented by a properly executed proxy will be voted in accordance with instructions provided by the shareholder."
+    },
+    {
+      "index": 8,
+      "word_count": 33,
+      "text": "Important Notice Regarding the Availability of Proxy Materials for the Annual Meeting of Shareholders to be held on April 17, 2026: this Proxy Statement and the 2025 Annual Report are available at www.proxyvote.com."
+    },
+    {
+      "index": 9,
+      "word_count": 25,
+      "text": "Website references throughout this document are provided for convenience only, and the content on the referenced websites is not incorporated by reference into this document."
+    },
+    {
+      "index": 10,
+      "word_count": 72,
+      "text": "Our Board evaluates director candidates on an ongoing basis to maintain a proper balance and diversity of experience, tenure and perspectives. This commitment to ongoing improvement positions our Board to uphold our Values and Behaviors as well as advance our evolving business needs and strategic priorities. Illustrative of our commitment, Bradley D. Tilden joined our Board in December 2025 as our 10th new independent director since 2019. All nominees are incumbent directors."
+    },
+    {
+      "index": 11,
+      "word_count": 25,
+      "text": "* Independent Board Chair ASC = Aerospace Safety Committee Comp. = Compensation Committee GPP = Governance & Public Policy Committee SP = Special Programs Committee"
+    },
+    {
+      "index": 12,
+      "word_count": 24,
+      "text": "For detailed information about our executive compensation program, see \"Compensation Discussion and Analysis\" beginning on page 47. Highlights of our executive compensation program include:"
+    },
+    {
+      "index": 13,
+      "word_count": 38,
+      "text": "Shareholders are being asked to elect the 12 director nominees under \"Director Nominees\" beginning on page 6. Each nominee has consented to his or her nomination and, if elected, will serve until the 2027 Annual Meeting of Shareholders."
+    },
+    {
+      "index": 14,
+      "word_count": 50,
+      "text": "The Governance & Public Policy, or GPP, Committee is responsible for identifying and assessing potential director candidates and recommending nominees for the Board's approval. The GPP Committee assesses the qualifications of incumbent directors and other candidates for nomination on an ongoing basis, including with respect to the following key factors:"
+    },
+    {
+      "index": 15,
+      "word_count": 61,
+      "text": "Experience. The GPP Committee considers each candidate's experience and leadership record in areas that include aerospace, engineering, manufacturing, safety and quality, risk management, digital technologies and cybersecurity, human capital management, government and public policy, international business and affairs, military and defense, operations, finance, environmental risks and sustainability. The Board seeks broad variety of experience, skills, tenure and perspectives among its members."
+    },
+    {
+      "index": 16,
+      "word_count": 51,
+      "text": "Industry Expertise. The GPP Committee ensures that a number of directors possess knowledge, experience and/or expertise with aviation/aerospace, engineering and/or product safety oversight. These areas of industry expertise of our directors enhance the Board's ability to assess company performance and provide strategic guidance with respect to each of our principal businesses."
+    },
+    {
+      "index": 17,
+      "word_count": 55,
+      "text": "Safety. The Board is committed to safety as a core value of the company - both with respect to our aerospace products and services and our employees in the workplace. One manifestation of this commitment is the inclusion on the Board of members with a wide range of experience in areas where safety is paramount."
+    },
+    {
+      "index": 18,
+      "word_count": 121,
+      "text": "Time Commitment/Other Board Service. Directors are expected to ensure that other commitments, including outside board memberships, do not interfere with their responsibilities as Boeing directors. Consequently, directors may not serve on more than three public company boards in addition to Boeing (one, if the director is a public company CEO). The GPP Committee reviews directors' outside commitments annually to ensure that all directors are able to devote sufficient time to Boeing. If a director, solely through service on for-profit boards previously approved by the GPP Committee, exceeds the public company limits set forth above, such director shall commit to reduce the number of such directorships in order to fall within such limits within 12 months. All directors are currently in compliance."
+    },
+    {
+      "index": 19,
+      "word_count": 51,
+      "text": "Independence. In addition to any regulatory limitations with respect to independence, the GPP Committee evaluates each nominee with respect to Boeing's publicly disclosed Director Independence Standards, the New York Stock Exchange (NYSE) director independence standards and any potential conflicts of interest, including from other positions the director holds or has held."
+    },
+    {
+      "index": 20,
+      "word_count": 30,
+      "text": "Reputation. As set forth in our Corporate Governance Principles, our directors are expected to have a reputation for personal and professional integrity, honesty and adherence to the highest ethical standards."
+    },
+    {
+      "index": 21,
+      "word_count": 70,
+      "text": "Length of Service. The Board believes that regular refreshment of the Board is critical for us to gain fresh perspectives and maintain our position as a global aerospace leader. At the same time, with decades-long product cycles and lengthy development periods, we also benefit from directors with extensive Boeing experience. As a result, the GPP Committee's objective is to maintain a balance among directors of short, medium and longer tenures."
+    },
+    {
+      "index": 22,
+      "word_count": 35,
+      "text": "Regulatory Compliance. All director nominees must satisfy NYSE and Securities and Exchange Commission, or SEC, requirements for Board service, including those with respect to any committee on which such director would be asked to serve."
+    },
+    {
+      "index": 23,
+      "word_count": 53,
+      "text": "Ongoing Contributions to the Board. When evaluating the candidacy of an incumbent director, the Board also considers the director's ongoing contributions to the Board, including attendance and participation at meetings and ongoing relevance of their skills and experience, as well as the results of both formal and informal evaluations provided by fellow directors."
+    },
+    {
+      "index": 24,
+      "word_count": 179,
+      "text": "The Board is committed to adding new members with complementary skill sets and fresh perspectives. As part of the Board's deliberate and strategic refreshment efforts, 10 of our 12 director nominees joined the Board since the 2019 annual meeting. All of our directors have senior leadership experience at large organizations, risk management and human capital management experience and many of our directors also have significant public company experience, having served as CEOs, CFOs and on other boards. They collectively bring significant experience in aerospace, safety and quality, engineering, complex manufacturing, digital technologies and cybersecurity, risk oversight, audit, supply chain management, sustainability and finance, as well as the perspectives of pilots, customers, suppliers, engineers and veterans. Each of the nominees, other than Mr. Tilden, who joined the Board in December 2025, has been previously elected by our shareholders. Mr. Tilden was recommended to the GPP Committee by an independent director. The GPP Committee continuously seeks highly qualified director candidates to bring additional depth to help the Board in its oversight of the company's evolving risks, business needs and strategic imperatives."
+    },
+    {
+      "index": 25,
+      "word_count": 121,
+      "text": "Mr. Bradway brings to the Board critical skills in the areas of high technology, product development, financial oversight, product safety and risk management. His experience as a senior executive in the biotechnology industry, including as Chief Executive Officer, Chief Operating Officer and Chief Financial Officer of Amgen, provides him with an extensive understanding of the strategic considerations and challenges associated with meeting the requirements of numerous safety and regulatory compliance regimes around the world. At Amgen, Mr. Bradway has also overseen a number of sustainability initiatives. In addition, he previously served as a director of Norfolk Southern Corporation, one of the nation's largest railroad transportation companies, where virtually every aspect of operations is heavily regulated and subject to strict safety-related oversight."
+    },
+    {
+      "index": 26,
+      "word_count": 141,
+      "text": "Mr. Buckley brings to the Board 25 years of executive leadership, with extensive expertise in investment management, financial oversight, cybersecurity, digital technology, talent management, corporate governance and capital allocation. As the former Chairman and CEO of Vanguard, one of the world's largest investment management firms, Mr. Buckley has a deep understanding of the global financial markets, asset management strategies and investor perspectives. He spent a career delivering long-term value to clients and guided Vanguard through changing market dynamics, organizational growth, shifting regulatory environments, and significant technological transformation. At Vanguard, he drove the growth of new business lines in advice and ETFs, globalized investment management, advanced cybersecurity and modernized digital capabilities. Mr. Buckley also previously served on the board of Financial Industry Regulatory Authority and chaired the board of Children's Hospital of Philadelphia, where a culture of safety and quality is paramount."
+    },
+    {
+      "index": 27,
+      "word_count": 157,
+      "text": "Ms. Doughtie brings to the Board insights and expertise from her extensive experience in the accounting profession and executive experience leading a Big Four public accounting firm. She began her career in KPMG's audit practice in 1985 and held various national, regional and global leadership roles, including serving as lead partner for several of KPMG's major clients and as a member of KPMG's Global Board and Executive Committee. Ms. Doughtie has had significant exposure to issues facing complex, global companies across industries, providing her with deep expertise in risk management, internal controls, information security, culture change and regulatory compliance, which she brings to the Board. Ms. Doughtie also previously served on the boards of Catalyst, Inc. and Chief Executives for Corporate Purpose and has been recognized for her promotion of inclusive and values-based leadership. Ms. Doughtie's financial expertise, executive leadership experience, risk management and regulatory skills, and experience driving culture change bring significant value to the Board."
+    },
+    {
+      "index": 28,
+      "word_count": 132,
+      "text": "Mr. Gitlin brings to the Board extensive senior-level experience in the aerospace industry as well as in manufacturing, safety and sustainable innovation. As Chairman and CEO of Carrier, Mr. Gitlin oversees a world leader in heating, air conditioning and refrigeration solutions, which is committed to cost-effective climate mitigation strategies in both its products and operations. Prior to joining Carrier, Mr. Gitlin was President and COO of Collins Aerospace and President of UTC Aerospace Systems. These roles, as well as prior leadership roles at Hamilton Sundstrand, provided Mr. Gitlin with extensive expertise in aerospace safety (including the development and manufacture of aircraft engines and power systems), manufacturing and operational excellence. As a result, he brings to our Board unique perspectives on aerospace safety, aerospace supplier management and manufacturing in a highly regulated environment."
+    },
+    {
+      "index": 29,
+      "word_count": 213,
+      "text": "Ms. Good brings to the Board substantial experience in executive leadership, safety, corporate governance, financial management and accounting, as well as operational expertise in cybersecurity in a highly regulated, capital-intensive industry. Ms. Good's record as Chief Executive Officer and Chair of Duke Energy, one of the nation's largest grid and generation operators, enables her to advise management on a wide range of strategic, financial, sustainability, cybersecurity and governance matters, including the challenges associated with safety performance, large-scale capital projects, transformative technologies and crisis management. Ms. Good also has extensive financial management, capital markets, merger and restructuring, and accounting expertise, gained through her prior service as Chief Financial Officer and Treasurer of Duke Energy and nearly 30 years as a Certified Public Accountant, including 11 years as an audit partner at Arthur Andersen LLP and Deloitte & Touche LLP. Ms. Good also served as past-chair of the Institute of Nuclear Power Operations, a not-for-profit organization responsible for promoting the highest levels of safety and reliability in nuclear plant operations. Ms. Good earned Bachelor of Science degrees in systems analysis and accounting from Miami University. As a result of her cybersecurity experience and in connection with her Audit Committee responsibilities, Ms. Good is the Board's point person in engaging regularly with management on cyber-related topics."
+    },
+    {
+      "index": 30,
+      "word_count": 212,
+      "text": "Lieutenant General Harris brings to the Board extensive aerospace and aviation experience. General Harris is an experienced Boeing 747 pilot, with over 10,000 flight hours safely transporting passengers and cargo worldwide in the Boeing 747, 757, 767 and 777 aircraft for United Airlines before her retirement in 2020. Her extensive experience as a pilot, together with her deep knowledge of safety protocols and flight procedures, adds to the Board's expertise in aviation safety and provides hands-on familiarity with pilots' and crew interaction with complex aerospace systems, including Boeing aircraft. Before retiring from the Air Force in 2019, she was a United States Air Force Reserve Lieutenant General, serving in several senior roles, including most recently as Inspector General of the Air Force and, before that, the Assistant Vice Chief of Staff of the Air Force. Her military and aviation expertise, extensive leadership experience and demonstrated record of leading teams with honor and integrity as paramount values all bring significant value to the Board. General Harris also has an extensive background in cybersecurity, including a certificate in cybersecurity oversight from Carnegie Mellon University. General Harris earned a Bachelor of Science degree in industrial and systems engineering from the University of Southern California and a Master of Aviation Management degree from Embry-Riddle Aeronautical University."
+    },
+    {
+      "index": 31,
+      "word_count": 179,
+      "text": "Mr. Johri brings to the Board extensive aerospace industry expertise from his more than 30 years at United Technologies, as well as critical skills in areas of financial reporting, internal controls and risk management developed while serving as Chief Financial Officer at multiple Fortune 500 companies. These skills enable Mr. Johri to provide critical insights to the Board in areas as diverse as financial strategy, strategic operations, the dynamics of managing a complex, global supply chain, articulating corporate strategy to investors and other stakeholders and mitigating risks associated with the development of new products and services at a large industrial manufacturer. Mr. Johri also brings to the Board unique insights relating to his senior leadership experience at United Technologies, a major supplier to aerospace companies like Boeing. In addition, as an independent director and audit committee member at Cardinal Health, Mr. Johri brings to the Board experience in risk oversight and corporate governance of a large company in a highly regulated industry. Mr. Johri is a graduate of the Indian Institute of Management, Ahmedabad, and is a Chartered Accountant."
+    },
+    {
+      "index": 32,
+      "word_count": 212,
+      "text": "Mr. Joyce brings to the Board vast aerospace, engineering and manufacturing expertise, as well as a demonstrated track record of safety leadership and operational excellence. He developed his in-depth knowledge of the challenges and opportunities facing the aerospace industry at General Electric. Mr. Joyce has 40 years of experience at GE Aviation including 12 years of service as President and CEO and four years as Vice Chair of GE. He began his GE career as a product engineer, spending more than a decade designing and building engines for both military and commercial customers. Mr. Joyce is recognized for his proficiency in product development, product management and product support founded on an industry-leading safety management system and ever more efficient products. As Senior Advisor at AE Industrial Partners, LP and Chairman, AE Industrial Partners HorizonX, Mr. Joyce brings insights into the growing and evolving markets for investments in national security, aerospace and industrial services. Mr. Joyce is a member of the National Academy of Engineering and earned both bachelor of science and master's degrees in mechanical engineering from Michigan State University and a master's degree in business finance from Xavier University. In light of Mr. Joyce's record of achievement in these disciplines, the Board has appointed him as the Aerospace Safety Committee Chair."
+    },
+    {
+      "index": 33,
+      "word_count": 207,
+      "text": "Mr. Mollenkopf brings to the Board critical insights in engineering leadership, risk management, complex global operations and human capital management from his more than 25 years of service at Qualcomm, an engineering-driven, high-technology manufacturing company and a global leader in the development and commercialization of foundational technologies for the wireless industry. During his tenure as CEO of Qualcomm, he led the company through significant change and unprecedented challenges. Mr. Mollenkopf possesses expertise and direct leadership experience in precision engineering, project management, manufacturing, quality control and designing testing regimes for complex systems. He also brings corporate governance expertise and perspectives on a wide array of strategic and business matters from his service on the board of Dell, a global technology company focused on providing broad and innovative technology solutions for the data and artificial intelligence era. Mr. Mollenkopf is a published IEEE (Institute of Electrical and Electronics Engineers) author and an inventor on 38 patents. He holds a bachelor's degree in electrical engineering from Virginia Tech and a master's degree in electrical engineering from the University of Michigan. As a result of his complex manufacturing expertise, his engineering background and his record of independent leadership at Boeing, the Board elected Mr. Mollenkopf to serve as independent Board Chair."
+    },
+    {
+      "index": 34,
+      "word_count": 266,
+      "text": "Mr. Ortberg brings to the Board more than 35 years of aerospace and defense industry experience with deep expertise in operational and technology leadership, manufacturing, engineering, strategy, innovation and global management. His extensive background as a senior executive includes his role as Chairman, President and Chief Executive Officer of Rockwell Collins, a leading provider of avionics and communications systems, where he was instrumental in driving the company's growth and technological innovation, including the expansion of its product lines and global market presence. Mr. Ortberg also played a crucial role in overseeing Rockwell Collins' advancement in high-technology product development and operational excellence, which involved navigating complex regulatory and safety requirements. Mr. Ortberg's leadership - with a focus on customer value, workforce development and a safety-driven culture - was pivotal during a transformative period for Rockwell Collins, including its successful integration into United Technologies Corporation and the formation of Collins Aerospace, where he also served as Chief Executive Officer. Following his retirement from Collins Aerospace, he served as a Special Advisor to the office of the Chief Executive Officer for RTX Corporation (formerly Raytheon Technologies Corporation), an aerospace and defense company that provides advanced systems and services for commercial, military and government customers worldwide, where he provided valuable insights on a wide range of strategic and business matters. His significant expertise in aerospace technology, coupled with his experience in managing and integrating sophisticated technological systems and driving innovation in a highly regulated industry, equips him to contribute effectively to the Board's strategy and oversight. Mr. Ortberg earned a bachelor's degree in mechanical engineering from the University of Iowa."
+    },
+    {
+      "index": 35,
+      "word_count": 289,
+      "text": "Admiral Richardson brings to the Board deep expertise in safety, regulation, cybersecurity and oversight of complex, high-risk systems, as well as extensive crisis management and national security experience. During his 37 years of service in the U.S. Navy, Admiral Richardson served as the Director of the Naval Nuclear Propulsion Program, a joint activity of the Navy and Department of Energy, serving the Navy and as Deputy Administrator in the National Nuclear Security Administration. In this capacity, he exercised all responsibilities, including applicable regulatory compliance over related facilities, radiological controls, environmental safety and health matters, oversight of cybersecurity issues, as well as selection, training and assignment of personnel supporting over 100 nuclear power plants operating on nuclear-powered warships around the world. Admiral Richardson brings extensive experience managing global operations. As Chief of Naval Operations, he was responsible for the management of 600,000 sailors and civilians, 290 warships and over 2,000 aircraft worldwide. He commanded the submarine USS Honolulu and served as naval aide to the President of the United States. As a result of his safety and operational knowledge, the Board elected Admiral Richardson to the Aerospace Safety Committee, as well as the Special Programs Committee Chair. At Constellation Energy Corporation, Admiral Richardson is a member of the Risk Committee as well as the Nuclear Oversight Committee, where he has oversight over a number of sustainability issues related to the company's nuclear facilities and operations. He earned a Bachelor of Science degree in physics from the U.S. Naval Academy, a master's degree in electrical engineering from the Massachusetts Institute of Technology and Woods Hole Oceanographic Institution and a master's degree in national security strategy from the National War College. Admiral Richardson is a member of the National Academy of Engineering."
+    },
+    {
+      "index": 36,
+      "word_count": 184,
+      "text": "Mr. Tilden brings to the Board extensive airline and aerospace industry experience developed during his more than 30 years of service in key leadership positions at Alaska Airlines, including as former Chairman, President and CEO. As CEO, Mr. Tilden led a highly regulated airline, leading its commitments to safety, customer service, industry-leading operations and profitable growth. He possesses a deep understanding of airline customer requirements (including with respect to environmental performance), operational and supply chain management, safety and regulatory compliance regimes, human capital management and strategic planning. While leading Alaska Airlines, Mr. Tilden fostered a culture of integrity and operational excellence amongst Alaska Airlines' more than 23,000 employees, a significant portion of whom were covered by collective bargaining agreements. In addition, he has extensive finance and accounting knowledge, including from his experience serving as Chief Financial Officer and as Vice President, Finance and Controller at Alaska Airlines. Mr. Tilden is an aviation enthusiast who flies regularly and holds an Airline Transport Pilot (ATP) license. Mr. Tilden has deep ties to Seattle and the Pacific Northwest, where he has lived for more than three decades."
+    },
+    {
+      "index": 37,
+      "word_count": 233,
+      "text": "Our Board has adopted a set of Corporate Governance Principles to assist the Board in the exercise of its responsibilities and, along with Boeing's Certificate of Incorporation, By-Laws and charters of the committees of the Board, provide an effective framework for Boeing's governance. The Corporate Governance Principles cover topics such as board composition, responsibilities and operations, and are subject to review and modification by the Board from time to time in its discretion and in accordance with relevant regulatory and listing requirements. Additionally, the Board has adopted a Code of Ethical Business Conduct for Directors to focus the Board and each director on areas of ethical risk, provide guidance to help them continue to effectively recognize and deal with ethical issues, provide mechanisms to report unethical conduct, and foster and sustain a culture of honesty and accountability. We also have a separate code of conduct that applies to all employees. Our corporate governance materials, including our Corporate Governance Principles, the charters of each of the Board's standing committees, our Director Independence Standards, and our codes of conduct for directors and employees, are available at www.boeing.com/company/general-info/corporate-governance. The GPP Committee reviews our governance practices and policies on an ongoing basis and, when appropriate, proposes modifications to the Board. Meanwhile, we continue to engage with shareholders, customers, suppliers and other stakeholders to ensure that our governance practices evolve with our business and the future of aerospace."
+    },
+    {
+      "index": 38,
+      "word_count": 133,
+      "text": "Our By-Laws and Corporate Governance Principles require that the Board Chair be independent. Under this leadership structure, the independent members of the Board, based on the recommendation of the GPP Committee, elect a Chair on an annual basis from among the independent directors. The Board believes that this leadership structure allows our CEO to focus on executing our strategic imperatives, enhancing our operational stability, sharpening our focus on our Values and Behaviors, and increasing transparency with our stakeholders. Meanwhile, our independent Board Chair can focus on leading the Board to foster strong oversight of management and to position directors to discharge their duties appropriately. Our independent Board Chair also engages regularly with shareholders, providing shareholders with additional insight into the priorities of our directors while also deepening our Board's understanding of shareholder priorities."
+    },
+    {
+      "index": 39,
+      "word_count": 155,
+      "text": "Our Corporate Governance Principles require that at least 75% of the Board satisfy the NYSE criteria for independence. For a director to be considered independent, the Board must determine, after consideration of all relevant facts and circumstances, that such director has no material relationship with Boeing other than as a director, either directly or as a partner, shareholder or executive officer of another entity that has a relationship with Boeing. In addition, the Board has adopted Director Independence Standards to assist the Board in its assessment of director independence, which are available at our website at www.boeing.com/company/general-info/corporate-governance. These standards are designed to supplement the requirements of the NYSE listing standards. If a director or nominee has a relationship with Boeing that is not addressed in the Director Independence Standards, the members of the Board who have already been determined to be independent consider all relevant facts and circumstances and determine whether the relationship is material."
+    },
+    {
+      "index": 40,
+      "word_count": 42,
+      "text": "The Board has reviewed all direct and indirect relationships between Boeing, each director nominee, and each director who served during 2025, and has determined that all such persons, other than Mr. Ortberg, are independent. Accordingly, 92% of our director nominees are independent."
+    },
+    {
+      "index": 41,
+      "word_count": 56,
+      "text": "Our Corporate Governance Principles require that all members of the Aerospace Safety, Audit, Compensation and GPP Committees be independent, in accordance with the Director Independence Standards and pursuant to applicable NYSE listing standards and applicable heightened independence requirements of the SEC. The Board has determined that all members of these committees satisfy all applicable independence requirements."
+    },
+    {
+      "index": 42,
+      "word_count": 134,
+      "text": "We have long believed that the delivery of sustainable, long-term value requires regular dialogue with, and accountability to, our shareholders. To help management and the Board understand the issues that matter most to our shareholders, we conduct proactive shareholder engagement throughout the year. Our core team for governance engagements includes senior members of our Corporate Secretary's office, investor relations team and sustainability team, and in some cases includes our independent Board Chair or other directors. Our Board has a consistent record of discussing and acting upon shareholder feedback. Recent Board discussions have addressed shareholder feedback on a variety of topics, including cultural transformation, management succession planning, executive compensation, Board composition and risk oversight, often resulting in changes to our policies and practices as well as guiding the focus of future discussions in the boardroom."
+    }
+  ]
+}

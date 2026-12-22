@@ -1,0 +1,435 @@
+{
+  "id": "aapl-def14a-2026-01-08",
+  "company": "Apple Inc.",
+  "ticker": "AAPL",
+  "cik": "0000320193",
+  "sector": "Consumer Technology & Hardware",
+  "source_type": "sec_def14a_proxy",
+  "form": "DEF 14A",
+  "filing_or_hearing_date": "2026-01-08",
+  "accession_number": "0001308179-26-000008",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000130817926000008/aapl014016-def14a.htm",
+  "http_status": 200,
+  "paragraph_count": 83,
+  "word_count": 4609,
+  "sha256": "ddb77a208f8d0facc678317ce673c06d2ee0e7fbd1a025c5530084693ec5392b",
+  "clean_file": "raw-material/portals/company-comms/clean/aapl-def14a-2026-01-08.txt",
+  "doc_file": "raw-material/portals/company-comms/docs/aapl-def14a-2026-01-08.json",
+  "paragraphs": [
+    {
+      "index": 1,
+      "word_count": 24,
+      "text": "We are pleased to welcome shareholders to the 2026 Annual Meeting, to be held virtually on February 24, 2026, at 8:00 A.M. Pacific Time."
+    },
+    {
+      "index": 2,
+      "word_count": 93,
+      "text": "To attend, vote, and submit questions during the Annual Meeting, visit www.virtualshareholdermeeting.com/AAPL2026 and enter the control number included in your Notice of Internet Availability of Proxy Materials, voting instruction form, or proxy card. Online access to the webcast will open approximately 15 minutes prior to the start of the Annual Meeting. Attendance at the Annual Meeting is subject to capacity limits set by the virtual meeting platform provider. To submit questions in advance of the Annual Meeting, visit proxyvote.com before 8:59 P.M. Pacific Time on February 23, 2026, and enter your control number."
+    },
+    {
+      "index": 3,
+      "word_count": 71,
+      "text": "Your vote is important to us. We encourage you to vote your shares in advance to ensure that your vote will be represented at the Annual Meeting. You may vote online, as well as by telephone, or, if you requested to receive printed proxy materials, by mailing a proxy or voting instruction form. For more detailed information, see the section entitled \"Voting Procedures\" beginning on page 87 of the Proxy Statement."
+    },
+    {
+      "index": 4,
+      "word_count": 104,
+      "text": "In the Proxy Statement, the terms \"Apple,\" \"we,\" \"our,\" and \"Company\" refer to Apple Inc. Information presented in the Proxy Statement is based on Apple's fiscal calendar, other than references to particular years in connection with our shareholder engagement program and in the biographical information about our directors and executive officers, which refer to calendar years. The Proxy Statement includes website addresses and references to additional materials found on those websites. These websites and materials are not incorporated by reference into the Proxy Statement or in any other Securities and Exchange Commission filing we make under the Securities Exchange Act of 1934, as amended."
+    },
+    {
+      "index": 5,
+      "word_count": 109,
+      "text": "This document includes forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995, including statements regarding our goals, commitments, and strategies, and our executive compensation program. These statements involve risks and uncertainties. Actual results could differ materially from any future results expressed or implied by the forward-looking statements for a variety of reasons, including due to the risks, uncertainties, and other important factors that are discussed in our most recently filed periodic reports on Form 10-K and Form 10-Q and subsequent Securities and Exchange Commission filings. We assume no obligation to update any forward-looking statements, which speak only as of the date they are made."
+    },
+    {
+      "index": 6,
+      "word_count": 27,
+      "text": "Copyright © 2026 Apple Inc. All rights reserved. Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries and regions."
+    },
+    {
+      "index": 7,
+      "word_count": 43,
+      "text": "Important notice regarding the Availability of Proxy Materials for the Annual Meeting of Shareholders to be held on February 24, 2026. The Notice of Meeting, Proxy Statement, and Annual Report on Form 10-K are available free of charge at proxyvote.com and at investor.apple.com."
+    },
+    {
+      "index": 8,
+      "word_count": 23,
+      "text": "\"We're continuously inspired by the imaginative ways people are using our technology to build new businesses, create beautiful art, and serve their communities.\""
+    },
+    {
+      "index": 9,
+      "word_count": 37,
+      "text": "This has been an exceptional year at Apple. We are so excited about all the ways we are sharing our products, pushing the limits of what's possible, and making technology that empowers people and enriches their lives."
+    },
+    {
+      "index": 10,
+      "word_count": 43,
+      "text": "This is an ideal moment to reflect on where we are today, and in that spirit, I'd invite you to join us for the 2026 Annual Meeting of Shareholders on February 24, 2026, where we'll celebrate all we've accomplished over the past year."
+    },
+    {
+      "index": 11,
+      "word_count": 47,
+      "text": "Our latest iPhone lineup features the most powerful iPhone we've ever made with iPhone 17 Pro, and the thinnest iPhone we've ever made with iPhone Air. Along with iPhone 17, our entire lineup features incredibly advanced camera systems, powerful performance, and all-day battery life our users love."
+    },
+    {
+      "index": 12,
+      "word_count": 94,
+      "text": "Our technology has never done more to help our users stay productive, connected, and healthy. With the M5-powered iPad Pro, MacBook Pro, and Vision Pro, and across our product lineups, Apple silicon continues to deliver unmatched power and performance to help our users get more done. This year, we also introduced a beautiful new design called Liquid Glass, which creates a unified experience across our platforms for the very first time. And I hear from Apple users every day who credit our health and safety features with improving their lives, or even saving them."
+    },
+    {
+      "index": 13,
+      "word_count": 46,
+      "text": "AirPods Pro 3 have been another huge hit, delivering remarkable sound quality and the world's best in-ear active noise cancellation. And with Live Translation powered by Apple Intelligence, AirPods unlock a whole new way to connect and communicate with people across languages and around the world."
+    },
+    {
+      "index": 14,
+      "word_count": 92,
+      "text": "It's a powerful example of the incredible possibilities we're unlocking with AI, which we see as one of the most profound technologies of our lifetime. That's why, from the silicon to the software, we're building our products from the ground up to enable powerful AI experiences. With Apple Intelligence, we're delivering on a hallmark of Apple products by making complex technologies easy and accessible for our customers. And we now have dozens of Apple Intelligence features - like Writing Tools and Visual Intelligence - that are empowering our users in remarkable ways."
+    },
+    {
+      "index": 15,
+      "word_count": 63,
+      "text": "We've also continued to deliver world-class Services - including Apple Music, Apple Pay, and the App Store - that give our users even more ways to learn, create, and connect. For instance, Apple TV originals continue to earn praise from fans and critics alike - including clever comedies like \"The Studio,\" riveting dramas like \"Severance\" and \"Pluribus,\" and thrilling, cinematic hits like \"F1.\""
+    },
+    {
+      "index": 16,
+      "word_count": 49,
+      "text": "As always, we've continued to build our values into everything we do - from our commitment to protecting people's privacy and security, to designing our products to be accessible to all. Around the world, we're giving students and teachers the tools to learn new skills and harness their creativity."
+    },
+    {
+      "index": 17,
+      "word_count": 24,
+      "text": "And we're continuously inspired by the imaginative ways people are using our technology to build new businesses, create beautiful art, and serve their communities."
+    },
+    {
+      "index": 18,
+      "word_count": 34,
+      "text": "On behalf of everyone at Apple, thank you for your engagement, your confidence, and your belief in our mission. We've accomplished so much together - and I've never been more optimistic about the future."
+    },
+    {
+      "index": 19,
+      "word_count": 61,
+      "text": "At Apple, we work to push the limits of what's possible, and make technology that empowers people and enriches their lives. 2025 was an exceptional year, with record results, including an all-time revenue record of $416.2 billion for the fiscal year. These results reflect the tremendous customer enthusiasm for Apple products and services, as well as our deep commitment to innovation."
+    },
+    {
+      "index": 20,
+      "word_count": 61,
+      "text": "Motivating and retaining an exceptional leadership team is a key factor in enabling of Apple's long-term success. Our executive compensation program is designed to pay for performance and retain strong, values-driven leaders. In 2025, the overall structure of our executive compensation program, consisting of three primary components - base salary, annual cash incentives, and long-term equity awards - did not change."
+    },
+    {
+      "index": 21,
+      "word_count": 29,
+      "text": "For more information on our executive compensation program and the 2025 compensation of our named executive officers, see the section entitled \"Compensation Discussion and Analysis\" beginning on page 38."
+    },
+    {
+      "index": 22,
+      "word_count": 63,
+      "text": "We proactively engage with shareholders throughout the year to better understand their priorities and perspectives on significant issues, including Company performance and strategy, executive compensation, corporate governance, risk oversight, and shareholder proposals. Engagement participants include members of senior management and our Board. Apple and its Board consider feedback and insights from shareholders and other stakeholders as we review our programs, practices, and disclosures."
+    },
+    {
+      "index": 23,
+      "word_count": 37,
+      "text": "Apple is overseen by directors with a broad range of skills and experiences to address the Company's evolving needs and represent the best interests of Apple's shareholders. Below are the nominees for election at our Annual Meeting."
+    },
+    {
+      "index": 24,
+      "word_count": 28,
+      "text": "At Apple, we lead with our values in the technology we make, the way we make it, and how we treat people and the planet we all share."
+    },
+    {
+      "index": 25,
+      "word_count": 61,
+      "text": "We believe the best technology should work for everyone, so we build accessibility into all our products from the ground up. That's led to many profound innovations helping our users navigate, communicate, and engage with the world around them. And we've continued to drive innovations that help our users live healthier lives, including new features like sleep score and hypertension notifications."
+    },
+    {
+      "index": 26,
+      "word_count": 58,
+      "text": "We also believe privacy is a fundamental human right, and we continue to design our products to protect it from the start. That includes Private Cloud Compute for Apple Intelligence, which extends our on-device security model into the cloud. And it includes tools and resources that empower parents and help kids stay safe online without compromising their privacy."
+    },
+    {
+      "index": 27,
+      "word_count": 96,
+      "text": "Our values also shape our impact on the communities we're a part of. We work to expand access to education and opportunity with programs like the Apple Developer Academies, which help learners build new skills and prepare for promising careers. We continue to innovate to reduce the environmental impact of our devices - including a new 3D-printing process for the titanium cases of Apple Watch that uses 100 percent recycled materials. And we work to foster a culture of collaboration and belonging, where teams come together to innovate and do the best work of their lives."
+    },
+    {
+      "index": 28,
+      "word_count": 32,
+      "text": "From the technology we make, to the communities we serve, teams at Apple are dedicated to leaving the world better than we found it and making a positive difference in people's lives."
+    },
+    {
+      "index": 29,
+      "word_count": 38,
+      "text": "For 40 years, accessibility has been built into the foundation of everything we make. That commitment began in 1985, when Apple established its first office dedicated to accessibility - and it continues today across every product we make."
+    },
+    {
+      "index": 30,
+      "word_count": 102,
+      "text": "This year, we introduced new features that build on that legacy in meaningful ways. The all-new Magnifier for Mac gives users who are blind or have low vision a powerful way to explore the physical world - letting them use Mac to zoom in on documents, whiteboards, or nearby objects with adjustable views that make text and images easier to see. And with Braille Access, blind or deaf-blind users can turn iPhone, iPad, Mac, and Apple Vision Pro into a full-featured braille note taker, enabling them to launch apps, access documents, perform calculations, and even transcribe conversations in real-time with Live Captions."
+    },
+    {
+      "index": 31,
+      "word_count": 56,
+      "text": "These advances - along with many others across our ecosystem - reflect our belief that technology should work for everyone. We are proud to build products that empower people of all abilities to connect, create, and do more of what they love, and we're committed to pushing accessibility forward for the next 40 years and beyond."
+    },
+    {
+      "index": 32,
+      "word_count": 30,
+      "text": "● Our Board is made up of directors with a broad range of skills and experiences to effectively address Apple's evolving needs and represent the best interests of Apple's shareholders."
+    },
+    {
+      "index": 33,
+      "word_count": 22,
+      "text": "● Ernst & Young LLP is an independent auditing firm with the required knowledge and experience to effectively audit Apple's financial statements."
+    },
+    {
+      "index": 34,
+      "word_count": 23,
+      "text": "● The compensation paid to our named executive officers in 2025 reflects the strength of our annual financial results and stock price performance."
+    },
+    {
+      "index": 35,
+      "word_count": 23,
+      "text": "● The proposal is highly prescriptive and attempts to inappropriately restrict Apple's ability to manage its own ordinary business operations and business strategies."
+    },
+    {
+      "index": 36,
+      "word_count": 40,
+      "text": "Apple operates under a corporate governance framework designed to be a flexible working structure for principled actions, effective decision-making, and appropriate monitoring of both compliance and performance. Apple's key governance documents, including our Corporate Governance Guidelines, are available at investor.apple.com/leadership-and-governance."
+    },
+    {
+      "index": 37,
+      "word_count": 26,
+      "text": "The Board has determined that each Audit and Finance Committee member qualifies as an \"audit committee financial expert\" as that term is defined under SEC rules."
+    },
+    {
+      "index": 38,
+      "word_count": 23,
+      "text": "Our Board regularly receives updates on ethics, compliance, and governance as well as emerging topics relevant to the evolving needs of the Company."
+    },
+    {
+      "index": 39,
+      "word_count": 29,
+      "text": "We prohibit short sales, transactions in derivatives, and hedging of Apple securities by directors, executive officers, and employees, and prohibit pledging of Apple securities by directors and executive officers."
+    },
+    {
+      "index": 40,
+      "word_count": 20,
+      "text": "Shareholders owning at least 10% of our outstanding shares have the right to call a special meeting of the shareholders."
+    },
+    {
+      "index": 41,
+      "word_count": 24,
+      "text": "Up to 20 shareholders owning at least 3% of our outstanding shares continuously for three years may nominate up to 20% of our Board."
+    },
+    {
+      "index": 42,
+      "word_count": 57,
+      "text": "Apple's Board oversees the CEO and other senior management in the competent and ethical operation of Apple and seeks to ensure that the long-term interests of shareholders are being served. Directors are expected to take a proactive, focused approach to ensure Apple is committed to business success through the maintenance of high standards of responsibility and ethics."
+    },
+    {
+      "index": 43,
+      "word_count": 37,
+      "text": "Apple's Corporate Governance Guidelines require a majority of Board members to be independent. The Board has determined that all Board members, other than Mr. Cook, are independent under applicable rules of The Nasdaq Stock Market LLC (\"Nasdaq\")."
+    },
+    {
+      "index": 44,
+      "word_count": 84,
+      "text": "Apple's Board has a standing Audit and Finance Committee (the \"Audit Committee\"), People and Compensation Committee (the \"People and Compensation Committee\"), and Nominating and Corporate Governance Committee (the \"Nominating Committee\"). The Board has determined that all committee members are independent under applicable Nasdaq and Securities and Exchange Commission (\"SEC\") rules for committee memberships, and that each member of the Audit Committee also meets the additional independence criteria set forth in Rule 10A-3(b)(1) under the Securities Exchange Act of 1934, as amended (the \"Exchange Act\")."
+    },
+    {
+      "index": 45,
+      "word_count": 43,
+      "text": "Apple regularly reviews the Board's leadership structure and the responsibilities and composition of its standing committees. The structure and composition of Apple's Board and its committees are intended to leverage the wide range of perspectives of the Board members and promote effective oversight."
+    },
+    {
+      "index": 46,
+      "word_count": 77,
+      "text": "The Board believes its current leadership structure, in which the roles of Chair and CEO are separated, best serves Apple's overall corporate structure and the Board's ability to carry out its roles and responsibilities on behalf of Apple's shareholders, including its oversight of management and corporate governance matters. The Board also believes that the current structure allows our CEO to focus on managing Apple, while leveraging our independent Chair's experience to drive accountability at the Board level."
+    },
+    {
+      "index": 47,
+      "word_count": 39,
+      "text": "The current membership and function of each standing committee is described on the following page. Each committee operates under a written charter adopted by the Board, which is available at investor.apple.com/leadership-and-governance. Each committee reviews and assesses its charter annually."
+    },
+    {
+      "index": 48,
+      "word_count": 86,
+      "text": "The Board takes an active role in overseeing corporate and product strategy and seeks to ensure the long-term interests of Apple and its shareholders are being served. The Board believes that evaluating the executive team's management of the risks confronting Apple is one of its most important areas of oversight. In carrying out this responsibility, the Board is assisted by its committees, each of which considers risks within its areas of primary responsibility and expertise and apprises the full Board of significant matters and management's response."
+    },
+    {
+      "index": 49,
+      "word_count": 40,
+      "text": "Directly oversees corporate and product strategy, executive succession planning, and other matters reserved to the full Board. Reviews and discusses with management significant risks affecting Apple, including matters escalated by its committees from within their respective areas of direct oversight."
+    },
+    {
+      "index": 50,
+      "word_count": 25,
+      "text": "Oversees financial matters, business conduct, legal and regulatory compliance, privacy, cybersecurity, and tax matters, and has primary responsibility for assisting the Board with risk oversight."
+    },
+    {
+      "index": 51,
+      "word_count": 32,
+      "text": "Oversees the design and administration of equity plans and executive compensation programs and policies and has primary responsibility for assisting the Board with oversight of matters relating to Apple's people and teams."
+    },
+    {
+      "index": 52,
+      "word_count": 25,
+      "text": "Oversees Board structure, governance, and independence, and has primary responsibility for assisting the Board with oversight of environmental and social matters, including public policy expenditures."
+    },
+    {
+      "index": 53,
+      "word_count": 33,
+      "text": "Led by our CEO and executive team, develops and executes our business strategy, manages operations, implements and supervises day-to-day risk management processes, and reports to the Board and its committees on significant matters."
+    },
+    {
+      "index": 54,
+      "word_count": 31,
+      "text": "Directly overseen by the Audit Committee and operating pursuant to a charter, which is reviewed and approved annually by the Audit Committee, identifies and helps mitigate risk, and improves internal controls."
+    },
+    {
+      "index": 55,
+      "word_count": 52,
+      "text": "Designed to identify, assess, and monitor Apple's business risks, including financial, operational, compliance, and reputational risks. Supported by a Risk Oversight Committee, consisting of our Chief Financial Officer, General Counsel, Head of Business Assurance, and other senior leaders, that assists the Audit Committee with its general responsibility for overseeing enterprise risk management."
+    },
+    {
+      "index": 56,
+      "word_count": 39,
+      "text": "The Board regularly reviews Board and executive succession planning. The Board considers oversight of executive succession planning to be one of its most critical duties, and it is on the agenda for every regularly scheduled meeting of the Board."
+    },
+    {
+      "index": 57,
+      "word_count": 44,
+      "text": "With respect to Board succession planning, the Board regularly evaluates its composition in the context of Apple's long-term strategic goals and monitors the Board's mix of skills, backgrounds, and experiences to help ensure that the Board is well-equipped to perform its oversight function effectively."
+    },
+    {
+      "index": 58,
+      "word_count": 45,
+      "text": "The Nominating Committee is responsible for coordinating and overseeing the annual Board evaluation process, which includes reviewing the skills and qualifications of individual directors, as well as reviewing the Board's structure as a whole to determine if the Board and its committees are functioning effectively."
+    },
+    {
+      "index": 59,
+      "word_count": 42,
+      "text": "The Board oversees matters related to our people and teams, including with respect to inclusion and diversity, culture and employee engagement, talent recruitment, development, and retention, and has allocated direct responsibilities for this area of oversight to the People and Compensation Committee."
+    },
+    {
+      "index": 60,
+      "word_count": 115,
+      "text": "Additionally, Apple's People and Compensation Committee oversees risks related to Apple's compensation programs. Each year, the People and Compensation Committee evaluates whether the design and operation of Apple's compensation programs or policies encourage our executive officers or our employees to take unnecessary or excessive risks. In establishing and reviewing Apple's compensation programs for risk, the People and Compensation Committee considers program features that mitigate potential risks for our executive officers, such as fixed base salaries; goals that are tied to specific company financial measures and payout caps for the annual cash incentive program; clawbacks for our cash and equity incentives; the quantity and mix of long-term performance-based and time-based equity incentives; and stock ownership requirements."
+    },
+    {
+      "index": 61,
+      "word_count": 86,
+      "text": "The People and Compensation Committee also generally considers the program features that mitigate potential risks for our non-executive officer employees. In its annual review, the People and Compensation Committee concluded that Apple's executive compensation programs and policies continue to provide an effective and appropriate mix of incentives to help ensure performance is focused on long-term shareholder value creation, and do not encourage short-term risk taking at the expense of long-term results or create risks that are reasonably likely to have a material adverse effect on Apple."
+    },
+    {
+      "index": 62,
+      "word_count": 53,
+      "text": "The Audit Committee regularly reviews and discusses with management Apple's compliance and business conduct programs, including through updates on competition, privacy, political compliance, and other legal and regulatory risks. Apple's full Board also receives regular updates on legal and regulatory developments, including updates on legislative developments, government investigations, litigation, and other legal proceedings."
+    },
+    {
+      "index": 63,
+      "word_count": 58,
+      "text": "The Audit Committee regularly reviews and discusses with management Apple's privacy and data security risks. The Audit Committee receives regular updates from management, including Apple's Head of Corporate Information Security. Additionally, the Audit Committee reviews updates on privacy and data security matters from Apple's General Counsel, Chief Compliance Officer, and the heads of Business Assurance and Internal Audit."
+    },
+    {
+      "index": 64,
+      "word_count": 72,
+      "text": "Apple also has a management Privacy Steering Committee chaired by Apple's General Counsel, with members including Apple's Senior Vice President of Software Engineering, Apple's Senior Vice President, Services, and a cross-functional group of senior representatives from Privacy Engineering, Product Marketing, Corporate Communications, and Privacy Legal. The Privacy Steering Committee sets privacy standards for teams across Apple and acts as an escalation point for addressing privacy compliance issues for decision or further escalation."
+    },
+    {
+      "index": 65,
+      "word_count": 35,
+      "text": "The Board reviews regular updates from management relating to online safety. These updates cover a range of topics, including updates on regulatory and enforcement issues and on features designed to help keep users safe online."
+    },
+    {
+      "index": 66,
+      "word_count": 46,
+      "text": "Apple also has a management Online Safety Steering Committee chaired by Apple's General Counsel, with members including senior leaders from Software Engineering, Child Safety Engineering, Trust & Safety, and Product Marketing. The committee meets regularly and oversees online safety issues across Apple, including those affecting children."
+    },
+    {
+      "index": 67,
+      "word_count": 60,
+      "text": "Apple's full Board directly oversees corporate and product strategy and receives regular updates on emerging technologies, including artificial intelligence. These updates cover a broad range of matters, such as strategy, investments, partnerships, regulation, and risks. The Audit Committee assists the Board in its oversight of privacy-related artificial intelligence matters, as well as legal and regulatory risks related to artificial intelligence."
+    },
+    {
+      "index": 68,
+      "word_count": 32,
+      "text": "The Company has published Responsible AI principles, which aim to guide how the Company develops artificial intelligence tools, as well as the models that underpin them. The principles are available at: machinelearning.apple.com/research/introducing-apple-foundation-models."
+    },
+    {
+      "index": 69,
+      "word_count": 154,
+      "text": "The Board has adopted a human rights policy for Apple - Our Commitment to Human Rights. The policy governs how we treat everyone, including our customers and teams, business partners and communities, and people at every level of our supply chain. In line with Apple's Human Rights Policy, which is based on the United Nations Guiding Principles, Apple identifies salient human rights risks through risk assessments and through channels we maintain with stakeholders. Apple works to mitigate any risks identified, and seeks to remedy adverse impacts, track and measure progress, and report findings. Additionally, the policy requires Apple to maintain active communication channels with rights holders and other stakeholders. The Board and its committees are responsible for overseeing and periodically reviewing our Human Rights Policy. Apple's General Counsel is responsible for its ongoing implementation, and reports to the Board and its committees on any significant issues identified during the diligence process and Apple's progress."
+    },
+    {
+      "index": 70,
+      "word_count": 71,
+      "text": "The Board and its committees review and discuss updates on environmental matters with senior management responsible for the development, review, and execution of plans designed to minimize Apple's impact on the environment. These reports include updates on Apple's progress towards environmental and climate goals and the environmental impact of our products and operations. Apple reports publicly on its efforts and progress across its environmental initiatives through an annual Environmental Progress Report."
+    },
+    {
+      "index": 71,
+      "word_count": 64,
+      "text": "The Board and its committees review and discuss with management reports regarding Apple's supply chain and operations. These include updates from Apple's Chief Operating Officer on Apple's supply chain management. Apple reports publicly on its efforts and progress in the critical work of protecting people and the planet across its supply chain through an annual People and Environment in Our Supply Chain progress report."
+    },
+    {
+      "index": 72,
+      "word_count": 60,
+      "text": "The Board met four times during 2025. Each member of the Board who served during 2025 attended or participated in 75% or more of the aggregate of (i) the total number of meetings of the Board held during 2025, and (ii) the total number of meetings held by each committee of the Board on which the member served during 2025."
+    },
+    {
+      "index": 73,
+      "word_count": 24,
+      "text": "Apple expects all of its directors to attend the Annual Meeting. All directors attended the 2025 annual meeting of shareholders (the \"2025 Annual Meeting\")."
+    },
+    {
+      "index": 74,
+      "word_count": 35,
+      "text": "The Board conducts an annual self-evaluation to assess whether the Board, its committees, and each member of the Board are working effectively, and to provide an opportunity to reflect upon and improve processes and effectiveness."
+    },
+    {
+      "index": 75,
+      "word_count": 124,
+      "text": "The Nominating Committee designs and establishes the overall evaluation framework, and Dr. Levinson, the independent Chair of the Board, leads the evaluation interviews and feedback sessions. Dr. Levinson conducts one-on-one discussions with each director to obtain their assessment of the effectiveness and performance of the Board and its committees. Additional discussion topics include Board and committee composition and refreshment; timing, agendas, and content of Board and committee meetings; Board dynamics and function; peer reviews of other members; and the Board's oversight of executive succession planning. Board members are also invited to discuss the performance of Dr. Levinson directly with the Chair of the Nominating Committee. A summary identifying any themes or issues that have emerged is presented to the Board on an anonymous basis."
+    },
+    {
+      "index": 76,
+      "word_count": 33,
+      "text": "Each committee conducts its own annual self-evaluation and reports the results to the Board. Each committee's evaluation includes an assessment of the committee's compliance with Apple's Corporate Governance Guidelines and the committee's charter."
+    },
+    {
+      "index": 77,
+      "word_count": 200,
+      "text": "The Board has adopted a written policy for approval of transactions between Apple and its directors, director nominees, executive officers, greater than 5% beneficial owners of Apple's common stock or any other class of Apple's equity securities, and each of their respective immediate family members, where the amount involved in the transaction exceeds or is reasonably expected to exceed $120,000 in a single fiscal year and the related party has or will have a direct or indirect interest in the transaction (other than solely as a result of being a director or less than 10% beneficial owner of another entity). A copy of this policy is available at investor.apple.com/leadership-and-governance. The policy provides that the Audit Committee must review transactions subject to the policy and determine whether to approve or ratify those transactions. Certain types of transactions are deemed pre-approved pursuant to standing pre-approval guidelines established by the Audit Committee. In addition, the Audit Committee has delegated authority to its Chair to pre-approve or ratify transactions under certain circumstances. A summary of new transactions covered by standing pre-approvals or transactions approved or ratified by the Chair of the Audit Committee, if any, is provided to the Audit Committee for its review."
+    },
+    {
+      "index": 78,
+      "word_count": 39,
+      "text": "Any other information regarding the transaction or the related person in the context of the proposed transaction that would be material to the Audit Committee's decision, in its business judgment, in light of the circumstances of the particular transaction."
+    },
+    {
+      "index": 79,
+      "word_count": 55,
+      "text": "Several of Apple's Board members and executive officers serve as directors or executive officers of other organizations, including organizations with which Apple has commercial and charitable relationships. Apple does not believe that any director had a direct or indirect material interest in any such relationships during 2025 and through the date of this Proxy Statement."
+    },
+    {
+      "index": 80,
+      "word_count": 67,
+      "text": "A family member of our former Chief Operating Officer is employed by Apple and received total compensation in excess of $120,000 for the period from the beginning of fiscal year 2025 through the date of the filing of this Proxy Statement. The family member's compensation was established by Apple in accordance with our compensation practices applicable to employees with comparable qualifications and responsibilities and holding similar positions."
+    },
+    {
+      "index": 81,
+      "word_count": 131,
+      "text": "Apple seeks to conduct business ethically, honestly, and in compliance with applicable laws. Apple's code of ethics, entitled \"Business Conduct: The way we do business,\" sets out the principles that guide Apple's business practices - honesty, respect, confidentiality, and compliance. The code applies to all employees, including Apple's principal executive officer, principal financial officer, and principal accounting officer. Relevant sections of the code also apply to the Board. Apple expects its suppliers, contractors, consultants, and other business partners to follow the principles set forth in the code when providing goods and services to Apple or acting on its behalf. The code is available at apple.com/compliance/pdfs/Business-Conduct-Policy.pdf. Apple intends to disclose any changes to or waivers from this code by posting to our website if disclosure is required by SEC or Nasdaq rules."
+    },
+    {
+      "index": 82,
+      "word_count": 64,
+      "text": "Apple's code is managed by the Business Conduct organization, under the oversight of Apple's Chief Compliance Officer. Employees are required to complete training on the code upon joining Apple and annually thereafter. With input from relevant stakeholders and executive leadership, we regularly review and update Apple's code and related policies to ensure they provide clear, actionable guidance to our employees, executive officers, and directors."
+    },
+    {
+      "index": 83,
+      "word_count": 95,
+      "text": "Additionally, Apple has an insider trading policy governing the purchase, sale, and other dispositions of Apple's securities that applies to all Apple personnel, including directors, officers, employees, and other covered persons. Apple also follows procedures for the repurchase of its securities. We believe our insider trading policy and repurchase procedures are reasonably designed to promote compliance with insider trading laws, rules and regulations, and listing standards applicable to Apple. A copy of Apple's insider trading policy was filed as Exhibit 19.1 to its Annual Report on Form 10-K for the year ended September 28, 2024."
+    }
+  ]
+}

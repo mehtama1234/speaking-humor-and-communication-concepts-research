@@ -1,0 +1,345 @@
+{
+  "id": "nvda-def14a-2026-05-12",
+  "company": "NVIDIA Corporation",
+  "ticker": "NVDA",
+  "cik": "0001045810",
+  "sector": "Semiconductors & AI Infrastructure",
+  "source_type": "sec_def14a_proxy",
+  "form": "DEF 14A",
+  "filing_or_hearing_date": "2026-05-12",
+  "accession_number": "0001045810-26-000036",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000036/nvda-20260512.htm",
+  "http_status": 200,
+  "paragraph_count": 65,
+  "word_count": 4606,
+  "sha256": "05c0056b082f29510a9e93f6e5c1b1da7c72f18f4fc81a685acc58db33dbfa8d",
+  "clean_file": "raw-material/portals/company-comms/clean/nvda-def14a-2026-05-12.txt",
+  "doc_file": "raw-material/portals/company-comms/docs/nvda-def14a-2026-05-12.json",
+  "paragraphs": [
+    {
+      "index": 1,
+      "word_count": 25,
+      "text": "You can attend and vote at the 2026 Meeting if you were a stockholder of record at the close of business on April 27, 2026."
+    },
+    {
+      "index": 2,
+      "word_count": 32,
+      "text": "We will be holding the 2026 Meeting virtually at the location listed above. To participate, you will need the Control Number included on your notice of proxy materials or printed proxy card."
+    },
+    {
+      "index": 3,
+      "word_count": 27,
+      "text": "To communicate with our stockholders in connection with the 2026 Meeting, we have established a pre-meeting forum located at www.proxyvote.com where you can submit questions in advance."
+    },
+    {
+      "index": 4,
+      "word_count": 56,
+      "text": "Your vote is very important. Whether or not you plan to attend the 2026 Meeting, PLEASE VOTE YOUR SHARES. As an alternative to voting during the 2026 Meeting, you may vote in advance online, by telephone, or, if you have elected to receive a paper proxy card in the mail, by mailing the completed proxy card."
+    },
+    {
+      "index": 5,
+      "word_count": 40,
+      "text": "Important notice regarding the availability of proxy materials for the Annual Meeting of Stockholders to be held on June 24, 2026. This Notice, our Proxy Statement, our Annual Report on Form 10-K, and our Annual Review are available at www.nvidia.com/proxy."
+    },
+    {
+      "index": 6,
+      "word_count": 153,
+      "text": "This proxy statement contains forward-looking statements. All statements other than statements of historical or current facts made in this document are forward-looking. Forward-looking statements within the meaning of Section 27A of the Securities Act of 1933, as amended, and Section 21E of the Securities Exchange Act of 1934, as amended, which are subject to the \"safe harbor\" created by those sections, are based on our management's beliefs and assumptions and on information currently available to our management. In some cases, you can identify forward-looking statements by terms such as \"may,\" \"will,\" \"should,\" \"could,\" \"goal,\" \"would,\" \"expect,\" \"plan,\" \"anticipate,\" \"believe,\" \"estimate,\" \"project,\" \"predict,\" \"potential,\" and similar expressions intended to identify forward-looking statements. Actual results could differ materially for a variety of reasons. Risks and uncertainties that could cause our actual results to differ significantly from management's expectations are described in our Annual Report on Form 10-K for the fiscal year ended January 25, 2026."
+    },
+    {
+      "index": 7,
+      "word_count": 42,
+      "text": "GAAP operating income, as the Company reports in its SEC filings, excluding stock-based compensation expense, acquisition-related and other costs, and other. Please see Reconciliation of Non-GAAP Financial Measures in our CD&A for a reconciliation between the non-GAAP financial measures and GAAP results"
+    },
+    {
+      "index": 8,
+      "word_count": 98,
+      "text": "Fiscal 2026 marked another year of strong growth for NVIDIA, with revenue surging 65% year on year to $215.9 billion reflecting continued momentum across our platform transitions to accelerated computing and AI. Growth was led by Compute & Networking, where Data Center compute revenue grew 59% driven by demand for our Blackwell platform, and Data Center networking revenue increased 142% driven by the ramp of NVLink compute fabric for Blackwell systems, as well as continued growth in Ethernet and InfiniBand. Gross margin was 71.1%, operating income reached $130.4 billion and diluted earnings per share increased 67% to $4.90."
+    },
+    {
+      "index": 9,
+      "word_count": 28,
+      "text": "(1) This figure has been rounded to the nearest tenth of a billion. Due to rounding, the sum of the figures does not equal the total as presented."
+    },
+    {
+      "index": 10,
+      "word_count": 32,
+      "text": "(2) Segment operating income differs from consolidated operating income as certain expenses are not allocated to either Compute & Networking or Graphics for purposes of making operating decisions or assessing financial performance."
+    },
+    {
+      "index": 11,
+      "word_count": 46,
+      "text": "*Represents cumulative stock price appreciation with dividends reinvested and is measured for the applicable fiscal year periods based on the closing price ($187.67) of NVIDIA's common stock on January 23, 2026, the last trading day before the end of our Fiscal 2026, as reported by Nasdaq."
+    },
+    {
+      "index": 12,
+      "word_count": 33,
+      "text": "This summary highlights information contained elsewhere in the proxy statement. This summary does not contain all the information that you should consider, and you should read the entire proxy statement carefully before voting."
+    },
+    {
+      "index": 13,
+      "word_count": 44,
+      "text": "A summary of the 2026 Meeting proposals is below. Every stockholder's vote is important. Our Board urges you to vote your shares FOR each of the nominees listed in Proposal 1, FOR Proposals 2 and 3, and AGAINST Proposals 4, 5, 6, and 7."
+    },
+    {
+      "index": 14,
+      "word_count": 130,
+      "text": "Our director nominees reflect a broad range of competencies, professional experience, and backgrounds, and contribute diverse viewpoints and perspectives to our Board. The Board seeks to balance the benefits of continuity and institutional knowledge of our longer-serving directors with the introduction of new perspectives and ideas through the appointment of new directors. In furtherance of this approach, one-third of our independent directors have joined the Board since 2020. The Board, through the NCGC, actively oversees Board composition to maintain an appropriate mix of skills, experience, and perspectives aligned with the Company's strategy and evolving business needs. As a part of this process, the Board also periodically refreshes committee membership and chairpersons to promote a variety of viewpoints and broaden director engagement across key areas of oversight on the Board committees."
+    },
+    {
+      "index": 15,
+      "word_count": 69,
+      "text": "On May 7, 2026, the Board approved an increase in the size of the Board from ten to eleven directors and appointed Suzanne Nora Johnson to fill the newly created directorship, in each case effective July 13, 2026. Ms. Nora Johnson will join the Board effective July 13, 2026, due to a prior professional commitment. She is expected to join the AC on the effective date of her appointment."
+    },
+    {
+      "index": 16,
+      "word_count": 86,
+      "text": "Our Board is committed to strong corporate governance to promote the long-term interests of the Company and our stockholders. We seek a collaborative approach to stockholder issues that affect our business and to ensure that our stockholders see our governance and executive pay practices as well-structured. In Fall 2025, we contacted our top institutional stockholders, representing an aggregate ownership of 34% of our shares, to gain insights into their views on our corporate governance, compensation and corporate sustainability practices. Highlights of our corporate governance practices include:"
+    },
+    {
+      "index": 17,
+      "word_count": 95,
+      "text": "We are asking our stockholders to cast a non-binding vote, also known as \"say-on-pay,\" to approve our NEOs' compensation. The Board believes that our compensation policies and practices are effective in achieving our goals of paying for performance, providing competitive pay so that we may attract and retain a high-caliber executive team, aligning our executives' interests with those of our stockholders to create long-term value, and achieving simplicity and transparency with our compensation program. The Board and our stockholders have approved holding our \"say-on-pay\" votes annually. The Board recommends that you vote FOR Proposal 2."
+    },
+    {
+      "index": 18,
+      "word_count": 93,
+      "text": "Our executive compensation program is designed to reward performance. We use compensation elements that align our NEOs' interests with those of stockholders to drive long-term value. Our NEOs' compensation is heavily weighted toward performance-based, \"at-risk\" variable cash and long-term equity awards, which are earned only if the Company achieves pre-established financial metrics, with caps on maximum payouts. In recent years, over 90% of our CEO's and over 45% of our other NEOs' total target pay have been performance-based and at-risk. Additionally, 100% of our CEO's equity awards have been granted solely as PSUs."
+    },
+    {
+      "index": 19,
+      "word_count": 122,
+      "text": "For Fiscal 2026, the CC kept NEO cash compensation constant as compared to Fiscal 2025, but increased target equity opportunities for all NEOs to recognize the complexity and scope of their roles and responsibilities. The CC also set Fiscal 2026 target equity opportunities at levels that aligned total target pay for all NEOs other than our CEO to reflect their comparable, significant contributions and impact on corporate performance. To motivate executives, the CC set the Base Compensation Plan revenue goal for the Fiscal 2026 Variable Cash Plan in line with our record Fiscal 2025 results and the Base Compensation Plan Non-GAAP Operating Income goal for SY PSUs granted in Fiscal 2026 in line with our corresponding Fiscal 2025 Stretch Compensation Plan goal."
+    },
+    {
+      "index": 20,
+      "word_count": 61,
+      "text": "As described in CD&A, a significant portion of our executive pay opportunities are tied to the achievement of financial measures that drive business value and contribute to our long-term success. The tables below show our goals for the applicable periods that were completed at the end of Fiscal 2026, performance achievement against the goals, and their impacts on our executives' pay."
+    },
+    {
+      "index": 21,
+      "word_count": 20,
+      "text": "(1) See Reconciliation of Non-GAAP Financial Measures in CD&A for a reconciliation between the non-GAAP financial measures and GAAP results."
+    },
+    {
+      "index": 22,
+      "word_count": 83,
+      "text": "(2) Our original Fiscal 2026 Stretch Compensation Plan revenue goal of $190.0 billion was automatically adjusted to $160.0 billion, and our original Fiscal 2026 Stretch Compensation Plan Non-GAAP Operating Income goal of $120.0 billion was automatically adjusted to $96.0 billion, due to the imposition of additional export controls on the Company's H20 products during the first half of Fiscal 2026. See Fiscal 2026 Compensation Actions and Achievements - Performance Metrics and Goals for Executive Compensation in CD&A for further discussion of these adjustments."
+    },
+    {
+      "index": 23,
+      "word_count": 26,
+      "text": "(3) See Performance Metrics and Goals for Executive Compensation in CD&A for a description and further discussion of revenue, Non-GAAP Operating Income, and 3-year relative TSR."
+    },
+    {
+      "index": 24,
+      "word_count": 102,
+      "text": "While not required, we are asking our stockholders to ratify the AC's selection of PwC as our independent registered public accounting firm for Fiscal 2027, as we believe it is a matter of good corporate practice. If our stockholders do not ratify the selection, the AC will reconsider the appointment, but may nevertheless retain PwC. Even if the selection is ratified, the AC may select a different independent registered public accounting firm at any time if it determines that such a change would be in the best interests of NVIDIA and our stockholders. The Board recommends that you vote FOR Proposal 3."
+    },
+    {
+      "index": 25,
+      "word_count": 84,
+      "text": "A stockholder is asking our Board to take steps to replace the supermajority voting provisions in our Charter and Bylaws with a simple majority standard. The proposal is advisory only and approval of the proposal would not, by itself, implement a simple majority voting standard. At our 2025 Meeting, the Board proposed and recommended that stockholders approve an amendment and restatement of our Charter to eliminate the remaining supermajority voting provisions, which did not pass. The Board recommends that you vote AGAINST Proposal 4."
+    },
+    {
+      "index": 26,
+      "word_count": 62,
+      "text": "A stockholder is asking our Board to evaluate and report on faith-based community resource groups. NVIDIA is committed to ensuring that our employees are protected and supported through enterprise-wide policies, practices, and reporting mechanisms. Our Board believes that our existing policies, practices, and feedback mechanisms already address the issues raised in Proposal 5. The Board recommends that you vote AGAINST Proposal 5."
+    },
+    {
+      "index": 27,
+      "word_count": 81,
+      "text": "A stockholder is asking our Board to evaluate and report on civil rights and non-discrimination related to DEI. NVIDIA complies with applicable law and is committed to equal employment opportunity requirements. In addition, the Board maintains strong oversight and compliance mechanisms to ensure these policies and practices are effectively implemented. Our Board believes these oversight structures provide sufficient and comprehensive governance and accountability for the policies and practices addressed by Proposal 6. The Board recommends that you vote AGAINST Proposal 6."
+    },
+    {
+      "index": 28,
+      "word_count": 71,
+      "text": "A stockholder is asking our Board to report and disclose GHG emissions from the use of the Company's sold products. Our Board believes Proposal 7 is unnecessary given NVIDIA's history of robust climate reporting and targets, and our future disclosure plans. The Board believes NVIDIA's management is best positioned to make decisions regarding the specific content and methodology of our climate disclosures. The Board recommends that you vote AGAINST Proposal 7."
+    },
+    {
+      "index": 29,
+      "word_count": 29,
+      "text": "The Board of Directors and the entire NVIDIA family mourn the passing of Robert K. Burgess, who served as a valued member of our Board from 2011 to 2025."
+    },
+    {
+      "index": 30,
+      "word_count": 50,
+      "text": "Over his 14 years of dedicated service, Rob provided exceptional leadership and unwavering commitment to the Company and its stockholders, offering invaluable guidance throughout a period of significant growth. Beyond his many professional contributions, Rob was admired for his warmth, candor, and sense of humor. He will be deeply missed."
+    },
+    {
+      "index": 31,
+      "word_count": 33,
+      "text": "Your proxy is being solicited on behalf of the Board for use at the 2026 Meeting. Our 2026 Meeting will take place virtually on Wednesday, June 24, 2026 at 9:00 a.m. Pacific Time."
+    },
+    {
+      "index": 32,
+      "word_count": 89,
+      "text": "The Board believes holding the 2026 Meeting in a virtual format invites participation from stockholders regardless of location, while reducing costs to stockholders and the Company. This balance allows the 2026 Meeting to remain focused on matters directly relevant to stockholder interests in an efficient way. We have designed the virtual format to protect stockholder rights, including by offering multiple opportunities to ask questions, publishing answers to questions received for the 2026 Meeting on our Investor Relations website, and providing a replay of the webcast after the 2026 Meeting."
+    },
+    {
+      "index": 33,
+      "word_count": 35,
+      "text": "Even if you plan to attend the 2026 Meeting virtually, we recommend that you also vote by proxy as described below so that your vote will be counted if you later decide not to attend."
+    },
+    {
+      "index": 34,
+      "word_count": 80,
+      "text": "To hold our 2026 Meeting, we need a majority of the outstanding shares entitled to vote at the close of business on the April 27, 2026 record date, or a quorum, represented at the 2026 Meeting either by attendance virtually or by proxy. On April 27, 2026, there were 24,220,525,225 shares of common stock outstanding and entitled to vote, meaning 12,110,262,613 shares must be represented at the 2026 Meeting or by proxy to have a quorum. A list of stockholders"
+    },
+    {
+      "index": 35,
+      "word_count": 64,
+      "text": "entitled to vote at the close of business on the record date will be available at our headquarters, 2788 San Tomas Expressway, Santa Clara, California, for 10 days prior to the 2026 Meeting to stockholders of record for any legally valid purpose germane to the 2026 Meeting. To schedule an appointment to view the stockholder list during this period, please contact us at shareholdermeeting@nvidia.com."
+    },
+    {
+      "index": 36,
+      "word_count": 50,
+      "text": "Your shares will count towards the quorum only if you submit a valid proxy or vote at the 2026 Meeting. Abstentions and broker non-votes will count towards the quorum requirement. If there is not a quorum, a majority of the votes present may adjourn the 2026 Meeting to another date."
+    },
+    {
+      "index": 37,
+      "word_count": 36,
+      "text": "For Proposal 1, you may vote FOR or AGAINST each Board nominee, or you may ABSTAIN from voting. For each other matter to be voted on, you may vote FOR or AGAINST or ABSTAIN from voting."
+    },
+    {
+      "index": 38,
+      "word_count": 49,
+      "text": "You are a stockholder of record if your shares were registered directly in your name with our transfer agent, Computershare, on April 27, 2026. You can vote shares, change your vote, or revoke your proxy before the final vote at the 2026 Meeting in any of the following ways:"
+    },
+    {
+      "index": 39,
+      "word_count": 31,
+      "text": "Send a written notice that you are revoking your proxy to NVIDIA Corporation, 2788 San Tomas Expressway, Santa Clara, California 95051, Attention: Timothy S. Teter, Secretary, or via email to shareholdermeeting@nvidia.com"
+    },
+    {
+      "index": 40,
+      "word_count": 88,
+      "text": "If your shares were held through a nominee, such as a bank or broker, as of April 27, 2026, then you were the beneficial owner of shares held in \"street name,\" and you have the right to direct the nominee how to vote those shares for the 2026 Meeting. The nominee should provide you a separate Notice or voting instructions, which you should follow to tell the nominee how to vote. To vote by attending the 2026 Meeting virtually, you must obtain a valid proxy from your nominee."
+    },
+    {
+      "index": 41,
+      "word_count": 186,
+      "text": "If you are a beneficial holder and do not provide voting instructions to your nominee, the nominee will not be authorized to vote your shares on \"non-routine\" matters, including elections of directors (even if not contested) and executive compensation (including any advisory stockholder votes on executive compensation), and stockholder proposals. This is called a \"broker non-vote.\" However, the nominee can still register your shares as being present at the 2026 Meeting for determining quorum, and the nominee will have discretion to vote for matters considered by the NYSE to be \"routine,\" including Proposal 3 regarding the ratification of the selection of our independent registered public accounting firm. If you are a beneficial owner and want to ensure that all of the shares you beneficially own are voted for or against Proposal 3, you must give your nominee specific instructions to do so or the nominee will have discretion to vote on that proposal. For Proposals 1, 2, 4, 5, 6, and 7, which are \"non-discretionary\" items, you MUST give your nominee instructions in order for your vote to be counted. We strongly encourage you to vote."
+    },
+    {
+      "index": 42,
+      "word_count": 47,
+      "text": "Any NVIDIA stockholder whose shares are held in street name by a member brokerage firm may revoke a proxy and vote their shares at the 2026 Meeting only in accordance with applicable rules and procedures of the national stock exchanges, as used by the holder's brokerage firm."
+    },
+    {
+      "index": 43,
+      "word_count": 35,
+      "text": "On each matter to be voted upon, stockholders have one vote for each share of NVIDIA common stock owned as of April 27, 2026. Votes will be counted by the inspector of election as follows:"
+    },
+    {
+      "index": 44,
+      "word_count": 68,
+      "text": "If you are a stockholder of record and you return a signed proxy card without marking any selections, your shares will be voted FOR each of the nominees listed in Proposal 1, FOR Proposals 2 and 3, and AGAINST Proposals 4, 5, 6, and 7. If any other matter is properly presented at the 2026 Meeting, one of the proxyholders will vote your shares using his best judgment."
+    },
+    {
+      "index": 45,
+      "word_count": 34,
+      "text": "Preliminary voting results will be announced at the 2026 Meeting. Final voting results will be published in a current report on Form 8-K, which will be filed with the SEC by June 30, 2026."
+    },
+    {
+      "index": 46,
+      "word_count": 79,
+      "text": "As permitted by SEC rules, we are making our proxy materials available to stockholders online at www.nvidia.com/proxy. On or about May 12, 2026, we sent stockholders who owned our common stock at the close of business on April 27, 2026 (except those who previously requested electronic or paper delivery) a Notice with instructions on how to access our proxy materials, vote online or by telephone, and elect to receive future proxy materials electronically or in printed form by mail."
+    },
+    {
+      "index": 47,
+      "word_count": 58,
+      "text": "SEC rules also permit companies and intermediaries, such as brokers, to satisfy Notice and proxy material delivery requirements for multiple stockholders with the same address by delivering a single Notice or set of proxy materials addressed to those stockholders. We follow this practice, known as \"householding,\" unless we have received contrary instructions from any stockholder at that address."
+    },
+    {
+      "index": 48,
+      "word_count": 76,
+      "text": "If you received more than one Notice or full set of proxy materials, your shares are either registered in more than one name or held in different accounts. Please vote the shares covered by each Notice or proxy card. To modify your instructions so that you receive one Notice or proxy card for each account or name, contact your broker. Your \"householding\" election will continue until you are notified otherwise or until you revoke your consent."
+    },
+    {
+      "index": 49,
+      "word_count": 55,
+      "text": "To change how you receive proxy materials (electronically or in print), or to request receipt of a separate set of documents to a household, contact our Investor Relations Department through our website at www.nvidia.com, by email to shareholdermeeting@nvidia.com, by phone at (408) 486-2000, or by mail at 2788 San Tomas Expressway, Santa Clara, California 95051."
+    },
+    {
+      "index": 50,
+      "word_count": 93,
+      "text": "We will pay the entire cost of soliciting proxies. Our directors and employees may also solicit proxies in person, by telephone, by mail, via the Internet, or by other means. Our directors and employees will not receive any additional compensation for soliciting proxies. We have also retained MacKenzie Partners on an advisory basis for an approximate fee of $20,000; they may help us solicit proxies from brokers, bank nominees, and other institutional owners. We may also reimburse brokerage firms, banks, and other agents for the cost of forwarding proxy materials to beneficial owners."
+    },
+    {
+      "index": 51,
+      "word_count": 56,
+      "text": "Stockholders who wish to present proposals pursuant to Rule 14a-8 promulgated under the Exchange Act for inclusion in our 2027 Meeting proxy materials must submit their proposals in writing to NVIDIA Corporation, 2788 San Tomas Expressway, Santa Clara, California 95051, Attention: Timothy S. Teter, Secretary, or by email to shareholdermeeting@nvidia.com, on or before January 12, 2027."
+    },
+    {
+      "index": 52,
+      "word_count": 226,
+      "text": "A stockholder (or a group of up to 20 stockholders) who has owned at least 3% of the voting power of our outstanding capital stock for at least three continuous years and has complied with the other requirements in our Bylaws may nominate and include in our proxy materials director nominees constituting up to the greater of (a) up to two director candidates or (b) up to 20% of the number of directors in office on the last day that a submission may be delivered. Notice of a proxy access nomination for consideration at our 2027 Meeting must be received following the above instructions not later than the close of business on March 26, 2027, and not earlier than February 24, 2027. If we hold the 2027 Meeting more than 30 days prior to, or delayed by more than 30 days after, the first anniversary of the 2026 Meeting, for written notice by the stockholder to be timely, such notice must be delivered following the above instructions not earlier than the close of business on the 120th day prior to the 2027 Meeting and not later than the close of business on the 90th day prior to the 2027 Meeting or the 10th day following the day on which public announcement of the date of the 2027 Meeting is first made by us, whichever is later."
+    },
+    {
+      "index": 53,
+      "word_count": 198,
+      "text": "Apart from Rule 14a-8 and the proxy access provision of our Bylaws, under our Bylaws certain procedures must be followed for a stockholder to nominate a director or introduce an item of business at an annual meeting of stockholders. If you wish to nominate a director or introduce an item of business at the 2027 Meeting that is not included in our 2027 Meeting proxy materials, you must do so in writing following the above instructions not later than the close of business on March 26, 2027, and not earlier than February 24, 2027. If we hold the 2027 Meeting more than 30 days prior to, or delayed by more than 70 days after, the first anniversary of the 2026 Meeting, for written notice by the stockholder to be timely, such notice must be delivered following the above instructions not earlier than the close of business on the 120th day prior to the 2027 Meeting and not later than the close of business on the 90th day prior to the 2027 Meeting or the 10th day following the day on which public announcement of the date of the 2027 Meeting is first made by us, whichever is later."
+    },
+    {
+      "index": 54,
+      "word_count": 138,
+      "text": "We advise you to review our Bylaws, which include additional requirements for advance notice of stockholder proposals, director nominations, and proxy access nominations. We recognize the importance of stockholders' ability to nominate directors to our Board. Accordingly, our Board will consider feedback received through our stockholder engagement process regarding the process and disclosure requirements of our Bylaws for nominating directors and other proposals. Our Board will engage with stockholders of various holdings size regarding any proposed amendments to our Bylaws that would require a nominating stockholder to disclose to us (i) such stockholder's plans to nominate candidates to the boards of other public companies, or disclose prior director nominations or proposals that such stockholder privately submitted to other public companies, or (ii) information about such stockholder's limited partners or business associates beyond the existing requirements of our Bylaws."
+    },
+    {
+      "index": 55,
+      "word_count": 29,
+      "text": "What am I voting on? Electing the 10 director nominees identified below to hold office until the 2027 Meeting and until his or her successor is elected or appointed."
+    },
+    {
+      "index": 56,
+      "word_count": 35,
+      "text": "Our Board currently consists of 10 members. Our nominees include 9 independent directors, as defined by the rules and regulations of Nasdaq, and one NVIDIA officer: Mr. Huang, who serves as our President and CEO."
+    },
+    {
+      "index": 57,
+      "word_count": 25,
+      "text": "All of our directors have one-year terms and stand for election annually. Each nominee is currently a director of NVIDIA previously elected by our stockholders."
+    },
+    {
+      "index": 58,
+      "word_count": 44,
+      "text": "The Board expects the nominees will be available for election. If a nominee declines or is unable to act as a director, your proxy may be voted for any substitute nominee proposed by the Board or the size of the Board may be reduced."
+    },
+    {
+      "index": 59,
+      "word_count": 119,
+      "text": "The NCGC identifies, reviews and assesses the qualifications of current and potential directors and recommends nominees for Board approval. In accordance with our Corporate Governance Policies and the NCGC Charter, the NCGC considers a nominee's background and experience to ensure that a broad range of perspectives is represented. The NCGC may conduct appropriate and necessary inquiries into the backgrounds and qualifications of possible candidates and engage a professional search firm to assist the committee in identifying, evaluating, and conducting due diligence on potential director nominees. The NCGC has not established specific age, gender, education, experience, or skill requirements, and instead considers numerous factors regarding the nominee, including those listed below, taking into account our current and future business models:"
+    },
+    {
+      "index": 60,
+      "word_count": 300,
+      "text": "The NCGC and the Board understand the importance of Board refreshment, and strive to maintain an appropriate mix of tenure, professional experiences and backgrounds, skills, and education on the Board. The Board seeks to balance the benefits of continuity and institutional knowledge of our longer-serving directors, with the introduction of new perspectives and ideas through the appointment of new directors. In furtherance of this approach, one-third of our independent directors have joined the Board since 2020. The Board, through the NCGC, actively oversees Board composition to maintain an appropriate mix of skills, experience and perspectives, aligned with the Company's strategy and evolving business needs. Our longer-tenured directors are familiar with our operations and business areas and have the perspective of overseeing our activities from a variety of economic and competitive environments, which enhances the Board's oversight of strategy and risks. Given our growth and the breadth of our product offerings, as well as the increasingly complex macroeconomic and geopolitical factors we face, these experienced directors are a significant asset to the Board. Our newer directors have brought expertise in brand development and cybersecurity, familiarity with technology developments at leading academic institutions, and senior management, operating, and finance experience, all of which are important to supporting NVIDIA as it enters new markets. Each year, the NCGC and Board review each director's individual performance, including the director's past contributions, outside experiences and activities, and committee participation, and determine how his or her experience and skills continue to add value to NVIDIA and the Board. As a part of this process, the Board also periodically refreshes committee membership and chairpersons to help promote a variety of viewpoints and broaden director engagement across key areas of oversight on the Board committees. Since the 2025 Meeting, Ms. Lora and Dr. Dabiri have joined the NCGC."
+    },
+    {
+      "index": 61,
+      "word_count": 47,
+      "text": "Directors with senior leadership and operations experience provide informed oversight of our business, and unique experiences and perspectives. They are uniquely positioned to contribute practical insight into business strategy and operations, driving growth, building and strengthening corporate culture, and supporting the achievement of strategic priorities and objectives."
+    },
+    {
+      "index": 62,
+      "word_count": 25,
+      "text": "Directors with industry experience and technical backgrounds facilitate within the Board a deeper understanding of innovations and a technical assessment of our products and services."
+    },
+    {
+      "index": 63,
+      "word_count": 39,
+      "text": "Experience in financial matters and the financial community assists our Board with review of our operations and finances, including overseeing our financial statements, capital structure and internal controls. Those with a venture capital background also offer valuable stockholder perspectives."
+    },
+    {
+      "index": 64,
+      "word_count": 90,
+      "text": "Directors with experience in corporate governance, such as service on boards and board committees, or as executives of other large, public companies, are familiar with the dynamics and operation of a board of directors and the impact that governance policies have on a company. This experience supports our goals of strong Board and management accountability, transparency, and protection of stockholder interests. Public company board experience also helps our directors identify challenges and risks we face as a public company, including oversight of strategic, operational, and compliance-related matters, and stockholder relations."
+    },
+    {
+      "index": 65,
+      "word_count": 29,
+      "text": "Experience in emerging technologies and business models is integral to our growth strategies given our unique business model and provides important insights as our business expands into new areas."
+    }
+  ]
+}

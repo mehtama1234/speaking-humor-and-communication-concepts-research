@@ -1,8 +1,9 @@
-const CACHE_NAME = "speaking-practice-studio-v17";
+const CACHE_NAME = "speaking-practice-studio-v18";
 const PRECACHE_URLS = [
   "./index.html",
   "./domains.html",
   "./roleplay.html",
+  "./companies.html",
   "./course-editorial.css",
   "./studio.html",
   "./studio.css",

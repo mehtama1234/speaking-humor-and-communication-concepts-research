@@ -1,0 +1,365 @@
+{
+  "id": "googl-def14a-2026-04-24",
+  "company": "Alphabet Inc.",
+  "ticker": "GOOGL",
+  "cik": "0001652044",
+  "sector": "Search, Ads & Cloud",
+  "source_type": "sec_def14a_proxy",
+  "form": "DEF 14A",
+  "filing_or_hearing_date": "2026-04-24",
+  "accession_number": "0001308179-26-000342",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
+  "http_status": 200,
+  "paragraph_count": 69,
+  "word_count": 4638,
+  "sha256": "8ca093d86c10a1e6505f77722bb101ee14c1480c3e979edb11eb79702a10d7cf",
+  "clean_file": "raw-material/portals/company-comms/clean/googl-def14a-2026-04-24.txt",
+  "doc_file": "raw-material/portals/company-comms/docs/googl-def14a-2026-04-24.json",
+  "paragraphs": [
+    {
+      "index": 1,
+      "word_count": 51,
+      "text": "We are pleased to invite you to participate in our 2026 Annual Meeting of Shareholders (Annual Meeting) to be held on Friday, June 5, 2026, at 9:00 a.m., Pacific Time. We have adopted a virtual format for our Annual Meeting to provide a consistent experience to all shareholders regardless of location."
+    },
+    {
+      "index": 2,
+      "word_count": 69,
+      "text": "Further details regarding participation in our Annual Meeting and the business to be conducted are described in the Notice you received in the mail and in this proxy statement. We have also made available a copy of our 2025 Annual Report to Shareholders (Annual Report) with this proxy statement. We encourage you to read our Annual Report. It includes our audited financial statements and provides information about our business."
+    },
+    {
+      "index": 3,
+      "word_count": 64,
+      "text": "We have elected to provide access to our proxy materials online under the U.S. Securities and Exchange Commission's \"notice and access\" rules. We are constantly focused on improving the ways people connect with information and believe that providing our proxy materials online increases the ability of our shareholders to connect with the information they need, while reducing the environmental impact of our Annual Meeting."
+    },
+    {
+      "index": 4,
+      "word_count": 105,
+      "text": "Your vote is important. Whether or not you plan to participate in our Annual Meeting, we hope you will vote as soon as possible. You may vote online, as well as by telephone, or, if you requested to receive printed proxy materials, by mailing a proxy or voting instruction form. Please review the instructions on each of your voting options described in this proxy statement and in the Notice you received in the mail. For more information, please see the Questions and Answers section of this proxy statement or visit the Annual Meeting section under the heading \"Governance\" on our Investor Relations website at https://abc.xyz/investor/annual-meeting/."
+    },
+    {
+      "index": 5,
+      "word_count": 53,
+      "text": "The past year has been one of substantial progress across Alphabet, and our Board is energized by the innovation and performance we are seeing across the company. As the world increases the pace of AI adoption, Alphabet continues to translate world-leading technologies into helpful tools and trusted experiences for users, businesses, and communities."
+    },
+    {
+      "index": 6,
+      "word_count": 70,
+      "text": "The company achieved many impressive milestones in 2025, including introduction of the state-of-the-art Gemini 3 model and launch of agentic capabilities across its products and services. AI is enabling the building of more helpful end-to-end experiences in Search and other core products, deepening relationships between Google Cloud and the businesses who use its infrastructure and products, and helping YouTube creators tell stories with new tools and features that amplify creativity."
+    },
+    {
+      "index": 7,
+      "word_count": 47,
+      "text": "Over the last decade, the company has been bringing AI into its products and services. As this defining technology progresses, our Board is actively engaged with management in overseeing Alphabet's multi-layered approach for responsible AI development - an approach fully embedded within its research and product lifecycles."
+    },
+    {
+      "index": 8,
+      "word_count": 59,
+      "text": "Looking ahead, our Board continues to be committed to overseeing the company's long-term investments with discipline and rigor. This includes investing responsibly to build cloud and AI infrastructure while expanding energy capacity through innovative solutions. This is enabling the company to build a foundation for AI that delivers meaningful and long-term benefits for the company and local communities worldwide."
+    },
+    {
+      "index": 9,
+      "word_count": 80,
+      "text": "Reflecting our Board's commitment to robust oversight, in October, we enhanced our governance framework by establishing a Risk & Compliance Committee. While the Audit Committee has traditionally overseen the company's risk areas, the new committee provides specialized focus on the evolving landscape of regulatory and operational risks. These committee charter updates underscore our mandate to continuously strengthen Alphabet's risk management framework, particularly as our Board evaluates the unique issues posed by emerging technology as broader generative AI comes into view."
+    },
+    {
+      "index": 10,
+      "word_count": 100,
+      "text": "The company has performed very well this past year, and our Board is grateful to Sundar and the management team for driving strong performance across Alphabet as well as some of the Other Bets, including Waymo and Wing. Working in close partnership with the management team, our Board draws on the wide ranging expertise of our directors to help guide Alphabet's strategic direction and maintain strong oversight as it invests across the company and the Other Bets. In our work, our Board and the management team deeply appreciate and benefit from the input of shareholders and all of our stakeholders."
+    },
+    {
+      "index": 11,
+      "word_count": 34,
+      "text": "On behalf of my fellow directors, we are incredibly optimistic about Alphabet's future, and we thank you for the trust you have placed in us as we move further into this transformative era together."
+    },
+    {
+      "index": 12,
+      "word_count": 33,
+      "text": "1.Election of directors: Larry Page, Sergey Brin, Sundar Pichai, John L. Hennessy, Frances H. Arnold, R. Martin \"Marty\" Chávez, L. John Doerr, Roger W. Ferguson Jr., K. Ram Shriram, and Robin L. Washington"
+    },
+    {
+      "index": 13,
+      "word_count": 23,
+      "text": "2.Ratification of appointment of Ernst & Young LLP as Alphabet's independent registered public accounting firm for the fiscal year ending December 31, 2026"
+    },
+    {
+      "index": 14,
+      "word_count": 27,
+      "text": "3.Approval of the amendment and restatement of Alphabet's Amended and Restated 2021 Stock Plan to increase the share reserve by 200,000,000 shares of Class C capital stock"
+    },
+    {
+      "index": 15,
+      "word_count": 20,
+      "text": "And to consider such other business as may properly come before our Annual Meeting and any postponements or adjournments thereof."
+    },
+    {
+      "index": 16,
+      "word_count": 29,
+      "text": "Please refer to the enclosed proxy materials or the information forwarded by your bank, broker, or other holder of record to see which voting methods are available to you."
+    },
+    {
+      "index": 17,
+      "word_count": 22,
+      "text": "Vote your shares at www.proxyvote.com. Have your Notice, voting instruction form, or proxy card for the 16-digit control number needed to vote."
+    },
+    {
+      "index": 18,
+      "word_count": 27,
+      "text": "This Notice of 2026 Annual Meeting of Shareholders, proxy statement, and form of proxy card are being distributed and made available on or about April 24, 2026."
+    },
+    {
+      "index": 19,
+      "word_count": 164,
+      "text": "This proxy statement includes forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995, including statements regarding our investment and ongoing development of AI, our goals, commitments, and strategies, and our executive compensation program. These forward-looking statements are based on current expectations and assumptions that are subject to risks and uncertainties, which could cause our actual results to differ materially from those reflected in the forward-looking statements. Factors that could cause or contribute to such differences include, but are not limited to, those discussed in our most recently filed periodic report on Form 10-K and those discussed in other documents we file with the U.S. Securities and Exchange Commission (SEC). We undertake no obligation to revise or publicly release the results of any revision to these forward-looking statements, which speak as of the date of this proxy statement, except as required by law. Given these risks and uncertainties, readers are cautioned not to place undue reliance on such forward-looking statements."
+    },
+    {
+      "index": 20,
+      "word_count": 43,
+      "text": "In this proxy statement, the words \"Alphabet,\" \"the company,\" \"we,\" \"our,\" \"ours,\" \"us,\" and similar terms refer to Alphabet Inc. and its consolidated subsidiaries, unless the context indicates otherwise, and the word \"Google\" refers to Google LLC, a wholly owned subsidiary of Alphabet."
+    },
+    {
+      "index": 21,
+      "word_count": 30,
+      "text": "This proxy statement and our 2025 Annual Report to Shareholders, which includes our Annual Report on Form 10-K for the fiscal year ended December 31, 2025, are available at https://abc.xyz/investor/annual-meeting/."
+    },
+    {
+      "index": 22,
+      "word_count": 101,
+      "text": "To the extent that this proxy statement has been or will be specifically incorporated by reference into any other filing of Alphabet under the Securities Act of 1933, as amended, or the Securities Exchange Act of 1934, as amended (Exchange Act), the sections of this proxy statement titled \"Report of the Audit Committee of the Board of Directors\" (to the extent permitted by the rules of the SEC), \"Executive Compensation - Leadership Development, Inclusion and Compensation Committee Report\" and \"Executive Compensation - Alphabet Pay vs. Performance\" shall not be deemed to be so incorporated, unless specifically stated otherwise in such filing."
+    },
+    {
+      "index": 23,
+      "word_count": 79,
+      "text": "This proxy statement includes a number of references to websites, website addresses, and additional materials, including reports and blogs, found on those websites. The content of any websites and materials named, hyperlinked, or otherwise referenced in this proxy statement are not incorporated by reference into this proxy statement on Schedule 14A or in any other report or document we file with the SEC, and any references to such websites and materials are intended to be inactive textual references only."
+    },
+    {
+      "index": 24,
+      "word_count": 29,
+      "text": "This section highlights selected information and does not contain all of the information that you should consider before voting. You should read the entire proxy statement carefully before voting."
+    },
+    {
+      "index": 25,
+      "word_count": 70,
+      "text": "2025 marked a bold chapter for Alphabet. We continued to embrace a profound platform shift, powered by a full-stack approach to AI that spans infrastructure; world-class research, including models and tooling; and our products and platforms that bring AI to people everywhere. A cornerstone of this progress was the rollout of Ironwood, our seventh-generation Tensor Processing Unit (TPU), which has accelerated model performance and driven operational efficiencies across our ecosystem."
+    },
+    {
+      "index": 26,
+      "word_count": 82,
+      "text": "From making Google Search more intuitive to empowering a new era of creators on YouTube, our Gemini models are changing how the world interacts with information. By offering a diverse portfolio of AI accelerators - including our custom TPUs and specialized Graphics Processing Units - we have enabled Google Cloud customers to unlock new growth engines and build for the future. We remain disciplined and focused, investing in responsible AI that delivers transformative experiences for our users, developers, enterprises, and partners worldwide."
+    },
+    {
+      "index": 27,
+      "word_count": 93,
+      "text": "The following graphs matches our Class A and Class C's cumulative 5-year total shareholder returns on common stock and capital stock, respectively, with the cumulative total returns of the S&P 500 index, the Nasdaq Composite index, and the RDG Internet Composite index. The graphs track the performance of a $100 investment in our common stock and capital stock, respectively, and in each index (with the reinvestment of all dividends) from December 31, 2020 to December 31, 2025. The returns shown are based on historical results and are not intended to suggest future performance."
+    },
+    {
+      "index": 28,
+      "word_count": 39,
+      "text": "Our Board believes that having a mix of directors with complementary qualifications, expertise, experience, backgrounds, and attributes is essential to meeting its multifaceted oversight responsibilities, representing the best interests of our shareholders, and providing practical insights and diverse perspectives."
+    },
+    {
+      "index": 29,
+      "word_count": 34,
+      "text": "(2)Alphabet's Corporate Governance Guidelines provide that the maximum number of public company boards our directors can serve on is four, including membership on the Alphabet Board. All nominees are in compliance with this policy."
+    },
+    {
+      "index": 30,
+      "word_count": 55,
+      "text": "(3)This includes Frances's directorship at Illumina, Inc. (Illumina). On April 2, 2026, Ilumina announced that Frances will not stand for re-election as a director at the end of her current term and intends to resign from its board of directors, effective at the close of IIumina's 2026 annual meeting of shareholders on May 21, 2026."
+    },
+    {
+      "index": 31,
+      "word_count": 61,
+      "text": "Our corporate governance structure is designed to promote long-term shareholder value creation through the leadership and oversight provided by our thoughtfully and effectively composed Board. Our Board is committed to maintaining alignment with shareholder interests through our strong governance practices and by seeking and incorporating shareholder feedback that informs key areas of focus for our Board and the company each year."
+    },
+    {
+      "index": 32,
+      "word_count": 29,
+      "text": "For more detailed information on Alphabet's corporate governance and risk oversight framework, see \"Directors, Executive Officers, and Corporate Governance - Corporate Governance and Board Matters\" beginning on page 24."
+    },
+    {
+      "index": 33,
+      "word_count": 44,
+      "text": "We proactively engage with our shareholders throughout the year on a broad range of topics that are of interest and priority to the company and our shareholders. These include business strategy and performance, corporate governance, executive compensation, risk oversight, shareholder proposals, among other matters."
+    },
+    {
+      "index": 34,
+      "word_count": 56,
+      "text": "Our engagement enables us to better understand our shareholders' priorities and perspectives, gives us an opportunity to elaborate on our initiatives, policies, and practices, and fosters open and constructive dialogue. We share the feedback from these conversations with our Board, which considers these perspectives as part of its evaluation and review of our practices and disclosures."
+    },
+    {
+      "index": 35,
+      "word_count": 112,
+      "text": "Our Board and its committees provide oversight over a wide range of matters, as part of our overall risk management framework. Our Board oversees strategic, financial, and execution risks and exposures associated with our business strategy, product innovation, sales roadmap, policy matters, significant litigation and regulatory exposures, among others. Our Board also regularly reviews any risks that have been reviewed, assessed, and escalated to our Board from one or more of its committees. In October 2025, our Board further deepened this framework by establishing a Risk and Compliance Committee, which provides a dedicated focus on the evolving regulatory and operational landscape. The division of responsibility is clearly defined across our committees, including:"
+    },
+    {
+      "index": 36,
+      "word_count": 31,
+      "text": "•Our Audit Committee has the primary responsibility for oversight of risks and exposures associated with, among other matters, financial matters and our operations and infrastructure, particularly reliability, business continuity, and capacity."
+    },
+    {
+      "index": 37,
+      "word_count": 26,
+      "text": "•Our Risk and Compliance Committee assists our Board in its oversight of principal legal, policy, reputational, and operational risks and compliance with applicable laws and regulations."
+    },
+    {
+      "index": 38,
+      "word_count": 23,
+      "text": "•Our Leadership Development, Inclusion and Compensation Committee oversees leadership development matters and human capital management, including workplace environment and safety, and corporate culture."
+    },
+    {
+      "index": 39,
+      "word_count": 23,
+      "text": "•Our Nominating and Corporate Governance Committee oversees risks and exposures associated with director and management succession planning, corporate governance, and overall Board effectiveness."
+    },
+    {
+      "index": 40,
+      "word_count": 22,
+      "text": "For more detailed information on our Board's and each committee's risk oversight role, see \"Board's Role in Risk Oversight\" on page 32."
+    },
+    {
+      "index": 41,
+      "word_count": 88,
+      "text": "The scale and breadth of our products, services, and operations provide us both an opportunity and a responsibility to manage the company in a responsible way. We have a long track record of transparency, and we are proud of the leadership role the company has played in advancing disclosures on important issues. Visit the \"Additional Information\" section of our Investor Relations website at https://abc.xyz/investor/additional-information/ for information and links to key reports across a broad range of topics that we believe are of interest to many of our shareholders."
+    },
+    {
+      "index": 42,
+      "word_count": 28,
+      "text": "We design our executive officer compensation programs to attract and retain the world's best talent, support Alphabet's culture of innovation and performance, and align employee and shareholder interests."
+    },
+    {
+      "index": 43,
+      "word_count": 20,
+      "text": "For more detailed information on Alphabet's executive compensation philosophy and practices, see \"Compensation Discussion and Analysis\" beginning on page 42."
+    },
+    {
+      "index": 44,
+      "word_count": 66,
+      "text": "and entering the 16-digit control number included in the Notice, voting instruction form, or proxy card. All others may view a live webcast of our Annual Meeting through our Investor Relations YouTube channel at www.youtube.com/c/AlphabetIR on June 5, 2026, at 9:00 a.m., Pacific Time. A replay of our Annual Meeting will be available on our Investor Relations YouTube channel for approximately two weeks after the meeting."
+    },
+    {
+      "index": 45,
+      "word_count": 136,
+      "text": "Voting: Holders of Class A or Class B common stock as of the Record Date are entitled to vote. Each share of Class A common stock is entitled to one (1) vote with respect to each director nominee and one (1) vote with respect to each of the proposals to be voted on. Each share of Class B common stock is entitled to ten (10) votes with respect to each director nominee and ten (10) votes with respect to each of the proposals to be voted on. The holders of the shares of Class A common stock and Class B common stock are voting as a single class on all matters. Holders of Class C capital stock have no voting power as to any items of business that will be voted on at our Annual Meeting."
+    },
+    {
+      "index": 46,
+      "word_count": 61,
+      "text": "Participating in our Annual Meeting: We have adopted a virtual format for our Annual Meeting to expand convenient access to, and make participation accessible for, shareholders from any geographic location with internet connectivity. We believe the virtual format encourages attendance and participation by a broader group of shareholders, while also reducing the cost and environmental impact associated with meetings held in-person."
+    },
+    {
+      "index": 47,
+      "word_count": 90,
+      "text": "You are entitled to participate in our Annual Meeting if you were a holder of Class A or Class B common stock as of the close of business on the Record Date or hold a valid proxy for our Annual Meeting. To be admitted to our Annual Meeting at www.virtualshareholdermeeting.com/GOOGL26, you must enter the 16-digit control number found in the box marked by the arrow for postal mail recipients of the Notice, voting instruction form, or the proxy card, or within the body of the email for electronic delivery recipients."
+    },
+    {
+      "index": 48,
+      "word_count": 56,
+      "text": "We encourage you to access our Annual Meeting before it begins. Online check-in will start approximately 30 minutes before the Annual Meeting on June 5, 2026. If you have difficulty accessing the meeting, please call 1-844-986-0822 (toll free within the U.S., U.S. territories, and Canada) or 1-303-562-9302 (international). We will have technicians available to assist you."
+    },
+    {
+      "index": 49,
+      "word_count": 72,
+      "text": "Our Board of Directors (our Board) is composed of highly experienced leaders who have shaped prominent global organizations and institutions. Our Board takes a thoughtful approach to its composition, balancing deep institutional knowledge with fresh external perspectives, and ensuring our directors possess a wide range of professional experiences, backgrounds, and viewpoints. This deliberate approach empowers our Board to provide effective strategic guidance and oversight of management to ensure accountability to our shareholders."
+    },
+    {
+      "index": 50,
+      "word_count": 122,
+      "text": "Our directors bring extensive expertise as entrepreneurs, technologists, financial and operational experts, academics, scientists, investors, advisors, nonprofit board members, and government leaders - all directly relevant to our strategic and oversight priorities. Their collective experience, including senior leadership roles in major domestic and international companies, equips them with core management skills such as strategic planning, financial reporting, compliance, risk management, leadership development, and global operations. Many of our directors also have valuable experience from serving on other public company boards, contributing insights into corporate governance and industry best practices. The unique perspectives of directors with leadership experience in significant academic, research, and philanthropic institutions, along with entrepreneurial and technological expertise, further strengthen our Board's ability to navigate our strategic and operational complexities."
+    },
+    {
+      "index": 51,
+      "word_count": 103,
+      "text": "Larry Page, 53, one of Google's Co-Founders, previously served as Google's Chief Executive Officer from April 2011 to October 2015, and as Alphabet's Chief Executive Officer from October 2015 to December 2019. From July 2001 to April 2011, Larry served as Google's President, Products. In addition, from September 1998 to July 2001, Larry served as Google's Chief Executive Officer, and from September 1998 to July 2002, as Google's Chief Financial Officer. Larry holds a Bachelor of Science degree in engineering, with a concentration in computer engineering, from the University of Michigan and a Master of Science degree in computer science from Stanford University."
+    },
+    {
+      "index": 52,
+      "word_count": 97,
+      "text": "Sergey Brin, 52, one of Google's Co-Founders, previously served as Google's President from May 2011 to October 2015, and as Alphabet's President from October 2015 to December 2019. From July 2001 to April 2011, Sergey served as Google's President, Technology and Co-Founder. In addition, from September 1998 to July 2001, Sergey served as Google's President and Chairman of Google's Board of Directors. Sergey holds a Bachelor of Science degree with high honors in mathematics and computer science from the University of Maryland at College Park and a Master of Science degree in computer science from Stanford University."
+    },
+    {
+      "index": 53,
+      "word_count": 136,
+      "text": "Sundar Pichai, 53, joined Google in 2004 and was named the Chief Executive Officer of Google in October 2015 and of Alphabet in December 2019. Sundar has led product and engineering for Google's products and platforms, including Search, Chrome, Maps, Android, Gmail, and Google Workspace. Sundar served as Google's Senior Vice President of Products from October 2014 to October 2015, and as Google's Senior Vice President of Android, Chrome and Apps from March 2013 to October 2014. As CEO, he has shifted the company's strategy to focus on AI, which is now powering advances across the company's portfolio. Sundar holds a Bachelor of Technology degree from the Indian Institute of Technology Kharagpur, a Master of Science degree from Stanford University, and a Master of Business Administration degree from The Wharton School of the University of Pennsylvania."
+    },
+    {
+      "index": 54,
+      "word_count": 25,
+      "text": "•In-depth knowledge of the technology sector, and experience in developing Alphabet and Google's products and services and leading the company's strategic vision, management, and operations."
+    },
+    {
+      "index": 55,
+      "word_count": 168,
+      "text": "John L. Hennessy, 73, has served as Chair of our Board since January 2018. John previously served as our Lead Independent Director from April 2007 to January 2018. John is the James F. and Mary Lynn Gibbons Professor of Computer Science and Electrical Engineering in the Stanford School of Engineering, and the Shriram Family Director of Stanford's Knight-Hennessy Scholars, a graduate-level scholarship program. John served as the President of Stanford University from September 2000 to August 2016. From 1994 to August 2000, John held various positions at Stanford, including Dean of the Stanford University School of Engineering and Chair of the Stanford University Department of Computer Science. John is the recipient of numerous honors, including the Medal of Honor of the Institute of Electrical and Electronics Engineers, and the ACM A.M. Turing Award. John holds a Bachelor of Science degree in electrical engineering from Villanova University and a Master of Science degree and a Doctoral degree in computer science from the State University of New York, Stony Brook."
+    },
+    {
+      "index": 56,
+      "word_count": 174,
+      "text": "Frances H. Arnold, 69, manages a research group, is the Linus Pauling Professor of Chemical Engineering, Bioengineering and Biochemistry, and is the Director of the Donna and Benjamin M. Rosen Bioengineering Center, all at the California Institute of Technology. She joined the California Institute of Technology in 1986 and has served as a Visiting Associate, Assistant Professor, Professor, and Director. Frances's laboratory focuses on protein engineering by directed evolution, and enzyme design and engineering using artificial intelligence, with applications in alternative energy, chemicals, and medicine. Frances is the recipient of numerous honors, including the Nobel Prize in Chemistry, the Millennium Technology Prize, induction into the National Inventors Hall of Fame, Fellow of the National Academy of Inventors, the ENI Prize in Renewable and Nonconventional Energy, the U.S. National Medal of Technology and Innovation, and the Charles Stark Draper Prize of the U.S. National Academy of Engineering. Frances holds a Bachelor of Science degree in mechanical and aerospace engineering from Princeton University and a Doctoral degree in chemical engineering from the University of California, Berkeley."
+    },
+    {
+      "index": 57,
+      "word_count": 27,
+      "text": "•Leadership and management experience managing a research group at the California Institute of Technology and former co-chair of the President's Council of Advisors on Science and Technology."
+    },
+    {
+      "index": 58,
+      "word_count": 48,
+      "text": "(1)On April 2, 2026, Ilumina announced that Frances will not stand for re-election as a director at the end of her current term and intends to resign from its board of directors, effective as of the close of IIumina's 2026 annual meeting of shareholders on May 21, 2026."
+    },
+    {
+      "index": 59,
+      "word_count": 130,
+      "text": "R. Martin \"Marty\" Chávez, 62, has been a Partner and Vice Chairman of Sixth Street, a global asset manager, since May 2021. From January 2005 until his retirement in December 2019, he served in a number of executive positions at Goldman Sachs, including Chief Information Officer, Chief Financial Officer, and global co-head of the firm's Securities Division, and was a partner and a member of Goldman Sachs' management committee. Previously, Marty was a Chief Executive Officer and co-founder of Kiodex, which was acquired by Sungard in 2004, and Chief Technology Officer and co-founder of Quorum Software Systems. Marty holds a Bachelor of Arts degree in biochemical sciences and a Master of Science degree in computer science from Harvard University, and a Doctoral degree in medical information sciences from Stanford University."
+    },
+    {
+      "index": 60,
+      "word_count": 25,
+      "text": "•Extensive financial and management expertise and global business leadership as Partner and Vice Chairman of Sixth Street and former Chief Financial Officer of Goldman Sachs."
+    },
+    {
+      "index": 61,
+      "word_count": 80,
+      "text": "L. John Doerr, 74, has been the Chair of Kleiner Perkins, a venture capital firm, since March 2016. Before assuming the role of Chair, John served as General Partner of Kleiner Perkins since August 1980. John holds a Bachelor of Science degree in electrical engineering and a Master of Science degree in electrical engineering from Rice University, and a Master of Business Administration degree from Harvard Business School. He is the author of Measure What Matters and Speed & Scale."
+    },
+    {
+      "index": 62,
+      "word_count": 170,
+      "text": "Roger W. Ferguson Jr., 74, has been the Chief Investment Officer of Red Cell Partners LLC, a venture capital firm, since August 2022. Since May 2021, he has been the Steven A. Tananbaum Distinguished Fellow for International Economics at the Council on Foreign Relations. Roger has served as the President and Chief Executive Officer of TIAA, a major financial services company, from April 2008 to May 2021. He joined TIAA after his tenure at Swiss Re, a global reinsurance company, where he served as Chairman of the firm's America Holding Corporation, Head of Financial Services, and a member of the Executive Committee from 2006 to 2008. Prior to that, Roger joined the Board of Governors of the U.S. Federal Reserve System in 1997 and served as its Vice Chairman from 1999 to 2006. From 1984 to 1997, he was an associate and partner at McKinsey & Company. Roger holds a Bachelor of Arts degree in economics, a Doctoral degree in economics, and a Juris Doctor degree, all from Harvard University."
+    },
+    {
+      "index": 63,
+      "word_count": 20,
+      "text": "•Global business leadership and extensive financial, capital markets, and management expertise as former President and Chief Executive Officer of TIAA."
+    },
+    {
+      "index": 64,
+      "word_count": 93,
+      "text": "K. Ram Shriram, 69, has been a managing partner of Sherpalo Ventures, LLC, an angel venture investment company, since January 2000. From August 1998 to September 1999, Ram served as Vice President of Business Development at Amazon. com, Inc., an internet retail company. Prior to that, Ram served as President at Junglee Corporation, a provider of database technology, which was acquired by Amazon.com in 1998. Ram was an early member of the executive team at Netscape Communications Corporation. Ram holds a Bachelor of Science degree in mathematics from the University of Madras, India."
+    },
+    {
+      "index": 65,
+      "word_count": 28,
+      "text": "•Global business leadership as former Vice President of Business Development at Amazon.com, Inc., President of Junglee Corporation, and a member of the executive team of Netscape Communications Corporation."
+    },
+    {
+      "index": 66,
+      "word_count": 188,
+      "text": "Robin L. Washington, 63, has been the President and Chief Operating and Financial Officer of Salesforce, Inc., a customer relationship management software company, since March 2025. From May 2008 to November 2019, Robin served as the Executive Vice President and Chief Financial Officer of Gilead Sciences, Inc., a biopharmaceutical company, where she oversaw Global Finance, Facilities and Operations, Investor Relations, and the Information Technology organizations. Robin remained with Gilead in an advisory capacity from November 2019 until March 2020. From January 2006 to June 2007, Robin served as Chief Financial Officer of Hyperion Solutions Corporation, an enterprise software company. Prior to Hyperion, Robin served in a number of executive positions with PeopleSoft, Inc., a provider of enterprise application software, including as Senior Vice President and Corporate Controller along with several other senior financial roles from 1996 to 2005. Prior to PeopleSoft, Robin was Director of Finance for Tandem Computers, an Accounting Analyst for the Federal Reserve Bank of Chicago, and a Senior Auditor for Deloitte. Robin holds a Bachelor of Business Administration degree from the University of Michigan and a Master of Business Administration degree from Pepperdine University."
+    },
+    {
+      "index": 67,
+      "word_count": 40,
+      "text": "•Extensive financial and management expertise and global business leadership as President and Chief Operating and Financial Officer of Salesforce, former Executive Vice President and Chief Financial Officer of Gilead Sciences, Inc., Hyperion Solutions Corporation, and former executive of PeopleSoft, Inc."
+    },
+    {
+      "index": 68,
+      "word_count": 53,
+      "text": "This section describes the business experience of our executive officers as of April 6, 2026, other than Sundar, whose biography can be found on page 17. Our executive officers are appointed by and serve at the discretion of our Board. There are no family relationships among any of our directors or executive officers."
+    },
+    {
+      "index": 69,
+      "word_count": 135,
+      "text": "Anat Ashkenazi, 53, has served as Senior Vice President, Chief Financial Officer of Alphabet and Google since July 2024. Prior to joining Google, Anat served as Executive Vice President and Chief Financial Officer of Eli Lilly and Company, a global pharmaceutical company, from February 2021 to July 2024. Anat joined Eli Lilly in 2001 and held various roles across finance, strategy, and operations. From 2016 to 2021, Anat served as Senior Vice President, Controller and Chief Financial Officer of Lilly Research Laboratories. Additionally, Anat held chief financial officer positions for several global business divisions within Eli Lilly, including Oncology, Diabetes, Global Manufacturing & Quality, and Research & Development. Anat holds a Bachelor of Arts degree in economics and business administration from the Hebrew University and a Master of Business Administration degree from Tel Aviv University."
+    }
+  ]
+}

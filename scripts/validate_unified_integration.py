@@ -57,8 +57,10 @@ SITE_PILOT_KIT_PATH = ROOT / "site" / "pilot-kit.html"
 SITE_WORKBOOK_PATH = ROOT / "site" / "workbook.html"
 SITE_DOMAINS_PATH = ROOT / "site" / "domains.html"
 SITE_ROLEPLAY_PATH = ROOT / "site" / "roleplay.html"
+SITE_COMPANIES_PATH = ROOT / "site" / "companies.html"
 EVERYDAY_DOMAINS_PATH = ROOT / "analysis" / "everyday-domains-pack.json"
 APPLIED_DOMAINS_PATH = ROOT / "analysis" / "applied-domains-pack.json"
+COMPANY_ATLAS_PATH = ROOT / "analysis" / "company-communication-atlas.json"
 
 
 def load(path: Path):
@@ -522,8 +524,8 @@ def validate() -> list[str]:
         errors.append(f"missing studio data bundle: {STUDIO_DATA_PATH}")
     else:
         studio_data = load(STUDIO_DATA_PATH)
-        if studio_data.get("schema_version") != "2.5":
-            errors.append(f"studio-data.json expected schema_version '2.5', found {studio_data.get('schema_version')!r}")
+        if studio_data.get("schema_version") != "2.6":
+            errors.append(f"studio-data.json expected schema_version '2.6', found {studio_data.get('schema_version')!r}")
         counts = studio_data.get("counts", {})
         if (counts.get("primary_adversarial_transcripts") or 0) < 100:
             errors.append(
@@ -558,6 +560,10 @@ def validate() -> list[str]:
         if counts.get("applied_domains") != 4:
             errors.append(
                 f"studio-data.json expected applied_domains == 4, found {counts.get('applied_domains')!r}"
+            )
+        if (counts.get("company_atlas_companies") or 0) < 10 or counts.get("company_atlas_verified_pct") != 100.0:
+            errors.append(
+                f"studio-data.json expected company_atlas_companies >= 10 and company_atlas_verified_pct == 100.0, found {counts.get('company_atlas_companies')!r}/{counts.get('company_atlas_verified_pct')!r}"
             )
         if counts.get("sparring_personas") != 13 or counts.get("flight_simulator_arenas") != 14:
             errors.append(
@@ -624,6 +630,18 @@ def validate() -> list[str]:
             errors.append(f"studio-data.json applied_domains_pack expected 4 domains, found {len(ad_bundle.get('domains', []))}")
         if ad_bundle.get("totals", {}).get("disk_verified_ratio") != 1.0:
             errors.append("studio-data.json applied_domains_pack must have disk_verified_ratio == 1.0")
+        ca_bundle = studio_data.get("company_communication_atlas", {})
+        if (
+            ca_bundle.get("epistemic_status") != "provisional"
+            or type(ca_bundle.get("promoted_jobs")) is not int
+            or ca_bundle.get("promoted_jobs") != 0
+            or ca_bundle.get("total_jobs") != 18
+        ):
+            errors.append("studio-data.json company_communication_atlas must be provisional with promoted_jobs == 0 and total_jobs == 18")
+        if len(ca_bundle.get("companies", [])) < 10:
+            errors.append(f"studio-data.json company_communication_atlas expected >=10 companies, found {len(ca_bundle.get('companies', []))}")
+        if ca_bundle.get("totals", {}).get("disk_verified_ratio") != 1.0:
+            errors.append("studio-data.json company_communication_atlas must have disk_verified_ratio == 1.0")
         rp_meta = studio_data.get("roleplay_mode", {})
         if rp_meta.get("epistemic_status") != "provisional" or rp_meta.get("promoted_jobs") != 0 or rp_meta.get("arenas") != 14:
             errors.append("studio-data.json roleplay_mode must be provisional with promoted_jobs == 0 and arenas == 14")
@@ -718,6 +736,24 @@ def validate() -> list[str]:
                 f"applied-domains-pack.json expected disk_verified_ratio == 1.0, found {ad_doc.get('totals', {}).get('disk_verified_ratio')!r}"
             )
 
+    if not COMPANY_ATLAS_PATH.is_file():
+        errors.append(f"missing company communication atlas artifact: {COMPANY_ATLAS_PATH}")
+    else:
+        ca_doc = load(COMPANY_ATLAS_PATH)
+        if (
+            ca_doc.get("epistemic_status") != "provisional"
+            or type(ca_doc.get("promoted_jobs")) is not int
+            or ca_doc.get("promoted_jobs") != 0
+            or ca_doc.get("total_jobs") != 18
+        ):
+            errors.append("company-communication-atlas.json must be provisional with promoted_jobs == 0 and total_jobs == 18")
+        if len(ca_doc.get("companies", [])) < 10:
+            errors.append(f"company-communication-atlas.json expected >=10 companies, found {len(ca_doc.get('companies', []))}")
+        if ca_doc.get("totals", {}).get("disk_verified_ratio") != 1.0:
+            errors.append(
+                f"company-communication-atlas.json expected disk_verified_ratio == 1.0, found {ca_doc.get('totals', {}).get('disk_verified_ratio')!r}"
+            )
+
     if not (ROOT / "site/teleprompter-coach.js").is_file():
         errors.append("missing site/teleprompter-coach.js")
 
@@ -726,9 +762,9 @@ def validate() -> list[str]:
         errors.append(f"missing service worker: {sw_path}")
     else:
         sw_text = sw_path.read_text(encoding="utf-8")
-        if "speaking-practice-studio-v17" not in sw_text:
-            errors.append("site/sw.js must define speaking-practice-studio-v17")
-        for asset in ("./red-team-coach.js", "./mastery-tracker.js", "./teleprompter-coach.js", "./workbook.html", "./domains.html", "./roleplay.html", "./course-editorial.css"):
+        if "speaking-practice-studio-v18" not in sw_text:
+            errors.append("site/sw.js must define speaking-practice-studio-v18")
+        for asset in ("./red-team-coach.js", "./mastery-tracker.js", "./teleprompter-coach.js", "./workbook.html", "./domains.html", "./roleplay.html", "./companies.html", "./course-editorial.css"):
             if asset not in sw_text:
                 errors.append(f"site/sw.js must precache {asset}")
 
@@ -784,12 +820,13 @@ def validate() -> list[str]:
             errors.append("canonical_job IDs mismatch between Repo 2 shared-lesson-cards.json and communication-job-promotion-readiness.json")
 
     onboarding_checks = [
-        (SITE_INDEX_PATH, ("studio.html", "domains.html", "roleplay.html", "pilot-kit.html", "workbook.html", "speaking-practice.html")),
-        (SITE_STUDIO_PATH, ("index.html", "domains.html", "roleplay.html", "pilot-kit.html", "workbook.html")),
-        (SITE_PILOT_KIT_PATH, ("index.html", "domains.html", "roleplay.html", "studio.html")),
-        (SITE_WORKBOOK_PATH, ("index.html", "domains.html", "roleplay.html", "studio.html")),
-        (SITE_DOMAINS_PATH, ("index.html", "studio.html", "roleplay.html", "workbook.html")),
-        (SITE_ROLEPLAY_PATH, ("index.html", "domains.html", "studio.html", "workbook.html", "listener-check.html")),
+        (SITE_INDEX_PATH, ("studio.html", "domains.html", "roleplay.html", "companies.html", "pilot-kit.html", "workbook.html", "speaking-practice.html")),
+        (SITE_STUDIO_PATH, ("index.html", "domains.html", "roleplay.html", "companies.html", "pilot-kit.html", "workbook.html")),
+        (SITE_PILOT_KIT_PATH, ("index.html", "domains.html", "roleplay.html", "companies.html", "studio.html")),
+        (SITE_WORKBOOK_PATH, ("index.html", "domains.html", "roleplay.html", "companies.html", "studio.html")),
+        (SITE_DOMAINS_PATH, ("index.html", "studio.html", "roleplay.html", "companies.html", "workbook.html")),
+        (SITE_ROLEPLAY_PATH, ("index.html", "domains.html", "companies.html", "studio.html", "workbook.html", "listener-check.html")),
+        (SITE_COMPANIES_PATH, ("index.html", "domains.html", "roleplay.html", "studio.html", "workbook.html", "pilot-kit.html")),
     ]
     for page_path, required_links in onboarding_checks:
         if not page_path.is_file():

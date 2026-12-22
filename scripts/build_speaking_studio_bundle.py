@@ -755,6 +755,16 @@ def load_applied_domains_pack() -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def load_company_communication_atlas() -> dict[str, Any]:
+    path = ROOT / "analysis/company-communication-atlas.json"
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"Missing required company communication atlas: {path}. "
+            "Run scripts/build_company_communication_atlas.py first."
+        )
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 FORBIDDEN_PROSODY_KEYS = {
     "confidence_score",
     "charisma_score",
@@ -800,6 +810,7 @@ def main() -> int:
     transition_raw = load_transition_escalation_atlas()
     everyday_domains_pack = load_everyday_domains_pack()
     applied_domains_pack = load_applied_domains_pack()
+    company_communication_atlas = load_company_communication_atlas()
 
     promo_by_job = {row["canonical_job"]: row for row in promotion_status.get("jobs", [])}
     for j in jobs:
@@ -1014,6 +1025,45 @@ def main() -> int:
             for lk in dom.get("verified_transcript_links", [])
         ), f"Expected all transcript links disk_verified and provisional in {dom.get('id')!r}"
     assert_no_forbidden_keys(applied_domains_pack, FORBIDDEN_PROSODY_KEYS, "applied_domains_pack")
+
+    # Validate Campaign 10 Track 2: Cross-Company & Per-Company Executive Communication Atlas
+    ca_companies = company_communication_atlas.get("companies", [])
+    ca_themes = company_communication_atlas.get("themes", [])
+    ca_totals = company_communication_atlas.get("totals", {})
+    assert company_communication_atlas.get("epistemic_status") == "provisional", (
+        f"Expected company_communication_atlas epistemic_status == 'provisional', found {company_communication_atlas.get('epistemic_status')!r}"
+    )
+    assert (
+        type(company_communication_atlas.get("promoted_jobs")) is int
+        and company_communication_atlas.get("promoted_jobs") == 0
+    ), f"Expected company_communication_atlas promoted_jobs == 0 (int), found {company_communication_atlas.get('promoted_jobs')!r}"
+    assert company_communication_atlas.get("total_jobs") == 18, (
+        f"Expected company_communication_atlas total_jobs == 18, found {company_communication_atlas.get('total_jobs')!r}"
+    )
+    assert len(ca_companies) >= 10, (
+        f"Expected >=10 companies in company_communication_atlas, found {len(ca_companies)}"
+    )
+    assert ca_totals.get("disk_verified_ratio") == 1.0, (
+        f"Expected company_communication_atlas disk_verified_ratio == 1.0, found {ca_totals.get('disk_verified_ratio')!r}"
+    )
+    ca_excerpts_total = 0
+    for comp in ca_companies:
+        assert comp.get("epistemic_status") == "provisional" and type(comp.get("promoted_jobs")) is int and comp.get("promoted_jobs") == 0, (
+            f"Expected provisional company dossier with promoted_jobs == 0: {comp.get('ticker')!r}"
+        )
+        excerpts = comp.get("verified_excerpts", [])
+        assert len(excerpts) >= 2, (
+            f"Expected >=2 verified excerpts for {comp.get('ticker')!r}, found {len(excerpts)}"
+        )
+        assert all(
+            ex.get("disk_verified") is True and ex.get("epistemic_status") == "provisional"
+            for ex in excerpts
+        ), f"Expected all excerpts disk_verified == True and provisional in {comp.get('ticker')!r}"
+        ca_excerpts_total += len(excerpts)
+    assert ca_totals.get("verified_excerpts") == ca_excerpts_total and ca_totals.get("disk_verified_count") == ca_excerpts_total, (
+        f"Expected company_communication_atlas verified_excerpts/disk_verified_count == {ca_excerpts_total}, found {ca_totals.get('verified_excerpts')!r}/{ca_totals.get('disk_verified_count')!r}"
+    )
+    assert_no_forbidden_keys(company_communication_atlas, FORBIDDEN_PROSODY_KEYS, "company_communication_atlas")
 
     compact_excerpt_keys = (
         "id",
@@ -1243,7 +1293,7 @@ def main() -> int:
     }
 
     bundle = {
-        "schema_version": "2.5",
+        "schema_version": "2.6",
         "product": "Speaking Practice Studio",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "epistemic_boundary": (
@@ -1252,6 +1302,7 @@ def main() -> int:
             "5 master engines / 20 subthemes / 60 micro-techniques / 15 playbooks, "
             "4 Everyday High-Stakes Domains (16 techniques, 16 disk-verified transcript links), "
             "4 Applied High-Stakes Domains (16 techniques, 16 disk-verified transcript links), "
+            f"Company & Executive Communication Atlas (companies.html; {len(ca_companies)} companies, {ca_totals.get('documents', 24)} primary SEC filings, {len(ca_themes)} themes, {ca_excerpts_total} 100% disk-verified verbatim excerpts), "
             "14-Arena Flight Simulator launcher, 13-persona / 39-round Live Adversarial Sparring Arena, "
             "Live 2-Person Partner Roleplay & Coach Room (roleplay.html), "
             "8 speaker archetypes & arena signatures, personal speech diagnostics, 1-page war-room briefs across 14 arenas, "
@@ -1304,6 +1355,12 @@ def main() -> int:
             "applied_domains": len(ad_domains),
             "applied_domain_techniques": ad_totals.get("techniques", 16),
             "applied_domain_verified_links": ad_totals.get("verified_transcript_links", 16),
+            "company_atlas_companies": len(ca_companies),
+            "company_atlas_documents": ca_totals.get("documents", 24),
+            "company_atlas_themes": ca_totals.get("themes", len(ca_themes)),
+            "company_atlas_subthemes": ca_totals.get("subthemes", 0),
+            "company_atlas_verified_excerpts": ca_excerpts_total,
+            "company_atlas_verified_pct": 100.0,
             "sparring_personas": 13,
             "sparring_rounds": 39,
             "flight_simulator_arenas": 14,
@@ -1331,6 +1388,7 @@ def main() -> int:
         "transition_escalation_atlas": transition_raw,
         "everyday_domains_pack": everyday_domains_pack,
         "applied_domains_pack": applied_domains_pack,
+        "company_communication_atlas": company_communication_atlas,
         "roleplay_mode": roleplay_mode_meta,
         "teleprompter_coach": teleprompter_coach_meta,
         "field_workbook": field_workbook_bundle,

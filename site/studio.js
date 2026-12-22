@@ -3544,7 +3544,7 @@
     const clean = normalizeStore(store);
     return {
       backup_type: "speaking_practice_studio_full_state",
-      schema_version: "2.5",
+      schema_version: "2.6",
       storage_key: STORAGE_KEY,
       exported_at: new Date().toISOString(),
       counts: {

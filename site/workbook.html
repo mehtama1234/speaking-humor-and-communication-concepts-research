@@ -228,6 +228,7 @@
           <a class="brand-title" href="./workbook.html">Offline Field Workbook</a>
           <a class="brand-back" href="./index.html">Atlas</a>
           <a class="brand-back" href="./domains.html">Domains</a>
+          <a class="brand-back" href="./companies.html">Companies</a>
           <a class="brand-back" href="./studio.html">Practice Studio</a>
           <a class="brand-back" href="./roleplay.html">Roleplay</a>
           <a class="brand-back" href="./pilot-kit.html">Pilot Kit</a>
@@ -468,7 +469,7 @@
 
         const schemaBadge = document.getElementById("wb-schema-badge");
         if (schemaBadge) {
-          schemaBadge.textContent = `Schema ${DATA.schema_version || "2.5"} · Provisional · ${DATA.counts?.promoted_jobs ?? 0}/18 Promoted`;
+          schemaBadge.textContent = `Schema ${DATA.schema_version || "2.6"} · Provisional · ${DATA.counts?.promoted_jobs ?? 0}/18 Promoted`;
         }
 
         document.getElementById("btn-wb-print")?.addEventListener("click", () => window.print());

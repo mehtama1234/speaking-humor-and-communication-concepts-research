@@ -1,0 +1,500 @@
+{
+  "id": "amzn-def14a-2026-04-09",
+  "company": "Amazon.com, Inc.",
+  "ticker": "AMZN",
+  "cik": "0001018724",
+  "sector": "E-Commerce & Cloud",
+  "source_type": "sec_def14a_proxy",
+  "form": "DEF 14A",
+  "filing_or_hearing_date": "2026-04-09",
+  "accession_number": "0001104659-26-041026",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926041026/tm261382-1_def14a.htm",
+  "http_status": 200,
+  "paragraph_count": 96,
+  "word_count": 4751,
+  "sha256": "a5786e057390b26557b94ff6d8cf27c12199cfee3abf8c3c4bb2087660817447",
+  "clean_file": "raw-material/portals/company-comms/clean/amzn-def14a-2026-04-09.txt",
+  "doc_file": "raw-material/portals/company-comms/docs/amzn-def14a-2026-04-09.json",
+  "paragraphs": [
+    {
+      "index": 1,
+      "word_count": 60,
+      "text": "Thank you for being an Amazon shareholder. No matter how large or small your holdings may be, your vote is important to us, and we encourage you to vote your shares in accordance with the Board's recommendations. The information here is only an overview, and you can learn more before you vote by reading our Proxy Statement and Annual Report."
+    },
+    {
+      "index": 2,
+      "word_count": 23,
+      "text": "We have the appropriate mix of skills, qualifications, backgrounds, and tenures on the Board to support and help drive the Company's long-term performance."
+    },
+    {
+      "index": 3,
+      "word_count": 28,
+      "text": "Our Board's composition represents a balanced approach to director tenure, allowing the Board to benefit from the experience of longer-serving directors combined with fresh perspectives from newer directors."
+    },
+    {
+      "index": 4,
+      "word_count": 45,
+      "text": "The Board actively oversees our sustainability and corporate governance policies and initiatives, receives periodic reports on and discusses our enterprise risk assessments, oversees and receives regular reports on our regulatory compliance, and reviews shareholder feedback on these topics as we evolve our practices and disclosures."
+    },
+    {
+      "index": 5,
+      "word_count": 26,
+      "text": "We have a majority voting standard for the election of directors whenever the number of nominees does not exceed the number of directors to be elected."
+    },
+    {
+      "index": 6,
+      "word_count": 26,
+      "text": "We engage year-round with our shareholders and other stakeholders, and our lead independent director and other independent directors periodically meet with our large and long-term shareholders."
+    },
+    {
+      "index": 7,
+      "word_count": 20,
+      "text": "Shareholders owning at least 25% of our outstanding shares have the right to call a special meeting of the shareholders."
+    },
+    {
+      "index": 8,
+      "word_count": 84,
+      "text": "Our executive compensation philosophy is anchored on periodic grants of time-vested restricted stock units that vest over the long term, which strongly and directly align our executives' compensation with the returns we deliver to shareholders. These awards focus executives on the true long-term success of our business, not on isolated one-, two-, or three-year goals that can encompass only a limited and selective portion of our objectives and that can reward executives with above-target payouts even when the stock price remains flat or declines."
+    },
+    {
+      "index": 9,
+      "word_count": 57,
+      "text": "At our 2025 Annual Meeting of Shareholders, 78% of the votes cast supported our advisory vote to approve the compensation of our named executive officers. We are pleased with the broad support among our shareholders for our compensation practices, which we believe reflects the success of our extensive engagement with, and responsiveness to, shareholders in prior years."
+    },
+    {
+      "index": 10,
+      "word_count": 48,
+      "text": "The Leadership Development and Compensation Committee did not grant any equity awards to our CEO or any of our named executives during 2025 and has not granted our CEO an award since 2021. Our Compensation Discussion and Analysis addresses other matters with respect to our named executives' compensation."
+    },
+    {
+      "index": 11,
+      "word_count": 64,
+      "text": "We support a wide range of programs that help thousands of charities and communities across the U.S. and around the world. We select and work directly with community organizations for our corporate charitable giving that includes efforts such as expanding access to food and other critical social needs; supporting disaster relief efforts; investing in access to education, skills, and training; and creating affordable housing."
+    },
+    {
+      "index": 12,
+      "word_count": 45,
+      "text": "We have risk management processes to protect the Company. For example, the Nominating and Corporate Governance Committee oversees and monitors our policies and initiatives relating to corporate social responsibility and related risks most relevant to the Company's operations and engagement with customers, suppliers, and communities."
+    },
+    {
+      "index": 13,
+      "word_count": 79,
+      "text": "We remain focused on meeting our climate goals, and we already provide regular, public updates on our progress, initiatives, and work in pursuit of our climate goals, including routinely reporting on our carbon intensity and on our efforts to reduce the carbon footprint of artificial intelligence (\"AI\") workloads and make our data centers more sustainable and efficient. Our current public reporting already addresses the specific challenges highlighted by this proposal and makes the report requested in the proposal unnecessary."
+    },
+    {
+      "index": 14,
+      "word_count": 35,
+      "text": "In 2024, our carbon intensity decreased for the sixth consecutive year, down 4% from 2023, with 11% business growth in the same period, demonstrating how we are working to decouple emissions growth from business growth."
+    },
+    {
+      "index": 15,
+      "word_count": 43,
+      "text": "We evaluate and adapt our sustainability approach to navigate evolving business, industry, and customer demands. While we are firm on our sustainability goals, our approach will continuously evolve with emerging challenges and opportunities, as we are seeing with the rapid adoption of AI."
+    },
+    {
+      "index": 16,
+      "word_count": 26,
+      "text": "We continue to work at increasing the energy and water efficiency of our data centers, including through advances in power systems, cooling technology, and hardware architecture."
+    },
+    {
+      "index": 17,
+      "word_count": 21,
+      "text": "We are committed to strong, independent leadership of the Board. Our lead independent director reinforces the Board's independent oversight of management."
+    },
+    {
+      "index": 18,
+      "word_count": 26,
+      "text": "Our governance guidelines and processes enable the Board to determine the optimal leadership structure for Amazon in light of our specific circumstances at any given time."
+    },
+    {
+      "index": 19,
+      "word_count": 30,
+      "text": "Our current governance structure provides robust risk oversight by independent directors, and our current leadership structure and corporate governance practices are designed to be in the best interests of shareholders."
+    },
+    {
+      "index": 20,
+      "word_count": 21,
+      "text": "We obsess over making customers' lives better and easier with products and services for consumers, sellers, brands, developers, enterprises, and creators."
+    },
+    {
+      "index": 21,
+      "word_count": 21,
+      "text": "Delivered to Prime members at our fastest speeds ever, with over 13 billion items arriving the same or next day globally."
+    },
+    {
+      "index": 22,
+      "word_count": 20,
+      "text": "Were named the lowest-priced U.S. retailer by Profitero, with online prices on average 14% lower than other major U.S. retailers."
+    },
+    {
+      "index": 23,
+      "word_count": 22,
+      "text": "Expanded Same-Day and Next-Day Delivery to tens of millions of customers in more than 4,000 smaller U.S. cities, towns, and rural communities."
+    },
+    {
+      "index": 24,
+      "word_count": 28,
+      "text": "Launched 30-minute delivery on thousands of items from Amazon Now in various cities in India, Mexico, and the UAE, and tested in communities in the U.S. and UK."
+    },
+    {
+      "index": 25,
+      "word_count": 39,
+      "text": "Debuted the redesigned Kindle Scribe lineup and expanded accessibility across our devices with eye gaze control for Fire tablets, real-time call translation on Alexa, adaptive controls for motor impairments, and AI-enhanced audio features on Fire TV and Prime Video."
+    },
+    {
+      "index": 26,
+      "word_count": 96,
+      "text": "We launched new AI-powered features that enhance shopping, selling, and home experiences, such as adding Alexa+ capabilities across Echo, Fire TV, and Ring devices for intelligent shopping and home management. We scaled our Rufus AI shopping assistant to more than 300 million customers and grew the number of customers using AI visual search with Lens by 45% year-over-year. In addition, we enhanced our generative AI Seller Assistant with agentic AI capabilities that enable AI to not just respond, but to reason, plan, and help take action with a seller's permission, transforming how they run their businesses."
+    },
+    {
+      "index": 27,
+      "word_count": 20,
+      "text": "We launched generative AI tools and services that give AWS customers more choice and performance. In the last year, we:"
+    },
+    {
+      "index": 28,
+      "word_count": 29,
+      "text": "Launched a new class of AI agents, called frontier agents, to solve tasks more autonomously and over longer durations, such as Kiro, AWS Security Agent, and AWS DevOps Agent."
+    },
+    {
+      "index": 29,
+      "word_count": 59,
+      "text": "Continued gaining momentum with AWS custom chips. Trainium2 is fully subscribed with 1.4 million chips landed and powers the majority of inference on Bedrock, a service used by over 100,000 companies. We launched Trainium3, which is up to 40% more price performant than Trainium2, and Graviton5, AWS's most powerful and advanced CPU for a broad set of cloud workloads."
+    },
+    {
+      "index": 30,
+      "word_count": 36,
+      "text": "Expanded Amazon Bedrock with more than 50 fully-managed models - including new Amazon Nova models - enabling customers to test and switch between models without rewriting code while accessing capabilities in coding, reasoning, and agentic workflows."
+    },
+    {
+      "index": 31,
+      "word_count": 105,
+      "text": "We create and offer world-class entertainment through Prime Video, Amazon MGM Studios, Amazon Music, and Amazon Games, including breaking several viewership records and expanding our sports line up. We produced the most-watched season in Thursday Night Football's 20-year history, presented the most-streamed NFL game ever with the Packers vs. Bears Wild Card Playoff game, debuted NBA on Prime in more than 200 countries, and extended UEFA Champions League broadcast rights across four European countries through 2031. In addition, we added Peacock Premium Plus and Fox One to Prime Video, offering more than 100 subscriptions in the U.S., and launched the reimagined Luna cloud gaming service."
+    },
+    {
+      "index": 32,
+      "word_count": 20,
+      "text": "We continue to invent and invest in new areas that we believe customers will love. In the last year, we:"
+    },
+    {
+      "index": 33,
+      "word_count": 36,
+      "text": "Expanded the Amazon Leo low Earth orbit satellite fleet to more than 200 satellites; announced commercial agreements with JetBlue, Australia's National Broadband Network, and Kazakhtelecom; and began initial network testing ahead of a wider commercial rollout."
+    },
+    {
+      "index": 34,
+      "word_count": 31,
+      "text": "Unveiled Leo Ultra, an enterprise-grade customer terminal delivering simultaneous download speeds up to 1 Gbps and upload speeds up to 400 Mbps - the fastest commercial phased array antenna in production."
+    },
+    {
+      "index": 35,
+      "word_count": 45,
+      "text": "In addition to inventing and delivering for customers, we strive to make every day better for our employees and partners. With more than one million employees across the U.S., we have created more jobs in the country than any other company over the past decade."
+    },
+    {
+      "index": 36,
+      "word_count": 32,
+      "text": "Our $1 billion investment in U.S. employee pay and benefits, bringing average total compensation for U.S. fulfillment and transportation employees to more than $30 per hour including the value of elected benefits."
+    },
+    {
+      "index": 37,
+      "word_count": 28,
+      "text": "Increased the minimum starting annual salary for UK operations employees to £29,744. Frontline operations employees across the UK receive starting pay at a minimum of £14.30 per hour."
+    },
+    {
+      "index": 38,
+      "word_count": 47,
+      "text": "Lowered health costs for U.S. fulfillment and transportation employees, bringing basic medical plan costs down to $5 per week for employees. This is just one of the many benefits we offer, which also include a free Prime membership, pre-paid tuition programs, 401(k) with company match, and more."
+    },
+    {
+      "index": 39,
+      "word_count": 33,
+      "text": "Our Global Recordable Incident Rate improved 43% over the past six years and 14% year over year. Our Global Lost Time Incident Rate improved 70% over the past six years and 14% year-over-year."
+    },
+    {
+      "index": 40,
+      "word_count": 28,
+      "text": "We announced plans to invest an additional $1.9 billion in the Delivery Service Partner program, adding to our total investment over the last seven years of $16.7 billion."
+    },
+    {
+      "index": 41,
+      "word_count": 25,
+      "text": "We trained over 180,000 Delivery Service Partner drivers on essential safety skills before they began road deliveries at our Amazon Integrated Last Mile Driver Academy."
+    },
+    {
+      "index": 42,
+      "word_count": 23,
+      "text": "We introduced Vulcan, our first robot to combine sight and touch to navigate cluttered spaces like humans do, making jobs safer and easier."
+    },
+    {
+      "index": 43,
+      "word_count": 25,
+      "text": "Announced Future Ready 2030, a $2.5 billion goal to provide education and skills training for 50 million people globally, including employees and the broader workforce."
+    },
+    {
+      "index": 44,
+      "word_count": 31,
+      "text": "Expanded our Career Choice program in the U.S., which prepays up to 100% of tuition fees and expanded learning pathways and partner institutions. More than 300,000 employees have participated since launch."
+    },
+    {
+      "index": 45,
+      "word_count": 38,
+      "text": "Launched robotics and engineering apprenticeships in the U.S. to prepare employees for AI-driven roles. Graduates of our Mechatronics and Robotics Apprenticeship earn up to 49% more after completion - approximately $21,500 more annually than entry-level fulfillment center roles."
+    },
+    {
+      "index": 46,
+      "word_count": 78,
+      "text": "The Climate Pledge is our goal to reach net-zero carbon emissions by 2040. It brings more than 640 signatories from more than 60 industries and more than 45 countries together to accelerate joint action. We've also invested in more than 20 climate-tech startups to help drive innovative new solutions that can accelerate a path forward. Examples of investment recipients include startups like Brimstone, which produces low-carbon concrete, and Electra, which decarbonizes steel, both essential materials in building construction."
+    },
+    {
+      "index": 47,
+      "word_count": 27,
+      "text": "Opened DII5, a first-of-its-kind mass-timber delivery station that includes 40 climate-forward designs under one roof, including lower-carbon concrete, rainwater runoff collection and reuse, and electric heat pumps."
+    },
+    {
+      "index": 48,
+      "word_count": 31,
+      "text": "Brought a fulfillment center online in Japan that uses geothermal technology, known as geo-exchange, for heating and cooling, and leverages vertical solar panels to help power its operations with carbon-free energy."
+    },
+    {
+      "index": 49,
+      "word_count": 47,
+      "text": "Continued building data centers using lower-carbon concrete and steel and implementing technology to operate more efficiently, including our custom designed In-Row Heat Exchanger - a closed-loop liquid cooling system that is 20% more power efficient than off-the-shelf solutions while using 9% less water than fully air-cooled sites."
+    },
+    {
+      "index": 50,
+      "word_count": 40,
+      "text": "Announced in collaboration with Rio Tinto that AWS secured the first low-carbon copper for use in U.S. data centers as the first customer of industry pioneer Nuton Technology. AWS will provide cloud-based data and analytics to help optimize Nuton's operations."
+    },
+    {
+      "index": 51,
+      "word_count": 62,
+      "text": "We continue efforts to minimize energy and water consumption in our data centers, with increased energy efficiency, significant investments in carbon-free energy, and many of our data centers only using water for cooling about 5% of the year as we work toward our 2030 goal of returning more water to communities than we use in AWS's direct operations. This past year, we:"
+    },
+    {
+      "index": 52,
+      "word_count": 28,
+      "text": "Announced a plan to expand water recycling to over 120 data centers in the U.S. by 2030, expected to preserve over 530 million gallons of drinking water annually."
+    },
+    {
+      "index": 53,
+      "word_count": 34,
+      "text": "Invested in 45 water replenishment projects, which are expected to return over 18 billion liters of water each year once all are completed - equal to enough water to fill 7,300 Olympic swimming pools."
+    },
+    {
+      "index": 54,
+      "word_count": 28,
+      "text": "Leveraged AI tools, such as FlowMS for leak detection at over 200 sites and BBAM for utility efficiency at over 300 sites, to make our buildings more efficient."
+    },
+    {
+      "index": 55,
+      "word_count": 28,
+      "text": "Announced the launch of Get Blue in collaboration with Water.org, Gap, and Starbucks, an initiative to help fund access to safe water and sanitation through Water.org's proven solutions."
+    },
+    {
+      "index": 56,
+      "word_count": 23,
+      "text": "Announced we have invested in more than 700 carbon-free energy projects worldwide, with the capacity to generate more than 40 gigawatts of electricity."
+    },
+    {
+      "index": 57,
+      "word_count": 112,
+      "text": "We deliver products in packaging that protects items while minimizing waste and making it easier to recycle, which has avoided 4.2 million metric tons of packaging since 2015. In 2024, we removed all plastic air pillows from our delivery packaging globally, helping avoid nearly 15 billion plastic air pillows annually. We retrofitted more than 120 of our automated packing machines that made plastic bags to now create made-to-fit paper bags across the U.S., helping us avoid more than 134 million plastic bags in 2024. We saw a significant year-over-year decrease in the number of shipments that contained single-use plastic delivery packaging in North America, reducing by almost half the number of shipments."
+    },
+    {
+      "index": 58,
+      "word_count": 53,
+      "text": "We continue to expand the use of zero-tailpipe-emission vehicles. We have deployed more than 40,000 electric delivery vehicles in our global transportation network, including more than 30,000 custom delivery vans making deliveries across thousands of U.S. cities. In 2024, Rivian vans delivered more than 1 billion packages to customers with zero tailpipe emissions."
+    },
+    {
+      "index": 59,
+      "word_count": 52,
+      "text": "We are committed to improving customers' lives and contributing to the fabric of communities. We want communities to thrive because we're there - creating jobs and affordable housing, investing in education, empowering small businesses, providing disaster relief, and operating sustainably at scale. These are all core to how we interact with communities."
+    },
+    {
+      "index": 60,
+      "word_count": 50,
+      "text": "When we become a part of a community, we work hard to be a good neighbor and make our communities stronger. That means creating jobs with good pay and benefits, building our fulfillment and data centers responsibly, and investing in local infrastructure like schools, affordable housing, and other essential services."
+    },
+    {
+      "index": 61,
+      "word_count": 26,
+      "text": "Our investments in the U.S. reached more than $340 billion in 2025, and we have contributed more than $1.8 trillion to the U.S. economy since 2010."
+    },
+    {
+      "index": 62,
+      "word_count": 23,
+      "text": "We engage and collaborate with local communities to address their unique needs, from infrastructure to talent attraction and workforce development programs. For example:"
+    },
+    {
+      "index": 63,
+      "word_count": 22,
+      "text": "More than 134,000 employees across 55 countries volunteered during our annual Global Month of Volunteering, supporting more than 2,500 organizations and communities."
+    },
+    {
+      "index": 64,
+      "word_count": 23,
+      "text": "We delivered more than 60 million free meals from food banks across the U.S. and UK directly to families and individuals in need."
+    },
+    {
+      "index": 65,
+      "word_count": 44,
+      "text": "We increased our commitment to help create and preserve affordable homes in our hometown regions of Puget Sound, National Capital, and Nashville, with plans to invest a total of $3.6 billion in funding to make more than 35,000 properties remain affordable for 99 years."
+    },
+    {
+      "index": 66,
+      "word_count": 105,
+      "text": "Our disaster relief program leverages our technology and global logistics network to provide fast, effective aid for communities around the world impacted by natural disasters. We operate dedicated disaster relief hubs around the world to deliver relief to communities within hours of a hurricane, wildfire, or other disaster. Since 2017, we have used our global inventory, logistics infrastructure, and technology to support communities impacted by more than 200 natural disasters. We've donated and delivered more than 26 million relief items - like emergency supplies, hygiene kits, diapers, baby formula, and water - globally. In 2025, we responded to 30 natural disasters across 12 countries, including:"
+    },
+    {
+      "index": 67,
+      "word_count": 26,
+      "text": "Donating and delivering over 500,000 relief items to 29 organizations during the L.A. wildfires, part of Amazon's $10 million response with drone and cloud technology support."
+    },
+    {
+      "index": 68,
+      "word_count": 39,
+      "text": "Working with more than 200 food banks across central and southeastern Mexico to distribute more than 2,000 boxes of food after devastating flooding. Each box held enough food to support a family of four for up to 10 days."
+    },
+    {
+      "index": 69,
+      "word_count": 46,
+      "text": "Donating $3 million to support the Washington State Emergency Fund, American Red Cross, and United Ways of the Pacific Northwest to respond to destructive rains, winds, and landslides in western Washington and delivering more than 75,000 relief items in the hours and days after the floods."
+    },
+    {
+      "index": 70,
+      "word_count": 29,
+      "text": "Delivering portable technology solutions to power and connect hospitals, police stations, and emergency operations in Jamaica as part of our commitment to help Caribbean communities recover from Hurricane Melissa."
+    },
+    {
+      "index": 71,
+      "word_count": 20,
+      "text": "Flying Amazon Air to Alaska to deliver more than 6,800 relief items after Typhoon Halong swept homes into the sea."
+    },
+    {
+      "index": 72,
+      "word_count": 59,
+      "text": "The Board of Directors has fixed March 26, 2026 as the record date for determining shareholders entitled to receive notice of, and to vote at, the Annual Meeting or any adjournment or postponement thereof. Only shareholders of record at the close of business on that date will be entitled to notice of, and to vote at, the Annual Meeting."
+    },
+    {
+      "index": 73,
+      "word_count": 33,
+      "text": "Important Notice Regarding the Availability of Proxy Materials for the Amazon.com, Inc. Shareholder Meeting to be Held on May 20, 2026. The Proxy Statement and our 2025 Annual Report are available at www.proxyvote.com."
+    },
+    {
+      "index": 74,
+      "word_count": 237,
+      "text": "This document includes forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995. All statements other than statements of historical or current facts, including statements regarding our environmental, social, and other sustainability plans, initiatives, projections, goals, commitments, expectations, or prospects, are forward-looking. We use words such as anticipates, believes, commits, expects, future, goal, intends, plans, projects, seeks, and similar expressions to identify forward-looking statements. Forward-looking statements reflect management's current expectations and are inherently uncertain. Actual results or outcomes could differ materially due to a variety of factors. Risks and uncertainties that could cause our actual results to differ significantly from management's expectations are described in our 2025 Annual Report on Form 10-K and our 2024 Amazon Sustainability Report. Any standards of measurement and performance made in reference to our environmental, social, and other sustainability plans and goals are developing and based on assumptions, and no assurance can be given that any such plan, initiative, projection, goal, commitment, expectation, or prospect can or will be achieved. Inclusion of environmental, social, or other sustainability information is not an indication that the subject or information is material to our business, strategy, outlook, operating results, or financial condition or material as it relates to our impact on other parties or sustainability matters. Website references throughout this document are provided for convenience only, and the content on the referenced websites is not incorporated by reference into this document."
+    },
+    {
+      "index": 75,
+      "word_count": 69,
+      "text": "The enclosed proxy is solicited by the Board of Directors of Amazon.com, Inc. (\"Amazon\" or the \"Company\") for the Annual Meeting of Shareholders to be held virtually, via the Internet, at 9:00 a.m., Pacific Time, on Wednesday, May 20, 2026, and any adjournment or postponement thereof. For more information about the Annual Meeting, including how to attend and vote your shares, please see \"Annual Meeting Information\" on page 65."
+    },
+    {
+      "index": 76,
+      "word_count": 73,
+      "text": "Voting via the Internet, mobile device, or by telephone helps save money by reducing postage and proxy tabulation costs. To vote by any of these methods, read this Proxy Statement, have your Notice of Internet Availability of Proxy Materials, proxy card, or voting instruction form in hand, and follow the instructions below for your preferred method of voting. Each of these voting methods is available 24 hours per day, seven days per week."
+    },
+    {
+      "index": 77,
+      "word_count": 30,
+      "text": "Our principal offices are located at 410 Terry Avenue North, Seattle, Washington 98109. This Proxy Statement is first being made available to our shareholders on or about April 9, 2026."
+    },
+    {
+      "index": 78,
+      "word_count": 73,
+      "text": "In accordance with our Bylaws, the Board has fixed the number of directors constituting the Board at eleven, as of the Annual Meeting. The Board, based on the recommendation of the Nominating and Corporate Governance Committee, proposed that the following eleven nominees be elected at the Annual Meeting, each of whom will hold office until the next Annual Meeting of Shareholders or until his or her successor shall have been elected and qualified:"
+    },
+    {
+      "index": 79,
+      "word_count": 79,
+      "text": "Each of the nominees is currently a director of Amazon.com, Inc. and has been elected to hold office until the 2026 Annual Meeting or until his or her successor has been elected and qualified. The nominees were most recently elected at the 2025 Annual Meeting of Shareholders. Biographical and related information on each nominee is set forth below. On April 7, 2026, Keith B. Alexander informed the Company that he would not stand for re-election at the Annual Meeting."
+    },
+    {
+      "index": 80,
+      "word_count": 53,
+      "text": "The Board expects that the eleven nominees will be available to serve as directors. However, if any of them should be unwilling or unable to serve, the Board may decrease the size of the Board or may designate substitute nominees, and the proxies will be voted in favor of any such substitute nominees."
+    },
+    {
+      "index": 81,
+      "word_count": 142,
+      "text": "In evaluating the nominees for the Board of Directors, the Board and the Nominating and Corporate Governance Committee take into account the qualities they seek for directors, and the directors' individual qualifications, skills, expertise, and background in the context of the Company's operations, so that collectively the Board operates as a diverse, engaged, and effective body to oversee and direct the Company's management, operations, and strategy. Each of our director candidates possesses many skills and qualifications that enable them to effectively and productively contribute to the Board's oversight of Amazon, and key aspects of their skills, qualifications, expertise, and background are discussed below in each biography and under \"Board Composition.\" When evaluating re-nomination of existing directors, the Committee also considers the nominees' past and ongoing effectiveness on the Board, the Board's current composition and succession planning, and the Company's evolving business needs."
+    },
+    {
+      "index": 82,
+      "word_count": 32,
+      "text": "Mr. Bezos's individual qualifications and skills as a director include his customer-focused point of view, his willingness to encourage invention, his long-term perspective, and his ongoing contributions as founder and Executive Chair."
+    },
+    {
+      "index": 83,
+      "word_count": 50,
+      "text": "Mr. Bezos has been Chair of the Board since founding the Company in 1994. Prior to becoming Executive Chair in July 2021, he served as Chief Executive Officer from May 1996 to July 2021 and as President from founding until June 1999 and again from October 2000 to July 2021."
+    },
+    {
+      "index": 84,
+      "word_count": 24,
+      "text": "Owns The Washington Post, a major U.S. newspaper dedicated to the principles of a free press and winner of more than 75 Pulitzer Prizes"
+    },
+    {
+      "index": 85,
+      "word_count": 67,
+      "text": "Mr. Jassy's customer-focused and long-term-oriented approach, as well as his deep knowledge of and experience across all of the Company's businesses, including as the first Chief Executive Officer and leader of Amazon Web Services, provides the Board a unified vision of the Company's operations and long-term strategy, an experienced perspective on the Company's workplace environment and culture, and key insights into the Company's strategy, challenges, and successes."
+    },
+    {
+      "index": 86,
+      "word_count": 77,
+      "text": "Mr. Jassy has been President and Chief Executive Officer of the Company since July 2021. He founded and led Amazon Web Services since its inception in 2006, serving as its Chief Executive Officer from April 2016 to July 2021 and its Senior Vice President from April 2006 until April 2016. Mr. Jassy joined the Company in 1997, and, prior to founding AWS, he held various leadership roles across the Company, including leading both businesses and functional areas."
+    },
+    {
+      "index": 87,
+      "word_count": 96,
+      "text": "Ms. Cooper brings deep human capital management expertise to the Board, including from her nine years as Executive Vice President, Global Head of Human Capital Management of Goldman Sachs, and her prior work heading up various business units at Goldman Sachs informs the Board's assessment of capital markets and business strategy. She also brings a unique combination of personal experience with the challenges that face small and medium-sized businesses and the perspective of overseeing rapidly growing and innovating companies as well as large international companies operating in technology, consumer markets, and financial investment and management fields."
+    },
+    {
+      "index": 88,
+      "word_count": 59,
+      "text": "Ms. Cooper is a co-founder of Medley Living, a membership-based community for personal and professional growth that launched in September 2020. In addition, Ms. Cooper served as Executive Vice President, Global Head of Human Capital Management of Goldman Sachs from March 2008 to December 2017. Previously at Goldman Sachs, Ms. Cooper led various client franchise businesses for the firm."
+    },
+    {
+      "index": 89,
+      "word_count": 50,
+      "text": "Director of PepsiCo, Inc. since September 2021; director of MSD Acquisition Corp. from March 2021 to March 2023; director of EQT AB from October 2018 to June 2022; director of Etsy, Inc. from April 2018 to September 2021; and director of Slack Technologies, Inc. from January 2018 to July 2021"
+    },
+    {
+      "index": 90,
+      "word_count": 105,
+      "text": "Ms. Gorelick brings a unique perspective to the Board on domestic and international public policy and government regulation issues through her broad and extensive experience in the federal government and with a leading law firm. She also has extensive experience addressing workplace issues, both on a policy level and in practice, through her work advising companies and institutions. She is sought after as a counselor on environmental issues. Her service on other large international public company boards and her experience advising large publicly traded companies on corporate governance, crisis management, and regulatory and compliance issues helps the Board anticipate and navigate governance and policy matters."
+    },
+    {
+      "index": 91,
+      "word_count": 77,
+      "text": "Ms. Gorelick has been a Senior Counsel with the law firm Wilmer Cutler Pickering Hale and Dorr since January 2026 and was previously a Partner from July 2003 to December 2025. She has held numerous positions in the U.S. government, serving as Deputy Attorney General of the United States, General Counsel of the Department of Defense, Assistant to the Secretary of Energy, and a member of the bipartisan National Commission on Terrorist Threats Upon the United States."
+    },
+    {
+      "index": 92,
+      "word_count": 38,
+      "text": "Director of VeriSign, Inc. since January 2015, where she chairs the Corporate Governance and Nominating Committee; director of United Technologies Corporation from February 2000 to December 2014; and director of Schlumberger Limited from April 2002 to June 2010"
+    },
+    {
+      "index": 93,
+      "word_count": 173,
+      "text": "Dr. Huttenlocher's extensive experience as an internationally-recognized computer scientist holding senior positions at Massachusetts Institute of Technology (MIT) and Cornell University, Cornell Tech, and the Xerox Palo Alto Research Center, puts him in the forefront of emerging computing technologies, helping the Board assess technology opportunities available to the Company, while his work as a college administrator contributes to his human capital management experience. He also brings to the Board a unique understanding of the intersection between human capital and technology, computing, and robotic advancements that directly relate to the Company's current and future workforce, informing such areas as key investments in safety, ergonomics, and use of robotics. He also brings deep insight into artificial intelligence as an emerging technology and the way it is transforming society, which he explored as a co-author of the book \"The Age of AI: And Our Human Future\". His work as an administrator, researcher, and educator in a university environment further provides the Board insights into culture, career development, and work/life interests of a young and technologically-sophisticated population."
+    },
+    {
+      "index": 94,
+      "word_count": 52,
+      "text": "Dr. Huttenlocher has been the Dean of MIT Schwarzman College of Computing since August 2019. He served as Dean and Vice Provost, Cornell Tech, a research, technology commercialization, and graduate-level educational facility of Cornell University, from 2012 to July 2019 and worked in various positions for Cornell University from 1988 to 2012."
+    },
+    {
+      "index": 95,
+      "word_count": 23,
+      "text": "Board member of the John D. and Catherine T. MacArthur Foundation from 2010 to 2022, including serving as chair from 2018 to 2022"
+    },
+    {
+      "index": 96,
+      "word_count": 160,
+      "text": "Dr. Ng is a global leader in both AI and education. His academic and private sector work developing machine learning and deep learning algorithms and supporting companies developing and adopting AI applications informs the Board's perspective on the opportunities and challenges that AI presents and its transformative social and business potential. Dr. Ng has authored or co-authored more than 200 research papers on machine learning, robotics, and other related fields, bringing deep insight into a range of emerging technologies. Dr. Ng is also a successful entrepreneur, having founded several companies and has worked closely with entrepreneurs through AI Fund, which supports entrepreneurs to build AI companies. This experience supports the Board's evaluation of developments in AI, machine learning, and related technologies and oversight of related risks. As a founder, an executive, and a successful educator in both traditional university and innovative online environments, Dr. Ng also has important human capital management skills, with particular insight into young and technologically-sophisticated populations."
+    }
+  ]
+}

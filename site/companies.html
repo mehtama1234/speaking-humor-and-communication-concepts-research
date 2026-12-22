@@ -1,0 +1,1334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Company &amp; Executive Communication Atlas · Speaking Research Atlas</title>
+    <meta
+      name="description"
+      content="Plain-language cross-company and per-company executive communication atlas across 12 major public companies and 24 primary SEC EDGAR filings: interactive sector/engine/theme filters, 2 custom comparative SVG diagrams, 36 disk-verified verbatim excerpts, and 1-click Practice Studio deep-links."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./course-editorial.css" />
+    <style>
+      body.co-page {
+        margin: 0;
+        background: var(--c7-paper, #f6efe2);
+        color: var(--c7-ink, #1a1b1e);
+        font-family: var(--c7-font-sans, "Space Grotesk", system-ui, sans-serif);
+        overflow-x: clip;
+      }
+
+      .co-shell {
+        width: min(1160px, calc(100% - 24px));
+        margin: 22px auto 64px;
+        display: grid;
+        gap: 22px;
+        min-width: 0;
+      }
+
+      .co-card {
+        background: var(--c7-card, #fffaf1);
+        border: 1px solid rgba(26, 27, 30, 0.14);
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: 0 10px 26px rgba(21, 37, 46, 0.06);
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .co-card h1,
+      .co-card h2,
+      .co-card h3 {
+        font-family: var(--c7-font-display, "Fraunces", Georgia, serif);
+        color: var(--c7-deep, #15252e);
+        margin-top: 0;
+      }
+
+      .co-hero h1 {
+        font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+        line-height: 1.12;
+        margin: 10px 0 12px;
+      }
+
+      .co-lead {
+        font-size: 1.03rem;
+        line-height: 1.62;
+        color: #2f3740;
+        max-width: 78ch;
+        margin: 0 0 16px;
+      }
+
+      .co-stats-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .co-stat {
+        background: var(--c7-card-alt, #f9f2e6);
+        border: 1px solid rgba(26, 27, 30, 0.11);
+        border-radius: 12px;
+        padding: 12px 14px;
+        min-width: 0;
+      }
+
+      .co-stat__val {
+        font-family: var(--c7-font-display, "Fraunces", Georgia, serif);
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: var(--c7-deep, #15252e);
+        display: block;
+      }
+
+      .co-stat__label {
+        font-size: 0.82rem;
+        color: var(--c7-muted, #505861);
+        line-height: 1.35;
+      }
+
+      .co-takeaways {
+        margin: 16px 0 0;
+        padding: 14px 18px 14px 32px;
+        background: #fdf6ea;
+        border-left: 4px solid var(--c7-teal, #24635f);
+        border-radius: 10px;
+        display: grid;
+        gap: 8px;
+        font-size: 0.94rem;
+        line-height: 1.5;
+      }
+
+      .co-section-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .co-section-head h2 {
+        margin: 0;
+        font-size: clamp(1.3rem, 2.3vw, 1.7rem);
+      }
+
+      .co-section-sub {
+        margin: 0 0 16px;
+        color: var(--c7-muted, #505861);
+        line-height: 1.55;
+        font-size: 0.95rem;
+      }
+
+      .co-svg-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .co-figure {
+        margin: 0;
+        background: #fffdf8;
+        border: 1px solid rgba(26, 27, 30, 0.12);
+        border-radius: 14px;
+        padding: 14px;
+        min-width: 0;
+      }
+
+      .co-figure svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        background: #fcf7ed;
+      }
+
+      .co-figure figcaption {
+        margin-top: 10px;
+        font-size: 0.85rem;
+        line-height: 1.45;
+        color: var(--c7-muted, #505861);
+      }
+
+      .co-filters {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+        gap: 12px;
+        align-items: end;
+        background: var(--c7-card-alt, #f9f2e6);
+        border: 1px solid rgba(26, 27, 30, 0.11);
+        border-radius: 14px;
+        padding: 14px;
+        margin-bottom: 14px;
+      }
+
+      .co-field {
+        display: grid;
+        gap: 5px;
+        min-width: 0;
+      }
+
+      .co-field label {
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--c7-deep, #15252e);
+      }
+
+      .co-field select {
+        width: 100%;
+        min-width: 0;
+        padding: 9px 10px;
+        border-radius: 10px;
+        border: 1px solid rgba(26, 27, 30, 0.22);
+        background: #fffdf8;
+        color: var(--c7-ink, #1a1b1e);
+        font: inherit;
+        font-size: 0.92rem;
+      }
+
+      .co-reset-btn {
+        padding: 9px 14px;
+        border-radius: 10px;
+        border: 1px solid rgba(21, 37, 46, 0.28);
+        background: #fffdf8;
+        color: var(--c7-deep, #15252e);
+        font: inherit;
+        font-weight: 700;
+        font-size: 0.88rem;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .co-reset-btn:hover {
+        background: #f1e6d2;
+      }
+
+      .co-count-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+        font-size: 0.9rem;
+        color: var(--c7-muted, #505861);
+      }
+
+      .co-company-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .co-company-btn {
+        text-align: left;
+        background: #fffdf8;
+        border: 1.5px solid rgba(26, 27, 30, 0.14);
+        border-radius: 14px;
+        padding: 13px;
+        cursor: pointer;
+        display: grid;
+        gap: 6px;
+        font: inherit;
+        color: inherit;
+        min-width: 0;
+        transition: border-color 0.15s ease, transform 0.12s ease, background 0.15s ease;
+      }
+
+      .co-company-btn:hover {
+        border-color: var(--c7-teal, #24635f);
+        transform: translateY(-1px);
+      }
+
+      .co-company-btn[aria-pressed="true"] {
+        border-color: var(--c7-terracotta, #c8502b);
+        background: #fdf1ec;
+        box-shadow: 0 0 0 2px rgba(200, 80, 43, 0.18);
+      }
+
+      .co-company-btn__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .co-ticker-badge {
+        font-family: var(--c7-font-mono, ui-monospace, monospace);
+        font-size: 0.82rem;
+        font-weight: 700;
+        background: var(--c7-deep, #15252e);
+        color: #fffaf1;
+        padding: 2px 7px;
+        border-radius: 6px;
+      }
+
+      .co-engine-tag {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--c7-teal, #24635f);
+        text-align: right;
+      }
+
+      .co-company-btn__name {
+        font-family: var(--c7-font-display, "Fraunces", Georgia, serif);
+        font-size: 1.02rem;
+        font-weight: 700;
+        color: var(--c7-deep, #15252e);
+        line-height: 1.25;
+      }
+
+      .co-company-btn__sector {
+        font-size: 0.79rem;
+        color: var(--c7-muted, #505861);
+        line-height: 1.3;
+      }
+
+      .co-company-btn__metrics {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        font-size: 0.75rem;
+        color: #2f3740;
+        margin-top: 2px;
+      }
+
+      .co-company-btn__metrics span {
+        background: rgba(21, 37, 46, 0.06);
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+
+      .co-dossier-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 14px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgba(26, 27, 30, 0.12);
+      }
+
+      .co-dossier-title {
+        margin: 4px 0 6px;
+        font-size: clamp(1.45rem, 2.6vw, 2rem);
+      }
+
+      .co-dossier-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 0.85rem;
+        color: var(--c7-muted, #505861);
+      }
+
+      .co-dossier-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .co-cta-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 15px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        text-decoration: none;
+        border: 1.5px solid transparent;
+      }
+
+      .co-cta-btn--primary {
+        background: var(--c7-terracotta, #c8502b);
+        color: #fffaf1;
+      }
+
+      .co-cta-btn--primary:hover {
+        background: #aa4120;
+      }
+
+      .co-cta-btn--teal {
+        background: var(--c7-teal, #24635f);
+        color: #fffaf1;
+      }
+
+      .co-cta-btn--teal:hover {
+        background: #1b4d4a;
+      }
+
+      .co-cta-btn--outline {
+        background: #fffdf8;
+        color: var(--c7-deep, #15252e);
+        border-color: rgba(21, 37, 46, 0.28);
+      }
+
+      .co-cta-btn--outline:hover {
+        background: #f1e6d2;
+      }
+
+      .co-dossier-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 20px;
+        margin-top: 18px;
+      }
+
+      .co-panel-box {
+        background: var(--c7-card-alt, #f9f2e6);
+        border: 1px solid rgba(26, 27, 30, 0.11);
+        border-radius: 14px;
+        padding: 16px;
+        min-width: 0;
+      }
+
+      .co-panel-box h3 {
+        font-size: 1.1rem;
+        margin: 0 0 12px;
+      }
+
+      .co-dim-list {
+        display: grid;
+        gap: 11px;
+      }
+
+      .co-dim-row {
+        display: grid;
+        gap: 4px;
+      }
+
+      .co-dim-row__head {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .co-dim-bar-track {
+        height: 9px;
+        border-radius: 999px;
+        background: rgba(21, 37, 46, 0.12);
+        overflow: hidden;
+      }
+
+      .co-dim-bar-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: var(--c7-teal, #24635f);
+      }
+
+      .co-dim-bar-fill--hedge {
+        background: var(--c7-terracotta, #c8502b);
+      }
+
+      .co-raw-rates {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .co-raw-pill {
+        background: #fffdf8;
+        border: 1px solid rgba(26, 27, 30, 0.1);
+        border-radius: 10px;
+        padding: 8px 10px;
+        font-size: 0.78rem;
+      }
+
+      .co-raw-pill strong {
+        display: block;
+        font-size: 0.95rem;
+        color: var(--c7-deep, #15252e);
+      }
+
+      .co-lens-block {
+        display: grid;
+        gap: 12px;
+      }
+
+      .co-lens-note {
+        background: #fffdf8;
+        border-left: 4px solid var(--c7-terracotta, #c8502b);
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-size: 0.92rem;
+        line-height: 1.52;
+      }
+
+      .co-lens-note--teal {
+        border-left-color: var(--c7-teal, #24635f);
+      }
+
+      .co-chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+
+      .co-chip {
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 4px 9px;
+        border-radius: 999px;
+        background: rgba(36, 99, 95, 0.11);
+        color: var(--c7-deep, #15252e);
+      }
+
+      .co-excerpts-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 16px;
+      }
+
+      .co-excerpt-card {
+        background: #fffdf8;
+        border: 1px solid rgba(26, 27, 30, 0.14);
+        border-radius: 14px;
+        padding: 15px;
+        display: grid;
+        gap: 10px;
+        align-content: start;
+        min-width: 0;
+      }
+
+      .co-excerpt-meta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 6px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--c7-teal, #24635f);
+      }
+
+      .co-excerpt-quote {
+        margin: 0;
+        padding-left: 12px;
+        border-left: 3px solid var(--c7-gold, #a47620);
+        font-size: 0.92rem;
+        line-height: 1.52;
+        color: var(--c7-ink, #1a1b1e);
+      }
+
+      .co-excerpt-takeaway {
+        margin: 0;
+        font-size: 0.85rem;
+        line-height: 1.48;
+        color: var(--c7-muted, #505861);
+      }
+
+      .co-excerpt-link {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--c7-terracotta, #c8502b);
+        text-decoration: underline;
+        word-break: break-word;
+      }
+
+      .co-themes-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .co-theme-card {
+        background: #fffdf8;
+        border: 1px solid rgba(26, 27, 30, 0.13);
+        border-radius: 14px;
+        padding: 16px;
+        display: grid;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .co-theme-card__top {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .co-theme-card h3 {
+        margin: 0;
+        font-size: 1.08rem;
+      }
+
+      .co-theme-card p {
+        margin: 0;
+        font-size: 0.9rem;
+        line-height: 1.52;
+        color: #2f3740;
+      }
+
+      .co-theme-details {
+        border-top: 1px solid rgba(26, 27, 30, 0.1);
+        padding-top: 10px;
+      }
+
+      .co-theme-details summary {
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 0.86rem;
+        color: var(--c7-teal, #24635f);
+      }
+
+      .co-subtheme-list {
+        margin: 10px 0 0;
+        padding-left: 18px;
+        display: grid;
+        gap: 8px;
+        font-size: 0.86rem;
+        line-height: 1.45;
+      }
+
+      .co-empty {
+        padding: 20px;
+        text-align: center;
+        background: var(--c7-card-alt, #f9f2e6);
+        border-radius: 12px;
+        color: var(--c7-muted, #505861);
+      }
+
+      @media (max-width: 960px) {
+        .co-stats-strip,
+        .co-company-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .co-svg-grid,
+        .co-dossier-grid,
+        .co-excerpts-grid,
+        .co-themes-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .co-filters {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 600px) {
+        .co-card {
+          padding: 16px;
+        }
+
+        .co-stats-strip,
+        .co-company-grid,
+        .co-filters,
+        .co-raw-rates {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body class="co-page">
+    <nav class="c7-topnav" aria-label="Primary navigation">
+      <a class="c7-topnav__brand" href="./index.html">Speaking Research Atlas</a>
+      <div class="c7-topnav__links">
+        <a href="./index.html">Atlas</a>
+        <a href="./domains.html">Domains</a>
+        <a href="./companies.html" aria-current="page">Companies</a>
+        <a href="./studio.html">Practice Studio</a>
+        <a href="./roleplay.html">Roleplay</a>
+        <a href="./workbook.html">Workbook</a>
+        <a href="./pilot-kit.html">Pilot Kit</a>
+        <a href="./speaking-practice.html">Full Book</a>
+        <a href="./curriculum.html">Curriculum</a>
+      </div>
+    </nav>
+
+    <nav class="c7-unit-bar" aria-label="Company Atlas jump navigation">
+      <span class="c7-unit-bar__label">Company Communication Atlas</span>
+      <a href="#cross-company-visuals">Visual Map</a>
+      <a href="#company-explorer">Filter &amp; Select Company</a>
+      <a href="#company-dossier-panel">Company Dossier</a>
+      <a href="#themes-explorer">7 Themes &amp; 21 Subthemes</a>
+    </nav>
+
+    <main class="co-shell">
+      <section class="co-card co-hero" aria-labelledby="companies-hero-title">
+        <div class="c7-kicker-row">
+          <span class="c7-pill">Primary SEC EDGAR Corpus</span>
+          <span class="c7-pill c7-pill--teal">12 Companies · 24 Filings · 36 Verified Excerpts</span>
+          <span class="c7-pill c7-pill--gold">Provisional · 0/18 Jobs Promoted</span>
+        </div>
+        <h1 id="companies-hero-title">Company &amp; Executive Communication Atlas</h1>
+        <p class="co-lead">
+          How do the world's largest public companies explain risk, defend their strategy, and frame the future when
+          every word goes on the permanent public record? This atlas reads 24 primary SEC 10-K and DEF 14A filings
+          across 12 major companies — measuring plain-language sentence compression, risk boundaries, numeric proof,
+          contrast framing, forward commitments, and hedging density without guesswork or hype.
+        </p>
+
+        <div class="c7-guardrail" id="companies-epistemic-banner" role="note">
+          <strong>Provisional research boundary:</strong> All 18 canonical communication jobs remain
+          <strong>Provisional (0/18 promoted)</strong> until independent reviewers, learners, and blinded listeners
+          close human pilot gates. Every chart and dossier below tracks observable text patterns grounded in local
+          disk-verified SEC filings — never validated effectiveness proof and never fake confidence, charisma,
+          persuasion, authority, or warmth scores.
+        </div>
+
+        <div class="co-stats-strip" id="companies-stats-strip">
+          <div class="co-stat">
+            <span class="co-stat__val" id="stat-companies">12</span>
+            <span class="co-stat__label">Major public companies across 12 sectors</span>
+          </div>
+          <div class="co-stat">
+            <span class="co-stat__val" id="stat-docs">24</span>
+            <span class="co-stat__label">Primary SEC 10-K &amp; DEF 14A filings (111,832 words)</span>
+          </div>
+          <div class="co-stat">
+            <span class="co-stat__val" id="stat-themes">7 / 21</span>
+            <span class="co-stat__label">Cross-company themes &amp; subthemes mapped</span>
+          </div>
+          <div class="co-stat">
+            <span class="co-stat__val" id="stat-excerpts">36 / 36</span>
+            <span class="co-stat__label">100% disk-verified verbatim excerpts with EDGAR links</span>
+          </div>
+        </div>
+
+        <ul class="co-takeaways" id="cross-company-takeaways" aria-label="Key cross-company findings">
+          <li>Loading cross-company findings from the offline bundle...</li>
+        </ul>
+      </section>
+
+      <section class="co-card" id="cross-company-visuals" aria-labelledby="visuals-heading">
+        <div class="co-section-head">
+          <h2 id="visuals-heading">Cross-Company Comparative Maps</h2>
+          <span class="c7-pill c7-pill--teal">Observable Lexical &amp; Structural Patterns</span>
+        </div>
+        <p class="co-section-sub">
+          Left: compare how tightly each company writes (shorter sentences = higher clarity) against how heavily it
+          hedges with softening words like <em>may</em>, <em>might</em>, or <em>could</em>. Click any dot to open that
+          company's dossier. Right: see which executive themes appear across all 12 companies versus sector-specific clusters.
+        </p>
+
+        <div class="co-svg-grid">
+          <figure class="co-figure">
+            <svg
+              id="svg-company-engine-map"
+              viewBox="0 0 760 400"
+              width="100%"
+              role="img"
+              aria-label="Scatter map comparing Cross-Company Plain-Language Clarity versus Hedging Density across 12 public companies, colored by dominant Master Speaking Engine"
+            >
+              <rect x="0" y="0" width="760" height="400" rx="12" fill="#fcf7ed" />
+              <text x="24" y="34" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700" fill="#15252e">
+                Clarity vs. Hedging Density &amp; Dominant Engine (12 Companies)
+              </text>
+              <rect x="76" y="56" width="644" height="274" fill="#fffaf1" stroke="#d9cdb8" stroke-width="1.2" />
+              <line x1="76" y1="193" x2="720" y2="193" stroke="#d9cdb8" stroke-dasharray="4 4" />
+              <line x1="398" y1="56" x2="398" y2="330" stroke="#d9cdb8" stroke-dasharray="4 4" />
+              <text x="398" y="366" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" fill="#505861">
+                Plain-Language Compression &amp; Clarity Score (Higher = Shorter Sentences)
+              </text>
+              <text x="22" y="193" text-anchor="middle" transform="rotate(-90 22 193)" font-family="Space Grotesk, sans-serif" font-size="12" fill="#505861">
+                Hedging Density (Lower = More Direct)
+              </text>
+            </svg>
+            <figcaption>
+              <strong>Cross-Company Clarity vs. Hedging Map:</strong> Top-left marks longer, heavily hedged legal prose;
+              bottom-right marks shorter, direct plain-language writing. Colored by each company's dominant Master Engine.
+            </figcaption>
+          </figure>
+
+          <figure class="co-figure">
+            <svg
+              id="svg-company-theme-prevalence"
+              viewBox="0 0 760 400"
+              width="100%"
+              role="img"
+              aria-label="Horizontal bar chart showing Theme and Subtheme Prevalence across 12 major public companies"
+            >
+              <rect x="0" y="0" width="760" height="400" rx="12" fill="#fcf7ed" />
+              <text x="24" y="34" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700" fill="#15252e">
+                Executive Communication Theme Prevalence (Companies &amp; Mentions)
+              </text>
+              <rect x="24" y="56" width="712" height="316" fill="#fffaf1" stroke="#d9cdb8" stroke-width="1.2" />
+            </svg>
+            <figcaption>
+              <strong>Theme &amp; Subtheme Prevalence:</strong> Bar length shows how many of the 12 companies actively
+              address each theme; right-side labels report exact company counts and total filing mentions.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="co-card" id="company-explorer" aria-labelledby="explorer-heading">
+        <div class="co-section-head">
+          <h2 id="explorer-heading">Filter &amp; Select a Company Dossier</h2>
+          <span class="c7-pill c7-pill--gold">Interactive Cross-Company Filter</span>
+        </div>
+        <p class="co-section-sub">
+          Filter the 12 companies by sector, dominant Master Engine, or recurring theme, then click any company card to
+          inspect its full communication fingerprint, spin-defense lens, verbatim SEC excerpts, and Practice Studio links.
+        </p>
+
+        <div class="co-filters" aria-label="Filter companies">
+          <div class="co-field">
+            <label for="filter-sector">Sector</label>
+            <select id="filter-sector">
+              <option value="all">All 12 Sectors</option>
+            </select>
+          </div>
+          <div class="co-field">
+            <label for="filter-engine">Dominant Master Engine</label>
+            <select id="filter-engine">
+              <option value="all">All 5 Master Engines</option>
+            </select>
+          </div>
+          <div class="co-field">
+            <label for="filter-theme">Executive Theme</label>
+            <select id="filter-theme">
+              <option value="all">All 7 Themes</option>
+            </select>
+          </div>
+          <button type="button" class="co-reset-btn" id="filter-reset">Reset Filters</button>
+        </div>
+
+        <div class="co-count-bar">
+          <span id="companies-visible-count">Showing 12 of 12 companies</span>
+          <span>Click any card below or pass <code>?company=AAPL</code> in the URL</span>
+        </div>
+
+        <div class="co-company-grid" id="company-selector-grid" role="group" aria-label="Company dossiers"></div>
+      </section>
+
+      <section class="co-card" id="company-dossier-panel" aria-labelledby="dossier-company-name">
+        <div class="co-dossier-header">
+          <div>
+            <div class="c7-kicker-row">
+              <span class="co-ticker-badge" id="dossier-ticker">AAPL</span>
+              <span class="c7-pill c7-pill--teal" id="dossier-sector">Consumer Technology &amp; Hardware</span>
+              <span class="c7-pill c7-pill--gold">Provisional · 0/18 Jobs</span>
+            </div>
+            <h2 class="co-dossier-title" id="dossier-company-name">Apple Inc.</h2>
+            <div class="co-dossier-meta" id="dossier-meta"></div>
+          </div>
+        </div>
+
+        <div class="co-dossier-actions" id="dossier-studio-links">
+          <a class="co-cta-btn co-cta-btn--primary" id="dossier-spar-link" href="./studio.html?view=practice&amp;panel=sparring&amp;persona=board_cfo">
+            Spar This Executive Style in Studio &rarr;
+          </a>
+          <a class="co-cta-btn co-cta-btn--teal" id="dossier-flight-link" href="./studio.html?flight=executive_qa">
+            Launch Flight Simulator Arena &rarr;
+          </a>
+          <a class="co-cta-btn co-cta-btn--outline" id="dossier-redteam-link" href="./studio.html?view=diagnose&amp;panel=red-team&amp;arena=executive_qa">
+            Red-Team Your Memo &rarr;
+          </a>
+        </div>
+
+        <div class="co-dossier-grid">
+          <div class="co-panel-box">
+            <h3>Observable Quantitative Fingerprint (6 Dimensions)</h3>
+            <div class="co-dim-list" id="dossier-dimensions"></div>
+            <div class="co-raw-rates" id="dossier-raw-rates"></div>
+          </div>
+
+          <div class="co-panel-box co-lens-block">
+            <div>
+              <h3>Signature Rhetorical Moves &amp; Engine Fit</h3>
+              <div class="co-lens-note co-lens-note--teal" id="dossier-moves-summary"></div>
+            </div>
+            <div>
+              <h3>Spin &amp; Non-Fit Defense Lens</h3>
+              <div class="co-lens-note" id="dossier-spin-lens"></div>
+            </div>
+            <div>
+              <h3>Top Themes &amp; Subthemes</h3>
+              <div class="co-chip-row" id="dossier-themes-chips"></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px;">
+          <h3 style="margin-bottom: 4px;">100% Disk-Verified Verbatim SEC Excerpts</h3>
+          <p class="co-section-sub" style="margin-bottom: 10px;">
+            Every excerpt below is an exact literal substring verified against local primary filing text, paired with
+            its official SEC EDGAR filing link and filing date.
+          </p>
+          <div class="co-excerpts-grid" id="dossier-excerpts"></div>
+        </div>
+      </section>
+
+      <section class="co-card" id="themes-explorer" aria-labelledby="themes-heading">
+        <div class="co-section-head">
+          <h2 id="themes-heading">Cross-Company Themes &amp; Subthemes (Deep "Why?" + Spin Defense)</h2>
+          <span class="c7-pill c7-pill--teal">7 Themes · 21 Subthemes</span>
+        </div>
+        <p class="co-section-sub">
+          Open any theme below to see why executives repeat this frame, which companies lead it, what to watch out for
+          when spin creeps in, and the three concrete subthemes underneath it.
+        </p>
+        <div class="co-themes-grid" id="themes-explorer-grid"></div>
+      </section>
+    </main>
+
+    <script src="./studio-data.js"></script>
+    <script>
+      (function () {
+        "use strict";
+
+        const ENGINE_LABELS = new Map([
+          ["attention_predictive_control", "Attention & Predictive Control"],
+          ["frame_reality_control", "Frame & Reality Control"],
+          ["adversarial_interrogation", "Adversarial Interrogation"],
+          ["emotional_transport_elevation", "Emotional Transport & Elevation"],
+          ["humor_status_recovery", "Humor, Status & Recovery"],
+        ]);
+
+        const ENGINE_COLORS = new Map([
+          ["attention_predictive_control", "#24635f"],
+          ["frame_reality_control", "#c8502b"],
+          ["adversarial_interrogation", "#15252e"],
+          ["emotional_transport_elevation", "#a47620"],
+          ["humor_status_recovery", "#4f6d7a"],
+        ]);
+
+        function engineLabel(id) {
+          return ENGINE_LABELS.get(id) || String(id || "");
+        }
+
+        function engineColor(id) {
+          return ENGINE_COLORS.get(id) || "#24635f";
+        }
+
+        function escapeHtml(str) {
+          return String(str == null ? "" : str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+        }
+
+        const data = window.SPEAKING_STUDIO_DATA && window.SPEAKING_STUDIO_DATA.company_communication_atlas;
+        if (!data || !Array.isArray(data.companies) || data.companies.length === 0) {
+          const grid = document.getElementById("company-selector-grid");
+          if (grid) {
+            grid.innerHTML = '<div class="co-empty">Company Communication Atlas data could not be loaded from studio-data.js.</div>';
+          }
+          return;
+        }
+
+        const companies = data.companies;
+        const themes = Array.isArray(data.themes) ? data.themes : [];
+        const dimensions = Array.isArray(data.dimensions) ? data.dimensions : [];
+
+        // Safe prototype-free Maps for lookups (protects against ?company=toString, __proto__, constructor)
+        const companyByTicker = new Map();
+        companies.forEach((c) => {
+          if (c && typeof c.ticker === "string") {
+            companyByTicker.set(c.ticker.toUpperCase(), c);
+          }
+        });
+
+        const themeById = new Map();
+        const subthemeById = new Map();
+        themes.forEach((t) => {
+          themeById.set(t.id, t);
+          (t.subthemes || []).forEach((s) => subthemeById.set(s.id, s));
+        });
+
+        // Populate top stats & takeaways
+        const totals = data.totals || {};
+        const statCompanies = document.getElementById("stat-companies");
+        const statDocs = document.getElementById("stat-docs");
+        const statThemes = document.getElementById("stat-themes");
+        const statExcerpts = document.getElementById("stat-excerpts");
+        if (statCompanies) statCompanies.textContent = String(totals.companies || companies.length);
+        if (statDocs) statDocs.textContent = String(totals.documents || 24);
+        if (statThemes) statThemes.textContent = (totals.themes || themes.length) + " / " + (totals.subthemes || 21);
+        if (statExcerpts) statExcerpts.textContent = (totals.disk_verified_count || 36) + " / " + (totals.verified_excerpts || 36);
+
+        const takeawaysEl = document.getElementById("cross-company-takeaways");
+        const takeaways = (data.cross_company_trends && data.cross_company_trends.key_takeaways) || [];
+        if (takeawaysEl && takeaways.length) {
+          takeawaysEl.innerHTML = takeaways.map((line) => "<li>" + escapeHtml(line) + "</li>").join("");
+        }
+
+        // Populate filter dropdowns
+        const sectorSelect = document.getElementById("filter-sector");
+        const engineSelect = document.getElementById("filter-engine");
+        const themeSelect = document.getElementById("filter-theme");
+        const resetBtn = document.getElementById("filter-reset");
+
+        const sectors = Array.from(new Set(companies.map((c) => c.sector))).sort();
+        sectors.forEach((sec) => {
+          const opt = document.createElement("option");
+          opt.value = sec;
+          opt.textContent = sec;
+          sectorSelect.appendChild(opt);
+        });
+
+        Array.from(ENGINE_LABELS.entries()).forEach(([id, label]) => {
+          const opt = document.createElement("option");
+          opt.value = id;
+          opt.textContent = label;
+          engineSelect.appendChild(opt);
+        });
+
+        themes.forEach((t) => {
+          const opt = document.createElement("option");
+          opt.value = t.id;
+          opt.textContent = t.name + " (" + t.company_count + "/12)";
+          themeSelect.appendChild(opt);
+        });
+
+        // Initial selected company from URL query (?company=AAPL) safely via Map
+        let selectedTicker = companies[0].ticker;
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const requested = (params.get("company") || "").trim().toUpperCase();
+          if (requested && companyByTicker.has(requested)) {
+            selectedTicker = companyByTicker.get(requested).ticker;
+          }
+        } catch (_err) {
+          selectedTicker = companies[0].ticker;
+        }
+
+        function getFilteredCompanies() {
+          const secVal = sectorSelect.value;
+          const engVal = engineSelect.value;
+          const thmVal = themeSelect.value;
+          const selectedThemeObj = thmVal !== "all" ? themeById.get(thmVal) : null;
+          const themeTickers = selectedThemeObj ? new Set(selectedThemeObj.companies || []) : null;
+
+          return companies.filter((c) => {
+            if (secVal !== "all" && c.sector !== secVal) return false;
+            if (engVal !== "all" && c.dominant_engine !== engVal) return false;
+            if (themeTickers && !themeTickers.has(c.ticker)) return false;
+            return true;
+          });
+        }
+
+        function renderScatterSvg(filteredSet) {
+          const svg = document.getElementById("svg-company-engine-map");
+          if (!svg) return;
+          const padL = 76;
+          const padR = 40;
+          const padT = 56;
+          const padB = 70;
+          const plotW = 760 - padL - padR;
+          const plotH = 400 - padT - padB;
+
+          const parts = [];
+          parts.push('<rect x="0" y="0" width="760" height="400" rx="12" fill="#fcf7ed" />');
+          parts.push('<text x="24" y="34" font-family="Space Grotesk, sans-serif" font-size="15.5" font-weight="700" fill="#15252e">Clarity vs. Hedging Density &amp; Dominant Engine (12 Companies)</text>');
+          parts.push('<rect x="' + padL + '" y="' + padT + '" width="' + plotW + '" height="' + plotH + '" fill="#fffaf1" stroke="#d9cdb8" stroke-width="1.2" />');
+
+          // Quadrant guides
+          const midX = padL + plotW / 2;
+          const midY = padT + plotH / 2;
+          parts.push('<line x1="' + padL + '" y1="' + midY + '" x2="' + (padL + plotW) + '" y2="' + midY + '" stroke="#d9cdb8" stroke-dasharray="4 4" />');
+          parts.push('<line x1="' + midX + '" y1="' + padT + '" x2="' + midX + '" y2="' + (padT + plotH) + '" stroke="#d9cdb8" stroke-dasharray="4 4" />');
+          parts.push('<text x="' + (padL + 10) + '" y="' + (padT + 18) + '" font-family="Space Grotesk, sans-serif" font-size="11" fill="#8b4d38">Longer Sentences · Higher Hedging</text>');
+          parts.push('<text x="' + (padL + plotW - 10) + '" y="' + (padT + plotH - 10) + '" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="11" fill="#24635f">Shorter Sentences · Direct Prose</text>');
+
+          // Axis labels
+          parts.push('<text x="' + (padL + plotW / 2) + '" y="366" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" fill="#505861">Plain-Language Compression &amp; Clarity Score (15–95)</text>');
+          parts.push('<text x="22" y="' + (padT + plotH / 2) + '" text-anchor="middle" transform="rotate(-90 22 ' + (padT + plotH / 2) + ')" font-family="Space Grotesk, sans-serif" font-size="12" fill="#505861">Hedging Density Score (15–95)</text>');
+
+          // Plot company points
+          companies.forEach((c) => {
+            const fp = c.fingerprint || {};
+            const xNorm = Math.max(0, Math.min(100, Number(fp.compression_clarity || 50))) / 100;
+            const yNorm = Math.max(0, Math.min(100, Number(fp.hedging_spin_density || 50))) / 100;
+            const cx = (padL + 20 + xNorm * (plotW - 40)).toFixed(1);
+            const cy = (padT + plotH - 18 - yNorm * (plotH - 36)).toFixed(1);
+            const isSelected = c.ticker === selectedTicker;
+            const isVisible = filteredSet.has(c.ticker);
+            const fill = engineColor(c.dominant_engine);
+            const opacity = isVisible ? "1" : "0.22";
+            const r = isSelected ? "10" : "7";
+            const stroke = isSelected ? "#c8502b" : "#fffaf1";
+            const strokeW = isSelected ? "3" : "1.8";
+
+            parts.push(
+              '<g class="co-svg-dot" data-ticker="' + escapeHtml(c.ticker) + '" style="cursor:pointer" opacity="' + opacity + '">' +
+                '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + strokeW + '" />' +
+                '<text x="' + cx + '" y="' + (Number(cy) - 12).toFixed(1) + '" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#15252e">' +
+                escapeHtml(c.ticker) +
+                "</text></g>"
+            );
+          });
+
+          // Legend strip
+          const legendEntries = [
+            ["attention_predictive_control", "Attention"],
+            ["frame_reality_control", "Frame"],
+            ["adversarial_interrogation", "Adversarial"],
+            ["emotional_transport_elevation", "Elevation"],
+            ["humor_status_recovery", "Status/Direct"],
+          ];
+          legendEntries.forEach(([id, shortLabel], idx) => {
+            const lx = 76 + idx * 128;
+            parts.push('<circle cx="' + lx + '" cy="386" r="5" fill="' + engineColor(id) + '" />');
+            parts.push('<text x="' + (lx + 9) + '" y="390" font-family="Space Grotesk, sans-serif" font-size="11" fill="#1a1b1e">' + shortLabel + "</text>");
+          });
+
+          svg.innerHTML = parts.join("");
+          svg.querySelectorAll(".co-svg-dot").forEach((node) => {
+            node.addEventListener("click", () => {
+              const ticker = node.getAttribute("data-ticker");
+              if (ticker && companyByTicker.has(ticker.toUpperCase())) {
+                selectCompany(ticker);
+              }
+            });
+          });
+        }
+
+        function renderThemePrevalenceSvg() {
+          const svg = document.getElementById("svg-company-theme-prevalence");
+          if (!svg) return;
+          const parts = [];
+          parts.push('<rect x="0" y="0" width="760" height="400" rx="12" fill="#fcf7ed" />');
+          parts.push('<text x="24" y="34" font-family="Space Grotesk, sans-serif" font-size="15.5" font-weight="700" fill="#15252e">Theme Prevalence Across 12 Public Companies</text>');
+          parts.push('<rect x="20" y="50" width="720" height="330" rx="10" fill="#fffaf1" stroke="#d9cdb8" stroke-width="1.2" />');
+
+          const startY = 74;
+          const rowGap = 44;
+          const barX = 282;
+          const maxBarW = 326;
+          const totalCos = Math.max(1, companies.length);
+
+          themes.forEach((t, idx) => {
+            const y = startY + idx * rowGap;
+            const ratio = Math.max(0, Math.min(1, Number(t.company_count || 0) / totalCos));
+            const barW = Math.max(18, Math.round(ratio * maxBarW));
+            const fill = engineColor(t.mapped_engine);
+            const shortName = t.name.length > 34 ? t.name.slice(0, 33) + "…" : t.name;
+
+            parts.push(
+              '<text x="34" y="' + (y + 16) + '" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="600" fill="#15252e">' +
+              escapeHtml(shortName) +
+              "</text>"
+            );
+            parts.push('<rect x="' + barX + '" y="' + (y + 2) + '" width="' + maxBarW + '" height="20" rx="6" fill="#eee5d6" />');
+            parts.push('<rect x="' + barX + '" y="' + (y + 2) + '" width="' + barW + '" height="20" rx="6" fill="' + fill + '" />');
+            parts.push(
+              '<text x="' + (barX + maxBarW + 10) + '" y="' + (y + 16) + '" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#15252e">' +
+              escapeHtml(t.company_count + "/" + totalCos + " · " + t.total_mentions + " hits") +
+              "</text>"
+            );
+          });
+
+          svg.innerHTML = parts.join("");
+        }
+
+        function renderCompanyGrid(filtered) {
+          const grid = document.getElementById("company-selector-grid");
+          const countEl = document.getElementById("companies-visible-count");
+          if (countEl) {
+            countEl.textContent = "Showing " + filtered.length + " of " + companies.length + " companies";
+          }
+          if (!grid) return;
+          if (filtered.length === 0) {
+            grid.innerHTML = '<div class="co-empty">No companies match the current filter combination. Click "Reset Filters" to view all 12 companies.</div>';
+            return;
+          }
+
+          grid.innerHTML = filtered
+            .map((c) => {
+              const fp = c.fingerprint || {};
+              const pressed = c.ticker === selectedTicker ? "true" : "false";
+              return (
+                '<button type="button" class="co-company-btn" data-ticker="' + escapeHtml(c.ticker) + '" aria-pressed="' + pressed + '">' +
+                  '<div class="co-company-btn__top">' +
+                    '<span class="co-ticker-badge">' + escapeHtml(c.ticker) + "</span>" +
+                    '<span class="co-engine-tag">' + escapeHtml(engineLabel(c.dominant_engine).split(" ")[0]) + "</span>" +
+                  "</div>" +
+                  '<div class="co-company-btn__name">' + escapeHtml(c.company) + "</div>" +
+                  '<div class="co-company-btn__sector">' + escapeHtml(c.sector) + "</div>" +
+                  '<div class="co-company-btn__metrics">' +
+                    "<span>Clarity: " + escapeHtml(fp.compression_clarity) + "</span>" +
+                    "<span>Hedge: " + escapeHtml(fp.hedge_rate_per_1k) + "/1k</span>" +
+                  "</div>" +
+                "</button>"
+              );
+            })
+            .join("");
+
+          grid.querySelectorAll(".co-company-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const ticker = btn.getAttribute("data-ticker");
+              if (ticker && companyByTicker.has(ticker.toUpperCase())) {
+                selectCompany(ticker);
+              }
+            });
+          });
+        }
+
+        function renderDossier(comp) {
+          if (!comp) return;
+          const fp = comp.fingerprint || {};
+
+          document.getElementById("dossier-ticker").textContent = comp.ticker;
+          document.getElementById("dossier-sector").textContent = comp.sector;
+          document.getElementById("dossier-company-name").textContent = comp.company;
+
+          const metaEl = document.getElementById("dossier-meta");
+          metaEl.innerHTML =
+            "<span><strong>Filings:</strong> " + escapeHtml(comp.document_count) + " primary SEC filings</span>" +
+            "<span>·</span>" +
+            "<span><strong>Words analyzed:</strong> " + escapeHtml(Number(comp.word_count || 0).toLocaleString()) + "</span>" +
+            "<span>·</span>" +
+            "<span><strong>Matched Archetype:</strong> " + escapeHtml(comp.matched_archetype_name) + "</span>" +
+            "<span>·</span>" +
+            "<span><strong>Playbook:</strong> <code>" + escapeHtml(comp.matched_playbook_id) + "</code></span>";
+
+          const sparLink = document.getElementById("dossier-spar-link");
+          const flightLink = document.getElementById("dossier-flight-link");
+          const redteamLink = document.getElementById("dossier-redteam-link");
+          sparLink.href = comp.studio_deep_link || "./studio.html?view=practice&panel=sparring&persona=" + encodeURIComponent(comp.matched_sparring_persona_id || "board_cfo");
+          flightLink.href = comp.flight_deep_link || "./studio.html?flight=" + encodeURIComponent(comp.matched_flight_arena_id || "executive_qa");
+          redteamLink.href = "./studio.html?view=diagnose&panel=red-team&arena=executive_qa";
+
+          const dimsEl = document.getElementById("dossier-dimensions");
+          dimsEl.innerHTML = dimensions
+            .map((dim) => {
+              const val = Number(fp[dim.id] != null ? fp[dim.id] : 0);
+              const pct = Math.max(0, Math.min(100, val));
+              const barClass = dim.id === "hedging_spin_density" ? "co-dim-bar-fill co-dim-bar-fill--hedge" : "co-dim-bar-fill";
+              return (
+                '<div class="co-dim-row">' +
+                  '<div class="co-dim-row__head">' +
+                    "<span>" + escapeHtml(dim.label) + "</span>" +
+                    "<span>" + escapeHtml(val.toFixed(1)) + " / 100</span>" +
+                  "</div>" +
+                  '<div class="co-dim-bar-track"><div class="' + barClass + '" style="width:' + pct + '%"></div></div>' +
+                "</div>"
+              );
+            })
+            .join("");
+
+          const rawEl = document.getElementById("dossier-raw-rates");
+          rawEl.innerHTML = [
+            ["Words / Sentence", fp.avg_sentence_words],
+            ["Numeric Anchors / 1k", fp.numeric_anchor_rate_per_1k],
+            ["Hedges / 1k", fp.hedge_rate_per_1k],
+            ["Contrast Markers / 1k", fp.contrast_rate_per_1k],
+            ["Risk Terms / 1k", fp.risk_term_rate_per_1k],
+            ["Commitments / 1k", fp.commitment_rate_per_1k],
+          ]
+            .map(([label, val]) => '<div class="co-raw-pill"><strong>' + escapeHtml(val) + "</strong>" + escapeHtml(label) + "</div>")
+            .join("");
+
+          document.getElementById("dossier-moves-summary").textContent = comp.signature_moves_summary || "";
+          document.getElementById("dossier-spin-lens").textContent = comp.spin_non_fit_lens || "";
+
+          const chipsEl = document.getElementById("dossier-themes-chips");
+          const themeChips = (comp.top_themes || []).map((tid) => {
+            const t = themeById.get(tid);
+            return '<span class="co-chip">' + escapeHtml(t ? t.name : tid) + "</span>";
+          });
+          const subChips = (comp.top_subthemes || []).map((sid) => {
+            const s = subthemeById.get(sid);
+            return '<span class="co-chip">' + escapeHtml(s ? s.name : sid) + "</span>";
+          });
+          chipsEl.innerHTML = themeChips.concat(subChips).join("");
+
+          const excerptsEl = document.getElementById("dossier-excerpts");
+          excerptsEl.innerHTML = (comp.verified_excerpts || [])
+            .map((ex) => {
+              return (
+                '<article class="co-excerpt-card">' +
+                  '<div class="co-excerpt-meta">' +
+                    "<span>" + escapeHtml(ex.form) + " · " + escapeHtml(ex.filing_date) + "</span>" +
+                    "<span>100% Disk-Verified</span>" +
+                  "</div>" +
+                  '<blockquote class="co-excerpt-quote">&ldquo;' + escapeHtml(ex.quote) + "&rdquo;</blockquote>" +
+                  '<p class="co-excerpt-takeaway">' + escapeHtml(ex.takeaway) + "</p>" +
+                  '<a class="co-excerpt-link" href="' + escapeHtml(ex.source_url) + '" target="_blank" rel="noopener noreferrer">Verify Primary SEC EDGAR Filing &rarr;</a>' +
+                "</article>"
+              );
+            })
+            .join("");
+        }
+
+        function renderThemesExplorer() {
+          const grid = document.getElementById("themes-explorer-grid");
+          if (!grid) return;
+          grid.innerHTML = themes
+            .map((t) => {
+              const subItems = (t.subthemes || [])
+                .map(
+                  (s) =>
+                    "<li><strong>" + escapeHtml(s.name) + "</strong> (" +
+                    escapeHtml(s.company_count) + "/12 companies · " + escapeHtml(s.total_mentions) + " mentions): " +
+                    escapeHtml(s.plain_explanation) + "</li>"
+                )
+                .join("");
+              return (
+                '<article class="co-theme-card">' +
+                  '<div class="co-theme-card__top">' +
+                    '<span class="c7-pill c7-pill--teal">' + escapeHtml(t.company_count) + "/12 Companies</span>" +
+                    '<span class="c7-pill">' + escapeHtml(engineLabel(t.mapped_engine)) + "</span>" +
+                  "</div>" +
+                  "<h3>" + escapeHtml(t.name) + "</h3>" +
+                  "<p><strong>Sector trend:</strong> " + escapeHtml(t.sector_trend) + "</p>" +
+                  "<p><strong>Deep &ldquo;Why?&rdquo;:</strong> " + escapeHtml(t.deep_why) + "</p>" +
+                  "<p><strong>Spin defense:</strong> " + escapeHtml(t.spin_defense_note) + "</p>" +
+                  '<details class="co-theme-details">' +
+                    "<summary>Inspect " + escapeHtml((t.subthemes || []).length) + " Subthemes &amp; Mention Counts</summary>" +
+                    '<ul class="co-subtheme-list">' + subItems + "</ul>" +
+                  "</details>" +
+                "</article>"
+              );
+            })
+            .join("");
+        }
+
+        function selectCompany(ticker) {
+          const found = companyByTicker.get(String(ticker || "").toUpperCase());
+          if (!found) return;
+          selectedTicker = found.ticker;
+          const filtered = getFilteredCompanies();
+          renderCompanyGrid(filtered);
+          renderScatterSvg(new Set(filtered.map((c) => c.ticker)));
+          renderDossier(found);
+        }
+
+        function refreshAll() {
+          const filtered = getFilteredCompanies();
+          if (filtered.length > 0 && !filtered.some((c) => c.ticker === selectedTicker)) {
+            selectedTicker = filtered[0].ticker;
+          }
+          renderCompanyGrid(filtered);
+          renderScatterSvg(new Set(filtered.map((c) => c.ticker)));
+          renderDossier(companyByTicker.get(selectedTicker.toUpperCase()) || companies[0]);
+        }
+
+        sectorSelect.addEventListener("change", refreshAll);
+        engineSelect.addEventListener("change", refreshAll);
+        themeSelect.addEventListener("change", refreshAll);
+        resetBtn.addEventListener("click", () => {
+          sectorSelect.value = "all";
+          engineSelect.value = "all";
+          themeSelect.value = "all";
+          refreshAll();
+        });
+
+        renderThemePrevalenceSvg();
+        renderThemesExplorer();
+        refreshAll();
+      })();
+    </script>
+  </body>
+</html>

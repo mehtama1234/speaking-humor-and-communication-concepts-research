@@ -1,0 +1,280 @@
+{
+  "id": "tsla-def14a-2026-10-19",
+  "company": "Tesla, Inc.",
+  "ticker": "TSLA",
+  "cik": "0001318605",
+  "sector": "Automotive & Clean Energy",
+  "source_type": "sec_def14a_proxy",
+  "form": "DEF 14A",
+  "filing_or_hearing_date": "2026-10-19",
+  "accession_number": "0001104659-26-116700",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465926116700/tm267596-1_def14a.htm",
+  "http_status": 200,
+  "paragraph_count": 52,
+  "word_count": 4933,
+  "sha256": "370c53ac27f604125b810beb9a9d4a079f4ea4ccc4440e7945a7dbbc28524cf4",
+  "clean_file": "raw-material/portals/company-comms/clean/tsla-def14a-2026-10-19.txt",
+  "doc_file": "raw-material/portals/company-comms/docs/tsla-def14a-2026-10-19.json",
+  "paragraphs": [
+    {
+      "index": 1,
+      "word_count": 36,
+      "text": "2026 has been a year of investment and progress for Tesla. We continued solidifying our foundation by strengthening our core vehicle, energy and services businesses as we build the infrastructure for our next phase of growth."
+    },
+    {
+      "index": 2,
+      "word_count": 147,
+      "text": "We also moved closer to a future of autonomous transportation and real-world super intelligence (\"SI\"). This year, we began producing Cybercab at Gigafactory Texas and expanded our Robotaxi service to more U.S. cities. FSD (Supervised) usage grew exponentially as we continued to gain users and expand into new markets. We surpassed over 10 million vehicles delivered, and the Model Y remains on track to be the best-selling vehicle this year of any kind, globally, as we achieved record deliveries in countries around the world. We launched the Tesla Semi, which will revolutionize the trucking industry, and unveiled the long-awaited Next Gen Roadster. We also made progress in energy generation and storage, with record deployments out of Megafactory Shanghai and production of the new Megapack 3 at our Megafactory in Texas. As SI infrastructure demand increases, energy storage will be critical to expand capacity from the existing grid."
+    },
+    {
+      "index": 3,
+      "word_count": 97,
+      "text": "At the same time, we continued developing the products and investing in the infrastructure required to provide them at scale, including building our Semi factory in Nevada and the first production lines for Optimus, and additional data center capacity to train our SI systems. Our recent investments in battery and chip manufacturing, including our Terafab initiative, will help secure the supply of critical components enabling us to offer products affordably on a mass market basis so that humanity may benefit. We remain focused on managing costs and maintaining the financial strength to support our ambitious long-term goals."
+    },
+    {
+      "index": 4,
+      "word_count": 93,
+      "text": "We have accomplished a great deal, but we are still at the early stages of what we believe Tesla can become. Our employees' innovation, hard work and dedication are essential to realizing that potential and creating lasting value for you, our shareholders. Your confidence in Tesla means a great deal to us, and we take the trust of our shareholders seriously. We listen to you, as your voices and votes help shape our governance and our future. And, as a Board, we want to continue hearing from as many of you as possible."
+    },
+    {
+      "index": 5,
+      "word_count": 84,
+      "text": "That includes retail investors, who face technological barriers to traditional voting. As a result, Tesla recently pioneered the creation of user-friendly practical tools to empower the voices of retail shareholders, which provide a no-fee, investor-directed voting process similar to those currently available to institutional investors. And because we believe all retail voices should be heard across the capital markets, we have made sure the framework supporting enrollment into voluntary retail voting programs would not only be available to Tesla, but to all public companies."
+    },
+    {
+      "index": 6,
+      "word_count": 122,
+      "text": "As we look ahead, we have the building blocks, vision and team necessary to achieve our bold yet worthwhile objectives. I am honored to serve on the Board alongside Elon Musk and JB Straubel, two technological visionaries whose leadership has helped make Tesla what it is today. The three of us are grateful to have been nominated to serve for another term on the Board of this extraordinary company. We understand that a steady and experienced hand during this time of rapid technological change is essential to Tesla's success. Therefore, your vote is critical to maintaining that leadership, and I ask you to vote FOR our re-election to the Board so we can continue guiding Tesla through our next phase of growth."
+    },
+    {
+      "index": 7,
+      "word_count": 38,
+      "text": "We have transformed numerous industries before, ranging from electric vehicles to battery storage systems. We could not be more excited to do it again, as we bring SI into the physical world. The best is yet to come."
+    },
+    {
+      "index": 8,
+      "word_count": 29,
+      "text": "A Tesla proposal to elect three Class I directors to serve for a term of three years, or until their respective successors are duly elected and qualified (\"Proposal One\")."
+    },
+    {
+      "index": 9,
+      "word_count": 29,
+      "text": "A Tesla proposal for the ratification of the appointment of PricewaterhouseCoopers LLP as Tesla's independent registered public accounting firm for the fiscal year ending December 31, 2026 (\"Proposal Three\")."
+    },
+    {
+      "index": 10,
+      "word_count": 41,
+      "text": "All shareholders as of the close of business on October 13, 2026 are cordially invited to attend the 2026 Annual Meeting virtually via the Internet at http://virtualshareholdermeeting.com/TSLA2026. We will also accommodate a limited number of shareholders in person at Gigafactory Texas."
+    },
+    {
+      "index": 11,
+      "word_count": 98,
+      "text": "We are providing our proxy materials to our shareholders over the Internet. This reduces our environmental impact and our costs, while ensuring our shareholders have timely access to this important information. Accordingly, shareholders of record at the close of business on October 13, 2026 will receive a Notice of Internet Availability of Proxy Materials (the \"Notice of Internet Availability\") with details on accessing these materials. Beneficial owners of Tesla common stock at the close of business on October 13, 2026 will receive separate notices on behalf of their brokers, banks or other intermediaries through which they hold shares."
+    },
+    {
+      "index": 12,
+      "word_count": 77,
+      "text": "Your vote is very important. Whether or not you plan to attend the 2026 Annual Meeting, we encourage you to read the proxy statement and vote as soon as possible. For specific instructions on how to vote your shares, please refer to the section entitled \"Questions and Answers About the 2026 Annual Meeting and Procedural Matters\" and the instructions on the Notice of Internet Availability or the notice you receive from your broker, bank or other intermediary."
+    },
+    {
+      "index": 13,
+      "word_count": 42,
+      "text": "In accordance with U.S. Securities and Exchange Commission (the \"SEC\") rules, we are providing access to our proxy materials over the Internet to our shareholders rather than in paper form, which reduces the environmental impact of our annual meeting and our costs."
+    },
+    {
+      "index": 14,
+      "word_count": 173,
+      "text": "Accordingly, if you are a shareholder of record, a one-page Notice of Internet Availability has been mailed to you on or about October 19, 2026. Shareholders of record may access the proxy materials on the website listed above or request a printed set of the proxy materials be sent to them by following the instructions in the Notice of Internet Availability. The Notice of Internet Availability also explains how you may request that we send future proxy materials to you by e-mail or in printed form by mail. If you choose the e-mail option, you will receive an e-mail next year with links to those materials and to the proxy voting site. We encourage you to choose this e-mail option, which will allow us to provide you with the information you need in a timelier manner, save us the cost of printing and mailing documents to you and conserve natural resources. Your election to receive proxy materials by e-mail or in printed form by mail will remain in effect until you terminate it."
+    },
+    {
+      "index": 15,
+      "word_count": 62,
+      "text": "If you are a beneficial owner, you will not receive a Notice of Internet Availability directly from us, but your broker, bank or other intermediary will forward you a notice with instructions on accessing our proxy materials and directing that organization how to vote your shares, as well as other options that may be available to you for receiving our proxy materials."
+    },
+    {
+      "index": 16,
+      "word_count": 82,
+      "text": "Please refer to the question entitled \"What is the difference between holding shares as a shareholder of record and as a beneficial owner?\" under \"Questions and Answers About the 2026 Annual Meeting and Procedural Matters\" below for important details regarding different forms of stock ownership. Please refer to the question entitled \"Who can help answer my questions?\" under \"Questions and Answers About the 2026 Annual Meeting and Procedural Matters\" below if you have any questions or require assistance with voting your shares."
+    },
+    {
+      "index": 17,
+      "word_count": 25,
+      "text": "References in this proxy statement to \"super intelligence\" or \"SI\" refer to the technologies and activities that we previously described as \"artificial intelligence\" or \"AI\"."
+    },
+    {
+      "index": 18,
+      "word_count": 30,
+      "text": "The discussions in this proxy statement contain forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995 reflecting our current expectations that involve risks and uncertainties."
+    },
+    {
+      "index": 19,
+      "word_count": 91,
+      "text": "The words \"anticipates,\" \"believes,\" \"continues,\" \"strives,\" \"could,\" \"design,\" \"drive,\" \"estimates,\" \"expects,\" \"future,\" \"goals,\" \"intends,\" \"likely,\" \"may,\" \"plans,\" \"potential,\" \"seek,\" \"sets,\" \"shall,\" \"should,\" \"spearheads,\" \"spurring,\" \"will,\" \"would\" and similar expressions are intended to identify forward-looking statements, although not all forward-looking statements contain these identifying words. We may not actually achieve the plans, intentions or expectations disclosed in our forward-looking statements, and you should not place undue reliance on our forward-looking statements. Actual results or events could differ materially from the plans, intentions and expectations disclosed in the forward-looking statements that we make."
+    },
+    {
+      "index": 20,
+      "word_count": 103,
+      "text": "These forward-looking statements involve risks and uncertainties that could cause our actual results to differ materially from those in the forward-looking statements, including, without limitation, those risks (i) set forth in Part I, Item 1A, \"Risk Factors\" of the Annual Report on Form 10-K for the fiscal year ended December 31, 2025 and (ii) that are otherwise described or updated from time to time in our other filings with the SEC. The discussion of such risks is not an indication that any such risks have occurred at the time of this filing. We do not assume any obligation to update any forward-looking statements."
+    },
+    {
+      "index": 21,
+      "word_count": 75,
+      "text": "Our unique business requires a unique approach to corporate governance, and our mission requires a long-term focus that we believe will ultimately maximize value to our employees and our shareholders. Governance at Tesla is thoughtfully designed to drive the cornerstone of good corporate governance: generating shareholder returns. Our corporate governance structure has facilitated several key decisions which have set Tesla up to achieve long-term success and our mission in building a world of amazing abundance."
+    },
+    {
+      "index": 22,
+      "word_count": 72,
+      "text": "We are able to make these and other similar bold and visionary decisions that have led to tremendous value creation because of our corporate governance structure. Ultimately, decisions like these are what differentiate Tesla from other companies. Moreover, these decisions contribute to our mission of building a world of amazing abundance. For more information on our mission and product ecosystem, please refer to our 2025 Impact Report, which is available at https://www.tesla.com/impact."
+    },
+    {
+      "index": 23,
+      "word_count": 129,
+      "text": "Our Board believes that hearing shareholder and stakeholder perspectives is a critical component of our Company's success. Our Board oversees the Company's regular engagement with our shareholders and is committed to being responsive. The Board maintains an active, year-round dialogue with our shareholders so that the Board and Company management can identify and consider the issues that matter most to our shareholders. This includes focused one-on-one meetings between our Board and institutional shareholders throughout the year that are designed to give shareholders an opportunity to better understand our strategy and governance, and allow our directors to become better informed about our shareholders' views and concerns. We pursue multiple avenues for shareholder engagement, including by holding video and teleconference meetings with our shareholders, and issuing periodic reports on our activities."
+    },
+    {
+      "index": 24,
+      "word_count": 34,
+      "text": "Hosting over 85 meetings (in-person and virtual) in preparation for the Annual Meeting of Shareholders in 2025 (the \"2025 Annual Meeting\"), connecting top shareholders with our Board and/or our investor relations or legal teams."
+    },
+    {
+      "index": 25,
+      "word_count": 76,
+      "text": "In 2025 and throughout 2026, we similarly offered multiple avenues for receiving feedback from our retail shareholders, including through direct outreach from the Company, events we hosted such as our Model S/X sunset and Roadster events, and our Shareholder Platform discussed below. Additionally, we keep shareholders up to date about the Company and our upcoming events through our Shareholder Platform. Please see \"Investor Outreach and Engagement - Shareholder Platform\" below for more information about this initiative."
+    },
+    {
+      "index": 26,
+      "word_count": 78,
+      "text": "Through the Board's engagement program discussed above, we have received, and continue to periodically receive, helpful input regarding a number of shareholder-related matters. Moreover, members of the Board and management from time to time seek input from our investors when considering important corporate actions, including our consideration of, and responses to, shareholder proposals that involve corporate governance and alignment with shareholder interests. We have taken a number of actions in recent years to remain responsive, including, without limitation:"
+    },
+    {
+      "index": 27,
+      "word_count": 50,
+      "text": "Repeatedly inviting our shareholders to vote on management proposals regarding certain governance-focused initiatives in response to shareholder proposals, including management proposals to eliminate applicable supermajority voting requirements, the most recent of which failed to pass at our 2025 Annual Meeting despite a shareholder participation rate on that proposal of 73.6%;"
+    },
+    {
+      "index": 28,
+      "word_count": 86,
+      "text": "Working extensively with the staff of the SEC's Division of Corporation Finance on a legal framework for voluntary retail voting programs that provide retail investors with a more user-friendly way to have their shares voted, while collaborating with proxy voting service providers to enhance the underlying technology. After months of discussions, we obtained a no-action letter from the SEC staff that makes this legal and technological framework available to Tesla and every other public company seeking to give retail investors practical tools to empower their voices;"
+    },
+    {
+      "index": 29,
+      "word_count": 107,
+      "text": "Amending our pledging policy to (i) cap the aggregate loan or investment amount that can be collateralized by the pledged stock of our CEO to the lesser of $3.5 billion and twenty-five percent (25%) of the total value of the pledged stock, and (ii) lower the percentage used to calculate (other than in the case of pledging permitted by the 2025 CEO Performance Award and the Implementation Agreement, each as defined below and as discussed herein) the maximum loan or investment amount borrowable by directors and officers (other than our CEO) based on the total value of such director's or officer's pledged stock from 25% to 15%;"
+    },
+    {
+      "index": 30,
+      "word_count": 111,
+      "text": "Publishing an Impact Report annually since 2019, where, in response to stakeholder and shareholder feedback, we have continued to provide disclosures on the culture we have built at Tesla, how we engage and aim to retain our employees, progress we are making on driving the sustainability of our business, the efficiency and safety of our products and how we manage risks in the supply chain, among many other topics. Information contained on, or accessible through, our website and in our Impact Report, or any other website or document, is not incorporated in, and is not part of, this proxy statement or any other report or filing we make with the SEC."
+    },
+    {
+      "index": 31,
+      "word_count": 57,
+      "text": "Our Board believes in maintaining shareholder confidence through, among other things, demonstrating its responsiveness to shareholder feedback and its commitment to corporate governance. As a recent example of our Board's responsiveness to shareholders, in 2025, our Board directed management to put forward a proposal to eliminate the supermajority voting requirements in our certificate of formation and bylaws."
+    },
+    {
+      "index": 32,
+      "word_count": 63,
+      "text": "In recent years, our Board has repeatedly asked shareholders to vote on binding resolutions to amend our certificate of formation or certificate of incorporation, as applicable, and our bylaws, in each case as in effect from time to time, to reduce director terms and/or to eliminate supermajority voting requirements. However, such amendments have failed to pass each time that the Board proposed them."
+    },
+    {
+      "index": 33,
+      "word_count": 85,
+      "text": "Initially, these votes failed due to low shareholder attendance at our annual meetings. As a result, beginning in 2022, we took active steps in an effort to further increase the participation rate of our retail investors through the development of our Shareholder Platform (discussed below), outreach campaigns, direct mailings, one-on-one engagements and through social media channels. The Board determined that, once total shareholder participation reached at least 65% at a shareholder meeting, it would again propose amendments to Tesla's certificate of formation and bylaws to"
+    },
+    {
+      "index": 34,
+      "word_count": 243,
+      "text": "eliminate supermajority voting requirements, as we disclosed in the proxy materials distributed in connection with our Annual Meeting of Shareholders in 2023 (\"2023 Annual Meeting\") and 2024 Annual Meeting. In advance of our 2024 Annual Meeting and 2025 Annual Meeting, to further support shareholder participation, we continued to expand our extensive outreach campaigns. Across those campaigns, we conducted, in the aggregate, over 170 meetings and other direct engagements with shareholders. At the 2024 Annual Meeting, our shareholder participation rate surpassed the 65% threshold, and the Board immediately fulfilled its commitment by directing management to put forward a proposal to eliminate the supermajority voting requirements in our certificate of formation and bylaws. We achieved a shareholder participation rate of 73.6% on this proposal at our 2025 Annual Meeting through our shareholder engagement efforts. However, notwithstanding achieving one of our highest shareholder participation rates, our 2025 management proposal to eliminate the supermajority voting requirements in our certificate of formation and bylaws received the support of approximately 39.4% of our total outstanding shares entitled to vote, failing to pass the standard required to approve the proposal. In light of these voting results, the Board determined not to repropose a binding declassification proposal or a binding proposal to eliminate the supermajority voting requirements at this time, but continues to welcome shareholder feedback on this topic through our engagement sessions. Furthermore, as previously discussed, the Board is consistently listening and receptive to taking further governance actions when appropriate."
+    },
+    {
+      "index": 35,
+      "word_count": 70,
+      "text": "At the same time, we will continue our efforts to further increase retail investor participation rates, including through our voluntary retail voting program (see the question entitled \"What is the Voluntary Retail Voting Program?\" under \"Questions and Answers About the 2026 Annual Meeting and Procedural Matters\" below for additional details), and an active communications campaign via our Shareholder Platform and social media channels encouraging retail shareholders to vote their shares."
+    },
+    {
+      "index": 36,
+      "word_count": 167,
+      "text": "In 2022, building on our efforts to enhance engagement among our retail shareholder base, Tesla launched our Shareholder Platform. Any Tesla shareholder, regardless of the size of their holdings, is not only able to sign up to stay informed about investor-related topics such as quarterly filings and event announcements, but also is eligible for selection to participate in in-person Tesla events such as our Cybercab launch event, Model S/X sunset event, the \"We, Robot\" event, Tesla Semi launch event, Investor Day and Cybertruck delivery event. Tesla has one of the largest retail shareholder bases of any public company. Our retail shareholders are incredibly engaged and tend to have a very strong understanding of the Company, and are an important base of feedback for our management and the Board. We will continue to build the system to maximize depth of engagement and reach. Our goal is for every retail shareholder who wants to engage with the Company to have a meaningful framework for interaction through the Shareholder Platform."
+    },
+    {
+      "index": 37,
+      "word_count": 152,
+      "text": "Beginning in 2020, we have conducted our annual meetings both in person and online through a live webcast and online shareholder tools. Our online format opens up engagement to all shareholders, regardless of the amount of stock owned or geography, and allows our substantial retail shareholder population to hear directly from our Board and management, as well as to submit questions online. At the same time, due to investor feedback and interest, we continue to also host our meetings in person, so shareholders have the opportunity to engage with our Board and management in person. Due to demand to attend the 2026 Annual Meeting in person, we will hold a lottery to fairly allocate the ability to attend the 2026 Annual Meeting in person. Please see the question entitled \"Can I attend the 2026 Annual Meeting?\" under \"Questions and Answers About the 2026 Annual Meeting and Procedural Matters\" below for additional details."
+    },
+    {
+      "index": 38,
+      "word_count": 109,
+      "text": "Tesla's Board currently consists of nine members who are divided into three classes with staggered three-year terms. Our bylaws permit the Board to establish by resolution the authorized number of directors, and nine directors are currently authorized. Any increase or decrease in the number of directors will be distributed among the three classes so that, as nearly as possible, each class will consist of an equal number of directors. The Board and the Nominating and Corporate Governance Committee evaluate the optimal size and composition of the Board on an ongoing basis, taking into account the operations and responsibilities of the Board and the expertise and experience of its membership."
+    },
+    {
+      "index": 39,
+      "word_count": 21,
+      "text": "Three candidates have been nominated for election as Class I directors at the 2026 Annual Meeting, each for a three-year term."
+    },
+    {
+      "index": 40,
+      "word_count": 86,
+      "text": "Upon recommendation of the Nominating and Corporate Governance Committee, the Board has nominated Elon Musk, Robyn Denholm and JB Straubel for election as Class I directors. Biographical information about each of the nominees is contained in the following section. A discussion of the qualifications, attributes and skills of each nominee that led the Board and the Nominating and Corporate Governance Committee to the conclusion that he or she should be elected or continue to serve as a director follows each of the director and nominee biographies."
+    },
+    {
+      "index": 41,
+      "word_count": 177,
+      "text": "If you are a shareholder of record and you sign your proxy card or vote by telephone or over the Internet but do not give instructions with respect to the voting of directors, your shares will be voted \"FOR\" the election of Messrs. Musk and Straubel and Ms. Denholm. Each of Messrs. Musk and Straubel and Ms. Denholm has accepted such nomination; however, in the event that a nominee is unable or declines to serve as a director at the time of the 2026 Annual Meeting, the proxies will be voted for any nominee who shall be designated by the Board to fill such vacancy. If you wish to give specific instructions with respect to the voting of directors, you may do so by indicating your instructions on your proxy card or when you vote by telephone or over the Internet. If you are a beneficial owner holding your shares in street name and you do not give voting instructions to your broker, bank or other intermediary, that organization will leave your shares unvoted on this matter."
+    },
+    {
+      "index": 42,
+      "word_count": 71,
+      "text": "The names of the members of the Board and Tesla's director nominees, their respective ages, their positions with Tesla and other biographical information as of October 19, 2026, are set forth below. Except for Messrs. Elon Musk (\"Mr. Musk\"), our Chief Executive Officer and a director, and Kimbal Musk (\"Mr. Kimbal Musk\"), a director, who are brothers, there are no other family relationships among any of our directors or executive officers."
+    },
+    {
+      "index": 43,
+      "word_count": 29,
+      "text": "As discussed above in \"Proposal One - Tesla Proposal to Elect Three Class I Directors,\" our Board is divided into three classes, as set forth in the chart below."
+    },
+    {
+      "index": 44,
+      "word_count": 24,
+      "text": "In addition to serving on the Board, some of our directors also serve on the Board's Committees, as set forth in the chart below."
+    },
+    {
+      "index": 45,
+      "word_count": 77,
+      "text": "In 2025, Tesla updated our Corporate Governance Guidelines to clarify that Board members are expected to invest the time and effort necessary to understand and oversee the implementation of the Company's business and financial strategies, including, without limitation, in areas such as sustainability and SI. For more information on our approach to sustainability and commitment to SI and product safety, please refer to the Product and Safety, Supply Chain and Environment sections of our 2025 Impact Report."
+    },
+    {
+      "index": 46,
+      "word_count": 85,
+      "text": "As our Chief Executive Officer, one of our founders and our largest shareholder, Mr. Musk brings historical knowledge, operational and technical expertise and continuity to the Board. Mr. Musk guided Tesla from an early-stage startup, through its IPO in 2010, to transformative growth into one of the most valuable companies in the world. Mr. Musk's leadership and unique vision to build the world's next generation of sustainable and accessible innovation has played a key role in our mission to build a world of amazing abundance."
+    },
+    {
+      "index": 47,
+      "word_count": 265,
+      "text": "Mr. Musk is the Technoking of Tesla and has served as our Chief Executive Officer since October 2008. Mr. Musk has also served as Chief Executive Officer, Chief Technical Officer and Chairman of Space Exploration Technologies Corporation, a company which develops and launches advanced rockets and spacecraft (\"SpaceX\"), since May 2002 and served as Chairman of the Board of SolarCity Corporation, a solar installation company (\"SolarCity\"), from July 2006 until its acquisition by us in November 2016. He has served as Chief Technology Officer and on the Board of X Corp., a social media company (\"X\"), since October 2022, and has served as the Chief Executive Officer and on the Board of X.AI Corp., an artificial intelligence company (\"xAI\"), since March 2023, in each case through the March 2025 merger of X and xAI. Following the March 2025 merger of X and xAI, he served as the President, Treasurer and Chief Executive Officer and on the board of directors of X.AI Holdings Corp. (\"xAI Holdings\"), which later became a subsidiary of SpaceX in February 2026. Mr. Musk is also a founder of The Boring Company (\"TBC\"), an infrastructure company, and Neuralink Corp., a company focused on developing brain-machine interfaces, where he serves as the Chief Executive Officer. Prior to SpaceX, Mr. Musk co-founded PayPal, an electronic payment system, which was acquired by eBay in October 2002, and Zip2 Corporation, a provider of Internet enterprise software and services, which was acquired by Compaq in March 1999. Mr. Musk also served on the board of directors of Endeavor Group Holdings, Inc. from April 2021 to June 2022."
+    },
+    {
+      "index": 48,
+      "word_count": 26,
+      "text": "Mr. Musk holds a B.A. in Physics from the University of Pennsylvania and a B.S. in Business from the Wharton School of the University of Pennsylvania."
+    },
+    {
+      "index": 49,
+      "word_count": 58,
+      "text": "Ms. Denholm brings nearly 30 years of executive leadership experience at both NYSE and Nasdaq listed companies, including significant risk management, financial and accounting expertise, as well as technology leadership experience. Ms. Denholm has extensive knowledge of both the automotive and technology industries, including serving as the Chief Financial Officer and Chief Operations Officer of two technology companies."
+    },
+    {
+      "index": 50,
+      "word_count": 360,
+      "text": "Ms. Denholm has been Chair of the Board since November 2018. In January 2021, Ms. Denholm joined Blackbird Ventures (\"Blackbird\"), a venture capital firm, as an Operating Partner, where she works with the founders of later-stage technology companies. In 2024, she transitioned to a role on Blackbird's board of directors. Ms. Denholm actively champions the Australian technology sector and was the Inaugural Chair of the Technology Council of Australia, and a board member until February 2026. She also sits on the board of three Australian-founded private technology companies. In 2025, Ms. Denholm chaired the Australian government's Strategic Examination of Research and Development, which published the Ambitious Australia report in 2026. She also founded TreeArc Investment Group in 2021, with a mission to invest in ventures that deliver a positive impact. The firm's investment portfolio spans environmental, venture capital and community-focused investments, and includes majority ownership in two professional basketball teams, the Sydney Kings and Sydney Flames, and majority ownership of the Women's National Basketball League in Australia. From January 2017 through June 2019, Ms. Denholm was with Telstra Corporation Limited, a telecommunications company (\"Telstra\"), where she served as Chief Financial Officer and Head of Strategy from October 2018 through June 2019, and Chief Operations Officer from January 2017 to October 2018. Prior to Telstra, from August 2007 to July 2016, Ms. Denholm was with Juniper Networks, Inc., a manufacturer of networking equipment, serving in executive roles including Executive Vice President, Chief Financial Officer and Chief Operations Officer. Prior to joining Juniper Networks, Ms. Denholm served in various executive roles at Sun Microsystems, Inc. from January 1996 to August 2007. Ms. Denholm also served at Toyota Motor Corporation Australia for seven years and at Arthur Andersen & Company for five years in various finance assignments. Ms. Denholm previously served as a director of ABB Ltd. Ms. Denholm is a Fellow of the Institute of Chartered Accountants of Australia/New Zealand, a member of the Australian Institute of Company Directors, and holds a Bachelor's degree in Economics from the University of Sydney and a Master's degree in Commerce and a Doctor of Business Administration (honoris causa) from the University of New South Wales."
+    },
+    {
+      "index": 51,
+      "word_count": 54,
+      "text": "Mr. Ehrenpreis is an acknowledged leader in the energy, technology, impact and venture capital industries, where he serves on several industry boards, and brings valuable insights in corporate governance, strategic growth and shareholder values. Mr. Ehrenpreis' tenure on Tesla's Board also provides the Company with stability and experience as it navigates through different challenges."
+    },
+    {
+      "index": 52,
+      "word_count": 337,
+      "text": "Mr. Ehrenpreis has been a venture capitalist since 1996. He is a founder and managing member of DBL Partners, a leading impact investing venture capital firm formed in 2015. Previously, he led the Energy Innovation practice at Technology Partners. Mr. Ehrenpreis has served on the board and Executive Committee, including as Annual Meeting Chairman of the National Venture Capital Association (NVCA). Mr. Ehrenpreis currently serves as the Chairman of the VCNetwork, the largest and most active California venture capital organization, and as the President of the Western Association of Venture Capitalists (WAVC), the oldest venture capital organization in California. Mr. Ehrenpreis is also deeply involved in the energy technology sector. He currently serves on the National Renewable Energy Laboratory (NREL) Advisory Council, the University of Texas at Austin Energy Institute Advisory Board, and the Stanford Precourt Institute for Energy Advisory Council, and has served on the advisory boards of many industry groups, including the American Council on Renewable Energy, the Cleantech Venture Network (Past Chairman of Advisory Board) and the Stanford Global Climate and Energy Project (GCEP). He was also Chairman of the Clean-Tech Investor Summit for nine years. Mr. Ehrenpreis served for years as the Chairman of the Silicon Valley Innovation & Entrepreneurship Forum (SVIEF) and on the Advisory Board of the Forum for Women Entrepreneurs (FWE). Mr. Ehrenpreis is an inductee of the International Green Industry Hall of Fame. In 2018, the National Venture Capital Association awarded Mr. Ehrenpreis with the industry's \"Outstanding Service Award\" for career contributions to the venture capital industry. In 2023, the Japan Society of Northern California honored Mr. Ehrenpreis with its 2023 Visionary Award for his \"Pioneering Leadership in Impact Investing and the Global Sustainability Community.\" Mr. Ehrenpreis was awarded the 2018 NACD Directorship 100 for his influential leadership in the boardroom and corporate governance community. Mr. Ehrenpreis has served on the board of directors of SpaceX since February 2026. Mr. Ehrenpreis holds a B.A. from the University of California, Los Angeles and a J.D. and M.B.A. from Stanford University."
+    }
+  ]
+}
