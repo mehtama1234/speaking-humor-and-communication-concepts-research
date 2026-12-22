@@ -1,0 +1,520 @@
+{
+  "id": "meta-def14a-2026-04-16",
+  "company": "Meta Platforms, Inc.",
+  "ticker": "META",
+  "cik": "0001326801",
+  "sector": "Social Platforms & Digital Ads",
+  "source_type": "sec_def14a_proxy",
+  "form": "DEF 14A",
+  "filing_or_hearing_date": "2026-04-16",
+  "accession_number": "0001628280-26-025532",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025532/meta-20260416.htm",
+  "http_status": 200,
+  "paragraph_count": 100,
+  "word_count": 4608,
+  "sha256": "f8b7275da63615411b7ab1a3654e607475e7f5da6f2f2afb030692cda9d8d42c",
+  "clean_file": "raw-material/portals/company-comms/clean/meta-def14a-2026-04-16.txt",
+  "doc_file": "raw-material/portals/company-comms/docs/meta-def14a-2026-04-16.json",
+  "paragraphs": [
+    {
+      "index": 1,
+      "word_count": 30,
+      "text": "I'd like to invite you to attend the 2026 Annual Meeting of Shareholders of Meta Platforms, Inc. to be held virtually on May 27, 2026, at 10:00 a.m. Pacific Time."
+    },
+    {
+      "index": 2,
+      "word_count": 35,
+      "text": "We'll begin the meeting with the items of business described in this proxy statement, including the election of directors, ratification of the appointment of our independent registered public accounting firm, and consideration of shareholder proposals."
+    },
+    {
+      "index": 3,
+      "word_count": 70,
+      "text": "I want to thank Dina Powell McCormick, Hock E. Tan, and Tracey T. Travis for their distinguished service as members of our board. Hock and Tracey will be retiring from our board when their terms conclude at the Annual Meeting. Dina is now a member of Meta's management team, helping guide the overall strategy and execution in her role as co-lead of our Meta Compute and Meta Small Business teams."
+    },
+    {
+      "index": 4,
+      "word_count": 73,
+      "text": "Meta remains focused on its mission to build the future of human connection and the technology that makes it possible. Over the past year, the board of directors worked closely with management as the company pursued its goals of building transformative experiences across its Family of Apps and Reality Labs products, as well as advancing Meta's vision to develop personal superintelligence. Meta delivered strong business performance, with 2025 revenue up 22% from 2024."
+    },
+    {
+      "index": 5,
+      "word_count": 97,
+      "text": "•We provided active oversight of Meta's AI strategy and infrastructure initiatives. We engaged actively with management and oversaw Meta's AI strategy and infrastructure initiatives across several vectors, including investments in key talent and technologies to drive product development; AI applications in the core business as well as the development of frontier models; and the scaling of infrastructure initiatives and investments in light of our expanded capacity requirements, including through key strategic and financial transactions. The AI landscape is rapidly evolving and the board will remain focused on these areas as the company navigates developments in this space."
+    },
+    {
+      "index": 6,
+      "word_count": 131,
+      "text": "•We evolved our committee structure, enhancing board effectiveness. In 2025, we restructured our board committees, establishing a new audit & privacy committee and a risk & strategy committee. Our audit & privacy committee provides oversight of key areas including accounting and financial reporting, the privacy program, and product and regulatory compliance, among others. Our risk & strategy committee provides oversight of core strategic business risks and opportunities, with a focus on forward-looking decision-making and risk calibration. We believe the new committee structure has enhanced board effectiveness, and our directors continue to provide valuable insights and perspectives on the company's most critical issues and decisions. These contributions are informed by their wide-ranging skills and experiences in senior leadership positions in both the public and private sectors in the United States and abroad."
+    },
+    {
+      "index": 7,
+      "word_count": 71,
+      "text": "•We remain focused on overseeing the company's youth safety and platform integrity efforts. Meta continues to evolve its products and policies to enable people to express themselves freely and to help keep abuse off of its platforms. The board provided oversight of management's initiatives in the areas of youth health and well-being, platform integrity, and content governance, with a focus on key risks, product development, compliance, and legal and regulatory matters."
+    },
+    {
+      "index": 8,
+      "word_count": 27,
+      "text": "Together with my fellow board members, I thank you for your support of Meta and look forward to continuing our important work as stewards of the company."
+    },
+    {
+      "index": 9,
+      "word_count": 35,
+      "text": "The 2026 Annual Meeting of Shareholders (Annual Meeting) of Meta Platforms, Inc. will be a virtual meeting of shareholders conducted via live audio webcast. You will be able to attend the Annual Meeting by visiting"
+    },
+    {
+      "index": 10,
+      "word_count": 53,
+      "text": "•To elect the twelve directors nominated by our board of directors, all of whom are currently serving on our board of directors, each to serve until the next annual meeting of shareholders and until his or her successor has been elected and qualified, or until his or her earlier death, resignation, or removal."
+    },
+    {
+      "index": 11,
+      "word_count": 24,
+      "text": "•To ratify the appointment of Ernst & Young LLP as our independent registered public accounting firm for the fiscal year ending December 31, 2026."
+    },
+    {
+      "index": 12,
+      "word_count": 60,
+      "text": "Only shareholders of record at the close of business on April 1, 2026 are entitled to notice of, and to vote at, the Annual Meeting or any adjournment or postponement thereof. The Notice of Internet Availability of Proxy Materials, proxy statement and form of proxy are being distributed and made available on the internet on or about April 16, 2026."
+    },
+    {
+      "index": 13,
+      "word_count": 38,
+      "text": "Whether or not you expect to attend the Annual Meeting, please vote at your earliest convenience by following the instructions in the Notice of Internet Availability of Proxy Materials or the proxy card you received in the mail."
+    },
+    {
+      "index": 14,
+      "word_count": 34,
+      "text": "This proxy statement summary highlights information described in more detail elsewhere in this proxy statement and does not contain all of the information you should consider. Please read the entire proxy statement before voting."
+    },
+    {
+      "index": 15,
+      "word_count": 57,
+      "text": "Our mission is to build the future of human connection and the technology that makes it possible. When Facebook launched in 2004, it changed the way people connect. Apps like Messenger, Instagram, and WhatsApp further empowered billions around the world. Now, Meta is moving beyond 2D screens toward experiences that foster deeper connections and unlock new possibilities."
+    },
+    {
+      "index": 16,
+      "word_count": 32,
+      "text": "We continued to invest based on our company priorities, with 82% of our 2025 total costs and expenses recognized in our Family of Apps segment and 18% in our Reality Labs segment."
+    },
+    {
+      "index": 17,
+      "word_count": 25,
+      "text": "For additional information about our 2025 financial results and community metrics, see our Annual Report on Form 10-K for the year ended December 31, 2025."
+    },
+    {
+      "index": 18,
+      "word_count": 21,
+      "text": "Our principles embody what we stand for and guide our approach to how we build technology for people and their relationships."
+    },
+    {
+      "index": 19,
+      "word_count": 23,
+      "text": "People deserve to be heard and to have a voice - even when that means defending the rights of people we disagree with."
+    },
+    {
+      "index": 20,
+      "word_count": 20,
+      "text": "We work to make technology accessible to everyone, and our business model is ads so our services can be free."
+    },
+    {
+      "index": 21,
+      "word_count": 21,
+      "text": "We have a responsibility to promote the best of what people can do together by keeping people safe and preventing harm."
+    },
+    {
+      "index": 22,
+      "word_count": 58,
+      "text": "We build and learn faster than anyone else. Acting with urgency, we don't wait until next week to do something we could do today. We continuously work to speed up our highest priority initiatives by methodically removing barriers that get in the way. It's about moving fast in one direction together - as a company and as individuals."
+    },
+    {
+      "index": 23,
+      "word_count": 44,
+      "text": "We emphasize long-term thinking that encourages us to extend the timeline for the impact we have, rather than optimizing for near-term wins. We should take on the challenges that will be the most impactful, even if the full results won't be seen for years."
+    },
+    {
+      "index": 24,
+      "word_count": 41,
+      "text": "We push ourselves to ship things that are not just good, but also awe-inspiring. We've already built technologies that are useful to billions of people. In our next chapter, we'll focus more on inspiring them as well, in everything we do."
+    },
+    {
+      "index": 25,
+      "word_count": 62,
+      "text": "We build the future of work that we want, with an in-person focus designed to support a strong, valuable experience for our people who work from the office, and a thoughtful and intentional approach to where we invest in remote work. This also means being early adopters of the future products we build to help people feel present together wherever they are."
+    },
+    {
+      "index": 26,
+      "word_count": 41,
+      "text": "We create a culture where we are straightforward and willing to have hard conversations with each other. At the same time, we are also respectful and when we share feedback, we recognize that many of the world's leading experts work here."
+    },
+    {
+      "index": 27,
+      "word_count": 35,
+      "text": "We are stewards of our company and our mission. We have a sense of responsibility for our collective success and to each other as teammates. It's about taking care of our company and each other."
+    },
+    {
+      "index": 28,
+      "word_count": 80,
+      "text": "Our board believes that having a diverse set of directors with complementary qualifications, expertise, experience, and backgrounds best ensures effective oversight, allows us to represent the interests of our shareholders, and provides practical insights and a range of perspectives. The skills and qualifications of our director nominees include distinguished leadership, CEO insights, global reach, industry experience, and governance expertise, and are more fully described in the sections of this proxy statement entitled \"Director Nominees and Executive Officers\" and \"Corporate Governance.\""
+    },
+    {
+      "index": 29,
+      "word_count": 29,
+      "text": "The following table provides summary information about our director nominees. See the sections of this proxy statement entitled \"Director Nominees and Executive Officers\" and \"Corporate Governance\" for more information."
+    },
+    {
+      "index": 30,
+      "word_count": 92,
+      "text": "In addition to the ongoing dialogue among our investors, senior executives, and Investor Relations team, including following quarterly earnings, Meta maintains a corporate governance-focused engagement program that includes meeting with shareholders throughout the year in various forums, including one-on-one dialogues and conferences. In these meetings, we discuss a range of topics, including our approach to board oversight, company strategy, corporate governance, executive compensation, and responsible business practices. We believe that regular, transparent, and constructive communication with our shareholders helps us to understand their perspectives and priorities and contributes to effective corporate governance."
+    },
+    {
+      "index": 31,
+      "word_count": 40,
+      "text": "Key shareholder engagement topics this past year included corporate governance and our board of directors, AI, platform integrity, youth safety, and sustainability. Our shareholder engagement program is more fully described in the section of this proxy statement entitled \"Shareholder Engagement.\""
+    },
+    {
+      "index": 32,
+      "word_count": 34,
+      "text": "We design our executive compensation programs to attract and retain a talented team of engineering, product, sales, and business professionals who can help achieve our mission through the successful pursuit of our company priorities."
+    },
+    {
+      "index": 33,
+      "word_count": 22,
+      "text": "For more information regarding our executive compensation philosophy and practices, see the section of this proxy statement entitled \"Compensation Discussion and Analysis.\""
+    },
+    {
+      "index": 34,
+      "word_count": 29,
+      "text": "The following table provides summary information about the proposals to be voted on at the Annual Meeting. See the pages of this proxy statement listed below for more information."
+    },
+    {
+      "index": 35,
+      "word_count": 21,
+      "text": "•Our slate of highly qualified director nominees represents broad and diverse backgrounds, experiences, and skill sets aligned to Meta's unique business."
+    },
+    {
+      "index": 36,
+      "word_count": 28,
+      "text": "2. The ratification of the appointment of Ernst & Young LLP as our independent registered public accounting firm for the fiscal year ending December 31, 2026 (page 38)"
+    },
+    {
+      "index": 37,
+      "word_count": 20,
+      "text": "•The audit & privacy committee has selected Ernst & Young LLP to serve as our independent registered public accounting firm."
+    },
+    {
+      "index": 38,
+      "word_count": 23,
+      "text": "•Ernst & Young LLP is an independent accounting firm with the breadth of expertise and knowledge necessary to effectively audit Meta's financial statements."
+    },
+    {
+      "index": 39,
+      "word_count": 26,
+      "text": "•We collaborate extensively with internal and external stakeholders on our AI data practices to help address key issues around the use of data in our models."
+    },
+    {
+      "index": 40,
+      "word_count": 27,
+      "text": "•Given our ongoing efforts to address this topic, our board of directors believes the requested report is unnecessary and would not provide additional benefit to our shareholders."
+    },
+    {
+      "index": 41,
+      "word_count": 23,
+      "text": "•We believe a triennial vote complements our goal of creating a compensation program that aligns pay with performance and enhances long-term shareholder value."
+    },
+    {
+      "index": 42,
+      "word_count": 22,
+      "text": "•Our board of directors believes the requested change is unnecessary and not in the long-term best interests of Meta and its shareholders."
+    },
+    {
+      "index": 43,
+      "word_count": 31,
+      "text": "•Our board of directors evaluates Meta's capital structure on a regular basis and continues to believe that our capital structure is in the best interests of the company and its shareholders."
+    },
+    {
+      "index": 44,
+      "word_count": 28,
+      "text": "•Our board of directors believes the requested change to our capital structure is unnecessary and not in the best interests of Meta and its shareholders at this time."
+    },
+    {
+      "index": 45,
+      "word_count": 20,
+      "text": "•Our existing disclosures about our capital structure and security ownership already provide transparency to the general public and our shareholders."
+    },
+    {
+      "index": 46,
+      "word_count": 24,
+      "text": "•Our board of directors remains committed to effective oversight and consideration of shareholder interests, regardless of which class of common stock our shareholders own."
+    },
+    {
+      "index": 47,
+      "word_count": 32,
+      "text": "•Our commitment to respecting human rights is reflected in our Corporate Human Rights Policy, which follows the approaches set out by the United Nations Guiding Principles on Business and Human Rights (UNGPs)."
+    },
+    {
+      "index": 48,
+      "word_count": 22,
+      "text": "•We have a strong record of human rights reporting and have published several reports around our human rights due diligence and impact."
+    },
+    {
+      "index": 49,
+      "word_count": 23,
+      "text": "•Our Transparency Center provides details on our content policies, including regular reports about our Community Standards enforcement and responses to content restriction requests."
+    },
+    {
+      "index": 50,
+      "word_count": 26,
+      "text": "•Our Community Standards outline our hateful conduct policy, which is central to our efforts to combat antisemitism and other forms of hateful conduct on our services."
+    },
+    {
+      "index": 51,
+      "word_count": 21,
+      "text": "•As part of developing our content policies, we gather input from stakeholders around the globe who have relevant expertise and experience."
+    },
+    {
+      "index": 52,
+      "word_count": 31,
+      "text": "•As we continue to build the future of human connection and the technology that makes it possible, we strive to do so in a way that supports a more sustainable world."
+    },
+    {
+      "index": 53,
+      "word_count": 34,
+      "text": "•We believe that the current structure of our compensation program supports our objectives of encouraging our executives to focus on our company priorities and rewarding high levels of impact with commensurate levels of compensation."
+    },
+    {
+      "index": 54,
+      "word_count": 25,
+      "text": "•Our board of directors believes the requested report is unnecessary and would not provide additional benefit to our shareholders in light of our existing practices."
+    },
+    {
+      "index": 55,
+      "word_count": 22,
+      "text": "•We already provide disclosure about personalizing content and ad recommendations on our platforms based on people's interactions with our generative AI features."
+    },
+    {
+      "index": 56,
+      "word_count": 23,
+      "text": "•Our board of directors provides robust oversight over privacy and product compliance issues, with specific oversight led by the audit & privacy committee."
+    },
+    {
+      "index": 57,
+      "word_count": 34,
+      "text": "•We have robust policies in place, including our Equal Employment Opportunity Policy and Code of Conduct, that prohibit discrimination on the basis of any legally protected characteristic, including U.S. citizenship, nationality, and national origin."
+    },
+    {
+      "index": 58,
+      "word_count": 46,
+      "text": "The following section provides information regarding our director nominees and executive officers as of April 16, 2026. Our executive officers are designated by, and serve at the discretion of, our board of directors. There are no family relationships among any of our directors or executive officers."
+    },
+    {
+      "index": 59,
+      "word_count": 164,
+      "text": "Our director nominees have diverse backgrounds and perspectives that enable them to provide valuable guidance on both strategic and operational issues. Our nominees have extensive leadership and compliance experience, as well as corporate governance expertise arising from service on other boards of directors. Many of our nominees have global business experience, including through service as Chief Executive Officer (CEO) or in other senior corporate leadership positions involving management of complex operations, business challenges, risks, and growth. Many nominees also have experience with technology or product innovation and development, entrepreneurship, finance, commerce, and the dynamics of our industry. In addition, several nominees have significant public sector experience from serving in high-level government positions, including experience with significant regulatory and public policy issues. Our board of directors benefits from these qualifications, as well as the perspective of our Chairman who has in-depth knowledge of our company through service as our founder and CEO. The skills and qualifications of our director nominees are more fully described below."
+    },
+    {
+      "index": 60,
+      "word_count": 35,
+      "text": "•We believe that Mr. Zuckerberg should serve as a member of our board of directors due to the perspective and experience he brings as our founder and CEO, and as our largest and controlling shareholder"
+    },
+    {
+      "index": 61,
+      "word_count": 39,
+      "text": "•Mr. Zuckerberg's vision and tenure as our founder, Chairman, and CEO provide our board of directors with unique and invaluable experience and understanding of our company's priorities and the needs of the people and businesses that use our services"
+    },
+    {
+      "index": 62,
+      "word_count": 51,
+      "text": "•Ambassador Kimmitt's legal and compliance experience, prior service in senior U.S. government roles and on outside boards, and international experience provide our board of directors with relevant skills and perspective to navigate the challenges of dynamic regulatory and geopolitical environments, execute on our strategic priorities, and provide effective oversight of management"
+    },
+    {
+      "index": 63,
+      "word_count": 23,
+      "text": "•Ambassador Kimmitt is a decorated combat veteran of the Vietnam War and attained the rank of Major General in the U.S. Army Reserve"
+    },
+    {
+      "index": 64,
+      "word_count": 34,
+      "text": "•We believe that Ms. Alford should serve as a member of our board of directors due to her extensive leadership, business, and compliance experience, as well as her experience with finance and product development"
+    },
+    {
+      "index": 65,
+      "word_count": 49,
+      "text": "•Ms. Alford's global business, leadership, and compliance experience in both operational and financial oversight roles, as well as her experience as a senior executive within the technology industry, provide our board of directors with insights related to our sector that are relevant to our evolving strategy, business, and operations"
+    },
+    {
+      "index": 66,
+      "word_count": 44,
+      "text": "•We believe that Mr. Andreessen should serve as a member of our board of directors due to his extensive leadership and business experience as an internet entrepreneur, venture capitalist, and technologist, as well as his service on numerous public and private boards of directors"
+    },
+    {
+      "index": 67,
+      "word_count": 23,
+      "text": "•Mr. Andreessen's finance and investment expertise, as well as his extensive leadership, business, technology, and entrepreneurship experience, support our strategic and operational decision-making"
+    },
+    {
+      "index": 68,
+      "word_count": 53,
+      "text": "•We believe that Mr. Arnold should serve as a member of our board of directors due to his extensive leadership and business experience as an entrepreneur, as well as his financial expertise and experience as an investor, including serving as a founder and chief executive officer of a multi-billion dollar energy-focused investment fund"
+    },
+    {
+      "index": 69,
+      "word_count": 28,
+      "text": "•Mr. Arnold's extensive leadership experience, as well as his experience as an investor, provide our board of directors with expertise to support oversight of corporate strategy and decision-making"
+    },
+    {
+      "index": 70,
+      "word_count": 43,
+      "text": "•We believe that Mr. Collison should serve as a member of our board of directors due to his extensive leadership, entrepreneurship, and business experience as chief executive officer of a large technology company, as well as his experience with product innovation and development"
+    },
+    {
+      "index": 71,
+      "word_count": 56,
+      "text": "•Mr. Collison's extensive leadership, entrepreneurship, business, technology, and product innovation and development experience, as well as his deep understanding of the dynamics of our industry as chief executive officer and co-founder of a large technology company, provide our board of directors with insights related to the management of technology companies and dynamics of a founder-led company"
+    },
+    {
+      "index": 72,
+      "word_count": 51,
+      "text": "•We believe that Mr. Elkann should serve as a member of our board of directors due to his extensive leadership and global business experience as chief executive officer of one of the largest European investment companies, as well as his experience with business strategy and development at multinational consumer product companies"
+    },
+    {
+      "index": 73,
+      "word_count": 37,
+      "text": "•Mr. Elkann's global experience and long-term perspective, as well as his service on other public company boards of directors, provide our board of directors with insights to oversee our corporate strategy as a large, global technology company"
+    },
+    {
+      "index": 74,
+      "word_count": 43,
+      "text": "•We believe that Mr. Houston should serve as a member of our board of directors due to his extensive leadership, entrepreneurship, and business experience as chief executive officer of a large technology company, as well as his experience with product innovation and development"
+    },
+    {
+      "index": 75,
+      "word_count": 56,
+      "text": "•Mr. Houston's extensive leadership, entrepreneurship, business, technology, and product innovation and development experience, as well as his deep understanding of the dynamics of our industry as chief executive officer and founder of a large technology company, provide our board of directors with insights related to the management of technology companies and dynamics of a founder-led company"
+    },
+    {
+      "index": 76,
+      "word_count": 44,
+      "text": "•We believe that Ms. Killefer should serve as a member of our board of directors due to her extensive leadership and compliance experience in both the public and private sector, as well as her finance experience and extensive service on other boards of directors"
+    },
+    {
+      "index": 77,
+      "word_count": 45,
+      "text": "•Ms. Killefer provides our board of directors with strong oversight gained through her experience as a trusted advisor and strategist working with leaders of corporations and governments, as well as relevant skills and perspectives to navigate the challenges of the dynamic regulatory and geopolitical environments"
+    },
+    {
+      "index": 78,
+      "word_count": 45,
+      "text": "•We believe that Mr. Songhurst should serve as a member of our board of directors due to his extensive experience in technology, including enterprise Software as a Service (SaaS), AI, and deep tech, and his ability to provide strategic insights into market trends and innovation"
+    },
+    {
+      "index": 79,
+      "word_count": 36,
+      "text": "•Mr. Songhurst's extensive experience in technology investment and corporate strategy, as well as his deep understanding of mergers and acquisition processes and integration strategies, provide our board of directors with insights in strategic direction and oversight"
+    },
+    {
+      "index": 80,
+      "word_count": 48,
+      "text": "•We believe that Mr. White should serve as a member of our board of directors due to his extensive leadership and business experience as president and chief executive officer of the world's leading mixed martial arts organization, including his experience in driving growth, brand expansion, and user engagement"
+    },
+    {
+      "index": 81,
+      "word_count": 37,
+      "text": "•Mr. White's experience in scaling a global sports, media, and entertainment business, including his expertise in digital content distribution and building brands, provides our board of directors with insights relevant to our evolving strategy, business, and operations"
+    },
+    {
+      "index": 82,
+      "word_count": 45,
+      "text": "•We believe that Mr. Xu should serve as a member of our board of directors due to his extensive leadership, entrepreneurship, and business experience as chief executive officer of a large technology company, as well as his experience with product innovation and the consumer experience"
+    },
+    {
+      "index": 83,
+      "word_count": 56,
+      "text": "•Mr. Xu's extensive leadership, entrepreneurship, business, technology, and product innovation and development experience, as well as his deep understanding of the dynamics of our industry as chief executive officer and founder of a large technology company, provide our board of directors with insights related to the management of technology companies and dynamics of a founder-led company"
+    },
+    {
+      "index": 84,
+      "word_count": 52,
+      "text": "Our board of directors has set the authorized number of directors at twelve, effective as of the 2026 Annual Meeting of Shareholders (Annual Meeting). The following twelve individuals are nominated for election to the board of directors at the Annual Meeting, all of whom are currently serving on our board of directors:"
+    },
+    {
+      "index": 85,
+      "word_count": 81,
+      "text": "If elected, each of these individuals will serve until the next annual meeting of shareholders and until his or her successor has been elected and qualified, or until his or her earlier death, resignation, or removal. In the event that any nominee for any reason is unable or unwilling to stand for election, the proxies will be voted for such substitute nominee as our board of directors may determine or we may adjust the authorized number of directors of the board."
+    },
+    {
+      "index": 86,
+      "word_count": 44,
+      "text": "The relevant experiences, qualifications, attributes, or skills of each nominee that led our board of directors to recommend the above persons as a nominee for director are described in the sections of this proxy statement entitled \"Director Nominees and Executive Officers\" and \"Corporate Governance.\""
+    },
+    {
+      "index": 87,
+      "word_count": 96,
+      "text": "Our board of directors may establish the authorized number of directors from time to time by resolution. The current authorized number of directors is fourteen. Our board of directors has set the number of directors at twelve, effective as of the 2026 Annual Meeting of Shareholders, following Mr. Tan and Ms. Travis' retirement from the board. Each of our director nominees, if elected, will serve as a director until the next annual meeting of shareholders and until his or her successor has been elected and qualified, or until his or her earlier death, resignation, or removal."
+    },
+    {
+      "index": 88,
+      "word_count": 45,
+      "text": "Ambassador Kimmitt has significant responsibilities as our Lead Independent Director, including working with the Chairman to set agendas for meetings of our board of directors and having authority to call special meetings of our board of directors, and is appointed annually by our independent directors."
+    },
+    {
+      "index": 89,
+      "word_count": 30,
+      "text": "Our independent compensation, nominating & governance committee has sole authority to recommend nominees to our board of directors and recommend the appointment of candidates to our audit & privacy committee."
+    },
+    {
+      "index": 90,
+      "word_count": 21,
+      "text": "All of our director nominees are independent, with the exception of our CEO. All members of our standing committees are independent."
+    },
+    {
+      "index": 91,
+      "word_count": 35,
+      "text": "Out of our twelve director nominees, six have a tenure of less than five years, four have a tenure of between five and ten years, and two have a tenure of greater than ten years."
+    },
+    {
+      "index": 92,
+      "word_count": 112,
+      "text": "We believe that our current board structure is effective in supporting strong board leadership. The board of directors has determined in its judgment that the company benefits from having a combined Chairman and Chief Executive Officer (CEO) position at this time. Mr. Zuckerberg's unique perspective and experience, as highlighted more fully below, are valuable in setting the overall direction and business and product strategy for the company. As a counterbalance to Mr. Zuckerberg's combined Chairman and CEO role, the board has a strong Lead Independent Director role to further promote effective corporate governance. Our Lead Independent Director is appointed annually by our independent directors, and Ambassador Kimmitt currently serves in this role."
+    },
+    {
+      "index": 93,
+      "word_count": 109,
+      "text": "Mr. Zuckerberg brings valuable insight to our board of directors due to his perspective and experience as our founder and CEO. As a result of his leadership since our inception, Mr. Zuckerberg has unparalleled knowledge of our business, products, and operations, as well as experience navigating opportunities and challenges particular to our company. As our largest and controlling shareholder, Mr. Zuckerberg is also invested in our long-term success. Ambassador Kimmitt brings extensive governance, legal, and compliance experience, including through service in the public sector and experience navigating complex business opportunities and challenges in the private sector, and plays a significant and meaningful role in leading our board of directors."
+    },
+    {
+      "index": 94,
+      "word_count": 138,
+      "text": "The Chairman and the Lead Independent Director work together to facilitate effective oversight, governance, and policy- and decision-making by the board of directors. The Chairman and the Lead Independent Director collaborate to set the agenda for meetings of the board of directors, and each has the ability to include items on the agenda independent of the other with advance notice. In addition, either the Chairman or the Lead Independent Director may call special meetings of the board of directors. As Chairman, Mr. Zuckerberg presides over meetings of the board of directors. As our Lead Independent Director, Ambassador Kimmitt provides independent oversight and promotes effective communication between our board of directors and management, including Mr. Zuckerberg. As more fully described in our corporate governance guidelines, our Lead Independent Director role also includes the following authority and responsibilities, among others:"
+    },
+    {
+      "index": 95,
+      "word_count": 42,
+      "text": "•leading our board of directors in governance matters in coordination with our compensation, nominating & governance committee, including the evaluation of the performance of the CEO, the selection of committee chairs and memberships, and our annual board of directors and committee self-evaluations."
+    },
+    {
+      "index": 96,
+      "word_count": 106,
+      "text": "We believe that our current board structure enables independent board oversight. All of the standing committees of our board of directors are composed of independent directors. The board of directors also establishes ad hoc special committees of independent directors from time to time, as appropriate. We have a Lead Independent Director who has authority that mirrors that of the Chairman, including coordinating and setting board meeting agendas and the ability to call special meetings of the board of directors. Our Lead Independent Director regularly interacts with the independent directors on an individual basis, and also meets with the CEO and shares perspectives from the independent directors."
+    },
+    {
+      "index": 97,
+      "word_count": 54,
+      "text": "The independent compensation, nominating & governance committee reviews and approves the compensation of our CEO, including perquisites related to executive security. In addition, the performance of our Chairman and CEO is evaluated by all of the independent directors of the board, and our Lead Independent Director provides our CEO with feedback regarding his performance."
+    },
+    {
+      "index": 98,
+      "word_count": 155,
+      "text": "Our board of directors regularly reviews and reassesses our board committee membership and structure, including each committee's charter. In 2025, the board approved a new committee structure by establishing a new audit & privacy committee and a risk & strategy committee, and accordingly disbanding the audit & risk oversight committee and privacy & product compliance committee, in each case effective as of June 2025. As such, the current standing committees of the board are our audit & privacy committee, compensation, nominating & governance committee, and risk & strategy committee, each of which has the composition and responsibilities described below. Our board has adopted a written charter for each of these standing committees, which are available at investor.atmeta.com/leadership-and-governance. From time to time, the board of directors may also establish ad hoc committees to address particular matters. The charts below provide information about the membership and responsibilities of our standing committees, effective as of the Annual Meeting."
+    },
+    {
+      "index": 99,
+      "word_count": 51,
+      "text": "(1)Hock E. Tan and Tracey T. Travis currently serve as members of our audit & privacy committee. Our compensation, nominating & governance committee has recommended, and our board of directors has approved, that Peggy Alford and John Arnold be appointed to the audit & privacy committee effective as of May 2026."
+    },
+    {
+      "index": 100,
+      "word_count": 36,
+      "text": "•Each committee member satisfies the independence standards for audit committees established by applicable SEC rules and Nasdaq rules, is an independent director under Nasdaq rules, and otherwise meets the independence requirements under our FTC consent order."
+    }
+  ]
+}

@@ -86,6 +86,7 @@ def main() -> int:
                     assert page.locator("#plan-launch-lab").is_visible()
                     assert page.locator('.studio-header a[href="./pilot-kit.html"]').is_visible()
                     assert page.locator('.studio-header a[href="./domains.html"]').is_visible()
+                    assert page.locator('.studio-header a[href="./companies.html"]').is_visible()
                     assert page.locator('.studio-header a[href="./roleplay.html"]').is_visible()
                     assert "0/18 promoted" in page.locator("#epistemic-summary").inner_text()
                     assert "8 masterclasses" in page.locator("#epistemic-summary").inner_text()
@@ -817,7 +818,7 @@ def main() -> int:
                         assert dl_path is not None, "Expected downloaded backup file path"
                         exported_envelope = json.loads(Path(dl_path).read_text(encoding="utf-8"))
                         assert exported_envelope.get("backup_type") == "speaking_practice_studio_full_state"
-                        assert exported_envelope.get("schema_version") == "2.5"
+                        assert exported_envelope.get("schema_version") == "2.6"
                         assert exported_envelope.get("storage_key") == "speaking_practice_studio_state_v1"
                         assert len(exported_envelope.get("state", {}).get("practiceRecords", [])) >= 2
                         assert len(exported_envelope.get("state", {}).get("speechDiagnostics", [])) == 1
@@ -870,7 +871,7 @@ def main() -> int:
                         assert page.locator("#promotion-matrix-list .plan-item").count() == 18
                         assert page.locator("#novel-candidates-grid .item-card").count() == 15
 
-                        # 8. Check PWA manifest, service worker activation, and SW v17 cache name
+                        # 8. Check PWA manifest, service worker activation, and SW v18 cache name
                         manifest_ok = page.evaluate(
                             "fetch('./manifest.webmanifest').then(r => r.json()).then(m => m.name === 'Speaking Practice Studio')"
                         )
@@ -880,11 +881,12 @@ def main() -> int:
                         )
                         assert sw_ok, "PWA service worker failed to activate"
                         sw_src = (ROOT / "site/sw.js").read_text(encoding="utf-8")
-                        assert "speaking-practice-studio-v17" in sw_src, "Expected site/sw.js to contain speaking-practice-studio-v17"
+                        assert "speaking-practice-studio-v18" in sw_src, "Expected site/sw.js to contain speaking-practice-studio-v18"
                         assert "./red-team-coach.js" in sw_src and "./mastery-tracker.js" in sw_src, "Expected site/sw.js to precache Campaign 5 modules"
                         assert "./teleprompter-coach.js" in sw_src and "./workbook.html" in sw_src, "Expected site/sw.js to precache Campaign 6 assets"
                         assert "./domains.html" in sw_src and "./course-editorial.css" in sw_src, "Expected site/sw.js to precache Campaign 8 assets"
                         assert "./roleplay.html" in sw_src, "Expected site/sw.js to precache Campaign 9 ./roleplay.html"
+                        assert "./companies.html" in sw_src, "Expected site/sw.js to precache Campaign 10 ./companies.html"
 
                     # 9. Verify standalone shareable 2-minute listener check page
                     open_page(
@@ -952,7 +954,7 @@ def main() -> int:
                     wb_epistemic = page.locator("#wb-epistemic-banner").inner_text()
                     assert "Provisional" in wb_epistemic and "0/18" in wb_epistemic
                     assert page.locator("main.workbook-main").is_visible()
-                    for nav_href in ("./index.html", "./domains.html", "./studio.html", "./roleplay.html", "./workbook.html", "./pilot-kit.html", "./speaking-practice.html"):
+                    for nav_href in ("./index.html", "./domains.html", "./companies.html", "./studio.html", "./roleplay.html", "./workbook.html", "./pilot-kit.html", "./speaking-practice.html"):
                         assert page.locator(f'.studio-header a[href="{nav_href}"]').first.is_visible(), (
                             f"Missing unified nav link {nav_href} on workbook.html at width={width}"
                         )
@@ -990,11 +992,13 @@ def main() -> int:
                     assert "campaign 2" not in idx_body_lower, f"Stale 'Campaign 2' text found on index.html at width={width}"
                     assert "ten complementary" not in idx_body_lower, f"Stale 'ten complementary' text found on index.html at width={width}"
                     assert page.locator('.topnav a[href="./domains.html"]').is_visible()
+                    assert page.locator('.topnav a[href="./companies.html"]').is_visible()
                     assert page.locator('.topnav a[href="./studio.html"]').is_visible()
                     assert page.locator('.topnav a[href="./roleplay.html"]').is_visible()
                     assert page.locator('.topnav a[href="./pilot-kit.html"]').is_visible()
                     assert page.locator('.topnav a[href="./workbook.html"]').is_visible()
                     assert page.locator('.hero-actions a[href="./domains.html"]').is_visible()
+                    assert page.locator('.hero-actions a[href="./companies.html"]').is_visible()
                     assert page.locator('.hero-actions a[href="./studio.html"]').is_visible()
                     assert page.locator('.hero-actions a[href="./roleplay.html"]').is_visible()
                     assert page.locator('.hero-actions a[href="./pilot-kit.html"]').is_visible()
@@ -1193,7 +1197,7 @@ def main() -> int:
                         page.wait_for_selector(".c7-unit-deep-dive", timeout=10000)
                         overflow_course = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
                         assert not overflow_course, f"Horizontal overflow on {course_page} at width={width}"
-                        for nav_href in ("./index.html", "./domains.html", "./studio.html", "./roleplay.html", "./workbook.html", "./pilot-kit.html", "./speaking-practice.html"):
+                        for nav_href in ("./index.html", "./domains.html", "./companies.html", "./studio.html", "./roleplay.html", "./workbook.html", "./pilot-kit.html", "./speaking-practice.html"):
                             assert page.locator(f'.c7-topnav a[href="{nav_href}"]').first.is_visible(), (
                                 f"Missing unified nav link {nav_href} on {course_page} at width={width}"
                             )
@@ -1226,7 +1230,7 @@ def main() -> int:
                     page.wait_for_selector(".jump-index", timeout=10000)
                     overflow_sp = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
                     assert not overflow_sp, f"Horizontal overflow on speaking-practice.html at width={width}"
-                    for nav_href in ("./index.html", "./domains.html", "./studio.html", "./roleplay.html", "./workbook.html", "./pilot-kit.html", "./speaking-practice.html"):
+                    for nav_href in ("./index.html", "./domains.html", "./companies.html", "./studio.html", "./roleplay.html", "./workbook.html", "./pilot-kit.html", "./speaking-practice.html"):
                         assert page.locator(f'nav.top a[href="{nav_href}"]').first.is_visible(), (
                             f"Missing unified nav link {nav_href} on speaking-practice.html at width={width}"
                         )
@@ -1252,7 +1256,7 @@ def main() -> int:
                     assert "Provisional" in dom_epistemic and "0/18" in dom_epistemic, (
                         f"Missing provisional 0/18 notice on domains.html at width={width}: {dom_epistemic}"
                     )
-                    for nav_href in ("./index.html", "./domains.html", "./studio.html", "./roleplay.html", "./workbook.html", "./pilot-kit.html", "./speaking-practice.html"):
+                    for nav_href in ("./index.html", "./domains.html", "./companies.html", "./studio.html", "./roleplay.html", "./workbook.html", "./pilot-kit.html", "./speaking-practice.html"):
                         assert page.locator(f'.c7-topnav a[href="{nav_href}"]').first.is_visible(), (
                             f"Missing unified nav link {nav_href} on domains.html at width={width}"
                         )
@@ -1286,7 +1290,7 @@ def main() -> int:
                     assert "Provisional" in rp_epistemic and "0/18" in rp_epistemic, (
                         f"Missing provisional 0/18 notice on roleplay.html at width={width}: {rp_epistemic}"
                     )
-                    for nav_href in ("./index.html", "./domains.html", "./studio.html", "./roleplay.html", "./workbook.html", "./pilot-kit.html", "./speaking-practice.html"):
+                    for nav_href in ("./index.html", "./domains.html", "./companies.html", "./studio.html", "./roleplay.html", "./workbook.html", "./pilot-kit.html", "./speaking-practice.html"):
                         assert page.locator(f'.c7-topnav a[href="{nav_href}"]').first.is_visible(), (
                             f"Missing unified nav link {nav_href} on roleplay.html at width={width}"
                         )
@@ -1419,6 +1423,173 @@ def main() -> int:
                     )
                     overflow_rp_proto = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
                     assert not overflow_rp_proto, f"Horizontal overflow on roleplay.html?arena=toString at width={width}"
+
+                    # 17. Verify Company & Executive Communication Atlas (site/companies.html) at both 390px & 1280px
+                    open_page(f"http://127.0.0.1:{port}/site/companies.html")
+                    page.wait_for_selector("#company-selector-grid .co-company-btn", timeout=10000)
+                    overflow_co = page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
+                    assert not overflow_co, f"Horizontal overflow on companies.html at width={width}"
+                    co_epistemic = page.locator("#companies-epistemic-banner").inner_text()
+                    assert "Provisional" in co_epistemic and "0/18" in co_epistemic, (
+                        f"Missing provisional 0/18 notice on companies.html at width={width}: {co_epistemic}"
+                    )
+                    for nav_href in (
+                        "./index.html",
+                        "./domains.html",
+                        "./companies.html",
+                        "./studio.html",
+                        "./roleplay.html",
+                        "./workbook.html",
+                        "./pilot-kit.html",
+                        "./speaking-practice.html",
+                        "./curriculum.html",
+                    ):
+                        assert page.locator(f'.c7-topnav a[href="{nav_href}"]').first.is_visible(), (
+                            f"Missing unified nav link {nav_href} on companies.html at width={width}"
+                        )
+                    assert page.locator('.c7-topnav a[href="./companies.html"]').first.get_attribute("aria-current") == "page", (
+                        f"Expected aria-current='page' on ./companies.html nav link at width={width}"
+                    )
+                    for svg_id in ("#svg-company-engine-map", "#svg-company-theme-prevalence"):
+                        co_svg_box = page.locator(svg_id).bounding_box()
+                        assert co_svg_box and co_svg_box["width"] > 0 and co_svg_box["height"] > 0, (
+                            f"Expected non-zero bounding box for {svg_id} on companies.html at width={width}, got {co_svg_box}"
+                        )
+
+                    atlas_companies = page.evaluate(
+                        "(window.SPEAKING_STUDIO_DATA && window.SPEAKING_STUDIO_DATA.company_communication_atlas && window.SPEAKING_STUDIO_DATA.company_communication_atlas.companies) || []"
+                    )
+                    assert len(atlas_companies) >= 10, (
+                        f"Expected >= 10 companies in SPEAKING_STUDIO_DATA.company_communication_atlas, got {len(atlas_companies)}"
+                    )
+                    total_co_cards = page.locator("#company-selector-grid .co-company-btn").count()
+                    assert total_co_cards == len(atlas_companies) and total_co_cards >= 10, (
+                        f"Expected {len(atlas_companies)} selectable company cards on companies.html, got {total_co_cards}"
+                    )
+
+                    # Interactive Sector / Engine / Theme filters & Reset
+                    first_sector = atlas_companies[0]["sector"]
+                    page.select_option("#filter-sector", first_sector)
+                    sector_count = page.locator("#company-selector-grid .co-company-btn").count()
+                    assert 1 <= sector_count < total_co_cards, (
+                        f"Expected sector filter '{first_sector}' to narrow cards, got {sector_count}/{total_co_cards}"
+                    )
+                    assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1"), (
+                        f"Horizontal overflow after sector filter on companies.html at width={width}"
+                    )
+                    page.locator("#filter-reset").click()
+                    assert page.locator("#company-selector-grid .co-company-btn").count() == total_co_cards
+
+                    first_engine = atlas_companies[0]["dominant_engine"]
+                    page.select_option("#filter-engine", first_engine)
+                    engine_count = page.locator("#company-selector-grid .co-company-btn").count()
+                    assert 1 <= engine_count < total_co_cards, (
+                        f"Expected engine filter '{first_engine}' to narrow cards, got {engine_count}/{total_co_cards}"
+                    )
+                    assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1"), (
+                        f"Horizontal overflow after engine filter on companies.html at width={width}"
+                    )
+                    page.locator("#filter-reset").click()
+                    assert page.locator("#company-selector-grid .co-company-btn").count() == total_co_cards
+
+                    theme_options = page.eval_on_selector_all(
+                        "#filter-theme option", "opts => opts.map(o => o.value).filter(v => v !== 'all')"
+                    )
+                    assert len(theme_options) >= 6, f"Expected >= 6 theme filter options, got {len(theme_options)}"
+                    page.select_option("#filter-theme", theme_options[0])
+                    theme_count = page.locator("#company-selector-grid .co-company-btn").count()
+                    assert 1 <= theme_count <= total_co_cards, (
+                        f"Expected theme filter '{theme_options[0]}' to show >= 1 card, got {theme_count}"
+                    )
+                    assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1"), (
+                        f"Horizontal overflow after theme filter on companies.html at width={width}"
+                    )
+                    page.locator("#filter-reset").click()
+                    assert page.locator("#company-selector-grid .co-company-btn").count() == total_co_cards
+                    assert f"Showing {total_co_cards} of {total_co_cards}" in page.locator("#companies-visible-count").inner_text()
+
+                    # Interactive per-company dossier switcher
+                    initial_company_name = page.locator("#dossier-company-name").inner_text().strip()
+                    initial_spar_href = page.locator("#dossier-spar-link").get_attribute("href") or ""
+                    initial_flight_href = page.locator("#dossier-flight-link").get_attribute("href") or ""
+                    target_company = next(
+                        (
+                            c
+                            for c in atlas_companies[1:]
+                            if c.get("studio_deep_link") != initial_spar_href
+                            or c.get("flight_deep_link") != initial_flight_href
+                        ),
+                        atlas_companies[1],
+                    )
+                    target_ticker = target_company["ticker"]
+                    page.locator(f'#company-selector-grid .co-company-btn[data-ticker="{target_ticker}"]').click()
+                    assert page.locator("#dossier-ticker").inner_text().strip() == target_ticker
+                    updated_company_name = page.locator("#dossier-company-name").inner_text().strip()
+                    assert updated_company_name != initial_company_name and updated_company_name == target_company["company"]
+                    assert page.locator("#dossier-dimensions .co-dim-row").count() == 6
+                    assert page.locator("#dossier-raw-rates .co-raw-pill").count() == 6
+                    assert page.locator("#dossier-themes-chips .co-chip").count() >= 2
+                    assert len(page.locator("#dossier-moves-summary").inner_text().strip()) > 20
+                    assert len(page.locator("#dossier-spin-lens").inner_text().strip()) > 20
+                    excerpt_cards = page.locator("#dossier-excerpts .co-excerpt-card")
+                    assert excerpt_cards.count() >= 2, f"Expected >= 2 verbatim excerpts for {target_ticker}, got {excerpt_cards.count()}"
+                    for ex_idx in range(excerpt_cards.count()):
+                        card = excerpt_cards.nth(ex_idx)
+                        assert len(card.locator(".co-excerpt-quote").inner_text().strip()) > 20
+                        meta_txt = card.locator(".co-excerpt-meta").inner_text().strip()
+                        assert "202" in meta_txt or "201" in meta_txt, f"Expected filing date in excerpt meta: {meta_txt}"
+                        ex_url = card.locator("a.co-excerpt-link").get_attribute("href") or ""
+                        assert ex_url.startswith("https://"), f"Expected https:// SEC source URL, got {ex_url}"
+                    updated_spar_href = page.locator("#dossier-spar-link").get_attribute("href") or ""
+                    updated_flight_href = page.locator("#dossier-flight-link").get_attribute("href") or ""
+                    assert updated_spar_href.startswith("./studio.html?"), f"Unexpected spar deep-link: {updated_spar_href}"
+                    assert updated_flight_href.startswith("./studio.html?"), f"Unexpected flight deep-link: {updated_flight_href}"
+                    assert updated_spar_href != initial_spar_href or updated_flight_href != initial_flight_href, (
+                        f"Expected Studio deep-link to update when switching from {initial_company_name} to {updated_company_name}"
+                    )
+                    assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1"), (
+                        f"Horizontal overflow after switching dossier to {target_ticker} at width={width}"
+                    )
+
+                    # Clicking Studio deep-link from company dossier lands cleanly on studio.html with expected persona active
+                    spar_qs = urllib.parse.parse_qs(urllib.parse.urlparse(updated_spar_href).query)
+                    expected_persona = spar_qs.get("persona", [""])[0]
+                    assert expected_persona, f"Expected persona query param in {updated_spar_href}"
+                    page.locator("#dossier-spar-link").click()
+                    page.wait_for_selector("#epistemic-summary", timeout=10000)
+                    assert page.locator("#view-practice.is-active").is_visible(), (
+                        f"Expected Practice view active after clicking Studio deep-link {updated_spar_href} at width={width}"
+                    )
+                    assert page.locator("#sparring-arena-panel").is_visible()
+                    assert page.locator(f'#sparring-persona-bar [data-persona="{expected_persona}"].btn-dark').is_visible(), (
+                        f"Expected sparring persona '{expected_persona}' active after clicking {updated_spar_href} at width={width}"
+                    )
+                    assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1"), (
+                        f"Horizontal overflow after Studio deep-link from companies.html at width={width}"
+                    )
+
+                    # Flight deep-link from company dossier lands cleanly on studio.html with expected flight arena active
+                    open_page(f"http://127.0.0.1:{port}/site/{updated_flight_href.lstrip('./')}")
+                    page.wait_for_selector("#epistemic-summary", timeout=10000)
+                    assert page.locator("#flight-simulator-bar").is_visible()
+                    assert page.locator("#flight-sim-dock").is_visible()
+                    assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1"), (
+                        f"Horizontal overflow on flight deep-link {updated_flight_href} at width={width}"
+                    )
+
+                    # Malformed query param prototype safety (?company=toString) produces 0 page errors and falls back cleanly
+                    page_errors_before_co_proto = len(page_errors)
+                    open_page(f"http://127.0.0.1:{port}/site/companies.html?company=toString")
+                    page.wait_for_selector("#company-selector-grid .co-company-btn", timeout=10000)
+                    assert len(page_errors) == page_errors_before_co_proto, (
+                        f"Expected 0 page errors on companies.html?company=toString, got {page_errors[page_errors_before_co_proto:]}"
+                    )
+                    assert page.locator("#dossier-ticker").inner_text().strip() == atlas_companies[0]["ticker"], (
+                        f"Expected ?company=toString fallback to {atlas_companies[0]['ticker']}, got {page.locator('#dossier-ticker').inner_text().strip()}"
+                    )
+                    assert not page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1"), (
+                        f"Horizontal overflow on companies.html?company=toString at width={width}"
+                    )
                 finally:
                     if page is not None and not page.is_closed():
                         page.close()
@@ -1429,7 +1600,7 @@ def main() -> int:
 
     assert not console_errors, f"Console errors: {console_errors}"
     assert not page_errors, f"Page errors: {page_errors}"
-    print("PASS: Speaking Practice Studio full smoke test (390px & 1280px, Index + 8 Quick-Launch + 5-Engine SVG + Domains Page 14 Rooms & 8 SVGs + Roleplay Mode + Studio Schema 2.5 + 14-Arena Flight Simulator + 13-Persona Sparring + 15 Deep-Link Routes + Teleprompter Coach + Next-Beat Recommender + Offline Field Workbook 63 Cards & Sections 2E/2F + Curriculum & Units 1-6 Deep-Why/SVGs + Readable Course Book + Rehearsal + Rhetoric + Track B Proofs + Track C Voice Sparring + Adaptive Gauntlet & Delta Replay + Archetype Explorer + Acoustic Mirror + PWA SW v17 + Listener Check + Track D Pilot Kit, 0 errors)")
+    print("PASS: Speaking Practice Studio full smoke test (390px & 1280px, Index + 8 Quick-Launch + 5-Engine SVG + Domains Page 14 Rooms & 8 SVGs + Companies Atlas 12 Companies & 2 SVGs + Roleplay Mode + Studio Schema 2.6 + 14-Arena Flight Simulator + 13-Persona Sparring + 15 Deep-Link Routes + Teleprompter Coach + Next-Beat Recommender + Offline Field Workbook 63 Cards & Sections 2E/2F + Curriculum & Units 1-6 Deep-Why/SVGs + Readable Course Book + Rehearsal + Rhetoric + Track B Proofs + Track C Voice Sparring + Adaptive Gauntlet & Delta Replay + Archetype Explorer + Acoustic Mirror + PWA SW v18 + Listener Check + Track D Pilot Kit, 0 errors)")
     return 0
 
 
