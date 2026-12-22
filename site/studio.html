@@ -28,6 +28,7 @@
           <a class="brand-title" href="./studio.html">Speaking Practice Studio</a>
           <a class="brand-back" href="./index.html">Atlas</a>
           <a class="brand-back" href="./domains.html">Domains</a>
+          <a class="brand-back" href="./roleplay.html">Roleplay</a>
           <a class="brand-back" href="./workbook.html">Workbook</a>
           <a class="brand-back" href="./pilot-kit.html">Pilot Kit</a>
           <a class="brand-back" href="./curriculum.html">Curriculum</a>
@@ -67,22 +68,22 @@
         </div>
       </div>
 
-      <!-- CAMPAIGN 8: 1-CLICK 10-ARENA FLIGHT SIMULATOR LAUNCHER -->
+      <!-- CAMPAIGN 9: 1-CLICK 14-ARENA FLIGHT SIMULATOR LAUNCHER -->
       <section class="flight-sim-bar" id="flight-simulator-bar" aria-labelledby="flight-sim-heading">
         <div class="flight-sim-head">
           <div>
-            <p class="eyebrow" style="margin: 0 0 2px">10-Arena Speaking Flight Simulator</p>
+            <p class="eyebrow" style="margin: 0 0 2px">14-Arena Flight Simulator</p>
             <h2 id="flight-sim-heading" class="flight-sim-title">
               Pick your room. Jump straight to its matched tools.
             </h2>
           </div>
           <div class="flight-sim-meta">
-            <span class="badge badge-provisional">10 Rooms · 5 Matched Tools · 0/18 Promoted</span>
-            <a class="btn btn-sm" href="./domains.html">Read 4 Everyday Domain Guides &rarr;</a>
+            <span class="badge badge-provisional">14 Rooms · 6 Matched Tools · 0/18 Promoted</span>
+            <a class="btn btn-sm" href="./domains.html">Read All 8 Domain Guides &rarr;</a>
           </div>
         </div>
 
-        <div class="flight-arena-grid" id="flight-arena-grid" role="group" aria-label="Select one of 10 speaking arenas">
+        <div class="flight-arena-grid" id="flight-arena-grid" role="group" aria-label="Select one of 14 speaking arenas">
           <button class="flight-arena-btn" data-flight-arena="congressional_hearing" type="button">
             <span class="flight-arena-num">01</span>
             <span class="flight-arena-name">Congressional Hearing</span>
@@ -123,13 +124,29 @@
             <span class="flight-arena-num">10</span>
             <span class="flight-arena-name">Panels &amp; Impromptu Speaking</span>
           </button>
+          <button class="flight-arena-btn is-applied" data-flight-arena="sales_discovery_objections" type="button">
+            <span class="flight-arena-num">11</span>
+            <span class="flight-arena-name">Sales Discovery</span>
+          </button>
+          <button class="flight-arena-btn is-applied" data-flight-arena="tech_to_exec_translation" type="button">
+            <span class="flight-arena-num">12</span>
+            <span class="flight-arena-name">Tech-to-Exec</span>
+          </button>
+          <button class="flight-arena-btn is-applied" data-flight-arena="teaching_mentoring_feedback" type="button">
+            <span class="flight-arena-num">13</span>
+            <span class="flight-arena-name">Teaching &amp; Feedback</span>
+          </button>
+          <button class="flight-arena-btn is-applied" data-flight-arena="ceremonial_tribute_speeches" type="button">
+            <span class="flight-arena-num">14</span>
+            <span class="flight-arena-name">Ceremonial &amp; Tribute</span>
+          </button>
         </div>
 
         <div class="flight-sim-dock" id="flight-sim-dock" aria-live="polite">
           <div class="flight-dock-info">
             <strong id="flight-dock-label">Executive &amp; Board Q&amp;A</strong>
             <span id="flight-dock-summary">
-              Jump directly into the matched Playbook, Sparring Persona, Red-Team Profile, War-Room Brief, or Teleprompter Preset.
+              Jump directly into the matched Playbook, Sparring Persona, Red-Team Profile, War-Room Brief, Teleprompter Preset, or 2-Person Roleplay.
             </span>
           </div>
           <div class="flight-dock-actions">
@@ -148,6 +165,9 @@
             <button class="btn btn-sm btn-primary" id="btn-flight-teleprompter" data-flight-action="teleprompter" type="button">
               5. Teleprompter Preset
             </button>
+            <a class="btn btn-sm" id="btn-flight-roleplay" href="./roleplay.html?arena=executive_qa">
+              6. Partner Roleplay
+            </a>
           </div>
         </div>
       </section>
@@ -284,6 +304,10 @@
                 <option value="crisis_conflict_1on1">Crisis, Conflict &amp; Hard 1-on-1</option>
                 <option value="interview_fundraising_qa">Interviews &amp; Investor Q&amp;A</option>
                 <option value="panel_facilitation_impromptu">Panels &amp; Impromptu Speaking</option>
+                <option value="sales_discovery_objections">Sales Discovery &amp; Objection Handling</option>
+                <option value="tech_to_exec_translation">Tech-to-Exec &amp; Data Reviews</option>
+                <option value="teaching_mentoring_feedback">Teaching, Mentoring &amp; Hard Feedback</option>
+                <option value="ceremonial_tribute_speeches">Ceremonial, Tribute &amp; Life Speeches</option>
               </select>
             </div>
             <div class="field">
@@ -363,10 +387,14 @@
                 <option value="crisis_conflict_1on1">Crisis, Conflict &amp; Hard 1-on-1 (Angry Stakeholder)</option>
                 <option value="interview_fundraising_qa">Interviews &amp; Investor Q&amp;A (Skeptical VC / Bar-Raiser)</option>
                 <option value="panel_facilitation_impromptu">Panels &amp; Impromptu Speaking (Panel Moderator)</option>
+                <option value="sales_discovery_objections">Sales Discovery &amp; Objections (Skeptical Buyer)</option>
+                <option value="tech_to_exec_translation">Tech-to-Exec Translation (Non-Technical CEO)</option>
+                <option value="teaching_mentoring_feedback">Teaching &amp; Hard Feedback (Defensive Report)</option>
+                <option value="ceremonial_tribute_speeches">Ceremonial &amp; Tribute (Emotional Room)</option>
               </select>
             </div>
             <div class="field" style="margin: 0">
-              <label for="rt-sample-select">Quick-Load Everyday Domain Sample</label>
+              <label for="rt-sample-select">Quick-Load Domain Sample</label>
               <select class="select-input" id="rt-sample-select" style="width: 100%">
                 <option value="">Choose a sample talk...</option>
                 <option value="product_launch">Sample: Product Launch Pitch</option>
@@ -375,6 +403,10 @@
                 <option value="crisis_1on1">Sample: Crisis &amp; Hard 1-on-1</option>
                 <option value="investor_interview_pitch">Sample: Investor / Interview Q&amp;A</option>
                 <option value="panel_impromptu">Sample: Panel &amp; Impromptu Answer</option>
+                <option value="sales_discovery_pitch">Sample: Sales Discovery &amp; Objections</option>
+                <option value="tech_exec_review">Sample: Tech-to-Exec Architecture Review</option>
+                <option value="hard_feedback_1on1">Sample: Hard Feedback &amp; Coaching 1-on-1</option>
+                <option value="ceremonial_tribute_speech">Sample: Ceremonial &amp; Tribute Speech</option>
               </select>
             </div>
           </div>
@@ -678,7 +710,7 @@
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
             <div>
               <p class="eyebrow" style="margin-bottom: 4px">Horizon 2 · Live Adversarial Sparring Arena</p>
-              <h3 style="margin: 0">Spar Against 9 High-Stakes Personas (27 Escalating Rounds)</h3>
+              <h3 style="margin: 0">Spar Against 13 High-Stakes Personas (39 Escalating Rounds)</h3>
             </div>
             <span class="badge badge-provisional" id="sparring-round-badge">Round 1 of 3</span>
           </div>
@@ -696,6 +728,10 @@
             <button class="btn btn-sm" data-persona="angry_stakeholder" type="button">Angry Stakeholder / Hard 1-on-1</button>
             <button class="btn btn-sm" data-persona="skeptical_vc_bar_raiser" type="button">Skeptical VC / Bar-Raiser</button>
             <button class="btn btn-sm" data-persona="panel_moderator" type="button">Fast-Moving Panel Moderator</button>
+            <button class="btn btn-sm" data-persona="skeptical_enterprise_buyer" type="button">Skeptical Enterprise Buyer</button>
+            <button class="btn btn-sm" data-persona="nontechnical_ceo_review" type="button">Non-Technical CEO in Tech Review</button>
+            <button class="btn btn-sm" data-persona="defensive_direct_report" type="button">Defensive Direct Report</button>
+            <button class="btn btn-sm" data-persona="emotional_tribute_room" type="button">Emotional Tribute / Town-Hall Room</button>
           </div>
           <div class="prompt-callout" id="sparring-prompt-box" style="margin-top: 0"></div>
 

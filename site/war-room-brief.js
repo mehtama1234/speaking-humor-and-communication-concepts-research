@@ -742,6 +742,298 @@
         },
       ],
     },
+
+    sales_discovery_objections: {
+      id: "sales_discovery_objections",
+      label: "Sales Discovery & Objection Handling",
+      arena_id: "executive_qa",
+      wpm_band: "125–145 WPM (calm, curious discovery pace; slow down when naming price or risk)",
+      opening_pause: "1.0–1.5s pause after every diagnostic question so the buyer fills the silence with real pain",
+      pause_cadence: "1.5s full stop after asking 'what happens if nothing changes?' — never answer your own question",
+      acoustic_boundary: "Keep your voice level and unhurried; rushing after a price objection signals desperation, not value.",
+      non_fit:
+        "Do not run long multi-question discovery scripts when a buyer has already signed off on scope and only needs a 2-minute procurement confirmation.",
+      opening_beat_templates: [
+        {
+          beat_number: 1,
+          beat_name: "Beat 1 · Upfront Agenda & Safe Exit",
+          purpose: "Lower buyer guard in 15 seconds by making it safe to say no.",
+          script_template:
+            "Open with {audience} by stating a 20-minute agenda on {topic_stakes} and saying it is completely fine if we decide today is not a fit.",
+          delivery_cue: "Warm, even tone; downward pitch on 'not a fit' so it sounds genuine.",
+        },
+        {
+          beat_number: 2,
+          beat_name: "Beat 2 · Diagnose Cost of Inaction Before Pitching",
+          purpose: "Let the buyer quantify the real leak before you show a single slide.",
+          script_template:
+            "Ask {audience} where {topic_stakes} currently costs their team time, money, or missed targets—and stay quiet for 2 full seconds while they think.",
+          delivery_cue: "Ask one short question at a time; never stack three questions in one breath.",
+        },
+        {
+          beat_number: 3,
+          beat_name: "Beat 3 · Co-Create One Measurable Next Step",
+          purpose: "Anchor urgency in their timeline, not your end-of-quarter quota.",
+          script_template:
+            "Summarize the exact leak {audience} named on {topic_stakes} and propose one small, dated verification step they control.",
+          delivery_cue: "Pause cleanly after the proposal and let them react first.",
+        },
+      ],
+      expected_traps: [
+        {
+          trap_name: "Brush-Off ('Just Send Me an Email')",
+          attacker_pattern: "Tries to end the conversation politely without revealing whether real pain exists.",
+          track_a_label: "Track A (Agree + Make Saying No Safe)",
+          track_a_script: "Agree immediately to send a short note instead of pushing harder.",
+          track_b_label: "Track B (One-Line Diagnostic Filter)",
+          track_b_script: "Ask one plain question so the email actually fits {topic_stakes}: 'So I don't spam you, is this a priority this quarter or should I close the loop?'",
+          two_track_counter:
+            "Agree to send a brief note without pushiness (Track A), then ask one clean filter question about {topic_stakes} (Track B).",
+          linked_approach_num: 13,
+        },
+        {
+          trap_name: "Price Shock ('You're Way Too Expensive')",
+          attacker_pattern: "Anchors on sticker price before comparing it to the cost of keeping the broken workflow.",
+          track_a_label: "Track A (Label Without Discounting)",
+          track_a_script: "Acknowledge the sticker shock calmly ('It sounds like the upfront number feels steep next to your current tool').",
+          track_b_label: "Track B (Re-Anchor on Cost of Inaction)",
+          track_b_script: "Compare the fee directly to the measurable leak {audience} named on {topic_stakes} and offer a small pilot gate.",
+          two_track_counter:
+            "Label the price concern without reflexively discounting (Track A), then compare it to the ongoing cost of {topic_stakes} (Track B).",
+          linked_approach_num: 6,
+        },
+        {
+          trap_name: "Status-Quo Shield ('We Already Have a Vendor')",
+          attacker_pattern: "Uses existing contract inertia to shut down evaluation.",
+          track_a_label: "Track A (Respect the Current Setup)",
+          track_a_script: "Credit what their current vendor already handles well—never trash a competitor.",
+          track_b_label: "Track B (Isolate One Unsolved Gap)",
+          track_b_script: "Ask what one edge case around {topic_stakes} still forces manual workarounds today.",
+          two_track_counter:
+            "Respect their current vendor cleanly (Track A), then ask about the one gap still causing manual work on {topic_stakes} (Track B).",
+          linked_approach_num: 3,
+        },
+      ],
+    },
+
+    tech_to_exec_translation: {
+      id: "tech_to_exec_translation",
+      label: "Tech-to-Exec & Data Reviews",
+      arena_id: "executive_qa",
+      wpm_band: "130–145 WPM (measured executive brief; slow down on risk thresholds and options)",
+      opening_pause: "1.0s breath before delivering the 1-sentence business decision in plain words",
+      pause_cadence: "0.8–1.0s beat between the decision headline, the cost of waiting, and the 3-option menu",
+      acoustic_boundary: "Keep acoustic delivery steady and plain; technical depth is shown by clarity of tradeoffs, not fast jargon.",
+      non_fit:
+        "Do not strip away low-level protocol or statistical detail when presenting to a peer engineering review committee that specifically asked for proofs.",
+      opening_beat_templates: [
+        {
+          beat_number: 1,
+          beat_name: "Beat 1 · Decision Headline in Plain Words",
+          purpose: "Give executives the decision and business stake in the first 15 seconds with zero acronyms.",
+          script_template:
+            "Tell {audience} in one plain sentence what decision you need today on {topic_stakes} and what breaks for customers if we do nothing.",
+          delivery_cue: "Drop pitch on the decision sentence; hold 1 second before explaining why.",
+        },
+        {
+          beat_number: 2,
+          beat_name: "Beat 2 · Translate Risk Into Time, Dollars, or Customer Impact",
+          purpose: "Bridge engineering reality to executive scoreboards without dumbing down the truth.",
+          script_template:
+            "State the honest probability, blast radius, and cost of {topic_stakes} in everyday business units {audience} tracks.",
+          delivery_cue: "State uncertainty bands plainly—never pretend an estimate is a certainty.",
+        },
+        {
+          beat_number: 3,
+          beat_name: "Beat 3 · Three-Option Tradeoff Menu",
+          purpose: "Give the decision-maker real agency instead of a single take-it-or-leave-it demand.",
+          script_template:
+            "Lay out Option A (wait + named risk), Option B (targeted patch + cost), and Option C (full fix) for {topic_stakes}, then state your recommendation.",
+          delivery_cue: "Pause cleanly after naming your recommendation and let {audience} ask the first question.",
+        },
+      ],
+      expected_traps: [
+        {
+          trap_name: "Impatient Cut-Off ('Skip the Tech — What's the Bottom Line?')",
+          attacker_pattern: "Interrupts mid-walkthrough because the business impact was buried behind architecture details.",
+          track_a_label: "Track A (Instant 1-Sentence Headline)",
+          track_a_script: "Stop the technical walkthrough immediately and state the dollar, timeline, or outage stake in one sentence.",
+          track_b_label: "Track B (Offer Deep Dive On Demand)",
+          track_b_script: "State the recommendation on {topic_stakes} and offer to show the technical backup only if they want it.",
+          two_track_counter:
+            "Drop the walkthrough and deliver the 1-sentence business stake (Track A), then offer technical depth only on request for {topic_stakes} (Track B).",
+          linked_approach_num: 8,
+        },
+        {
+          trap_name: "False Certainty Demand ('Just Guarantee It Won't Fail')",
+          attacker_pattern: "Pushes an engineer or analyst to promise 100% safety on an uncertain system.",
+          track_a_label: "Track A (Refuse Fake Zero-Risk)",
+          track_a_script: "Say plainly that no complex system has zero risk, and give the honest failure rate or confidence band.",
+          track_b_label: "Track B (Pair Risk With Concrete Guardrail)",
+          track_b_script: "Name the automated rollback or monitoring tripwire protecting {topic_stakes} if the edge case triggers.",
+          two_track_counter:
+            "Refuse to promise fake zero-risk (Track A), and name the exact guardrail and rollback plan protecting {topic_stakes} (Track B).",
+          linked_approach_num: 14,
+        },
+        {
+          trap_name: "Scope-Creep Squeeze ('Can't We Do Both Features AND the Fix?')",
+          attacker_pattern: "Assumes engineering capacity is elastic and tries to avoid choosing a tradeoff.",
+          track_a_label: "Track A (Validate Goal Without Overpromising)",
+          track_a_script: "Acknowledge why both matter, then show the fixed capacity math plainly.",
+          track_b_label: "Track B (Force an Explicit Sequence Choice)",
+          track_b_script: "Ask {audience} which single risk on {topic_stakes} they want to carry if we pull engineers off the fix.",
+          two_track_counter:
+            "Show fixed team capacity without defensiveness (Track A), and ask {audience} to pick the explicit sequence for {topic_stakes} (Track B).",
+          linked_approach_num: 6,
+        },
+      ],
+    },
+
+    teaching_mentoring_feedback: {
+      id: "teaching_mentoring_feedback",
+      label: "Teaching, Mentoring & Hard Feedback",
+      arena_id: "crisis_conflict_1on1",
+      wpm_band: "120–138 WPM (calm, steady coaching pace; zero rush during tough observations)",
+      opening_pause: "1.2s calm breath to lower heat before naming the specific behavior",
+      pause_cadence: "1.5–2.0s pause after asking a Socratic question so the learner thinks out loud",
+      acoustic_boundary: "Keep vocal volume gentle and steady; sharpness or sarcasm triggers fight-or-flight and shuts down learning.",
+      non_fit:
+        "Do not use open-ended Socratic discovery questions during an active safety emergency or compliance breach where an immediate direct instruction is required.",
+      opening_beat_templates: [
+        {
+          beat_number: 1,
+          beat_name: "Beat 1 · Care + Clear Standard First",
+          purpose: "Signal respect and high expectations before naming the miss so threat drops.",
+          script_template:
+            "Open with {audience} by stating plainly that you want them to succeed on {topic_stakes}, which is why you are being direct.",
+          delivery_cue: "Warm, steady voice; avoid the 'compliment sandwich'—go straight to care + observation.",
+        },
+        {
+          beat_number: 2,
+          beat_name: "Beat 2 · One Observable Behavior & Impact",
+          purpose: "Describe what a camera would have recorded—zero mind-reading or character labels.",
+          script_template:
+            "Name one specific, dated moment from {topic_stakes} and its concrete impact on the team or work—never 'always' or 'never'.",
+          delivery_cue: "Stop after two sentences and pause 1.5 seconds.",
+        },
+        {
+          beat_number: 3,
+          beat_name: "Beat 3 · Socratic Question + One Shared Next Habit",
+          purpose: "Turn compliance into ownership by letting them help build the next check.",
+          script_template:
+            "Ask {audience} how they saw {topic_stakes} unfold, then agree on one observable habit to test before your next check-in.",
+          delivery_cue: "Hold silence after the question; let them speak without rescuing or lecturing.",
+        },
+      ],
+      expected_traps: [
+        {
+          trap_name: "Instant Defensiveness ('You're Blaming Me for Everyone Else!')",
+          attacker_pattern: "Reacts to perceived character judgment by deflecting blame onto workload or teammates.",
+          track_a_label: "Track A (Separate Person From Moment)",
+          track_a_script: "Clarify immediately that you are looking at one specific behavior, not questioning their effort or intent.",
+          track_b_label: "Track B (Anchor on What They Control Next)",
+          track_b_script: "Acknowledge the real workload pressure, then ask what single early-warning habit on {topic_stakes} is inside their control.",
+          two_track_counter:
+            "Separate the person from the single observed moment (Track A), then narrow to one controllable next habit on {topic_stakes} (Track B).",
+          linked_approach_num: 13,
+        },
+        {
+          trap_name: "Shutdown / Silent Compliance ('Fine, Whatever You Want')",
+          attacker_pattern: "Agrees on the surface while mentally checking out so nothing actually sticks.",
+          track_a_label: "Track A (Name the Tension Gently)",
+          track_a_script: "Pause and check in plainly ('I hear you saying fine, and it sounds like this landed hard—tell me what feels unfair').",
+          track_b_label: "Track B (Co-Design the Experiment)",
+          track_b_script: "Invite {audience} to propose one concrete adjustment on {topic_stakes} that works for both of you.",
+          two_track_counter:
+            "Surface the unspoken friction calmly (Track A), then invite {audience} to co-design the next step on {topic_stakes} (Track B).",
+          linked_approach_num: 11,
+        },
+        {
+          trap_name: "Expert Curse / Information Overload",
+          attacker_pattern: "Learner nods politely while drowning in abstract terms or five fixes at once.",
+          track_a_label: "Track A (One Mental Model + One Example)",
+          track_a_script: "Cut back to a single everyday analogy and one concrete before-and-after example.",
+          track_b_label: "Track B (Teach-Back Check)",
+          track_b_script: "Ask {audience} to walk through the next rep of {topic_stakes} in their own words.",
+          two_track_counter:
+            "Trim down to one concrete example (Track A), then verify understanding with a quick teach-back on {topic_stakes} (Track B).",
+          linked_approach_num: 1,
+        },
+      ],
+    },
+
+    ceremonial_tribute_speeches: {
+      id: "ceremonial_tribute_speeches",
+      label: "Ceremonial, Tribute & Life Speeches",
+      arena_id: "motivational_keynote",
+      wpm_band: "110–130 WPM (unhurried, grounded human cadence with room for breath and laughter)",
+      opening_pause: "1.5–2.0s quiet scan of the room before the first word so the room settles with you",
+      pause_cadence: "1.2–2.0s pause after a vivid human detail or emotional turn; never rush through feeling",
+      acoustic_boundary: "Do not chase theatrical polish or fake emotion; steady breath and honest pauses carry a room far better than loud volume.",
+      non_fit:
+        "Do not use extended narrative tribute pacing during a rapid operational status check or hostile cross-examination.",
+      opening_beat_templates: [
+        {
+          beat_number: 1,
+          beat_name: "Beat 1 · One Specific Camera-Ready Scene",
+          purpose: "Skip Hallmark clichés and drop the room straight into one real, lived moment.",
+          script_template:
+            "Open for {audience} with one concrete, sensory moment from {topic_stakes}—where we were, what was said, and one small human detail.",
+          delivery_cue: "Slow down on the small detail; look at one friendly face as you speak.",
+        },
+        {
+          beat_number: 2,
+          beat_name: "Beat 2 · Name the Human Trait Without Superlatives",
+          purpose: "Let the lived scene prove who they are instead of listing generic adjectives.",
+          script_template:
+            "Connect that one scene on {topic_stakes} to the everyday habit or kindness everyone in {audience} recognizes.",
+          delivery_cue: "Keep sentences short (10–16 words); pause if the room laughs or tears up.",
+        },
+        {
+          beat_number: 3,
+          beat_name: "Beat 3 · Simple Shared Carry-Forward & Close",
+          purpose: "Give the room one warm, memorable line they can hold onto after you sit down.",
+          script_template:
+            "Close {topic_stakes} by naming one thing {audience} will carry forward—and land cleanly on a simple toast or thank-you.",
+          delivery_cue: "Hold eye contact for 1.5 seconds after the final word before stepping back.",
+        },
+      ],
+      expected_traps: [
+        {
+          trap_name: "Voice Cracking / Emotion Rising Mid-Speech",
+          attacker_pattern: "Throat tightens mid-sentence, tempting you to rush, apologize, or abandon your notes.",
+          track_a_label: "Track A (Pause & Breathe Without Apology)",
+          track_a_script: "Stop speaking for 2 full seconds, take one slow nose breath, and let the room sit with you—the room is on your side.",
+          track_b_label: "Track B (Return to One Short Sentence)",
+          track_b_script: "Resume on a short, concrete line from {topic_stakes} rather than a long abstract clause.",
+          two_track_counter:
+            "Hold a calm 2-second breath without apologizing (Track A), then resume on the next short concrete line of {topic_stakes} (Track B).",
+          linked_approach_num: 17,
+        },
+        {
+          trap_name: "Inside-Joke Exclusion / Losing Half the Room",
+          attacker_pattern: "A private anecdote makes three friends laugh while 80% of the room feels left out.",
+          track_a_label: "Track A (One-Line Context Bridge)",
+          track_a_script: "Give a 10-word setup so every stranger in the room understands why the moment mattered.",
+          track_b_label: "Track B (Pivot to Universal Human Meaning)",
+          track_b_script: "Tie the small story on {topic_stakes} back to a trait everyone in {audience} can feel.",
+          two_track_counter:
+            "Add a 10-word plain setup for the whole room (Track A), then connect {topic_stakes} to a universal human detail (Track B).",
+          linked_approach_num: 1,
+        },
+        {
+          trap_name: "Rambling Ending / Cliché Drift",
+          attacker_pattern: "Stretches past 4 minutes with generic 'words cannot express' filler that drains the room's warmth.",
+          track_a_label: "Track A (Cut to the Anchor Line)",
+          track_a_script: "Skip extra anecdotes immediately once the core emotion has landed.",
+          track_b_label: "Track B (One-Breath Closing Toast)",
+          track_b_script: "Deliver one crisp 12-word closing line for {audience} on {topic_stakes} and stop.",
+          two_track_counter:
+            "Stop adding extra stories once the moment lands (Track A), and close {topic_stakes} with one crisp 12-word line (Track B).",
+          linked_approach_num: 8,
+        },
+      ],
+    },
   };
 
   const SAMPLE_BRIEFS = {
@@ -798,6 +1090,42 @@
       audience: "200 Industry Attendees & Fast-Moving Moderator",
       topicStakes:
         "Claim the floor cleanly on AI team workflows using a 3-beat answer (point, real example, clean handoff) in under 35 seconds",
+    },
+    sales_discovery_objections: {
+      id: "sales_discovery_objections",
+      label: "Sales Discovery: Disarming Price & Vendor Inertia",
+      eventType: "sales_discovery_objections",
+      canonicalJob: "proposal_or_recommendation",
+      audience: "VP of Operations & Procurement Lead",
+      topicStakes:
+        "Diagnose the real weekly cost of manual invoice reconciliation before pitching and earn a 2-week low-risk pilot",
+    },
+    tech_to_exec_translation: {
+      id: "tech_to_exec_translation",
+      label: "Tech-to-Exec: 6-Week Reliability Tradeoff Review",
+      eventType: "tech_to_exec_translation",
+      canonicalJob: "proposal_or_recommendation",
+      audience: "Non-Technical CEO & Revenue Leadership",
+      topicStakes:
+        "Translate checkout database saturation into plain customer-impact risk and win approval for a 3-week targeted fix before peak season",
+    },
+    teaching_mentoring_feedback: {
+      id: "teaching_mentoring_feedback",
+      label: "Hard Feedback 1-on-1: Missed Handoffs Without Defensiveness",
+      eventType: "teaching_mentoring_feedback",
+      canonicalJob: "correction_or_reframe",
+      audience: "Senior Engineer Leading Cross-Team Launches",
+      topicStakes:
+        "Address two late API handoffs using one concrete timestamped moment and co-design a Wednesday blocker check-in",
+    },
+    ceremonial_tribute_speeches: {
+      id: "ceremonial_tribute_speeches",
+      label: "Ceremonial Tribute: 3-Minute Retirement Toast",
+      eventType: "ceremonial_tribute_speeches",
+      canonicalJob: "opening_hook",
+      audience: "120 Colleagues, Family & Community Members",
+      topicStakes:
+        "Honor a retiring mentor with one vivid Tuesday-morning scene instead of clichés and land a warm, steady 3-minute farewell",
     },
   };
 

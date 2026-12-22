@@ -30,7 +30,7 @@ jobs:
           python3 -c '
           import json
           d = json.load(open("site/studio-data.json"))
-          assert d.get("schema_version") == "2.4"
+          assert d.get("schema_version") == "2.5"
           assert d["counts"]["approaches"] == 27
           assert d["counts"]["curricula"] == 11
           assert d["counts"]["communication_jobs"] == 18
@@ -48,9 +48,10 @@ jobs:
           assert d["counts"]["speaker_archetypes"] == 8
           assert d["counts"]["evidence_search_excerpts"] >= 300
           assert d["counts"]["everyday_domains"] == 4
-          assert d["counts"]["workbook_flashcards"] >= 47
-          assert d["counts"]["sparring_personas"] == 9
-          assert d["counts"]["flight_simulator_arenas"] == 10
+          assert d["counts"]["applied_domains"] == 4
+          assert d["counts"]["workbook_flashcards"] >= 63
+          assert d["counts"]["sparring_personas"] == 13
+          assert d["counts"]["flight_simulator_arenas"] == 14
           assert d["counts"]["promoted_jobs"] == 0
           assert d["counts"]["novel_candidates"] == 15
           assert all(j["status"] == "provisional_not_validated" for j in d["communication_jobs"])
@@ -65,7 +66,7 @@ jobs:
           m = json.load(open("site/manifest.webmanifest"))
           assert m["name"] == "Speaking Practice Studio"
           import pathlib
-          for req in ("site/sw.js", "site/acoustic-mirror.js", "site/speech-diagnostic.js", "site/listener-check.html", "site/pilot-kit.html", "site/domains.html", "analysis/novel-pattern-candidates.json", "analysis/deep-cross-corpus-synthesis.json", "analysis/deep-discourse-excerpts.json", "analysis/master-speaking-architecture.json", "analysis/adversarial-turn-analysis.json", "analysis/speaker-archetypes.json", "analysis/evidence-search-index.json", "analysis/everyday-domains-pack.json", "analysis/everyday-domains-pack.md"):
+          for req in ("site/sw.js", "site/acoustic-mirror.js", "site/speech-diagnostic.js", "site/listener-check.html", "site/pilot-kit.html", "site/domains.html", "site/roleplay.html", "analysis/novel-pattern-candidates.json", "analysis/deep-cross-corpus-synthesis.json", "analysis/deep-discourse-excerpts.json", "analysis/master-speaking-architecture.json", "analysis/adversarial-turn-analysis.json", "analysis/speaker-archetypes.json", "analysis/evidence-search-index.json", "analysis/everyday-domains-pack.json", "analysis/everyday-domains-pack.md", "analysis/applied-domains-pack.json", "analysis/applied-domains-pack.md"):
               assert pathlib.Path(req).is_file(), f"missing {req}"
           print("Studio bundle, promotion manifest, archetypes & PWA assets valid:", d["counts"])
           '

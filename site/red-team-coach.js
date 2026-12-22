@@ -69,6 +69,42 @@
         "Everyone in this room knows you either automate everything this year or your business disappears.",
       ].join(" "),
     },
+    sales_discovery_pitch: {
+      id: "sales_discovery_pitch",
+      label: "Sample: Sales Discovery & Objections",
+      text: [
+        "Our platform always cuts procurement cycles in half and completely removes manual billing errors for every enterprise team.",
+        "Customers see a 60% jump in renewal speed right away, which clearly proves your current vendor is holding you back.",
+        "Everyone in your industry knows you either upgrade this quarter or lose millions to faster competitors.",
+      ].join(" "),
+    },
+    tech_exec_review: {
+      id: "tech_exec_review",
+      label: "Sample: Tech-to-Exec Architecture Review",
+      text: [
+        "Migrating our monolith to event-driven microservices guarantees zero downtime and completely eliminates tail latency.",
+        "Benchmarks showed 4x higher throughput under synthetic load, which obviously proves we must pause all product work for two quarters.",
+        "Every senior engineer knows you either rewrite the core pipeline now or the whole system will inevitably collapse.",
+      ].join(" "),
+    },
+    hard_feedback_1on1: {
+      id: "hard_feedback_1on1",
+      label: "Sample: Hard Feedback & Coaching 1-on-1",
+      text: [
+        "You always miss handoff deadlines and never ask for help until a release is completely blocked.",
+        "Everyone on the squad noticed the last two launches slipped, which obviously means you are not taking ownership.",
+        "Clearly, you either fix your communication habits immediately or we cannot keep you on lead projects.",
+      ].join(" "),
+    },
+    ceremonial_tribute_speech: {
+      id: "ceremonial_tribute_speech",
+      label: "Sample: Ceremonial & Tribute Speech",
+      text: [
+        "Maya is truly the greatest leader in the world and everyone who ever met her was completely inspired every single day.",
+        "She never had a bad moment and always solved every crisis without question, proving that nobody can ever fill her shoes.",
+        "Clearly, words are impossible here because she changed millions of lives forever.",
+      ].join(" "),
+    },
   };
 
   const DOMAIN_ATTACK_PROFILES = {
@@ -188,6 +224,126 @@
           target_play:
             "Compress to a 3-beat answer (1-sentence point, 1 concrete example, clean handoff) in under 25 seconds.",
           trap_keywords: extractKeywords(target.phrase, ["point", "example", "narrower", "condition", "tradeoff"]),
+          epistemic_status: "provisional",
+        };
+      },
+    },
+    sales_discovery_objections: {
+      id: "rt_skeptical_enterprise_buyer",
+      persona_id: "skeptical_enterprise_buyer",
+      persona_label: "Skeptical Enterprise Buyer",
+      arena_id: "sales_discovery_objections",
+      label: "Sales Discovery & Objection Handling",
+      buildAttack(target) {
+        return {
+          id: "rt_skeptical_enterprise_buyer",
+          persona_id: "skeptical_enterprise_buyer",
+          persona_label: "Skeptical Enterprise Buyer",
+          arena_id: "sales_discovery_objections",
+          vulnerability_type: "premature_pitch",
+          vulnerability_label: "Premature Pitch / Unverified ROI",
+          flagged_phrase: target.phrase,
+          flagged_sentence: shortenQuote(target.sentence),
+          attack_prompt: `Every vendor tells me "${target.phrase}" ("${shortenQuote(target.sentence, 105)}"). We already have a vendor, we have no budget for a switch, and my team is slammed—just send me a one-pager.`,
+          interruption_prompt:
+            "Stop pitching features! Tell me in one sentence why this matters to my actual bottleneck, or let's end early.",
+          track_a_label: "Track A · Drop the Pitch + Diagnose Real Pain",
+          track_a_counter: `Fair—you should not switch vendors over a generic claim. Before I send anything, what is the one place where your current workflow still costs your team hours every week?`,
+          track_b_label: "Track B · Price-to-Cost-of-Inaction Check",
+          track_b_counter: `I hear that price and switching effort look high right now. If we measure just [one concrete leak] on a 2-week pilot with zero migration, would that be worth a 10-minute look—or should we close the file?`,
+          target_play:
+            "Stop defending the pitch immediately, ask one plain diagnostic question about their current leak, and offer a low-pressure exit.",
+          trap_keywords: extractKeywords(target.phrase, ["fair", "workflow", "bottleneck", "pilot", "cost"]),
+          epistemic_status: "provisional",
+        };
+      },
+    },
+    tech_to_exec_translation: {
+      id: "rt_nontechnical_ceo_review",
+      persona_id: "nontechnical_ceo_review",
+      persona_label: "Non-Technical CEO in Tech Review",
+      arena_id: "tech_to_exec_translation",
+      label: "Tech-to-Exec & Data Reviews",
+      buildAttack(target) {
+        return {
+          id: "rt_nontechnical_ceo_review",
+          persona_id: "nontechnical_ceo_review",
+          persona_label: "Non-Technical CEO in Tech Review",
+          arena_id: "tech_to_exec_translation",
+          vulnerability_type: "jargon_without_decision",
+          vulnerability_label: "Technical Jargon / Missing Business Trade-Off",
+          flagged_phrase: target.phrase,
+          flagged_sentence: shortenQuote(target.sentence),
+          attack_prompt: `You just said "${target.phrase}" ("${shortenQuote(target.sentence, 105)}"), and I still do not know what breaks for customers if we wait six months. Translate that into dollars, risk, and options—no acronyms.`,
+          interruption_prompt:
+            "Pause the architecture diagram — what exact decision do you need from me today, and what happens if I say no?",
+          track_a_label: "Track A · Plain-Language Business Impact First",
+          track_a_counter: `In plain terms: if we wait six months, [concrete customer or revenue impact] happens during peak load. Fixing it now takes [exact weeks/cost] and delays [named feature].`,
+          track_b_label: "Track B · Three-Option Decision Menu",
+          track_b_counter: `I am not asking for a blank check. Option A is do nothing and accept [clear risk]; Option B is a 3-week patch that buys us a year; Option C is the full fix. I recommend Option B because [one plain reason].`,
+          target_play:
+            "Drop every technical acronym, state the customer/cost consequence of waiting in sentence one, and put three clear options on the table.",
+          trap_keywords: extractKeywords(target.phrase, ["plain", "option", "risk", "customer", "decision"]),
+          epistemic_status: "provisional",
+        };
+      },
+    },
+    teaching_mentoring_feedback: {
+      id: "rt_defensive_direct_report",
+      persona_id: "defensive_direct_report",
+      persona_label: "Defensive Direct Report",
+      arena_id: "teaching_mentoring_feedback",
+      label: "Teaching, Mentoring & Hard Feedback",
+      buildAttack(target) {
+        return {
+          id: "rt_defensive_direct_report",
+          persona_id: "defensive_direct_report",
+          persona_label: "Defensive Direct Report",
+          arena_id: "teaching_mentoring_feedback",
+          vulnerability_type: "identity_label_attack",
+          vulnerability_label: "Character Label / Defensiveness Trigger",
+          flagged_phrase: target.phrase,
+          flagged_sentence: shortenQuote(target.sentence),
+          attack_prompt: `When you say "${target.phrase}" ("${shortenQuote(target.sentence, 105)}"), it feels like you are attacking me personally instead of looking at how overloaded our sprint was. Why am I getting blamed for everyone else's delays?`,
+          interruption_prompt:
+            "That's not fair — give me one specific moment you actually saw, not a blanket label!",
+          track_a_label: "Track A · Drop the Label + Name One Concrete Behavior",
+          track_a_counter: `You are right—saying "always" was unfair and too broad. Let me be specific: in Tuesday's handoff, the API spec arrived two days late without a heads-up, which stalled QA. I am raising this because I want you leading these launches cleanly.`,
+          track_b_label: "Track B · Socratic Check + Shared Next Habit",
+          track_b_counter: `Help me see what I missed on your workload that week. Going forward, what early-warning check—like a quick Wednesday ping—would let us spot blockers before Friday?`,
+          target_play:
+            "Retract blanket words ('always/never'), anchor on one observable timestamped behavior, state care/standards clearly, and ask a genuine Socratic question.",
+          trap_keywords: extractKeywords(target.phrase, ["specific", "behavior", "tuesday", "support", "check"]),
+          epistemic_status: "provisional",
+        };
+      },
+    },
+    ceremonial_tribute_speeches: {
+      id: "rt_emotional_tribute_room",
+      persona_id: "emotional_tribute_room",
+      persona_label: "Emotional Tribute / Town-Hall Room",
+      arena_id: "ceremonial_tribute_speeches",
+      label: "Ceremonial, Tribute & Life Speeches",
+      buildAttack(target) {
+        return {
+          id: "rt_emotional_tribute_room",
+          persona_id: "emotional_tribute_room",
+          persona_label: "Emotional Tribute / Town-Hall Room",
+          arena_id: "ceremonial_tribute_speeches",
+          vulnerability_type: "hollow_cliche",
+          vulnerability_label: "Hallmark Cliché / Empty Superlative",
+          flagged_phrase: target.phrase,
+          flagged_sentence: shortenQuote(target.sentence),
+          attack_prompt: `The room hears "${target.phrase}" ("${shortenQuote(target.sentence, 105)}") and feels polite distance—that line could be copied onto any farewell card. Give us one real, human moment only this person lived.`,
+          interruption_prompt:
+            "Cut the greeting-card adjectives — show us one specific Tuesday morning scene that proves who they are!",
+          track_a_label: "Track A · Replace Superlative With One Camera-Ready Scene",
+          track_a_counter: `Instead of big adjectives, let me take you to [exact day and place]: [one small, vivid human detail they did when nobody was watching]. That single moment tells you more about them than any trophy.`,
+          track_b_label: "Track B · Ground the Room + Simple Shared Toast",
+          track_b_counter: `Take a breath with me—what we will actually carry forward from [Name] is one daily habit: [concrete phrase or habit]. Raise your glass to that.`,
+          target_play:
+            "Cut every generic superlative, put the room inside one specific sensory moment, pause 1.5 seconds if emotion rises, and close with one simple shared line.",
+          trap_keywords: extractKeywords(target.phrase, ["moment", "scene", "detail", "habit", "pause"]),
           epistemic_status: "provisional",
         };
       },

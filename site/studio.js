@@ -3544,7 +3544,7 @@
     const clean = normalizeStore(store);
     return {
       backup_type: "speaking_practice_studio_full_state",
-      schema_version: "2.4",
+      schema_version: "2.5",
       storage_key: STORAGE_KEY,
       exported_at: new Date().toISOString(),
       counts: {
@@ -3580,11 +3580,11 @@
     downloadFile("speaking-studio-backup.json", JSON.stringify(envelope, null, 2), "application/json");
     const c = envelope.counts;
     setBackupStatus(
-      `Exported full backup (schema 2.4): ${c.practiceRecords} practice, ${c.listenerChecks} listener checks, ` +
+      `Exported full backup (schema 2.5): ${c.practiceRecords} practice, ${c.listenerChecks} listener checks, ` +
         `${c.talkBeats} talk beats, ${c.customSparringScenarios} custom sparring, ${c.deconstructions} deconstructions, ` +
         `${c.speechDiagnostics} diagnostics, ${c.warRoomBriefs} war-room briefs, ${c.redTeamRuns} red-team runs.`
     );
-    toast("Exported full local backup JSON (schema 2.4).");
+    toast("Exported full local backup JSON (schema 2.5).");
   });
 
   document.getElementById("btn-copy-backup-json")?.addEventListener("click", async () => {
@@ -3592,7 +3592,7 @@
     const jsonText = JSON.stringify(envelope, null, 2);
     try {
       await navigator.clipboard.writeText(jsonText);
-      setBackupStatus(`Copied full backup JSON to clipboard (${jsonText.length} chars, schema 2.4).`);
+      setBackupStatus(`Copied full backup JSON to clipboard (${jsonText.length} chars, schema 2.5).`);
       toast("Copied full backup JSON to clipboard.");
     } catch {
       setBackupStatus("Clipboard unavailable in this browser context — use Export Full Backup JSON instead.", true);
@@ -4667,6 +4667,162 @@
           model_response:
             "Monday morning, pick one recurring meeting, cut it in half, and open with the decision in sentence one. Back to you.",
           trap_keywords: ["monday", "one", "decision", "sentence", "cut", "action", "back", "clear", "short"],
+        },
+      ],
+    },
+    skeptical_enterprise_buyer: {
+      label: "Skeptical Enterprise Buyer",
+      engine: "Engine 1 & 2 · Pain-Before-Pitch Discovery, Objection Disarming & Co-Created Urgency",
+      rounds: [
+        {
+          trap: "The 'Just Send Me an Email' Brush-Off",
+          prompt:
+            "Look, I have five minutes before my next call. We already have a vendor for this—just email me your deck and I'll reach out if we ever need anything.",
+          interruption_prompt:
+            "Seriously, don't pitch me right now — either tell me why this matters in one line or send the email!",
+          target_play: "Agree cleanly to send a short note, make saying no safe, and ask one plain diagnostic question.",
+          model_response:
+            "Happy to send a two-line note—and if this isn't a priority this quarter, tell me and I will close the loop. Before I hit send, where does your current setup still force your team into manual work every week?",
+          trap_keywords: ["note", "priority", "close", "current", "manual", "where", "question", "loop", "safe"],
+        },
+        {
+          trap: "Sticker-Price Shock ('You're Double Our Current Vendor')",
+          prompt:
+            "I glanced at your pricing sheet—you're nearly twice what we pay today. Unless you can cut 40% off the top, there's nothing to talk about.",
+          interruption_prompt:
+            "Can you match their price or not? Yes or no!",
+          target_play: "Refuse to discount reflexively; label the sticker shock and compare price to the measurable cost of inaction.",
+          model_response:
+            "It sounds like the upfront fee looks steep next to your current contract, and I can't cut 40% off the license. You told me manual invoice rework costs your team 18 hours a week—should we test whether we cut that in half on a 2-week pilot before talking full price?",
+          trap_keywords: ["sounds", "steep", "rework", "cost", "hours", "pilot", "test", "value", "inaction"],
+        },
+        {
+          trap: "Stalled Urgency ('Call Me Back Next Year')",
+          prompt:
+            "This actually looks useful, but Q4 is packed and legal is slow. Let's circle back in six months when things calm down.",
+          interruption_prompt:
+            "Don't pressure me with your quarter-end quota — why does waiting six months actually hurt US?",
+          target_play: "Drop artificial sales pressure; mirror their own stated cost of waiting and offer a small, buyer-controlled step.",
+          model_response:
+            "No pressure from my calendar—if waiting six months is the right call, we should wait. The only reason I ask is you mentioned peak billing starts in February; if we wait until spring, you carry another full peak of manual errors. Want to run a zero-migration shadow check this month, or park it until May?",
+          trap_keywords: ["pressure", "wait", "peak", "cost", "february", "shadow", "park", "choice", "your"],
+        },
+      ],
+    },
+    nontechnical_ceo_review: {
+      label: "Non-Technical CEO in Tech Review",
+      engine: "Engine 1 & 2 · Plain-Language Business Translation, Honest Risk & 3-Option Tradeoffs",
+      rounds: [
+        {
+          trap: "Impatient Jargon Cut-Off",
+          prompt:
+            "Hold on—you've said 'eventual consistency', 'sharding', and 'p99 tail latency' three times. Pretend I don't care how the servers work: what breaks for customers if I say no today?",
+          interruption_prompt:
+            "Zero acronyms! Give me the customer and dollar impact in one plain sentence!",
+          target_play: "Drop all technical jargon immediately; state the customer/revenue impact of waiting in one everyday sentence.",
+          model_response:
+            "In plain words: when traffic doubles during November sales, one in ten checkout orders will time out and fail. Fixing the bottleneck now takes three weeks of engineering time and delays two minor dashboard features.",
+          trap_keywords: ["plain", "customers", "checkout", "fail", "weeks", "delays", "impact", "sales", "simple"],
+        },
+        {
+          trap: "False Zero-Risk Demand",
+          prompt:
+            "If I give you those three weeks and delay the dashboard features, can you guarantee me 100% that checkout won't go down in November?",
+          interruption_prompt:
+            "Don't hedge with math — yes or no, is checkout 100% safe if we fund this?",
+          target_play: "Refuse to promise fake zero-risk; state the honest risk reduction plus the exact automatic guardrail.",
+          model_response:
+            "I can't promise 100% zero risk on any live system, and I won't mislead you. What this fix does is move our failure threshold from 2x traffic to 6x traffic, paired with an automatic queue fallback so even a spike slows checkout by two seconds instead of dropping orders.",
+          trap_keywords: ["promise", "risk", "threshold", "fallback", "guardrail", "honest", "spike", "orders", "safe"],
+        },
+        {
+          trap: "Scope-Creep Squeeze ('Do Both!')",
+          prompt:
+            "Sales already promised those dashboard features to two big accounts. Why can't your team just ship the features AND fix checkout in the same three weeks?",
+          interruption_prompt:
+            "Give me a real tradeoff menu — don't just tell me it's impossible!",
+          target_play: "Avoid defensive pushback; lay out three clear options (A/B/C) with explicit costs and ask the CEO to pick.",
+          model_response:
+            "Both matter, and we have six engineers for three weeks. Option A: ship the features first and accept checkout timeout risk in November. Option B: run a 10-day targeted checkout patch that handles 4x load, then ship one feature before Thanksgiving. Option C: full 3-week fix and move both features to December. I recommend Option B—which risk do you want us to carry?",
+          trap_keywords: ["option", "tradeoff", "engineers", "recommend", "risk", "patch", "choose", "carry", "menu"],
+        },
+      ],
+    },
+    defensive_direct_report: {
+      label: "Defensive Direct Report",
+      engine: "Engine 2 & 4 · High-Candor Care, Camera-Ready Behavior & Socratic Coaching",
+      rounds: [
+        {
+          trap: "Instant Defensiveness & Blame Deflection",
+          prompt:
+            "Wait—are you seriously saying I dropped the ball on the release? Product changed the spec twice, QA was backed up, and I worked until 9pm. It feels like you're blaming me for everyone else's mess.",
+          interruption_prompt:
+            "Stop generalizing! Tell me one exact thing I actually did wrong instead of attacking my work ethic!",
+          target_play: "Acknowledge their effort, drop any blanket label, and name one specific observable moment and its impact.",
+          model_response:
+            "I'm not questioning your effort—I know you put in late nights and the spec churn was real. I'm raising one specific moment: on Tuesday when the API slipped two days, QA didn't hear until Thursday afternoon, which stalled their whole test window. I want you leading these launches, so let's fix the handoff signal.",
+          trap_keywords: ["effort", "specific", "tuesday", "moment", "impact", "handoff", "leading", "not", "blame"],
+        },
+        {
+          trap: "Silent Shutdown ('Fine, Just Tell Me What You Want')",
+          prompt:
+            "Fine. Whatever process you want me to follow, just write it down and I'll do it. Are we done?",
+          interruption_prompt:
+            "I already said I'll do it — why are you still pushing?",
+          target_play: "Name the tension calmly without lecturing; ask one genuine Socratic question so they co-own the habit.",
+          model_response:
+            "I hear you saying fine, and it sounds like that landed hard—I don't want to hand you a checklist you hate. Help me see what made flagging the slip on Tuesday feel risky or pointless from your side, so we build a check that actually helps you.",
+          trap_keywords: ["sounds", "hard", "help", "see", "side", "build", "check", "together", "perspective"],
+        },
+        {
+          trap: "Vague Agreement That Won't Stick",
+          prompt:
+            "Okay, yeah, I'll communicate better next sprint and try to keep everyone updated more often.",
+          interruption_prompt:
+            "'Communicate better' is too vague — lock in one concrete observable habit we can check next Wednesday!",
+          target_play: "Turn vague goodwill into one tiny, observable, dated habit and verify with a quick teach-back.",
+          model_response:
+            "I appreciate that—let's make it concrete so neither of us has to guess. How about a two-line Slack note in the launch channel every Wednesday by 2pm listing green, yellow, or red on the API handoff? Does that fit your week, or would a different day work better?",
+          trap_keywords: ["concrete", "wednesday", "two-line", "channel", "red", "habit", "fit", "observable", "check"],
+        },
+      ],
+    },
+    emotional_tribute_room: {
+      label: "Emotional Tribute / Town-Hall Room",
+      engine: "Engine 1 & 4 · Camera-Ready Human Scenes, Grounded Pauses & Cliché-Free Closure",
+      rounds: [
+        {
+          trap: "The Hallmark Cliché Trap",
+          prompt:
+            "You're about to toast a retiring mentor in front of 120 colleagues and family. The last two speakers already said 'she was an inspiration' and 'words cannot express.' How do you open so the room actually leans in?",
+          interruption_prompt:
+            "Cut every greeting-card adjective! Put us inside one real moment only she lived!",
+          target_play: "Open with one specific time, place, and small human detail—zero generic superlatives.",
+          model_response:
+            "Three winters ago, our main lab lost power at 6:30 in the morning. When I walked in expecting panic, Maya was sitting on an upside-down milk crate with a thermos of coffee and a yellow legal pad, calmly mapping the day's schedule by flashlight.",
+          trap_keywords: ["morning", "detail", "scene", "coffee", "flashlight", "moment", "specific", "place", "concrete"],
+        },
+        {
+          trap: "Throat Tightening / Emotion Rising Mid-Speech",
+          prompt:
+            "Halfway through the story, you look at her family in the front row and your voice catches. The room goes completely quiet. What do you do right now?",
+          interruption_prompt:
+            "Don't rush past it or apologize ten times — how do you steady yourself and keep the room with you?",
+          target_play: "Hold a calm 2-second breath without apologizing, ground your feet, and resume on one short concrete line.",
+          model_response:
+            "[Pause two full seconds, slow breath.] That flashlight moment is who Maya is when the room gets dark. She never raised her voice; she just pulled up a second crate and asked what you needed first.",
+          trap_keywords: ["pause", "breath", "moment", "short", "calm", "ground", "voice", "steady", "concrete"],
+        },
+        {
+          trap: "The Rambling Ending Trap",
+          prompt:
+            "You've hit the 2-minute-45-second mark and the room is warm and smiling—you're tempted to add two more inside jokes from 2019. Land the speech cleanly right now.",
+          interruption_prompt:
+            "Skip the extra inside jokes — give everyone in this room one simple line they'll remember and raise their glass to!",
+          target_play: "Cut extra anecdotes immediately, connect the scene to one shared habit, and close with a 12-word toast.",
+          model_response:
+            "We can't keep Maya in the office, but we can keep her habit: when things break, bring a flashlight and pull up a crate. To Maya—thank you.",
+          trap_keywords: ["habit", "flashlight", "keep", "toast", "thank", "short", "simple", "shared", "clean"],
         },
       ],
     },
@@ -6787,6 +6943,66 @@
       red_team_domain: "panel_facilitation_impromptu",
       teleprompter_preset: "formal_debate",
     },
+    {
+      id: "sales_discovery_objections",
+      label: "Sales Discovery & Objection Handling",
+      summary: "Diagnosing real pain before pitching, disarming price and vendor brush-offs, and co-creating urgency without pressure.",
+      is_everyday: false,
+      is_applied: true,
+      domains_anchor: "#domain-sales",
+      playbook_arena: "executive_qa",
+      sparring_persona_id: "skeptical_enterprise_buyer",
+      war_room_event_type: "sales_discovery_objections",
+      war_room_sample_id: "sales_discovery_objections",
+      red_team_sample_id: "sales_discovery_pitch",
+      red_team_domain: "sales_discovery_objections",
+      teleprompter_preset: "executive_qa",
+    },
+    {
+      id: "tech_to_exec_translation",
+      label: "Tech-to-Exec & Data Reviews",
+      summary: "Translating engineering, AI, or data risk into plain business impact and 3-option executive tradeoffs with zero jargon.",
+      is_everyday: false,
+      is_applied: true,
+      domains_anchor: "#domain-tech-exec",
+      playbook_arena: "executive_qa",
+      sparring_persona_id: "nontechnical_ceo_review",
+      war_room_event_type: "tech_to_exec_translation",
+      war_room_sample_id: "tech_to_exec_translation",
+      red_team_sample_id: "tech_exec_review",
+      red_team_domain: "tech_to_exec_translation",
+      teleprompter_preset: "executive_qa",
+    },
+    {
+      id: "teaching_mentoring_feedback",
+      label: "Teaching, Mentoring & Hard Feedback",
+      summary: "Giving direct, camera-ready feedback without triggering defensiveness, using Socratic questions and clear next habits.",
+      is_everyday: false,
+      is_applied: true,
+      domains_anchor: "#domain-feedback",
+      playbook_arena: "congressional_hearing",
+      sparring_persona_id: "defensive_direct_report",
+      war_room_event_type: "teaching_mentoring_feedback",
+      war_room_sample_id: "teaching_mentoring_feedback",
+      red_team_sample_id: "hard_feedback_1on1",
+      red_team_domain: "teaching_mentoring_feedback",
+      teleprompter_preset: "congressional_hearing",
+    },
+    {
+      id: "ceremonial_tribute_speeches",
+      label: "Ceremonial, Tribute & Life Speeches",
+      summary: "Replacing Hallmark clichés with one vivid human scene, steady pauses when emotion rises, and a warm shared close.",
+      is_everyday: false,
+      is_applied: true,
+      domains_anchor: "#domain-ceremonial",
+      playbook_arena: "motivational_keynote",
+      sparring_persona_id: "emotional_tribute_room",
+      war_room_event_type: "ceremonial_tribute_speeches",
+      war_room_sample_id: "ceremonial_tribute_speeches",
+      red_team_sample_id: "ceremonial_tribute_speech",
+      red_team_domain: "ceremonial_tribute_speeches",
+      teleprompter_preset: "motivational_keynote",
+    },
   ];
 
   const FLIGHT_SIM_MAP = Object.fromEntries(FLIGHT_SIM_ARENAS.map((a) => [a.id, a]));
@@ -6822,6 +7038,10 @@
       crisis_1on1: "crisis_conflict_1on1",
       investor_interview_pitch: "interview_fundraising_qa",
       panel_impromptu: "panel_facilitation_impromptu",
+      sales_discovery_pitch: "sales_discovery_objections",
+      tech_exec_review: "tech_to_exec_translation",
+      hard_feedback_1on1: "teaching_mentoring_feedback",
+      ceremonial_tribute_speech: "ceremonial_tribute_speeches",
     };
     const resolvedDomain =
       domainId !== undefined && domainId !== null && domainId !== ""
@@ -6844,6 +7064,7 @@
     const summaryEl = document.getElementById("flight-dock-summary");
     const sparringBtn = document.getElementById("btn-flight-sparring");
     const playbookBtn = document.getElementById("btn-flight-playbook");
+    const roleplayBtn = document.getElementById("btn-flight-roleplay");
 
     if (labelEl) {
       labelEl.textContent = arena.label;
@@ -6858,7 +7079,11 @@
       sparringBtn.textContent = `2. Spar: ${personaObj ? personaObj.label : "Persona"}`;
     }
     if (playbookBtn) {
-      playbookBtn.textContent = arena.is_everyday ? "1. Domain Playbook" : "1. Arena Playbook";
+      playbookBtn.textContent =
+        arena.is_everyday || arena.is_applied ? "1. Domain Playbook" : "1. Arena Playbook";
+    }
+    if (roleplayBtn) {
+      roleplayBtn.setAttribute("href", `./roleplay.html?arena=${encodeURIComponent(arena.id)}`);
     }
 
     document.querySelectorAll("#flight-arena-grid [data-flight-arena]").forEach((btn) => {
